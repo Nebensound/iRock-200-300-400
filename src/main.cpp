@@ -1,20 +1,29 @@
-/* mbed Microcontroller Library
- * Copyright (c) 2019 ARM Limited
- * SPDX-License-Identifier: Apache-2.0
+/*
+ * Blink
+ * Turns on an LED on for one second,
+ * then off for one second, repeatedly.
  */
 
-#include "mbed.h"
+#include <Arduino.h>
 
-#define WAIT_TIME_MS 4000 
-DigitalOut led1(LED1);
+#ifndef LED_BUILTIN
+  #define LED_BUILTIN PC13
+#endif
 
-int main()
+void setup()
 {
-    printf("This is the bare metal blinky example running on Mbed OS %d.%d.%d.\n", MBED_MAJOR_VERSION, MBED_MINOR_VERSION, MBED_PATCH_VERSION);
+  // initialize LED digital pin as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
 
-    while (true)
-    {
-        led1 = !led1;
-        thread_sleep_for(WAIT_TIME_MS);
-    }
+void loop()
+{
+  // turn the LED on (HIGH is the voltage level)
+  digitalWrite(LED_BUILTIN, HIGH);
+  // wait for a second
+  delay(1000);
+  // turn the LED off by making the voltage LOW
+  digitalWrite(LED_BUILTIN, LOW);
+   // wait for a second
+  delay(1000);
 }
