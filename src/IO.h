@@ -1,7 +1,12 @@
 #ifndef IO_H /* include guards */
 #define IO_H
 
-/* blinky initialization function */
-void blink(int duration=500, unsigned long time = 0);
+/* initialization function */
+void readsensors();
+void readbuttons();
+
+void setuphardware();
+
+
 
 #endif /* IO_H */
