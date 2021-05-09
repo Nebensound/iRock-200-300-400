@@ -1,12 +1,17 @@
 #include "IO.h"
-#include <Arduino.h>
 
 void readsensors() {
-  Serial.println("sensor");
+  //Serial.println("read sensor");
+  taskManager.scheduleOnce(500, processsensors);
 }
-void readbuttons() {
+void processsensors() {
+  //Serial.println("prosess sensor");
+}
+
+
+void buttonspress() {
   digitalWrite(PA5, !digitalRead(PC13));
-  Serial.println(!digitalRead(PC13));
+  //Serial.println(!digitalRead(PC13));
 }
 
 void setuphardware() {

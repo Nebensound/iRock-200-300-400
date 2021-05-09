@@ -21,10 +21,8 @@
 
   http://www.arduino.cc/en/Tutorial/Blink
 */
-#include "Arduino.h"
-#include "ArduinoJson.h"
-#include "TaskManagerIO.h"
 #include "IO.h"
+#include "serial.h"
 
 //
 // here we globally store the task ID of our repeating task, we need this to cancel it later.
@@ -38,15 +36,18 @@ void setup() {
   taskManager.execute(setuphardware);
   // Initialize Serial port
   Serial.begin(9600);
+  Serial.println("Serial up!");
   // schedule a task to run at a fixed rate, every 1000 milliseconds.
-  taskManager.scheduleFixedRate(2000, readsensors);
+  taskManager.scheduleFixedRate(1000, readsensors);
   // read buttons
-  taskManager.scheduleFixedRate(50, readbuttons);
+  taskManager.scheduleFixedRate(50, buttonspress);
+  // read serial
+  taskManager.scheduleFixedRate(50, readserial);
   // schedule a task to run once in 20 seconds.
   // taskManager.scheduleOnce(20, [], TIME_SECONDS);
   // schedule a task to be executed immediately as a taskManager task.
   taskManager.execute([] {
-      Serial.println("To do as soon as possible");
+      //Serial.println("To do as soon as possible");
   });
 }
 
