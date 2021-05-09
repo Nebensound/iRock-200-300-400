@@ -27,7 +27,7 @@
 //
 // here we globally store the task ID of our repeating task, we need this to cancel it later.
 //
-int taskId;
+// int taskId;
 //
 // A task can either be a function that takes no parameters and returns void, a class that extends Executable or
 // if you want to call with parameters either ExecWithParameter or ExecWith2Parameters
@@ -36,13 +36,13 @@ void setup() {
   taskManager.execute(setuphardware);
   // Initialize Serial port
   Serial.begin(9600);
-  menueHelp();
+  Serial.setTimeout(10000);
   // schedule a task to run at a fixed rate, every 1000 milliseconds.
-  taskManager.scheduleFixedRate(1000, readsensors);
+  //taskManager.scheduleFixedRate(1000, readsensors);
   // read buttons
-  taskManager.scheduleFixedRate(50, buttonspress);
+  //taskManager.scheduleFixedRate(1000, buttonspress);
   // read serial
-  taskManager.scheduleFixedRate(50, readserial);
+  taskManager.scheduleFixedRate(10, readserial);
   // schedule a task to run once in 20 seconds.
   // taskManager.scheduleOnce(20, [], TIME_SECONDS);
   // schedule a task to be executed immediately as a taskManager task.
@@ -53,5 +53,6 @@ void setup() {
 
 void loop() {
   // Just start the task Manager. Nothing else goes here.
-  taskManager.runLoop();
+  // taskManager.runLoop();
+  readserial();
 }
