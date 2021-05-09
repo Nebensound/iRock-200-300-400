@@ -36,7 +36,7 @@ void setup() {
   taskManager.execute(setuphardware);
   // Initialize Serial port
   Serial.begin(9600);
-  Serial.println("Serial up!");
+  menueHelp();
   // schedule a task to run at a fixed rate, every 1000 milliseconds.
   taskManager.scheduleFixedRate(1000, readsensors);
   // read buttons

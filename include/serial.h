@@ -7,13 +7,11 @@
 
 // Read serial listens on th Serial to make the menue work.
 void readserial();
-// Stores the main menue you are in. 0 mean main manue it self.
-int mainmenue = 0;
-// Stores the sub menue you are in. 0 mean sub manue it self.
-int submenue =0;
-
 //creates menue
-void menue(int hauptmenue = 0, int untermenue = 0, String befehl = "");
+void menue          (int menuelevel[] = 0, String command = "");
+void menueHelp      ();
+void menueConfig    (int menuelevel[] = 0, String command = "");
+void menueRead      (int menuelevel[] = 0, String command = "");
 
 
 #endif /* serial_H */
