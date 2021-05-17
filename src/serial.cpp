@@ -3,8 +3,11 @@
 // Human readable Argumentes for menuelevels.
 enum menuelevelnames{main = 0, help = 1, config, read, end, write};
 
+// Human readabel Arguments for every signal
+//enum signals{DB07, GPO_3, GPO_4, DB01, DB02, MP_Load_sw_U, MP_Load_U, MP_Batt_U, MP_Charge, AD_Shunt, MP_C1, MP_C2, MP_C3, MP_C4, AD_Load, AD_Load_sw, AD_Charge, AD_VirtualGnd, DB03,Vrev3V, DB04, DB05, BU_4, LED5, LED4, LED3, LED2, LED1, Temp, GPO_5, GPO_6, GPI_1, GPI_2, GPI_3, GPI_4, USB_N, USB_P, SWDIO, SWCLK, DB06, GPO_Load_sw, GPO_1, GPO_2, DB08, GPO_Charge, GPO_Load , MR_On, MR_Off, BU_C1, BU_C2, BU_C3};
+
 // Stores the menue you are in. menuelevelnames translates the number to human readabel argumentes.
-int menuelevel[3] = {help,main};
+int menuelevel[3] = {main,main};
 
 // Reads Serial to make interaction with menue possible.
 void readserial() {
@@ -54,7 +57,7 @@ void menue(int menuelevel[], String command) {
                 menuelevel[1]=write;
                 menueHelp(menuelevel);
             } else if (command=="end") {
-                menuelevel[0]=end;
+                menuelevel[1]=end;
                 menueHelp(menuelevel);
             } else {
                 Serial.println("\""+command+"\" is not a valid command. Try again or use \"help\".");
@@ -99,20 +102,17 @@ void menueHelp(int menuelevel[]) {
 void menueConfig(int menuelevel[], String command) {
     if (menuelevel[0] == config && menuelevel[1] == write) {
         digitalWrite(PA5, HIGH);
-        command = "{\"sensor\":\"gps\",\"time\":1351824120,\"data\":[48.756080,2.302038]}";
-        StaticJsonDocument<384> doc;
-        //int command_len = command.length() + 1;
-        //char settings[command_len];
-        //command.toCharArray(settings, command_len);
-        DeserializationError error = deserializeJson(doc, command);
+        DynamicJsonDocument doc(1000);
+        int command_len = command.length() + 1;
+        char settings[command_len];
+        command.toCharArray(settings, command_len);
+        DeserializationError error = deserializeJson(doc, settings);
         if (error) {
             Serial.print(F("deserializeJson() failed: "));
             Serial.println(error.f_str());
             return;
         }
         digitalWrite(PA5, LOW);
-
-
     }
 }
 void menueRead(int menuelevel[], String command) {
