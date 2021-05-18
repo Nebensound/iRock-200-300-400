@@ -16,7 +16,7 @@ void readsensors()
       pins[i].rawvalue = analogRead(pins[i].pin);
       if (pins[i].gain > 0)
       {
-        pins[i].value = ((pins[i].rawvalue * 1000) / 4095) * pins[i].gain;
+        pins[i].value = ((pins[i].rawvalue * 1000) / 4095) / pins[i].gain;
       }
       else if (pins[i].gain == 0)
       {
@@ -24,9 +24,8 @@ void readsensors()
       }
       else
       {
-        pins[i].value = ((pins[i].rawvalue * 1000) / 4095) / (0-pins[i].gain);
+        pins[i].value = ((pins[i].rawvalue * 1000) / 4095) * (0-pins[i].gain);
       }
-      Serial.println(pins[i].value);
     }
   }
 }
