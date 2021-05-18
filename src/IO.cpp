@@ -11,6 +11,23 @@ void readsensors()
     {
       pins[i].rawvalue = digitalRead(pins[i].pin);
     }
+    if (pins[i].type == AD_In)
+    {
+      pins[i].rawvalue = analogRead(pins[i].pin);
+      if (pins[i].gain > 0)
+      {
+        pins[i].value = ((pins[i].rawvalue * 1000) / 4095) * pins[i].gain;
+      }
+      else if (pins[i].gain == 0)
+      {
+        pins[i].value = (pins[i].rawvalue * 1000) / 4095;
+      }
+      else
+      {
+        pins[i].value = ((pins[i].rawvalue * 1000) / 4095) / (0-pins[i].gain);
+      }
+      Serial.println(pins[i].value);
+    }
   }
 }
 
@@ -88,6 +105,7 @@ void setuphardware()
   case nucleo:
     pins[DB01] = {Input, PC13, 0};
     pins[LED1] = {Output, PA5, 0};
+    pins[MP_Load_U] = {AD_In, PC1, -7};
     break;
 
   default:
