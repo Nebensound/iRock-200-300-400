@@ -5,7 +5,7 @@
 // Reads the Serial for new commands
 void commadline();
 
-// prints error
-void cmderror(String command = "");
+// prints error 
+void cmderror(String command, String type = "Command");
 
 #endif // COMMANDLINE_H

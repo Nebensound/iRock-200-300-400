@@ -39,7 +39,7 @@
 void setup()
 {
   // define Harware Version
-  hardware = nucleo;
+  hardware = V1;
   taskManager.execute(setuphardware);
   // Initialize Serial port
   Serial.begin(9600);

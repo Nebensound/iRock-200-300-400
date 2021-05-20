@@ -19,7 +19,7 @@ void commadline()
         // Translate Sting into int of the commad
         if (thiscommand == "help")
         {
-            Serial.println("Welcome to iRock.\nYou may use help after every command to get help for this spesivic command. You may use the following commands:\n- help\n- read");
+            Serial.println("Welcome to iRock.\nYou may use help after every command to get help for this spesivic command. You may use the following commands: help, read or config");
         }
         else if (thiscommand == "read")
         {
@@ -35,7 +35,7 @@ void commadline()
         }
     }
 }
-void cmderror(String command)
+void cmderror(String command, String type)
 {
-    Serial.println("Command \"" + command + "\" could not be found. Consider typing \"help\" to get help.");
+    Serial.println(type + " \"" + command + "\" could not be found or needs additional commands to work. Consider typing \"help\" to get help.");
 }

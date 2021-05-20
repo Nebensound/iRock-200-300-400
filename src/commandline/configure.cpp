@@ -9,7 +9,7 @@ void cmdconfigure(String command)
     // Divide command by location of the first " "
     String thiscommand = command.substring(0, command.indexOf(' '));
     String newcommand = command.substring(command.indexOf(' ') + 1, command.length());
-    if (thiscommand == "hardware")
+    if (thiscommand == "hardware" || thiscommand == "hard")
     {
         cmdconfigurehardware(newcommand);
     }
@@ -26,22 +26,22 @@ void cmdconfigurehardware(String command)
     String newcommand = command.substring(command.indexOf(' ') + 1, command.length());
     if (thiscommand == "help")
     {
-        Serial.println("Choose from the following Hardware-Setups:\n- nucleo\n- Hardware1_0_0");
+        Serial.println("Choose from the following Hardware-Setups:\n- nucleo\n- V1");
     }
     else if (thiscommand == "nucleo")
     {
         hardware = nucleo;
         setuphardware();
-        Serial.println("Hardware changed!");
+        Serial.println("Hardware set to nucleo!");
     }
-    else if (thiscommand == "Hardware1_0_0")
+    else if (thiscommand == "V1")
     {
-        hardware = Hardware1_0_0;
+        hardware = V1;
         setuphardware();
-        Serial.println("Hardware changed!");
+        Serial.println("Hardware set to V1!");
     }
     else
     {
-        cmderror(command);
+        cmderror(command, "Hardware");
     }
 }
