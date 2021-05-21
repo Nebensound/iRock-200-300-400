@@ -2,6 +2,7 @@
 #include "Arduino.h"
 #include "pinout.h"
 #include "commandline.h"
+#include "IO.h"
 
 void cmdread(String command)
 {
@@ -10,9 +11,9 @@ void cmdread(String command)
     String newcommand = command.substring(command.indexOf(' ') + 1, command.length());
 
     // check for names of pins
-    int ispin = none;
-    int israwpin = none;
-    for (int i = 0; i < maxpins; i++)
+    byte ispin = none;
+    byte israwpin = none;
+    for (byte i = 0; i < maxpins; i++)
     {
         if (pins[i].name == thiscommand)
         {
@@ -28,7 +29,7 @@ void cmdread(String command)
     // print init
     if (thiscommand == "init")
     {
-        for (int i = 0; i < maxpins; i++)
+        for (byte i = 0; i < maxpins; i++)
         {
             if (pins[i].type != none)
             {
@@ -36,12 +37,16 @@ void cmdread(String command)
             }
         }
     }
+    // print hardware
+    else if (thiscommand == "hardware" || thiscommand == "hard"){
+        Serial.println(hardware);
+    }
     // print RAW values
     else if (thiscommand == "raw")
     {
         if (newcommand == "all")
         {
-            for (int i = 0; i < maxpins; i++)
+            for (byte i = 0; i < maxpins; i++)
             {
                 readvalue(i, true);
             }
@@ -58,7 +63,7 @@ void cmdread(String command)
     // print all values
     else if (thiscommand == "all")
     {
-        for (int i = 0; i < maxpins; i++)
+        for (byte i = 0; i < maxpins; i++)
         {
             readvalue(i);
         }
@@ -74,7 +79,7 @@ void cmdread(String command)
     }
 }
 
-void readvalue(int pin, bool raw)
+void readvalue(byte pin, bool raw)
 {
     if (pins[pin].type == none)
     {
@@ -82,7 +87,7 @@ void readvalue(int pin, bool raw)
     }
     else if (raw)
     {
-        Serial.println(pins[pin].name + "_raw:" + pins[pin].rawvalue);
+        Serial.println(pins[pin].name + "_raw:" + values[pin].raw);
     }
     else if (pins[pin].type == AD_In)
     {
@@ -94,19 +99,19 @@ void readvalue(int pin, bool raw)
     }
 }
 
-void readvalueAnalog(int pin)
+void readvalueAnalog(byte pin)
 {
 
     String format = "%i.%0" + String(DIGETS) + "i\n";
     Serial.print(pins[pin].name + ":");
-    Serial.printf(format.c_str(), pins[pin].value / powint(10, DIGETS), pins[pin].value % powint(10, DIGETS));
+    Serial.printf(format.c_str(), values[pin].com / powint(10, DIGETS), values[pin].com % powint(10, DIGETS));
 }
 
-void readvalueDigital(int pin)
+void readvalueDigital(byte pin)
 {
 
     Serial.print(pins[pin].name + ":");
-    if (pins[pin].value == 1)
+    if (values[pin].com == 1)
     {
         Serial.println("on");
     }

@@ -27,6 +27,7 @@
 #include "IO.h"
 #include "pinout.h"
 #include "commandline.h"
+#include <EEPROM.h>
 
 //
 // here we globally store the task ID of our repeating task, we need this to cancel it later.
@@ -39,7 +40,10 @@
 void setup()
 {
   // define Harware Version
-  hardware = V1;
+  hardware = EEPROM.read(0);
+  if(hardware >= lastHardware || hardware <= nucleo){
+    hardware = nucleo;
+  }
   taskManager.execute(setuphardware);
   // Initialize Serial port
   Serial.begin(9600);

@@ -3,29 +3,35 @@
 #include "Arduino.h"
 #include "TaskManagerIO.h"
 
+struct Value values[maxpins];
+struct Calibration cals[maxpins];
+
+
 void readsensors()
 {
-  for (int i = 0; i < maxpins; i++)
+  for (byte i = 0; i < maxpins; i++)
   {
+    cals[i].factor = 1;
+    cals[i].offset = 0;
     if (pins[i].type == Input)
     {
-      pins[i].rawvalue = digitalRead(pins[i].pin);
-      pins[i].value = pins[i].rawvalue;
+      values[i].raw = digitalRead(pins[i].pin);
+      values[i].com = values[i].raw;
     }
     if (pins[i].type == AD_In)
     {
-      pins[i].rawvalue = analogRead(pins[i].pin);
+      values[i].raw = analogRead(pins[i].pin);
       if (pins[i].gain > 0)
       {
-        pins[i].value = ((pins[i].rawvalue * powint(10, DIGETS)) / (powint(2, 12) - 1)) / pins[i].gain;
+        values[i].com = ((((values[i].raw * powint(10, DIGETS)*3) / (powint(2, 12) - 1))) / pins[i].gain) * cals[i].factor + cals[i].offset;
       }
       else if (pins[i].gain == 0)
       {
-        pins[i].value = (pins[i].rawvalue * powint(10, DIGETS)) / (powint(2, 12) - 1);
+        values[i].com = ((values[i].raw * powint(10, DIGETS)*3) / (powint(2, 12) - 1)) * cals[i].factor + cals[i].offset;
       }
       else
       {
-        pins[i].value = ((pins[i].rawvalue * powint(10, DIGETS)) / (powint(2, 12) - 1)) * (0 - pins[i].gain);
+        values[i].com = ((((values[i].raw * powint(10, DIGETS)*3) / (powint(2, 12) - 1))) * (-1 * pins[i].gain)) * cals[i].factor + cals[i].offset;
       }
     }
   }
@@ -38,14 +44,15 @@ void processsensors()
 
 void buttonspress()
 {
-  digitalWrite(pins[LED1].pin, !pins[DB01].rawvalue);
+  digitalWrite(pins[LED1].pin, !values[DB01].raw);
 }
 
 void setuphardware()
 {
-  for (int i = 0; i < maxpins; i++)
+  for (byte i = 0; i < maxpins; i++)
   {
-    pins[i] = {"", none, 0, 0, 0, 0};
+    //structe pin {name, type, pin, gain}
+    pins[i] = {"", none, 0, 0};
   }
   switch (hardware)
   {
@@ -60,7 +67,7 @@ void setuphardware()
     pins[MP_Batt_U] = {"MP_Batt_U", AD_In, PC2, -7};
     pins[MP_Charge] = {"MP_Charge", AD_In, PC3, -7};
     pins[AD_Shunt] = {"AD_Shunt", AD_In, PA0, 50};
-    pins[MP_C1] = {"MP_C1", AD_In, PA1, -2}; 
+    pins[MP_C1] = {"MP_C1", AD_In, PA1, -2};
     // pins[MP_C2] = {"MP_C2", AD_In, PA2, -2};
     // pins[MP_C3] = {"MP_C3", AD_In, PA3, -2};
     pins[MP_C4] = {"MP_C4", AD_In, PA4, -2};
@@ -111,7 +118,7 @@ void setuphardware()
     Serial.println("ERROR");
     break;
   }
-  for (int i = 0; i < maxpins; i++)
+  for (byte i = 0; i < maxpins; i++)
   {
     if (pins[i].type != none)
     {

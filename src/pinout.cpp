@@ -3,12 +3,12 @@
 
 struct pin pins[maxpins];
 
-int hardware;
+byte hardware;
 
 int powint(int base, int exponent)
 {
   int val=base;
-  for(int i=0;i<=exponent;i++)
+  for(byte i=0;i<=exponent;i++)
   {
     if(i==0)
       val=1;
