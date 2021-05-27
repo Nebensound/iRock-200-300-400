@@ -71,8 +71,8 @@ void setuphardware()
     // pins[MP_C2] = {"MP_C2", AD_In, PA2, -2};
     // pins[MP_C3] = {"MP_C3", AD_In, PA3, -2};
     pins[MP_C4] = {"MP_C4", AD_In, PA4, -2};
-    pins[AD_Load] = {"AD_Load", AD_In, PA5, 10};
-    pins[AD_Load_sw] = {"AD_Load_sw", AD_In, PA6, 10};
+    pins[AD_Load] = {"AD_Load_sw", AD_In, PA5, 10};
+    pins[AD_Load_sw] = {"AD_Load", AD_In, PA6, 10};
     pins[AD_Charge] = {"AD_Charge", AD_In, PA7, 10};
     pins[AD_VirtualGnd] = {"AD_VirtualGnd", AD_In, PC4, 0};
     pins[DB03] = {"DB03", Input, PC5, 0};
