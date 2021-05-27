@@ -36,14 +36,14 @@ void cmdconfigurehardware(String command)
     else if (thiscommand == "nucleo")
     {
         hardware = nucleo;
-        EEPROM.write(0, hardware);
+        EEPROM.put(0, hardware);
         setuphardware();
         Serial.println("Hardware set to nucleo!");
     }
     else if (thiscommand == "V1")
     {
         hardware = V1;
-        EEPROM.write(0, hardware);
+        EEPROM.put(0, hardware);
         setuphardware();
         Serial.println("Hardware set to V1!");
     }

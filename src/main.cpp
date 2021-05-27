@@ -40,7 +40,7 @@
 void setup()
 {
   // define Harware Version
-  hardware = EEPROM.read(0);
+  hardware = EEPROM.get(0, hardware);
   if(hardware >= lastHardware || hardware <= nucleo){
     hardware = nucleo;
   }
