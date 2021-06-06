@@ -22,7 +22,6 @@
   http://www.arduino.cc/en/Tutorial/Blink
 */
 #include "Arduino.h"
-#include "ArduinoJson.h"
 #include "TaskManagerIO.h"
 #include "IO.h"
 #include "pinout.h"
@@ -41,13 +40,17 @@ void setup()
 {
   // define Harware Version
   hardware = EEPROM.get(0, hardware);
-  if(hardware >= lastHardware || hardware <= nucleo){
+  // hardware = nucleo;
+  if(hardware >= lastHardware || hardware < nucleo){
     hardware = nucleo;
+    EEPROM.put(0, hardware);
   }
-  taskManager.execute(setuphardware);
   // Initialize Serial port
   Serial.begin(9600);
   Serial.setTimeout(10000);
+  taskManager.execute(setuphardware);
+  // delay(2000);
+  // Serial.println(EEPROM.get(0, hardware));
   // schedule a task to run at a fixed rate, every 1000 milliseconds.
   taskManager.scheduleFixedRate(10, readsensors);
   // read buttons

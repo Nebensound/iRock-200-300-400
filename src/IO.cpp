@@ -6,7 +6,6 @@
 struct Value values[maxpins];
 struct Calibration cals[maxpins];
 
-
 void readsensors()
 {
   for (byte i = 0; i < maxpins; i++)
@@ -23,15 +22,15 @@ void readsensors()
       values[i].raw = analogRead(pins[i].pin);
       if (pins[i].gain > 0)
       {
-        values[i].com = ((((values[i].raw * powint(10, DIGETS)*3) / (powint(2, 12) - 1))) / pins[i].gain) * cals[i].factor + cals[i].offset;
+        values[i].com = ((((values[i].raw * powint(10, DIGETS) * 3) / (powint(2, 12) - 1))) / pins[i].gain) * cals[i].factor + cals[i].offset;
       }
       else if (pins[i].gain == 0)
       {
-        values[i].com = ((values[i].raw * powint(10, DIGETS)*3) / (powint(2, 12) - 1)) * cals[i].factor + cals[i].offset;
+        values[i].com = ((values[i].raw * powint(10, DIGETS) * 3) / (powint(2, 12) - 1)) * cals[i].factor + cals[i].offset;
       }
       else
       {
-        values[i].com = ((((values[i].raw * powint(10, DIGETS)*3) / (powint(2, 12) - 1))) * (-1 * pins[i].gain)) * cals[i].factor + cals[i].offset;
+        values[i].com = ((((values[i].raw * powint(10, DIGETS) * 3) / (powint(2, 12) - 1))) * (-1 * pins[i].gain)) * cals[i].factor + cals[i].offset;
       }
     }
   }
@@ -49,14 +48,14 @@ void buttonspress()
 
 void setuphardware()
 {
-  for (byte i = 0; i < maxpins; i++)
-  {
-    //structe pin {name, type, pin, gain}
-    pins[i] = {"", none, 0, 0};
-  }
   switch (hardware)
   {
   case V1:
+    for (byte i = 0; i < maxpins; i++)
+    {
+      //structe pin {name, type, pin, gain}
+      pins[i] = {"", none, 0, 0};
+    }
     pins[DB07] = {"DB07", Output, PC13, 0};
     pins[GPO_3] = {"GPO_3", Output, PC14, 0};
     pins[GPO_4] = {"GPO_4", Output, PC15, 0};
@@ -67,14 +66,14 @@ void setuphardware()
     pins[MP_Batt_U] = {"MP_Batt_U", AD_In, PC2, -7};
     pins[MP_Charge] = {"MP_Charge", AD_In, PC3, -7};
     pins[AD_Shunt] = {"AD_Shunt", AD_In, PA0, 50};
-    pins[MP_C1] = {"MP_C1", AD_In, PA1, -2};
+    // pins[MP_C1] = {"MP_C1", AD_In, PA1, -2};
     // pins[MP_C2] = {"MP_C2", AD_In, PA2, -2};
     // pins[MP_C3] = {"MP_C3", AD_In, PA3, -2};
-    pins[MP_C4] = {"MP_C4", AD_In, PA4, -2};
-    pins[AD_Load] = {"AD_Load_sw", AD_In, PA5, 10};
-    pins[AD_Load_sw] = {"AD_Load", AD_In, PA6, 10};
-    pins[AD_Charge] = {"AD_Charge", AD_In, PA7, 10};
-    pins[AD_VirtualGnd] = {"AD_VirtualGnd", AD_In, PC4, 0};
+    // pins[MP_C4] = {"MP_C4", AD_In, PA4, -2};
+    // pins[AD_Load] = {"AD_Load_sw", AD_In, PA5, 10};
+    // pins[AD_Load_sw] = {"AD_Load", AD_In, PA6, 10};
+    // pins[AD_Charge] = {"AD_Charge", AD_In, PA7, 10};
+    /* pins[AD_VirtualGnd] = {"AD_VirtualGnd", AD_In, PC4, 0};
     pins[DB03] = {"DB03", Input, PC5, 0};
     pins[Vrev3V] = {"Vrev3V", Ref_Out, PB0, 0};
     pins[DB04] = {"DB04", Input, PB1, 0};
@@ -90,8 +89,8 @@ void setuphardware()
     pins[GPO_6] = {"GPO_6", Output, PC8, 0};
     pins[GPI_1] = {"GPI_1", Input, PC9, 0};
     pins[GPI_2] = {"GPI_2", Input, PA8, 0};
-    pins[GPI_3] = {"GPI_3", Input, PA9, 0};
-    pins[GPI_4] = {"GPI_4", Input, PA10, 0};
+    // pins[GPI_3] = {"GPI_3", Input, PA9, 0};
+    // pins[GPI_4] = {"GPI_4", Input, PA10, 0};
     pins[USB_N] = {"USB_N", usb, PA11, 0};
     pins[USB_P] = {"USB_P", usb, PA12, 0};
     pins[SWDIO] = {"SWDIO", SW, PA13, 0};
@@ -107,9 +106,14 @@ void setuphardware()
     pins[MR_Off] = {"MR_Off", Output, PB6, 0};
     pins[BU_C1] = {"BU_C1", Output, PB7, 0};
     pins[BU_C2] = {"BU_C2", Output, PB8, 0};
-    pins[BU_C3] = {"BU_C3", Output, PB9, 0};
+    pins[BU_C3] = {"BU_C3", Output, PB9, 0}; */
     break;
   case nucleo:
+    for (byte i = 0; i < maxpins; i++)
+    {
+      //structe pin {name, type, pin, gain}
+      pins[i] = {"", none, 0, 0};
+    }
     pins[DB01] = {"DB01", Input, PC13, 0};
     pins[LED1] = {"LED1", Output, PA5, 0};
     pins[MP_Load_U] = {"MP_Load_U", AD_In, PC1, -7};

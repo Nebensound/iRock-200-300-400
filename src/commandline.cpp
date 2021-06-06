@@ -2,6 +2,7 @@
 #include "Arduino.h"
 #include "commandline/read.h"
 #include "commandline/configure.h"
+#define ENABLE_HWSERIAL1
 
 void commadline()
 {
