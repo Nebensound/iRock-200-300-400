@@ -42,7 +42,7 @@ void setup()
   hardware = EEPROM.get(0, hardware);
   // hardware = nucleo;
   if(hardware >= lastHardware || hardware < nucleo){
-    hardware = nucleo;
+    hardware = V1;
     EEPROM.put(0, hardware);
   }
   // Initialize Serial port
