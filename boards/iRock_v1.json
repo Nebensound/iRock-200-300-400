@@ -29,10 +29,11 @@
     "libopencm3",
     "zephyr"
   ],
+  "platforms": ["ststm32"],
   "name": "iRock v1.0.0",
   "upload": {
     "maximum_ram_size": 8192,
-    "maximum_size": 65536,
+    "maximum_size": 32768,
     "protocol": "stlink",
     "protocols": [
       "jlink",
@@ -42,6 +43,6 @@
       "mbed"
     ]
   },
-  "url": "https://developer.mbed.org/platforms/ST-Nucleo-L053R8/",
-  "vendor": "ST"
+  "url": "dilocker.com",
+  "vendor": "Dilocker Electronics"
 }
