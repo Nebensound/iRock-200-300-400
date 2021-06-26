@@ -206,6 +206,10 @@
 #define ATEMP PNUM_NOT_DEFINED
 #endif
 
+#ifndef Vrev3V
+#define Vrev3V PNUM_NOT_DEFINED
+#endif
+
 #ifndef AD_Shunt_GAIN
 #define AD_Shunt_GAIN                     1
 #endif // AD_Shunt_GAIN

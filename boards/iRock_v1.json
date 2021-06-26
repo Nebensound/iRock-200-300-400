@@ -6,7 +6,7 @@
     "framework_extra_flags": {
       "arduino": "-D__CORTEX_SC=0"
     },
-    "mcu": "stm32l053r8t6",
+    "mcu": "stm32l052r6t6",
     "product_line": "STM32L052xx",
     "variant": "STM32L0xx/L052R(6-8)H_L053R(6-8)H"
   },
