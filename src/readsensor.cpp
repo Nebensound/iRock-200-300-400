@@ -9,12 +9,12 @@ void readsensors()
     for (byte i = 0; i < numberofanaloginputs; i++)
     {
         auto task = new ExecWithParameter<byte>(readanalogsensor, i);
-        taskManager.scheduleFixedRate(30000, task, TIME_MILLIS, true);
+        taskManager.scheduleFixedRate(10000, task, TIME_MILLIS, true);
     }
     for (byte i = 0; i < numberofdigitalinputs; i++)
     {
         auto task = new ExecWithParameter<byte>(readdigitalsensor, i);
-        taskManager.scheduleFixedRate(30000, task, TIME_MILLIS, true);
+        taskManager.scheduleFixedRate(1000, task, TIME_MILLIS, true);
     }
 }
 
