@@ -3,7 +3,7 @@
 #include <Arduino.h>
 #include "main.h"
 #ifndef DIGETS
-#define DIGETS 6
+#define DIGETS 3
 #endif // DIGETS
 
 #ifndef ANALOGRESULUTION
@@ -21,7 +21,7 @@ extern struct Calibration cals[];
 // All Analog Inputs
 struct Analogin
 {
-    int pin;
+    unsigned int pin;
     int gain;
     String name;
     int scale;
@@ -31,7 +31,7 @@ extern struct Analogin analoginputs[];
 // All Digital Inputs
 struct Digitalin
 {
-    int pin;
+    unsigned int pin;
     String name;
     bool button;
     byte type;
@@ -41,7 +41,7 @@ extern struct Digitalin digitalinputs[];
 // All Outputs
 struct Output
 {
-    int pin;
+    unsigned int pin;
     String name;
     byte reset;
     byte type;

@@ -2,11 +2,19 @@
 #include "Arduino.h"
 #include "TaskManagerIO.h"
 #include "setup.h"
+#include "readsensor.h"
 
 void processdata()
 {
-    taskManager.scheduleFixedRate(100, checkbutton);
-    taskManager.scheduleFixedRate(200, definestatus);
+    // Time to repeat button prossedure
+    unsigned int timebutton = timedigital;
+
+    // Time to repeat status prossedure
+    unsigned int timestatus = timeanalog;
+
+    // Sceduale apropiate tasks
+    taskManager.scheduleFixedRate(timebutton, checkbutton);
+    taskManager.scheduleFixedRate(timestatus, definestatus);
 }
 
 // Checks the status of the buttons and takte action on buttonpress
@@ -16,26 +24,16 @@ void checkbutton()
     {
         if (digitalinputs[i].button)
         {
-            switch (digitalinputs[i].pin)
+            if (digitalinputs[i].pin == GPI_1 && digitalvalues[i].last != digitalvalues[i].com && digitalvalues[i].com == true)
             {
-            case GPI_1: // Main Switch
-                if (digitalvalues[i].last != digitalvalues[i].com && digitalvalues[i].com == true)
-                {
-                    digitalWrite(GPO_Load, !digitalRead(GPO_Load));
-                    digitalWrite(LED4, !digitalRead(LED4));
-                }
-                break;
-            case GPI_2: // Load switched Switch
-                if (digitalvalues[i].last != digitalvalues[i].com && digitalvalues[i].com == true)
-                {
-                    digitalWrite(GPO_Load_sw, !digitalRead(GPO_Load_sw));
-                    digitalWrite(LED3, !digitalRead(LED3));
-                }
 
-                break;
-
-            default:
-                break;
+                digitalWrite(GPO_Load, !digitalRead(GPO_Load));
+                digitalWrite(LED4, !digitalRead(LED4));
+            }
+            if (digitalinputs[i].pin == GPI_2 && digitalvalues[i].last != digitalvalues[i].com && digitalvalues[i].com == true)
+            {
+                digitalWrite(GPO_Load_sw, !digitalRead(GPO_Load_sw));
+                digitalWrite(LED3, !digitalRead(LED3));
             }
         }
     }
@@ -55,9 +53,8 @@ void definestatus()
     };
     for (byte i = 0; i < numberofanaloginputs; i++)
     {
-        switch (analoginputs[i].pin)
+        if (analoginputs[i].pin == AD_Shunt)
         {
-        case AD_Shunt:
             if (analogvalues[i].com > 0)
             {
                 mode = charging;
@@ -66,28 +63,24 @@ void definestatus()
             {
                 mode = discharging;
             }
-
-            break;
         }
     }
     for (byte i = 0; i < numberofanaloginputs; i++)
     {
-        switch (analoginputs[i].pin)
+        if (analoginputs[i].pin == MP_Charge)
         {
-        case MP_Charge:
             for (byte j = 0; j < numberofanaloginputs; j++)
             {
-                switch (analoginputs[j].pin)
+                if (analoginputs[j].pin == MP_Batt_U)
                 {
-                case MP_Batt_U:
                     limits.lowRecover = analogvalues[j].com * powint(10, DIGETS);
-                    break;
                 }
             }
             limits.lowOff = 11 * powint(10, DIGETS);
             chargedisconnect.chargeU = range(i, limits, chargedisconnect.chargeU, lower);
-            break;
-        case AD_Shunt:
+        }
+        if (analoginputs[i].pin == AD_Shunt)
+        {
             limits.highOff = 220 * powint(10, DIGETS);
             limits.highRecover = 160 * powint(10, DIGETS);
             limits.lowOff = -220 * powint(10, DIGETS);
@@ -110,10 +103,10 @@ void definestatus()
                 limits.lowRecover = -160 * powint(10, DIGETS);
                 loadswdisconnect.shunt = range(i, limits, loadswdisconnect.shunt, lower);
             }
+        }
 
-            break;
-
-        case MP_C1:
+        if (analoginputs[i].pin == MP_C1)
+        {
             limits.highOff = 4 * powint(10, DIGETS);
             limits.highRecover = 4 * powint(10, DIGETS);
             limits.lowOff = 2.6 * powint(10, DIGETS);
@@ -136,8 +129,9 @@ void definestatus()
                 limits.lowRecover = 3.3 * powint(10, DIGETS);
                 loadswdisconnect.C1 = range(i, limits, loadswdisconnect.C1, lower);
             }
-            break;
-        case MP_C2:
+        }
+        if (analoginputs[i].pin == MP_C2)
+        {
             limits.highOff = 4 * powint(10, DIGETS);
             limits.highRecover = 4 * powint(10, DIGETS);
             limits.lowOff = 2.6 * powint(10, DIGETS);
@@ -160,8 +154,9 @@ void definestatus()
                 limits.lowRecover = 3.3 * powint(10, DIGETS);
                 loadswdisconnect.C2 = range(i, limits, loadswdisconnect.C2, lower);
             }
-            break;
-        case MP_C3:
+        }
+        if (analoginputs[i].pin == MP_C3)
+        {
             limits.highOff = 4 * powint(10, DIGETS);
             limits.highRecover = 4 * powint(10, DIGETS);
             limits.lowOff = 2.6 * powint(10, DIGETS);
@@ -184,8 +179,9 @@ void definestatus()
                 limits.lowRecover = 3.3 * powint(10, DIGETS);
                 loadswdisconnect.C3 = range(i, limits, loadswdisconnect.C3, lower);
             }
-            break;
-        case MP_C4:
+        }
+        if (analoginputs[i].pin == MP_C4)
+        {
             limits.highOff = 4 * powint(10, DIGETS);
             limits.highRecover = 4 * powint(10, DIGETS);
             limits.lowOff = 2.6 * powint(10, DIGETS);
@@ -208,37 +204,33 @@ void definestatus()
                 limits.lowRecover = 3.3 * powint(10, DIGETS);
                 loadswdisconnect.C4 = range(i, limits, loadswdisconnect.C4, lower);
             }
-            break;
-        case AD_Load:
+        }
+        if (analoginputs[i].pin == AD_Load)
+        {
             limits.lowOff = -200 * powint(10, DIGETS);
             limits.lowRecover = -160 * powint(10, DIGETS);
             loaddisconnect.load = range(i, limits, loaddisconnect.load, lower);
             chargedisconnect.load = false;
             loadswdisconnect.load = false;
             finalshutoff.load = false;
-
-            break;
-        case AD_Load_sw:
+        }
+        if (analoginputs[i].pin == AD_Load_sw)
+        {
             limits.lowOff = -50 * powint(10, DIGETS);
             limits.lowRecover = -40 * powint(10, DIGETS);
             loadswdisconnect.loadsw = range(i, limits, loadswdisconnect.loadsw, lower);
             chargedisconnect.loadsw = false;
             loaddisconnect.loadsw = false;
             finalshutoff.loadsw = false;
-
-            break;
-        case AD_Charge:
+        }
+        if (analoginputs[i].pin == AD_Charge)
+        {
             limits.highOff = 200 * powint(10, DIGETS);
             limits.highRecover = 160 * powint(10, DIGETS);
             chargedisconnect.charge = range(i, limits, chargedisconnect.charge, upper);
             loadswdisconnect.charge = false;
             loaddisconnect.charge = false;
             finalshutoff.charge = false;
-
-            break;
-
-        default:
-            break;
         }
     }
     // Do Final Shut Off
@@ -318,10 +310,8 @@ void controlcharging()
     {
         byte pin;
         AnalogValue battery;
-
-
     };
-    
+
     byte batterys[4] = {MP_C1, MP_C2, MP_C3, MP_C4};
     int maxcell = 0;
     for (byte i = 0; i < 4 - 1; i++)

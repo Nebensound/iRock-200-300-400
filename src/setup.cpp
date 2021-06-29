@@ -101,7 +101,7 @@ byte status = Bootup;
 void setuphardware()
 {
     // Initialize Serial port
-    Serial.begin(9600);
+    Serial.begin(115200);
     Serial.setTimeout(5000);
     delay(2000);
     digitalWrite(LED1, HIGH);
@@ -166,7 +166,7 @@ void setuphardware()
     // Start Run
     unsigned int delay = 1000;
     taskManager.scheduleOnce(delay, readsensors, TIME_MILLIS);
-    //taskManager.scheduleOnce(delay * 2, processdata, TIME_MILLIS);
+    taskManager.scheduleOnce(delay * 2, processdata, TIME_MILLIS);
 }
 
 // Initialise calibrations
