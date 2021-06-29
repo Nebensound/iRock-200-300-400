@@ -1,13 +1,16 @@
 {
   "build": {
     "cpu": "cortex-m0plus",
-    "extra_flags": "-DSTM32L053xx",
+    "extra_flags": [
+      "-DSTM32L053xx",
+      "-I./lib/IROCK_V1_1"
+    ],
     "f_cpu": "32000000L",
     "framework_extra_flags": {
       "arduino": "-D__CORTEX_SC=0"
     },
     "mcu": "stm32l053r8t6",
-    "product_line": "STM32L052xx",
+    "product_line": "STM32L053xx",
     "variant": "STM32L0xx/L052R(6-8)T_L053R(6-8)T_L063R8T"
   },
   "debug": {
