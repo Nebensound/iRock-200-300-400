@@ -211,56 +211,154 @@
 #endif
 
 #ifndef AD_Shunt_GAIN
-#define AD_Shunt_GAIN                     1
+#define AD_Shunt_GAIN 1
 #endif // AD_Shunt_GAIN
 
 #ifndef MP_C1_GAIN
-#define MP_C1_GAIN                     1
+#define MP_C1_GAIN 1
 #endif // MP_C1_GAIN
 
 #ifndef MP_C2_GAIN
-#define MP_C2_GAIN                     1
+#define MP_C2_GAIN 1
 #endif // MP_C2_GAIN
+
 #ifndef MP_C3_GAIN
-#define MP_C3_GAIN                     1
+#define MP_C3_GAIN 1
 #endif // MP_C3_GAIN
 
 #ifndef MP_C4_GAIN
-#define MP_C4_GAIN                     1
+#define MP_C4_GAIN 1
 #endif // MP_C4_GAIN
 
 #ifndef AD_Load_sw_GAIN
-#define AD_Load_sw_GAIN                     1
+#define AD_Load_sw_GAIN 1
 #endif // AD_Load_sw_GAIN
 
 #ifndef AD_Load_GAIN
-#define AD_Load_GAIN                     1
+#define AD_Load_GAIN 1
 #endif // AD_Load_GAIN
 
 #ifndef AD_Charge_GAIN
-#define AD_Charge_GAIN                     1
+#define AD_Charge_GAIN 1
 #endif // AD_Charge_GAIN
 
 #ifndef MP_Load_sw_U_GAIN
-#define MP_Load_sw_U_GAIN                     1
+#define MP_Load_sw_U_GAIN 1
 #endif // MP_Load_sw_U_GAIN
 
 #ifndef MP_Load_U_GAIN
-#define MP_Load_U_GAIN                     1
+#define MP_Load_U_GAIN 1
 #endif // MP_Load_U_GAIN
 
 #ifndef MP_Batt_U_GAIN
-#define MP_Batt_U_GAIN                     1
+#define MP_Batt_U_GAIN 1
 #endif // MP_Batt_U_GAIN
 
 #ifndef MP_Charge_GAIN
-#define MP_Charge_GAIN                     1
+#define MP_Charge_GAIN 1
 #endif // MP_Charge_GAIN
 
 #ifndef AD_Virtual_Gnd_GAIN
-#define AD_Virtual_Gnd_GAIN                     1
+#define AD_Virtual_Gnd_GAIN 1
 #endif // AD_Virtual_Gnd_GAIN
 
 #ifndef ATEMP_GAIN
-#define ATEMP_GAIN                     1
+#define ATEMP_GAIN 1
 #endif // ATEMP_GAIN
+
+#ifndef AD_Shunt_SCALE
+#define AD_Shunt_SCALE \
+    {                  \
+        0, 0, 1, 1     \
+    }
+#endif // AD_Shunt_SCALE
+
+#ifndef MP_C1_SCALE
+#define MP_C1_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }
+#endif // MP_C1_SCALE
+
+#ifndef MP_C2_SCALE
+#define MP_C2_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }
+#endif // MP_C2_SCALE
+#ifndef MP_C3_SCALE
+#define MP_C3_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }
+#endif // MP_C3_SCALE
+
+#ifndef MP_C4_SCALE
+#define MP_C4_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }
+#endif // MP_C4_SCALE
+
+#ifndef AD_Load_sw_SCALE
+#define AD_Load_sw_SCALE \
+    {                    \
+        0, 0, 1, 1       \
+    }
+#endif // AD_Load_sw_SCALE
+
+#ifndef AD_Load_SCALE
+#define AD_Load_SCALE \
+    {                 \
+        0, 0, 1, 1    \
+    }
+#endif // AD_Load_SCALE
+
+#ifndef AD_Charge_SCALE
+#define AD_Charge_SCALE \
+    {                   \
+        0, 0, 1, 1      \
+    }
+#endif // AD_Charge_SCALE
+
+#ifndef MP_Load_sw_U_SCALE
+#define MP_Load_sw_U_SCALE \
+    {                      \
+        0, 0, 1, 1         \
+    }
+#endif // MP_Load_sw_U_SCALE
+
+#ifndef MP_Load_U_SCALE
+#define MP_Load_U_SCALE \
+    {                   \
+        0, 0, 1, 1      \
+    }
+#endif // MP_Load_U_SCALE
+
+#ifndef MP_Batt_U_SCALE
+#define MP_Batt_U_SCALE \
+    {                   \
+        0, 0, 1, 1      \
+    }
+#endif // MP_Batt_U_SCALE
+
+#ifndef MP_Charge_SCALE
+#define MP_Charge_SCALE \
+    {                   \
+        0, 0, 1, 1      \
+    }
+#endif // MP_Charge_SCALE
+
+#ifndef AD_Virtual_Gnd_SCALE
+#define AD_Virtual_Gnd_SCALE \
+    {                        \
+        0, 0, 1, 1           \
+    }
+#endif // AD_Virtual_Gnd_SCALE
+
+#ifndef ATEMP_SCALE
+#define ATEMP_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }
+#endif // ATEMP_SCALE

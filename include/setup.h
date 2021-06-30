@@ -15,8 +15,27 @@ struct Calibration
 {
     int offset;
     unsigned int factor;
+    int calibrate(int value)
+    {
+        return value * factor + offset;
+    }
 };
 extern struct Calibration cals[];
+
+// Struct for Scale
+struct Scale
+{
+    int lowref, lowist, highref, highist;
+    int gradient()
+    {
+        return (highist - lowist) / (highref - lowref);
+    };
+    int intercept0()
+    {
+        return lowist - gradient() * lowref;
+    };
+    int calcscale(int value) { return gradient() * value + intercept0(); }
+};
 
 // All Analog Inputs
 struct Analogin
@@ -24,7 +43,8 @@ struct Analogin
     unsigned int pin;
     int gain;
     String name;
-    int scale;
+    String unit;
+    Scale scale;
 };
 extern struct Analogin analoginputs[];
 
@@ -120,28 +140,56 @@ bool range(byte i, struct Limits limits, bool ist, byte type = both);
 struct AnalogValue
 {
     unsigned int raw;
-    unsigned int com;
+    unsigned int com(byte id)
+    {
+        int value;
+
+        // Calcutate fiste value
+        value = (raw * powint(10, DIGETS) * 33 / 10) / (powint(2, ANALOGRESULUTION) - 1);
+
+        // Apply Gain
+        if (analoginputs[id].gain > 0)
+        {
+            value = value * analoginputs[id].gain;
+        }
+        else if (analoginputs[id].gain < 0)
+        {
+            value = value / (-1 * analoginputs[id].gain);
+        }
+
+        // Apply Scale
+        value = analoginputs[id].scale.calcscale(raw);
+
+        // Apply calibration
+        value = cals[id].calibrate(value);
+
+        // Return final int
+        return value;
+    };
     unsigned int min;
     unsigned int max;
-    String print(int value, String name = "")
+    String print(byte id, bool name)
     {
         // Construct integer
-        String valueassting = String(value);
+        String valueassting = String(com(id));
         String factor = String(powint(10, DIGETS));
         String number;
         if (valueassting.length() < DIGETS)
         {
-            number = "0." + factor.substring(valueassting.length()+1) + valueassting;
+            number = "0." + factor.substring(valueassting.length() + 1) + valueassting;
         }
         else
         {
-            number = String(value / powint(10, DIGETS)) + "." + valueassting.substring(valueassting.length() - DIGETS);
+            number = String(com(id) / powint(10, DIGETS)) + "." + valueassting.substring(valueassting.length() - DIGETS);
         }
 
-        // Add Name
-        if (name != "")
+        // Add unit
+        number = String(number + analoginputs[id].unit);
+
+        // Add Name and return
+        if (name)
         {
-            return String(name + ": " + number);
+            return String(analoginputs[id].name + ": " + number);
         }
         else
         {
@@ -155,13 +203,37 @@ extern struct AnalogValue analogvalues[];
 struct DigitalValue
 {
     uint32_t raw;
-    bool com;
-    bool last;
-    String print(bool value, String name = "")
+    bool com()
     {
-        if (name != "")
+        bool pinstate;
+        switch (raw)
         {
-            return String(name + ": " + value);
+        case LOW:
+            pinstate = false;
+            break;
+        case HIGH:
+            pinstate = true;
+            break;
+        default:
+            break;
+        }
+        return pinstate;
+    };
+    bool last;
+    String print(byte id, bool name)
+    {
+        String value;
+        if (com())
+        {
+            value = "true";
+        }
+        else
+        {
+            value = "false";
+        }
+        if (name)
+        {
+            return String(digitalinputs[id].name + ": " + value);
         }
         else
         {
@@ -170,5 +242,8 @@ struct DigitalValue
     };
 };
 extern struct DigitalValue digitalvalues[];
+
+// Stores the most reasoned command
+extern String command;
 
 #endif // SETUPHARDWARE_H

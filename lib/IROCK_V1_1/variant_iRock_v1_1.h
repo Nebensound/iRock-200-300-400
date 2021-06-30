@@ -205,3 +205,62 @@
 #define MP_Batt_U_GAIN -7
 #define MP_Charge_GAIN -7
 #define AD_Virtual_Gnd_GAIN 0
+#define ATEMP_GAIN 0
+
+// Define Signal Scales
+#define AD_Shunt_SCALE                                                                                                 \
+    {                                                                                                                  \
+        5 / 10 * powint(10, DIGETS), -200 * powint(10, DIGETS), 25 / 10 * powint(10, DIGETS), 200 * powint(10, DIGETS) \
+    }
+#define MP_C1_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }
+#define MP_C2_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }
+#define MP_C3_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }
+#define MP_C4_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }
+#define AD_Load_sw_SCALE \
+    {                    \
+        0, 0, 1, 1       \
+    }
+#define AD_Load_SCALE \
+    {                 \
+        0, 0, 1, 1    \
+    }
+#define AD_Charge_SCALE \
+    {                   \
+        0, 0, 1, 1      \
+    }
+#define MP_Load_sw_U_SCALE \
+    {                      \
+        0, 0, 1, 1         \
+    }
+#define MP_Load_U_SCALE \
+    {                   \
+        0, 0, 1, 1      \
+    }
+#define MP_Batt_U_SCALE \
+    {                   \
+        0, 0, 1, 1      \
+    }
+#define MP_Charge_SCALE \
+    {                   \
+        0, 0, 1, 1      \
+    }
+#define AD_Virtual_Gnd_SCALE \
+    {                        \
+        0, 0, 1, 1           \
+    }
+#define ATEMP_SCALE \
+    {               \
+        0, 0, 1, 1  \
+    }

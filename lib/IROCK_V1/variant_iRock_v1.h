@@ -177,7 +177,6 @@
 #define GPO_4 PC15
 #define DB01 PH0
 #define DB02 PH1
-#define Reset NRST
 #define MP_Load_sw_U PC0
 #define MP_Load_U PC1
 #define MP_Batt_U PC2
@@ -237,4 +236,3 @@
 #define MP_Batt_U_GAIN -7
 #define MP_Charge_GAIN -7
 #define AD_Virtual_Gnd_GAIN 0
-

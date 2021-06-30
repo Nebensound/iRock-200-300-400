@@ -7,23 +7,24 @@
 #include "readsensor.h"
 #include "processdata.h"
 #include "stm32l0xx_ll_system.h"
+#include "commandline.h"
 
 // All Analog Inputs
 struct Analogin analoginputs[] = {
-    {AD_Shunt, AD_Shunt_GAIN, "AD_Shunt"},
-    {MP_C1, MP_C1_GAIN, "MP_C1"},
-    {MP_C2, MP_C2_GAIN, "MP_C2"},
-    {MP_C3, MP_C3_GAIN, "MP_C3"},
-    {MP_C4, MP_C4_GAIN, "MP_C4"},
-    {AD_Load_sw, AD_Load_sw_GAIN, "AD_Load_sw"},
-    {AD_Load, AD_Load_GAIN, "AD_Load"},
-    {AD_Charge, AD_Charge_GAIN, "AD_Charge"},
-    {MP_Load_sw_U, MP_Load_sw_U_GAIN, "MP_Load_sw_U"},
-    {MP_Load_U, MP_Load_U_GAIN, "MP_Load_U"},
-    {MP_Batt_U, MP_Batt_U_GAIN, "MP_Batt_U"},
-    {MP_Charge, MP_Charge_GAIN, "MP_Charge"},
-    {AD_Virtual_Gnd, AD_Virtual_Gnd_GAIN, "AD_Virtual_Gnd"},
-    {ATEMP, ATEMP_GAIN, "Temp_CPU"}};
+    {AD_Shunt, AD_Shunt_GAIN, "AD_Shunt", "A", AD_Shunt_SCALE},
+    {MP_C1, MP_C1_GAIN, "MP_C1", "V"},
+    {MP_C2, MP_C2_GAIN, "MP_C2", "V"},
+    {MP_C3, MP_C3_GAIN, "MP_C3", "V"},
+    {MP_C4, MP_C4_GAIN, "MP_C4", "V"},
+    {AD_Load_sw, AD_Load_sw_GAIN, "AD_Load_sw", "A"},
+    {AD_Load, AD_Load_GAIN, "AD_Load", "A"},
+    {AD_Charge, AD_Charge_GAIN, "AD_Charge", "A"},
+    {MP_Load_sw_U, MP_Load_sw_U_GAIN, "MP_Load_sw_U", "V"},
+    {MP_Load_U, MP_Load_U_GAIN, "MP_Load_U", "V"},
+    {MP_Batt_U, MP_Batt_U_GAIN, "MP_Batt_U", "V"},
+    {MP_Charge, MP_Charge_GAIN, "MP_Charge", "V"},
+    {AD_Virtual_Gnd, AD_Virtual_Gnd_GAIN, "AD_Virtual_Gnd", "V"},
+    {ATEMP, ATEMP_GAIN, "Temp_CPU", "°C"}};
 
 // All Digital Inputs
 struct Digitalin digitalinputs[] = {
@@ -98,6 +99,9 @@ byte error = none;
 // Systhem Status
 byte status = Bootup;
 
+// Command for Commandline
+String command;
+
 void setuphardware()
 {
     // Initialize Serial port
@@ -106,9 +110,11 @@ void setuphardware()
     delay(2000);
     digitalWrite(LED1, HIGH);
     Serial.println("Welcome to iRock!");
+    taskManager.execute(setupcommandline);
 
     // Initialise IO
     LL_SYSCFG_VREFINT_EnableADC();
+    analogReference(AR_DEFAULT);
     for (byte i = 0; i < numberofoutputs; i++)
     {
         if (outputs[i].pin != Vrev3V)
@@ -147,7 +153,7 @@ void setuphardware()
     digitalWrite(LED4, HIGH);
 
     // Read Calibration from EPROM
-    //calsinit();
+    calsinit();
     EEPROM.get(0, cals);
     digitalWrite(LED5, HIGH);
 
@@ -207,23 +213,23 @@ int powint(int base, int exponent)
 // tests on error
 bool range(byte i, struct Limits limits, bool ist, byte type)
 {
-    if (analogvalues[i].com > limits.highOff && (type == upper || type == both))
+    if (analogvalues[i].com(i) > limits.highOff && (type == upper || type == both))
     {
         return true;
     }
-    else if (analogvalues[i].com < limits.lowOff && (type == lower || type == both))
+    else if (analogvalues[i].com(i) < limits.lowOff && (type == lower || type == both))
     {
         return true;
     }
-    else if (analogvalues[i].com < limits.highRecover && analogvalues[i].com > limits.lowRecover && type == both)
+    else if (analogvalues[i].com(i) < limits.highRecover && analogvalues[i].com(i) > limits.lowRecover && type == both)
     {
         return false;
     }
-    else if (analogvalues[i].com < limits.highRecover && type == upper)
+    else if (analogvalues[i].com(i) < limits.highRecover && type == upper)
     {
         return false;
     }
-    else if (analogvalues[i].com > limits.lowRecover && type == lower)
+    else if (analogvalues[i].com(i) > limits.lowRecover && type == lower)
     {
         return false;
     }
@@ -231,4 +237,9 @@ bool range(byte i, struct Limits limits, bool ist, byte type)
     {
         return ist;
     }
+}
+
+void serialEvent()
+{
+    taskManager.execute(setupcommandline);
 }

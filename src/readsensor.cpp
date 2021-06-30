@@ -5,7 +5,7 @@
 #include <ExecWithParameter.h>
 
 // should the read vealue be printet continuasly?
-bool print = true;
+bool print = false;
 
 // Time to repeat analog reads
 unsigned int timeanalog = 10000;
@@ -39,33 +39,22 @@ void readanalogsensor(byte id, bool print)
 {
     // read raw values
     analogvalues[id].raw = analogRead(analoginputs[id].pin);
-    // set .com (real) values
-    if (analoginputs[id].gain > 0)
-    {
-        analogvalues[id].com = ((((analogvalues[id].raw * powint(10, DIGETS) * 3.3) / (powint(2, ANALOGRESULUTION) - 1))) / analoginputs[id].gain) * cals[id].factor + cals[id].offset;
-    }
-    else if (analoginputs[id].gain == 0)
-    {
-        analogvalues[id].com = ((analogvalues[id].raw * powint(10, DIGETS) * 3.3) / (powint(2, ANALOGRESULUTION) - 1)) * cals[id].factor + cals[id].offset;
-    }
-    else
-    {
-        analogvalues[id].com = ((((analogvalues[id].raw * powint(10, DIGETS) * 3.3) / (powint(2, ANALOGRESULUTION) - 1))) * (-1 * analoginputs[id].gain)) * cals[id].factor + cals[id].offset;
-    }
+    
+    
     // Set MIN
-    if (analogvalues[id].com < analogvalues[id].min)
+    if (analogvalues[id].com(id) < analogvalues[id].min)
     {
-        analogvalues[id].min = analogvalues[id].com;
+        analogvalues[id].min = analogvalues[id].com(id);
     }
     // Set MAX
-    if (analogvalues[id].com > analogvalues[id].max)
+    if (analogvalues[id].com(id) > analogvalues[id].max)
     {
-        analogvalues[id].max = analogvalues[id].com;
+        analogvalues[id].max = analogvalues[id].com(id);
     }
 
     if (print)
     {
-        Serial.println(analogvalues[id].print(analogvalues[id].com, analoginputs[id].name));
+        Serial.println(analogvalues[id].print(id, true));
     }
     digitalWrite(LED1, HIGH);
     taskManager.scheduleOnce(
@@ -80,19 +69,10 @@ void readdigitalsensor(byte id, bool print)
     // read raw value
     digitalvalues[id].raw = digitalRead(digitalinputs[id].pin);
     // set last value
-    digitalvalues[id].last = digitalvalues[id].com;
-    // set .com (real) value
-    if (digitalvalues[id].raw == LOW)
-    {
-        digitalvalues[id].com = false;
-    }
-    if (digitalvalues[id].raw == HIGH)
-    {
-        digitalvalues[id].com = true;
-    }
+    digitalvalues[id].last = digitalvalues[id].com();
     if (print)
     {
-        Serial.println(digitalvalues[id].print(digitalvalues[id].com, digitalinputs[id].name));
+        Serial.println(digitalvalues[id].print(id, true));
     }
     digitalWrite(LED2, HIGH);
     taskManager.scheduleOnce(

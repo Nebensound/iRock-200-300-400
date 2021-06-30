@@ -24,13 +24,13 @@ void checkbutton()
     {
         if (digitalinputs[i].button)
         {
-            if (digitalinputs[i].pin == GPI_1 && digitalvalues[i].last != digitalvalues[i].com && digitalvalues[i].com == true)
+            if (digitalinputs[i].pin == GPI_1 && digitalvalues[i].last != digitalvalues[i].com() && digitalvalues[i].com())
             {
 
                 digitalWrite(GPO_Load, !digitalRead(GPO_Load));
                 digitalWrite(LED4, !digitalRead(LED4));
             }
-            if (digitalinputs[i].pin == GPI_2 && digitalvalues[i].last != digitalvalues[i].com && digitalvalues[i].com == true)
+            if (digitalinputs[i].pin == GPI_2 && digitalvalues[i].last != digitalvalues[i].com() && digitalvalues[i].com())
             {
                 digitalWrite(GPO_Load_sw, !digitalRead(GPO_Load_sw));
                 digitalWrite(LED3, !digitalRead(LED3));
@@ -55,7 +55,7 @@ void definestatus()
     {
         if (analoginputs[i].pin == AD_Shunt)
         {
-            if (analogvalues[i].com > 0)
+            if (analogvalues[i].com(i) > 0)
             {
                 mode = charging;
             }
@@ -73,7 +73,7 @@ void definestatus()
             {
                 if (analoginputs[j].pin == MP_Batt_U)
                 {
-                    limits.lowRecover = analogvalues[j].com * powint(10, DIGETS);
+                    limits.lowRecover = analogvalues[j].com(j) * powint(10, DIGETS);
                 }
             }
             limits.lowOff = 11 * powint(10, DIGETS);
