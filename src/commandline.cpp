@@ -1,42 +1,63 @@
 #include "commandline.h"
 #include "Arduino.h"
-#include "commandline/read.h"
-#include "commandline/configure.h"
-#define ENABLE_HWSERIAL1
+#include "TaskManagerIO.h"
+#include <climits>
+#include "setup.h"
 
-void commadline()
+void setupcommandline()
 {
-    String command; // incoming serial data
-
-    if (Serial.available() > 0)
+    while (Serial.available())
     {
-        // set command to incoming stream devided by "newline"
-        command = Serial.readStringUntil('\n');
-        // Divide command by location of the first " "
-        String thiscommand = command.substring(0, command.indexOf(' '));
-        String newcommand = command.substring(command.indexOf(' ') + 1, command.length());
-        // Human readabel Arguments for commands
-        // enum command{read, help};
-        // Translate Sting into int of the commad
-        if (thiscommand == "help")
+        char letter = Serial.read();
+        Serial.print(letter);
+        if (letter == '\n')
         {
-            Serial.println("Welcome to iRock.\nYou may use help after every command to get help for this spesivic command. You may use the following commands: help, read or config");
+            taskManager.execute(commandline);
         }
-        else if (thiscommand == "read")
+        else if (letter == char(8))
         {
-            cmdread(newcommand);
-        }
-        else if (thiscommand == "conf" || thiscommand == "config")
-        {
-            cmdconfigure(newcommand);
+            command = command.substring(0, command.length() - 1);
         }
         else
         {
-            cmderror(command);
+            command = command + String(letter);
         }
     }
 }
-void cmderror(String command, String type)
+
+void commandline()
 {
-    Serial.println(type + " \"" + command + "\" could not be found or needs additional commands to work. Consider typing \"help\" to get help.");
+    // Clean String
+    String newcommand;
+    newcommand = command;
+    command = "";
+    newcommand.trim();
+    newcommand.toLowerCase();
+    while (newcommand.indexOf("  ") != -1)
+    {
+        newcommand.replace("  ", " ");
+    }
+    // Count number of Comands
+    byte numberofcommands = 1;
+    String countcommand = newcommand;
+    while (countcommand.indexOf(" ") != -1)
+    {
+        countcommand = countcommand.substring(countcommand.indexOf(" ") + 1);
+        numberofcommands++;
+    }
+    // Write Array with commands
+    String commands[numberofcommands];
+    for (byte i = 0; i < numberofcommands; i++)
+    {
+        commands[i] = newcommand.substring(0, newcommand.indexOf(" "));
+        newcommand = newcommand.substring(newcommand.indexOf(" ") + 1, newcommand.length());
+    }
+    if (commands[0] == "help")
+    {
+        Serial.println("iRock help\nYou may use help after every command to get help for this specific command. On top level you may use the following commands: \n- help\n- read\n- config");
+    } else if (commands[0] == "help")
+    {
+        /* code */
+    }
+    
 }
