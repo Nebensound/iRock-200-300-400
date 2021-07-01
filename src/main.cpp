@@ -3,8 +3,6 @@
 #include "main.h"
 #include "setup.h"
 #include <EEPROM.h>
-#include "variant_iRock_v1.h"
-#include "variant_iRock_v1_1.h"
 
 void setup()
 {
