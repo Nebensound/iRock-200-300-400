@@ -3,6 +3,7 @@
     "cpu": "cortex-m0plus",
     "extra_flags": [
       "-DSTM32L053xx",
+      "-DIROCK_V1_1",
       "-I./lib/IROCK_V1_1"
     ],
     "f_cpu": "32000000L",

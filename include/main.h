@@ -1,213 +1,179 @@
-#ifndef AD_Charge
-#define AD_Charge PNUM_NOT_DEFINED
+#ifndef MAIN_H
+#define MAIN_H
+
+// pow function using integers
+int powint(
+    int base,    // base: in exampel 2^12 base would be 2
+    int exponent // exponent: in exampel 2^12 base would be 12
+);
+
+// Macro to mor easyly define scales
+#define SCALE(a, b, c, d) \
+    {                     \
+        a, b, c, d        \
+    }
+
+// Macro to more easyly define limits
+#define LIMIT(a, b, c, d, e) \
+    {                        \
+        a, b, c, d, e        \
+    }
+
+#ifndef DB06_PIN
+#define DB06_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef BU_4_PIN
+#define BU_4_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef LED5_PIN
+#define LED5_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef LED4_PIN
+#define LED4_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef LED3_PIN
+#define LED3_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef LED2_PIN
+#define LED2_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef LED1_PIN
+#define LED1_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef DB05_PIN
+#define DB05_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPO_Charge_PIN
+#define GPO_Charge_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPO_Load_PIN
+#define GPO_Load_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MR_On_PIN
+#define MR_On_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MR_Off_PIN
+#define MR_Off_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef BU_C1_PIN
+#define BU_C1_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef BU_C2_PIN
+#define BU_C2_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef BU_C3_PIN
+#define BU_C3_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPO_Load_sw_PIN
+#define GPO_Load_sw_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPO_1_PIN
+#define GPO_1_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPO_2_PIN
+#define GPO_2_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef DB07_PIN
+#define DB07_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPO_3_PIN
+#define GPO_3_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPO_4_PIN
+#define GPO_4_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPO_5_PIN
+#define GPO_5_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPO_6_PIN
+#define GPO_6_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef DB08_PIN
+#define DB08_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPI_4_PIN
+#define GPI_4_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPI_2_PIN
+#define GPI_2_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPI_3_PIN
+#define GPI_3_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef DB04_PIN
+#define DB04_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef DB03_PIN
+#define DB03_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef Temp_PIN
+#define Temp_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef GPI_1_PIN
+#define GPI_1_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef DB01_PIN
+#define DB01_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef DB02_PIN
+#define DB02_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef AD_Shunt_PIN
+#define AD_Shunt_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MP_C1_PIN
+#define MP_C1_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MP_C2_PIN
+#define MP_C2_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MP_C3_PIN
+#define MP_C3_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MP_C4_PIN
+#define MP_C4_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef AD_Load_sw_PIN
+#define AD_Load_sw_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef AD_Load_PIN
+#define AD_Load_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef AD_Charge_PIN
+#define AD_Charge_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MP_Load_sw_U_PIN
+#define MP_Load_sw_U_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MP_Load_U_PIN
+#define MP_Load_U_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MP_Batt_U_PIN
+#define MP_Batt_U_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef MP_Charge_PIN
+#define MP_Charge_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef AD_Virtual_Gnd_PIN
+#define AD_Virtual_Gnd_PIN PNUM_NOT_DEFINED
 #endif
 
-#ifndef AD_Load
-#define AD_Load PNUM_NOT_DEFINED
+#ifndef Vrev3V_PIN
+#define Vrev3V_PIN PNUM_NOT_DEFINED
 #endif
 
-#ifndef AD_Load_sw
-#define AD_Load_sw PNUM_NOT_DEFINED
+#ifndef USB_N_PIN
+#define USB_N_PIN PNUM_NOT_DEFINED
+#endif
+#ifndef USB_P_PIN
+#define USB_P_PIN PNUM_NOT_DEFINED
 #endif
 
-#ifndef AD_Shunt
-#define AD_Shunt PNUM_NOT_DEFINED
+#ifndef SWDIO_PIN
+#define SWDIO_PIN PNUM_NOT_DEFINED
 #endif
-
-#ifndef AD_Virtual_Gnd
-#define AD_Virtual_Gnd PNUM_NOT_DEFINED
-#endif
-
-#ifndef BU_4
-#define BU_4 PNUM_NOT_DEFINED
-#endif
-
-#ifndef BU_C1
-#define BU_C1 PNUM_NOT_DEFINED
-#endif
-
-#ifndef BU_C2
-#define BU_C2 PNUM_NOT_DEFINED
-#endif
-
-#ifndef BU_C3
-#define BU_C3 PNUM_NOT_DEFINED
-#endif
-
-#ifndef DB01
-#define DB01 PNUM_NOT_DEFINED
-#endif
-
-#ifndef DB02
-#define DB02 PNUM_NOT_DEFINED
-#endif
-
-#ifndef DB03
-#define DB03 PNUM_NOT_DEFINED
-#endif
-
-#ifndef DB04
-#define DB04 PNUM_NOT_DEFINED
-#endif
-
-#ifndef DB05
-#define DB05 PNUM_NOT_DEFINED
-#endif
-
-#ifndef DB06
-#define DB06 PNUM_NOT_DEFINED
-#endif
-
-#ifndef DB07
-#define DB07 PNUM_NOT_DEFINED
-#endif
-
-#ifndef DB08
-#define DB08 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPI_1
-#define GPI_1 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPI_2
-#define GPI_2 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPI_3
-#define GPI_3 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPI_4
-#define GPI_4 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPO_1
-#define GPO_1 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPO_2
-#define GPO_2 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPO_3
-#define GPO_3 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPO_4
-#define GPO_4 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPO_5
-#define GPO_5 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPO_6
-#define GPO_6 PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPO_Charge
-#define GPO_Charge PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPO_Load
-#define GPO_Load PNUM_NOT_DEFINED
-#endif
-
-#ifndef GPO_Load_sw
-#define GPO_Load_sw PNUM_NOT_DEFINED
-#endif
-
-#ifndef LED1
-#define LED1 PNUM_NOT_DEFINED
-#endif
-
-#ifndef LED2
-#define LED2 PNUM_NOT_DEFINED
-#endif
-
-#ifndef LED3
-#define LED3 PNUM_NOT_DEFINED
-#endif
-
-#ifndef LED4
-#define LED4 PNUM_NOT_DEFINED
-#endif
-
-#ifndef LED5
-#define LED5 PNUM_NOT_DEFINED
-#endif
-
-#ifndef MP_Batt_U
-#define MP_Batt_U PNUM_NOT_DEFINED
-#endif
-
-#ifndef MP_C1
-#define MP_C1 PNUM_NOT_DEFINED
-#endif
-
-#ifndef MP_C2
-#define MP_C2 PNUM_NOT_DEFINED
-#endif
-
-#ifndef MP_C3
-#define MP_C3 PNUM_NOT_DEFINED
-#endif
-
-#ifndef MP_C4
-#define MP_C4 PNUM_NOT_DEFINED
-#endif
-
-#ifndef MP_Charge
-#define MP_Charge PNUM_NOT_DEFINED
-#endif
-
-#ifndef MP_Load_sw_U
-#define MP_Load_sw_U PNUM_NOT_DEFINED
-#endif
-
-#ifndef MP_Load_U
-#define MP_Load_U PNUM_NOT_DEFINED
-#endif
-
-#ifndef MR_Off
-#define MR_Off PNUM_NOT_DEFINED
-#endif
-
-#ifndef MR_On
-#define MR_On PNUM_NOT_DEFINED
-#endif
-
-#ifndef Reset
-#define Reset PNUM_NOT_DEFINED
-#endif
-
-#ifndef SWCLK
-#define SWCLK PNUM_NOT_DEFINED
-#endif
-
-#ifndef SWDIO
-#define SWDIO PNUM_NOT_DEFINED
-#endif
-
-#ifndef Temp
-#define Temp PNUM_NOT_DEFINED
-#endif
-
-#ifndef USB_N
-#define USB_N PNUM_NOT_DEFINED
-#endif
-
-#ifndef USB_P
-#define USB_P PNUM_NOT_DEFINED
-#endif
-
-#ifndef ATEMP
-#define ATEMP PNUM_NOT_DEFINED
-#endif
-
-#ifndef Vrev3V
-#define Vrev3V PNUM_NOT_DEFINED
+#ifndef SWCLK_PIN
+#define SWCLK_PIN PNUM_NOT_DEFINED
 #endif
 
 #ifndef AD_Shunt_GAIN
@@ -267,10 +233,7 @@
 #endif // ATEMP_GAIN
 
 #ifndef AD_Shunt_SCALE
-#define AD_Shunt_SCALE \
-    {                  \
-        0, 0, 1, 1     \
-    }
+#define AD_Shunt_SCALE SCALE(0, 0, 1, 1)
 #endif // AD_Shunt_SCALE
 
 #ifndef MP_C1_SCALE
@@ -362,3 +325,4 @@
         0, 0, 1, 1  \
     }
 #endif // ATEMP_SCALE
+#endif // MAIN_H

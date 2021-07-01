@@ -15,6 +15,7 @@
 /*----------------------------------------------------------------------------
  *        Pins
  *----------------------------------------------------------------------------*/
+
 #define PA0 PIN_A0
 #define PA1 PIN_A1
 #define PA2 PIN_A2
@@ -140,56 +141,52 @@
 #endif
 #endif
 
-// Define Signal names
-#define DB07 PC13
-#define GPO_3 PC14
-#define GPO_4 PC15
-#define DB01 PH0
-#define DB02 PH1
-#define MP_Load_sw_U PC0
-#define MP_Load_U PC1
-#define MP_Batt_U PC2
-#define MP_Charge PC3
-#define AD_Shunt PA0
-#define MP_C1 PA1
-#define MP_C2 PA2
-#define MP_C3 PA3
-#define MP_C4 PA4
-#define AD_Load_sw PA5
-#define AD_Load PA6
-#define AD_Charge PA7
-#define AD_Virtual_Gnd PC4
-#define DB03 PC5
-#define Vrev3V PB0
-#define DB04 PB1
-#define DB05 PB2
-#define BU_4 PB10
-#define LED5 PB11
-#define LED4 PB12
-#define LED3 PB13
-#define LED2 PB14
-#define LED1 PB15
-#define Temp PC6
-#define GPO_5 PC7
-#define GPO_6 PC8
-#define GPI_1 PC9
-#define GPI_2 PA8
-#define USB_N PA11
-#define USB_P PA12
-#define SWDIO PA13
-#define SWCLK PA14
-#define DB06 PA15
-#define GPO_Load_sw PC10
-#define GPO_1 PC11
-#define GPO_2 PC12
-#define DB08 PD2
-#define GPO_Charge PB3
-#define GPO_Load PB4
-#define MR_On PB5
-#define MR_Off PB6
-#define BU_C1 PB7
-#define BU_C2 PB8
-#define BU_C3 PB9
+// Define Pins
+#define DB06_PIN PA15
+#define BU_4_PIN PB10
+#define LED5_PIN PB11
+#define LED4_PIN PB12
+#define LED3_PIN PB13
+#define LED2_PIN PB14
+#define LED1_PIN PB15
+#define DB05_PIN PB2
+#define GPO_Charge_PIN PB3
+#define GPO_Load_PIN PB4
+#define MR_On_PIN PB5
+#define MR_Off_PIN PB6
+#define BU_C1_PIN PB7
+#define BU_C2_PIN PB8
+#define BU_C3_PIN PB9
+#define GPO_Load_sw_PIN PC10
+#define GPO_1_PIN PC11
+#define GPO_2_PIN PC12
+#define DB07_PIN PC13
+#define GPO_3_PIN PC14
+#define GPO_4_PIN PC15
+#define GPO_5_PIN PC7
+#define GPO_6_PIN PC8
+#define DB08_PIN PD2
+#define GPI_2_PIN PA8
+#define DB04_PIN PB1
+#define DB03_PIN PC5
+#define Temp_PIN PC6
+#define GPI_1_PIN PC9
+#define DB01_PIN PH0
+#define DB02_PIN PH1
+#define AD_Shunt_PIN PA0
+#define MP_C1_PIN PA1
+#define MP_C2_PIN PA2
+#define MP_C3_PIN PA3
+#define MP_C4_PIN PA4
+#define AD_Load_sw_PIN PA5
+#define AD_Load_PIN PA6
+#define AD_Charge_PIN PA7
+#define MP_Load_sw_U_PIN PC0
+#define MP_Load_U_PIN PC1
+#define MP_Batt_U_PIN PC2
+#define MP_Charge_PIN PC3
+#define AD_Virtual_Gnd_PIN PC4
+#define Vrev3V_PIN PB0
 
 // Define Signal Gains
 #define AD_Shunt_GAIN 50
@@ -205,62 +202,3 @@
 #define MP_Batt_U_GAIN -7
 #define MP_Charge_GAIN -7
 #define AD_Virtual_Gnd_GAIN 0
-#define ATEMP_GAIN 0
-
-// Define Signal Scales
-#define AD_Shunt_SCALE                                                                                                 \
-    {                                                                                                                  \
-        5 / 10 * powint(10, DIGETS), -200 * powint(10, DIGETS), 25 / 10 * powint(10, DIGETS), 200 * powint(10, DIGETS) \
-    }
-#define MP_C1_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }
-#define MP_C2_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }
-#define MP_C3_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }
-#define MP_C4_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }
-#define AD_Load_sw_SCALE \
-    {                    \
-        0, 0, 1, 1       \
-    }
-#define AD_Load_SCALE \
-    {                 \
-        0, 0, 1, 1    \
-    }
-#define AD_Charge_SCALE \
-    {                   \
-        0, 0, 1, 1      \
-    }
-#define MP_Load_sw_U_SCALE \
-    {                      \
-        0, 0, 1, 1         \
-    }
-#define MP_Load_U_SCALE \
-    {                   \
-        0, 0, 1, 1      \
-    }
-#define MP_Batt_U_SCALE \
-    {                   \
-        0, 0, 1, 1      \
-    }
-#define MP_Charge_SCALE \
-    {                   \
-        0, 0, 1, 1      \
-    }
-#define AD_Virtual_Gnd_SCALE \
-    {                        \
-        0, 0, 1, 1           \
-    }
-#define ATEMP_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }

@@ -8,7 +8,7 @@
 bool print = false;
 
 // Time to repeat analog reads
-unsigned int timeanalog = 10000;
+unsigned int timeanalog = 1000;
 
 // Time to repeat digital reads
 unsigned int timedigital = timeanalog / 10;
@@ -16,7 +16,7 @@ unsigned int timedigital = timeanalog / 10;
 void readsensors()
 {
     // Sceduale apropiate tasks
-    for (byte i = 0; i < numberofanaloginputs; i++)
+    for (byte i = 0; i < AnalogInputNumbersEnd; i++)
     {
         if (analoginputs[i].pin != PNUM_NOT_DEFINED)
         {
@@ -24,7 +24,7 @@ void readsensors()
             taskManager.scheduleFixedRate(timeanalog, task, TIME_MILLIS, true);
         }
     }
-    for (byte i = 0; i < numberofdigitalinputs; i++)
+    for (byte i = 0; i < DigitalInputNumbersEnd; i++)
     {
         if (digitalinputs[i].pin != PNUM_NOT_DEFINED)
         {
@@ -38,45 +38,22 @@ void readsensors()
 void readanalogsensor(byte id, bool print)
 {
     // read raw values
-    analogvalues[id].raw = analogRead(analoginputs[id].pin);
-    
-    
-    // Set MIN
-    if (analogvalues[id].com(id) < analogvalues[id].min)
-    {
-        analogvalues[id].min = analogvalues[id].com(id);
-    }
-    // Set MAX
-    if (analogvalues[id].com(id) > analogvalues[id].max)
-    {
-        analogvalues[id].max = analogvalues[id].com(id);
-    }
-
+    analoginputs[id].setvalue(analogRead(analoginputs[id].pin));
     if (print)
     {
-        Serial.println(analogvalues[id].print(id, true));
+        Serial.println(analoginputs[id].printvalue());
     }
-    digitalWrite(LED1, HIGH);
-    taskManager.scheduleOnce(
-        10, []
-        { digitalWrite(LED1, LOW); },
-        TIME_MILLIS);
+    digitaloutputs[LED1].blink(10);
 }
 
 // read digital values
 void readdigitalsensor(byte id, bool print)
 {
     // read raw value
-    digitalvalues[id].raw = digitalRead(digitalinputs[id].pin);
-    // set last value
-    digitalvalues[id].last = digitalvalues[id].com();
+    digitalinputs[id].values.setvalue(digitalRead(digitalinputs[id].pin));
     if (print)
     {
-        Serial.println(digitalvalues[id].print(id, true));
+       Serial.println(digitalinputs[id].printvalue());
     }
-    digitalWrite(LED2, HIGH);
-    taskManager.scheduleOnce(
-        10, []
-        { digitalWrite(LED2, LOW); },
-        TIME_MILLIS);
+    digitaloutputs[LED2].blink(10);
 }
