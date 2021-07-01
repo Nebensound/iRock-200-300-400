@@ -3,8 +3,8 @@
     "cpu": "cortex-m0plus",
     "extra_flags": [
       "-D STM32L053xx",
-      "-D IROCK_V1_1",
-      "-I./lib/IROCK_V1_1"
+      "-I./lib/IROCK_V1_1",
+      "-D IROCK_V1_1"
     ],
     "f_cpu": "32000000L",
     "framework_extra_flags": {
