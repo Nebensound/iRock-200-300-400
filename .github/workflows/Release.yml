@@ -28,12 +28,4 @@ jobs:
         python -m pip install --upgrade pip
         pip install --upgrade platformio
     - name: Run PlatformIO
-      run: pio ci --board=nucleo_l053r8
-    - name: Deploy FirmWare on Update-Server
-      uses: Arvernus/action-arvernus-release-update@master
-      with:
-        package-type: "Firmware"
-        package-file-name: "${{env.BUILD_DIR}}/.pio/build/d1_mini/firmware.bin"
-        package-file-extension: "bin"
-        server-secret-key: ${{ secrets.SERVER_SECRET_KEY }}
-        github-access-token: ${{ secrets.GITHUB_TOKEN }}
+      run: pio run -e <ID_1> -e <ID_2> -e <ID_N>
