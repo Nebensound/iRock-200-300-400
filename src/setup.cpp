@@ -10,6 +10,8 @@
 #include "commandline.h"
 #include "stm32yyxx_ll_adc.h"
 
+const String version="###DEVELOPERVERSION###";
+
 int Calibration::calibrate(int value)
 {
     return value * factor / powint(10, DIGETS) + offset;
