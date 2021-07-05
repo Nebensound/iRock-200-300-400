@@ -11,6 +11,9 @@
 #define ANALOGRESULUTION 12
 #endif // ANALOGRESULUTION
 
+// version of the Software. set while build process.
+extern const String version;
+
 // struct that stores the nessesary values for the calibration via comandline
 struct Calibration
 {
