@@ -8,321 +8,577 @@ int powint(
 );
 
 // Macro to mor easyly define scales
-#define SCALE(a, b, c, d) \
-    {                     \
-        a, b, c, d        \
+#define SCALE(X1, Y1, X2, Y2, digets)                                                                  \
+    {                                                                                                  \
+        X1 *powint(10, digets), Y1 *powint(10, digets), X2 *powint(10, digets), Y2 *powint(10, digets) \
     }
 
-// Macro to more easyly define limits
-#define LIMIT(a, b, c, d, e) \
-    {                        \
-        a, b, c, d, e        \
-    }
-
-#ifndef DB06_PIN
-#define DB06_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef BU_4_PIN
-#define BU_4_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef LED5_PIN
-#define LED5_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef LED4_PIN
-#define LED4_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef LED3_PIN
-#define LED3_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef LED2_PIN
-#define LED2_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef LED1_PIN
-#define LED1_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef DB05_PIN
-#define DB05_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPO_Charge_PIN
-#define GPO_Charge_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPO_Load_PIN
-#define GPO_Load_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MR_On_PIN
-#define MR_On_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MR_Off_PIN
-#define MR_Off_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef BU_C1_PIN
-#define BU_C1_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef BU_C2_PIN
-#define BU_C2_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef BU_C3_PIN
-#define BU_C3_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPO_Load_sw_PIN
-#define GPO_Load_sw_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPO_1_PIN
-#define GPO_1_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPO_2_PIN
-#define GPO_2_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef DB07_PIN
-#define DB07_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPO_3_PIN
-#define GPO_3_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPO_4_PIN
-#define GPO_4_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPO_5_PIN
-#define GPO_5_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPO_6_PIN
-#define GPO_6_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef DB08_PIN
-#define DB08_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPI_4_PIN
-#define GPI_4_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPI_2_PIN
-#define GPI_2_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPI_3_PIN
-#define GPI_3_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef DB04_PIN
-#define DB04_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef DB03_PIN
-#define DB03_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef Temp_PIN
-#define Temp_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef GPI_1_PIN
-#define GPI_1_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef DB01_PIN
-#define DB01_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef DB02_PIN
-#define DB02_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef AD_Shunt_PIN
-#define AD_Shunt_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MP_C1_PIN
-#define MP_C1_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MP_C2_PIN
-#define MP_C2_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MP_C3_PIN
-#define MP_C3_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MP_C4_PIN
-#define MP_C4_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef AD_Load_sw_PIN
-#define AD_Load_sw_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef AD_Load_PIN
-#define AD_Load_PIN PNUM_NOT_DEFINED
-#endif
+// defining missing variables for AD_Charge
 #ifndef AD_Charge_PIN
 #define AD_Charge_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MP_Load_sw_U_PIN
-#define MP_Load_sw_U_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MP_Load_U_PIN
-#define MP_Load_U_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MP_Batt_U_PIN
-#define MP_Batt_U_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef MP_Charge_PIN
-#define MP_Charge_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef AD_Virtual_Gnd_PIN
-#define AD_Virtual_Gnd_PIN PNUM_NOT_DEFINED
-#endif
-
-#ifndef Vrev3V_PIN
-#define Vrev3V_PIN PNUM_NOT_DEFINED
-#endif
-
-#ifndef USB_N_PIN
-#define USB_N_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef USB_P_PIN
-#define USB_P_PIN PNUM_NOT_DEFINED
-#endif
-
-#ifndef SWDIO_PIN
-#define SWDIO_PIN PNUM_NOT_DEFINED
-#endif
-#ifndef SWCLK_PIN
-#define SWCLK_PIN PNUM_NOT_DEFINED
-#endif
-
-#ifndef AD_Shunt_GAIN
-#define AD_Shunt_GAIN 1
-#endif // AD_Shunt_GAIN
-
-#ifndef MP_C1_GAIN
-#define MP_C1_GAIN 1
-#endif // MP_C1_GAIN
-
-#ifndef MP_C2_GAIN
-#define MP_C2_GAIN 1
-#endif // MP_C2_GAIN
-
-#ifndef MP_C3_GAIN
-#define MP_C3_GAIN 1
-#endif // MP_C3_GAIN
-
-#ifndef MP_C4_GAIN
-#define MP_C4_GAIN 1
-#endif // MP_C4_GAIN
-
-#ifndef AD_Load_sw_GAIN
-#define AD_Load_sw_GAIN 1
-#endif // AD_Load_sw_GAIN
-
-#ifndef AD_Load_GAIN
-#define AD_Load_GAIN 1
-#endif // AD_Load_GAIN
-
+#endif // AD_Charge_PIN
 #ifndef AD_Charge_GAIN
 #define AD_Charge_GAIN 1
 #endif // AD_Charge_GAIN
 
-#ifndef MP_Load_sw_U_GAIN
-#define MP_Load_sw_U_GAIN 1
-#endif // MP_Load_sw_U_GAIN
+// defining missing variables for AD_Load
+#ifndef AD_Load_PIN
+#define AD_Load_PIN PNUM_NOT_DEFINED
+#endif // AD_Load_PIN
+#ifndef AD_Load_GAIN
+#define AD_Load_GAIN 1
+#endif // AD_Load_GAIN
 
-#ifndef MP_Load_U_GAIN
-#define MP_Load_U_GAIN 1
-#endif // MP_Load_U_GAIN
+// defining missing variables for AD_Load_sw
+#ifndef AD_Load_sw_PIN
+#define AD_Load_sw_PIN PNUM_NOT_DEFINED
+#endif // AD_Load_sw_PIN
+#ifndef AD_Load_sw_GAIN
+#define AD_Load_sw_GAIN 1
+#endif // AD_Load_sw_GAIN
 
-#ifndef MP_Batt_U_GAIN
-#define MP_Batt_U_GAIN 1
-#endif // MP_Batt_U_GAIN
+// defining missing variables for AD_Shunt
+#ifndef AD_Shunt_PIN
+#define AD_Shunt_PIN PNUM_NOT_DEFINED
+#endif // AD_Shunt_PIN
+#ifndef AD_Shunt_GAIN
+#define AD_Shunt_GAIN 1
+#endif // AD_Shunt_GAIN
 
-#ifndef MP_Charge_GAIN
-#define MP_Charge_GAIN 1
-#endif // MP_Charge_GAIN
-
+// defining missing variables for AD_Virtual_Gnd
+#ifndef AD_Virtual_Gnd_PIN
+#define AD_Virtual_Gnd_PIN PNUM_NOT_DEFINED
+#endif // AD_Virtual_Gnd_PIN
 #ifndef AD_Virtual_Gnd_GAIN
 #define AD_Virtual_Gnd_GAIN 1
 #endif // AD_Virtual_Gnd_GAIN
 
-#ifndef ATEMP_GAIN
-#define ATEMP_GAIN 1
-#endif // ATEMP_GAIN
+// defining missing variables for CPU_TEMP
+#ifndef CPU_TEMP_PIN
+#define CPU_TEMP_PIN PNUM_NOT_DEFINED
+#endif // CPU_TEMP_PIN
+#ifndef CPU_TEMP_GAIN
+#define CPU_TEMP_GAIN 1
+#endif // CPU_TEMP_GAIN
 
-#ifndef AD_Shunt_SCALE
-#define AD_Shunt_SCALE SCALE(0, 0, 1, 1)
-#endif // AD_Shunt_SCALE
+// defining missing variables for MP_Batt_U
+#ifndef MP_Batt_U_PIN
+#define MP_Batt_U_PIN PNUM_NOT_DEFINED
+#endif // MP_Batt_U_PIN
+#ifndef MP_Batt_U_GAIN
+#define MP_Batt_U_GAIN 1
+#endif // MP_Batt_U_GAIN
 
-#ifndef MP_C1_SCALE
-#define MP_C1_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }
-#endif // MP_C1_SCALE
+// defining missing variables for MP_C1
+#ifndef MP_C1_PIN
+#define MP_C1_PIN PNUM_NOT_DEFINED
+#endif // MP_C1_PIN
+#ifndef MP_C1_GAIN
+#define MP_C1_GAIN 1
+#endif // MP_C1_GAIN
 
-#ifndef MP_C2_SCALE
-#define MP_C2_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }
-#endif // MP_C2_SCALE
-#ifndef MP_C3_SCALE
-#define MP_C3_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }
-#endif // MP_C3_SCALE
+// defining missing variables for MP_C2
+#ifndef MP_C2_PIN
+#define MP_C2_PIN PNUM_NOT_DEFINED
+#endif // MP_C2_PIN
+#ifndef MP_C2_GAIN
+#define MP_C2_GAIN 1
+#endif // MP_C2_GAIN
 
-#ifndef MP_C4_SCALE
-#define MP_C4_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }
-#endif // MP_C4_SCALE
+// defining missing variables for MP_C3
+#ifndef MP_C3_PIN
+#define MP_C3_PIN PNUM_NOT_DEFINED
+#endif // MP_C3_PIN
+#ifndef MP_C3_GAIN
+#define MP_C3_GAIN 1
+#endif // MP_C3_GAIN
 
-#ifndef AD_Load_sw_SCALE
-#define AD_Load_sw_SCALE \
-    {                    \
-        0, 0, 1, 1       \
-    }
-#endif // AD_Load_sw_SCALE
+// defining missing variables for MP_C4
+#ifndef MP_C4_PIN
+#define MP_C4_PIN PNUM_NOT_DEFINED
+#endif // MP_C4_PIN
+#ifndef MP_C4_GAIN
+#define MP_C4_GAIN 1
+#endif // MP_C4_GAIN
 
-#ifndef AD_Load_SCALE
-#define AD_Load_SCALE \
-    {                 \
-        0, 0, 1, 1    \
-    }
-#endif // AD_Load_SCALE
+// defining missing variables for MP_Charge
+#ifndef MP_Charge_PIN
+#define MP_Charge_PIN PNUM_NOT_DEFINED
+#endif // MP_Charge_PIN
+#ifndef MP_Charge_GAIN
+#define MP_Charge_GAIN 1
+#endif // MP_Charge_GAIN
 
-#ifndef AD_Charge_SCALE
-#define AD_Charge_SCALE \
-    {                   \
-        0, 0, 1, 1      \
-    }
-#endif // AD_Charge_SCALE
+// defining missing variables for MP_Load_sw_U
+#ifndef MP_Load_sw_U_PIN
+#define MP_Load_sw_U_PIN PNUM_NOT_DEFINED
+#endif // MP_Load_sw_U_PIN
+#ifndef MP_Load_sw_U_GAIN
+#define MP_Load_sw_U_GAIN 1
+#endif // MP_Load_sw_U_GAIN
 
-#ifndef MP_Load_sw_U_SCALE
-#define MP_Load_sw_U_SCALE \
-    {                      \
-        0, 0, 1, 1         \
-    }
-#endif // MP_Load_sw_U_SCALE
+// defining missing variables for MP_Load_U
+#ifndef MP_Load_U_PIN
+#define MP_Load_U_PIN PNUM_NOT_DEFINED
+#endif // MP_Load_U_PIN
+#ifndef MP_Load_U_GAIN
+#define MP_Load_U_GAIN 1
+#endif // MP_Load_U_GAIN
 
-#ifndef MP_Load_U_SCALE
-#define MP_Load_U_SCALE \
-    {                   \
-        0, 0, 1, 1      \
-    }
-#endif // MP_Load_U_SCALE
+// defining missing variables for VREF_INT
+#ifndef VREF_INT_PIN
+#define VREF_INT_PIN PNUM_NOT_DEFINED
+#endif // VREF_INT_PIN
+#ifndef VREF_INT_GAIN
+#define VREF_INT_GAIN 1
+#endif // VREF_INT_GAIN
 
-#ifndef MP_Batt_U_SCALE
-#define MP_Batt_U_SCALE \
-    {                   \
-        0, 0, 1, 1      \
-    }
-#endif // MP_Batt_U_SCALE
+// defining missing variables for Load_switched_Switch
+#ifndef Load_switched_Switch_PIN
+#define Load_switched_Switch_PIN PNUM_NOT_DEFINED
+#endif // Load_switched_Switch_PIN
+#ifndef Load_switched_Switch_INVERT
+#define Load_switched_Switch_INVERT false
+#endif // Load_switched_Switch_INVERT
+#ifndef Load_switched_Switch_TYPE
+#define Load_switched_Switch_TYPE INPUT
+#endif // Load_switched_Switch_TYPE
 
-#ifndef MP_Charge_SCALE
-#define MP_Charge_SCALE \
-    {                   \
-        0, 0, 1, 1      \
-    }
-#endif // MP_Charge_SCALE
+// defining missing variables for Main_Switch
+#ifndef Main_Switch_PIN
+#define Main_Switch_PIN PNUM_NOT_DEFINED
+#endif // Main_Switch_PIN
+#ifndef Main_Switch_INVERT
+#define Main_Switch_INVERT false
+#endif // Main_Switch_INVERT
+#ifndef Main_Switch_TYPE
+#define Main_Switch_TYPE INPUT
+#endif // Main_Switch_TYPE
 
-#ifndef AD_Virtual_Gnd_SCALE
-#define AD_Virtual_Gnd_SCALE \
-    {                        \
-        0, 0, 1, 1           \
-    }
-#endif // AD_Virtual_Gnd_SCALE
+// defining missing variables for DIP1
+#ifndef DIP1_PIN
+#define DIP1_PIN PNUM_NOT_DEFINED
+#endif // DIP1_PIN
+#ifndef DIP1_INVERT
+#define DIP1_INVERT false
+#endif // DIP1_INVERT
+#ifndef DIP1_TYPE
+#define DIP1_TYPE INPUT
+#endif // DIP1_TYPE
 
-#ifndef ATEMP_SCALE
-#define ATEMP_SCALE \
-    {               \
-        0, 0, 1, 1  \
-    }
-#endif // ATEMP_SCALE
+// defining missing variables for DIP2
+#ifndef DIP2_PIN
+#define DIP2_PIN PNUM_NOT_DEFINED
+#endif // DIP2_PIN
+#ifndef DIP2_INVERT
+#define DIP2_INVERT false
+#endif // DIP2_INVERT
+#ifndef DIP2_TYPE
+#define DIP2_TYPE INPUT
+#endif // DIP2_TYPE
+
+// defining missing variables for DIP3
+#ifndef DIP3_PIN
+#define DIP3_PIN PNUM_NOT_DEFINED
+#endif // DIP3_PIN
+#ifndef DIP3_INVERT
+#define DIP3_INVERT false
+#endif // DIP3_INVERT
+#ifndef DIP3_TYPE
+#define DIP3_TYPE INPUT
+#endif // DIP3_TYPE
+
+// defining missing variables for Temp
+#ifndef Temp_PIN
+#define Temp_PIN PNUM_NOT_DEFINED
+#endif // Temp_PIN
+#ifndef Temp_INVERT
+#define Temp_INVERT false
+#endif // Temp_INVERT
+#ifndef Temp_TYPE
+#define Temp_TYPE INPUT
+#endif // Temp_TYPE
+
+// defining missing variables for DB01
+#ifndef DB01_PIN
+#define DB01_PIN PNUM_NOT_DEFINED
+#endif // DB01_PIN
+#ifndef DB01_INVERT
+#define DB01_INVERT false
+#endif // DB01_INVERT
+#ifndef DB01_TYPE
+#define DB01_TYPE INPUT
+#endif // DB01_TYPE
+
+// defining missing variables for DB02
+#ifndef DB02_PIN
+#define DB02_PIN PNUM_NOT_DEFINED
+#endif // DB02_PIN
+#ifndef DB02_INVERT
+#define DB02_INVERT false
+#endif // DB02_INVERT
+#ifndef DB02_TYPE
+#define DB02_TYPE INPUT
+#endif // DB02_TYPE
+
+// defining missing variables for DB03
+#ifndef DB03_PIN
+#define DB03_PIN PNUM_NOT_DEFINED
+#endif // DB03_PIN
+#ifndef DB03_INVERT
+#define DB03_INVERT false
+#endif // DB03_INVERT
+#ifndef DB03_TYPE
+#define DB03_TYPE INPUT
+#endif // DB03_TYPE
+
+// defining missing variables for DB04
+#ifndef DB04_PIN
+#define DB04_PIN PNUM_NOT_DEFINED
+#endif // DB04_PIN
+#ifndef DB04_INVERT
+#define DB04_INVERT false
+#endif // DB04_INVERT
+#ifndef DB04_TYPE
+#define DB04_TYPE INPUT
+#endif // DB04_TYPE
+
+// defining missing variables for BU_C1
+#ifndef BU_C1_PIN
+#define BU_C1_PIN PNUM_NOT_DEFINED
+#endif // BU_C1_PIN
+#ifndef BU_C1_INVERT
+#define BU_C1_INVERT false
+#endif // BU_C1_INVERT
+#ifndef BU_C1_TYPE
+#define BU_C1_TYPE OUTPUT
+#endif // BU_C1_TYPE
+
+// defining missing variables for BU_C2
+#ifndef BU_C2_PIN
+#define BU_C2_PIN PNUM_NOT_DEFINED
+#endif // BU_C2_PIN
+#ifndef BU_C2_INVERT
+#define BU_C2_INVERT false
+#endif // BU_C2_INVERT
+#ifndef BU_C2_TYPE
+#define BU_C2_TYPE OUTPUT
+#endif // BU_C2_TYPE
+
+// defining missing variables for BU_C3
+#ifndef BU_C3_PIN
+#define BU_C3_PIN PNUM_NOT_DEFINED
+#endif // BU_C3_PIN
+#ifndef BU_C3_INVERT
+#define BU_C3_INVERT false
+#endif // BU_C3_INVERT
+#ifndef BU_C3_TYPE
+#define BU_C3_TYPE OUTPUT
+#endif // BU_C3_TYPE
+
+// defining missing variables for BU_C4
+#ifndef BU_C4_PIN
+#define BU_C4_PIN PNUM_NOT_DEFINED
+#endif // BU_C4_PIN
+#ifndef BU_C4_INVERT
+#define BU_C4_INVERT false
+#endif // BU_C4_INVERT
+#ifndef BU_C4_TYPE
+#define BU_C4_TYPE OUTPUT
+#endif // BU_C4_TYPE
+
+// defining missing variables for Charge_disconnect
+#ifndef Charge_disconnect_PIN
+#define Charge_disconnect_PIN PNUM_NOT_DEFINED
+#endif // Charge_disconnect_PIN
+#ifndef Charge_disconnect_INVERT
+#define Charge_disconnect_INVERT false
+#endif // Charge_disconnect_INVERT
+#ifndef Charge_disconnect_TYPE
+#define Charge_disconnect_TYPE OUTPUT
+#endif // Charge_disconnect_TYPE
+
+// defining missing variables for Charge_Disconnect_Alarm
+#ifndef Charge_Disconnect_Alarm_PIN
+#define Charge_Disconnect_Alarm_PIN PNUM_NOT_DEFINED
+#endif // Charge_Disconnect_Alarm_PIN
+#ifndef Charge_Disconnect_Alarm_INVERT
+#define Charge_Disconnect_Alarm_INVERT false
+#endif // Charge_Disconnect_Alarm_INVERT
+#ifndef Charge_Disconnect_Alarm_TYPE
+#define Charge_Disconnect_Alarm_TYPE OUTPUT
+#endif // Charge_Disconnect_Alarm_TYPE
+
+// defining missing variables for GPO_Charge
+#ifndef GPO_Charge_PIN
+#define GPO_Charge_PIN PNUM_NOT_DEFINED
+#endif // GPO_Charge_PIN
+#ifndef GPO_Charge_INVERT
+#define GPO_Charge_INVERT false
+#endif // GPO_Charge_INVERT
+#ifndef GPO_Charge_TYPE
+#define GPO_Charge_TYPE OUTPUT
+#endif // GPO_Charge_TYPE
+
+// defining missing variables for GPO_Load
+#ifndef GPO_Load_PIN
+#define GPO_Load_PIN PNUM_NOT_DEFINED
+#endif // GPO_Load_PIN
+#ifndef GPO_Load_INVERT
+#define GPO_Load_INVERT false
+#endif // GPO_Load_INVERT
+#ifndef GPO_Load_TYPE
+#define GPO_Load_TYPE OUTPUT
+#endif // GPO_Load_TYPE
+
+// defining missing variables for GPO_Load_sw
+#ifndef GPO_Load_sw_PIN
+#define GPO_Load_sw_PIN PNUM_NOT_DEFINED
+#endif // GPO_Load_sw_PIN
+#ifndef GPO_Load_sw_INVERT
+#define GPO_Load_sw_INVERT false
+#endif // GPO_Load_sw_INVERT
+#ifndef GPO_Load_sw_TYPE
+#define GPO_Load_sw_TYPE OUTPUT
+#endif // GPO_Load_sw_TYPE
+
+// defining missing variables for LED1
+#ifndef LED1_PIN
+#define LED1_PIN PNUM_NOT_DEFINED
+#endif // LED1_PIN
+#ifndef LED1_INVERT
+#define LED1_INVERT false
+#endif // LED1_INVERT
+#ifndef LED1_TYPE
+#define LED1_TYPE OUTPUT
+#endif // LED1_TYPE
+
+// defining missing variables for LED2
+#ifndef LED2_PIN
+#define LED2_PIN PNUM_NOT_DEFINED
+#endif // LED2_PIN
+#ifndef LED2_INVERT
+#define LED2_INVERT false
+#endif // LED2_INVERT
+#ifndef LED2_TYPE
+#define LED2_TYPE OUTPUT
+#endif // LED2_TYPE
+
+// defining missing variables for LED3
+#ifndef LED3_PIN
+#define LED3_PIN PNUM_NOT_DEFINED
+#endif // LED3_PIN
+#ifndef LED3_INVERT
+#define LED3_INVERT false
+#endif // LED3_INVERT
+#ifndef LED3_TYPE
+#define LED3_TYPE OUTPUT
+#endif // LED3_TYPE
+
+// defining missing variables for LED4
+#ifndef LED4_PIN
+#define LED4_PIN PNUM_NOT_DEFINED
+#endif // LED4_PIN
+#ifndef LED4_INVERT
+#define LED4_INVERT false
+#endif // LED4_INVERT
+#ifndef LED4_TYPE
+#define LED4_TYPE OUTPUT
+#endif // LED4_TYPE
+
+// defining missing variables for LED5
+#ifndef LED5_PIN
+#define LED5_PIN PNUM_NOT_DEFINED
+#endif // LED5_PIN
+#ifndef LED5_INVERT
+#define LED5_INVERT false
+#endif // LED5_INVERT
+#ifndef LED5_TYPE
+#define LED5_TYPE OUTPUT
+#endif // LED5_TYPE
+
+// defining missing variables for Load_disconnect
+#ifndef Load_disconnect_PIN
+#define Load_disconnect_PIN PNUM_NOT_DEFINED
+#endif // Load_disconnect_PIN
+#ifndef Load_disconnect_INVERT
+#define Load_disconnect_INVERT false
+#endif // Load_disconnect_INVERT
+#ifndef Load_disconnect_TYPE
+#define Load_disconnect_TYPE OUTPUT
+#endif // Load_disconnect_TYPE
+
+// defining missing variables for Load_Disconnect_Alarm
+#ifndef Load_Disconnect_Alarm_PIN
+#define Load_Disconnect_Alarm_PIN PNUM_NOT_DEFINED
+#endif // Load_Disconnect_Alarm_PIN
+#ifndef Load_Disconnect_Alarm_INVERT
+#define Load_Disconnect_Alarm_INVERT false
+#endif // Load_Disconnect_Alarm_INVERT
+#ifndef Load_Disconnect_Alarm_TYPE
+#define Load_Disconnect_Alarm_TYPE OUTPUT
+#endif // Load_Disconnect_Alarm_TYPE
+
+// defining missing variables for Main_On
+#ifndef Main_On_PIN
+#define Main_On_PIN PNUM_NOT_DEFINED
+#endif // Main_On_PIN
+#ifndef Main_On_INVERT
+#define Main_On_INVERT false
+#endif // Main_On_INVERT
+#ifndef Main_On_TYPE
+#define Main_On_TYPE OUTPUT
+#endif // Main_On_TYPE
+
+// defining missing variables for MR_Off
+#ifndef MR_Off_PIN
+#define MR_Off_PIN PNUM_NOT_DEFINED
+#endif // MR_Off_PIN
+#ifndef MR_Off_INVERT
+#define MR_Off_INVERT false
+#endif // MR_Off_INVERT
+#ifndef MR_Off_TYPE
+#define MR_Off_TYPE OUTPUT
+#endif // MR_Off_TYPE
+
+// defining missing variables for MR_On
+#ifndef MR_On_PIN
+#define MR_On_PIN PNUM_NOT_DEFINED
+#endif // MR_On_PIN
+#ifndef MR_On_INVERT
+#define MR_On_INVERT false
+#endif // MR_On_INVERT
+#ifndef MR_On_TYPE
+#define MR_On_TYPE OUTPUT
+#endif // MR_On_TYPE
+
+// defining missing variables for Sub_ON
+#ifndef Sub_ON_PIN
+#define Sub_ON_PIN PNUM_NOT_DEFINED
+#endif // Sub_ON_PIN
+#ifndef Sub_ON_INVERT
+#define Sub_ON_INVERT false
+#endif // Sub_ON_INVERT
+#ifndef Sub_ON_TYPE
+#define Sub_ON_TYPE OUTPUT
+#endif // Sub_ON_TYPE
+
+// defining missing variables for VE_Bus_BMSChargeDisconnect
+#ifndef VE_Bus_BMSChargeDisconnect_PIN
+#define VE_Bus_BMSChargeDisconnect_PIN PNUM_NOT_DEFINED
+#endif // VE_Bus_BMSChargeDisconnect_PIN
+#ifndef VE_Bus_BMSChargeDisconnect_INVERT
+#define VE_Bus_BMSChargeDisconnect_INVERT false
+#endif // VE_Bus_BMSChargeDisconnect_INVERT
+#ifndef VE_Bus_BMSChargeDisconnect_TYPE
+#define VE_Bus_BMSChargeDisconnect_TYPE OUTPUT
+#endif // VE_Bus_BMSChargeDisconnect_TYPE
+
+// defining missing variables for VE_Bus_BMSLoadDisconnect
+#ifndef VE_Bus_BMSLoadDisconnect_PIN
+#define VE_Bus_BMSLoadDisconnect_PIN PNUM_NOT_DEFINED
+#endif // VE_Bus_BMSLoadDisconnect_PIN
+#ifndef VE_Bus_BMSLoadDisconnect_INVERT
+#define VE_Bus_BMSLoadDisconnect_INVERT false
+#endif // VE_Bus_BMSLoadDisconnect_INVERT
+#ifndef VE_Bus_BMSLoadDisconnect_TYPE
+#define VE_Bus_BMSLoadDisconnect_TYPE OUTPUT
+#endif // VE_Bus_BMSLoadDisconnect_TYPE
+
+// defining missing variables for GPO_1
+#ifndef GPO_1_PIN
+#define GPO_1_PIN PNUM_NOT_DEFINED
+#endif // GPO_1_PIN
+#ifndef GPO_1_INVERT
+#define GPO_1_INVERT false
+#endif // GPO_1_INVERT
+#ifndef GPO_1_TYPE
+#define GPO_1_TYPE OUTPUT
+#endif // GPO_1_TYPE
+
+// defining missing variables for GPO_2
+#ifndef GPO_2_PIN
+#define GPO_2_PIN PNUM_NOT_DEFINED
+#endif // GPO_2_PIN
+#ifndef GPO_2_INVERT
+#define GPO_2_INVERT false
+#endif // GPO_2_INVERT
+#ifndef GPO_2_TYPE
+#define GPO_2_TYPE OUTPUT
+#endif // GPO_2_TYPE
+
+// defining missing variables for GPO_3
+#ifndef GPO_3_PIN
+#define GPO_3_PIN PNUM_NOT_DEFINED
+#endif // GPO_3_PIN
+#ifndef GPO_3_INVERT
+#define GPO_3_INVERT false
+#endif // GPO_3_INVERT
+#ifndef GPO_3_TYPE
+#define GPO_3_TYPE OUTPUT
+#endif // GPO_3_TYPE
+
+// defining missing variables for GPO_4
+#ifndef GPO_4_PIN
+#define GPO_4_PIN PNUM_NOT_DEFINED
+#endif // GPO_4_PIN
+#ifndef GPO_4_INVERT
+#define GPO_4_INVERT false
+#endif // GPO_4_INVERT
+#ifndef GPO_4_TYPE
+#define GPO_4_TYPE OUTPUT
+#endif // GPO_4_TYPE
+
+// defining missing variables for DB05
+#ifndef DB05_PIN
+#define DB05_PIN PNUM_NOT_DEFINED
+#endif // DB05_PIN
+#ifndef DB05_INVERT
+#define DB05_INVERT false
+#endif // DB05_INVERT
+#ifndef DB05_TYPE
+#define DB05_TYPE OUTPUT
+#endif // DB05_TYPE
+
+// defining missing variables for DB06
+#ifndef DB06_PIN
+#define DB06_PIN PNUM_NOT_DEFINED
+#endif // DB06_PIN
+#ifndef DB06_INVERT
+#define DB06_INVERT false
+#endif // DB06_INVERT
+#ifndef DB06_TYPE
+#define DB06_TYPE OUTPUT
+#endif // DB06_TYPE
+
+// defining missing variables for DB07
+#ifndef DB07_PIN
+#define DB07_PIN PNUM_NOT_DEFINED
+#endif // DB07_PIN
+#ifndef DB07_INVERT
+#define DB07_INVERT false
+#endif // DB07_INVERT
+#ifndef DB07_TYPE
+#define DB07_TYPE OUTPUT
+#endif // DB07_TYPE
+
+// defining missing variables for DB08
+#ifndef DB08_PIN
+#define DB08_PIN PNUM_NOT_DEFINED
+#endif // DB08_PIN
+#ifndef DB08_INVERT
+#define DB08_INVERT false
+#endif // DB08_INVERT
+#ifndef DB08_TYPE
+#define DB08_TYPE OUTPUT
+#endif // DB08_TYPE
+
+// defining missing variables for Vrev3V
+#ifndef Vrev3V_PIN
+#define Vrev3V_PIN PNUM_NOT_DEFINED
+#endif // Vrev3V_PIN
+#ifndef Vrev3V_GAIN
+#define Vrev3V_GAIN 1
+#endif // Vrev3V_GAIN
+
 #endif // MAIN_H

@@ -252,7 +252,7 @@ struct AnalogIn analoginputs[AnalogInputNumbersEnd];
 struct DigitalIn digitalinputs[DigitalInputNumbersEnd];
 
 // define empty analogoutputs struct
-//struct AnalogOut analogoutputs [AnalogOutputNumbers::end];
+struct AnalogOut analogoutputs [AnalogOutputNumbersEnd];
 
 // define empty digitaloutputs struct
 struct DigitalOut digitaloutputs[DigitalOutputNumbersEnd];
@@ -307,57 +307,65 @@ void setuphardware()
     unsigned int cputempcal2 = (int32_t)*TEMPSENSOR_CAL2_ADDR;
     cputempcal2 = (cputempcal2 * powint(10, DIGETS) * 3) / (powint(2, ANALOGRESULUTION) - 1);
     // initialise analoginputs
-    analoginputs[AD_Shunt] = {AD_Shunt_PIN, AD_Shunt_GAIN, "AD_Shunt", "A", SCALE(5 / 10 * powint(10, DIGETS), -200 * powint(10, DIGETS), 25 / 10 * powint(10, DIGETS), 200 * powint(10, DIGETS))};
-    analoginputs[MP_C1] = {MP_C1_PIN, MP_C1_GAIN, "MP_C1", "V", SCALE(0, 0, 1, 1)};
-    analoginputs[MP_C2] = {MP_C2_PIN, MP_C2_GAIN, "MP_C2", "V", SCALE(0, 0, 1, 1)};
-    analoginputs[MP_C3] = {MP_C3_PIN, MP_C3_GAIN, "MP_C3", "V", SCALE(0, 0, 1, 1)};
-    analoginputs[MP_C4] = {MP_C4_PIN, MP_C4_GAIN, "MP_C4", "V", SCALE(0, 0, 1, 1)};
-    analoginputs[AD_Load_sw] = {AD_Load_sw_PIN, AD_Load_sw_GAIN, "AD_Load_sw", "A", SCALE(0, 0, 1, 1)};
-    analoginputs[AD_Load] = {AD_Load_PIN, AD_Load_GAIN, "AD_Load", "A", SCALE(0, 0, 1, 1)};
-    analoginputs[AD_Charge] = {AD_Charge_PIN, AD_Charge_GAIN, "AD_Charge", "A", SCALE(0, 0, 1, 1)};
-    analoginputs[MP_Load_sw_U] = {MP_Load_sw_U_PIN, MP_Load_sw_U_GAIN, "MP_Load_sw_U", "V", SCALE(0, 0, 1, 1)};
-    analoginputs[MP_Load_U] = {MP_Load_U_PIN, MP_Load_U_GAIN, "MP_Load_U", "V", SCALE(0, 0, 1, 1)};
-    analoginputs[MP_Batt_U] = {MP_Batt_U_PIN, MP_Batt_U_GAIN, "MP_Batt_U", "V", SCALE(0, 0, 1, 1)};
-    analoginputs[MP_Charge] = {MP_Charge_PIN, MP_Charge_GAIN, "MP_Charge", "V", SCALE(0, 0, 1, 1)};
-    analoginputs[AD_Virtual_Gnd] = {AD_Virtual_Gnd_PIN, AD_Virtual_Gnd_GAIN, "AD_Virtual_Gnd", "A", SCALE(0, 0, 1, 1)};
-    // analoginputs[CPU_TEMP] = {ATEMP, 1, "CPU_TEMP", "°C", SCALE(TEMPSENSOR_CAL1_TEMP*powint(10,DIGETS),cputempcal1, TEMPSENSOR_CAL2_TEMP*powint(10,DIGETS), cputempcal2)};
-    analoginputs[VREF_INT] = {AVREF, 1, "VREF_INT", "V", SCALE(0, 0, 1, 1)};
+    analoginputs[AD_Charge] = {AD_Charge_PIN, AD_Charge_GAIN, "AD_Charge", "A", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[AD_Load] = {AD_Load_PIN, AD_Load_GAIN, "AD_Load", "A", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[AD_Load_sw] = {AD_Load_sw_PIN, AD_Load_sw_GAIN, "AD_Load_sw", "A", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[AD_Shunt] = {AD_Shunt_PIN, AD_Shunt_GAIN, "AD_Shunt", "A", SCALE(5 / 10, -200, 25 / 10, 200, DIGETS)};
+    analoginputs[AD_Virtual_Gnd] = {AD_Virtual_Gnd_PIN, AD_Virtual_Gnd_GAIN, "AD_Virtual Gnd", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[CPU_TEMP] = {CPU_TEMP_PIN, CPU_TEMP_GAIN, "CPU_TEMP", "°C", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[MP_Batt_U] = {MP_Batt_U_PIN, MP_Batt_U_GAIN, "MP_Batt_U", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[MP_C1] = {MP_C1_PIN, MP_C1_GAIN, "MP_C1", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[MP_C2] = {MP_C2_PIN, MP_C2_GAIN, "MP_C2", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[MP_C3] = {MP_C3_PIN, MP_C3_GAIN, "MP_C3", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[MP_C4] = {MP_C4_PIN, MP_C4_GAIN, "MP_C4", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[MP_Charge] = {MP_Charge_PIN, MP_Charge_GAIN, "MP_Charge", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[MP_Load_sw_U] = {MP_Load_sw_U_PIN, MP_Load_sw_U_GAIN, "MP_Load_sw_U", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[MP_Load_U] = {MP_Load_U_PIN, MP_Load_U_GAIN, "MP_Load_U", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[VREF_INT] = {VREF_INT_PIN, VREF_INT_GAIN, "VREF_INT", "V", SCALE(0, 0, 1, 1, DIGETS)};
     // initialise digitalinputs
-    digitalinputs[GPI_4] = {GPI_4_PIN, "GPI_4", false, INPUT};
-    digitalinputs[GPI_2] = {GPI_2_PIN, "GPI_2", true, INPUT_PULLUP};
-    digitalinputs[GPI_3] = {GPI_3_PIN, "GPI_3", false, INPUT};
-    digitalinputs[DB04] = {DB04_PIN, "DB04", false, INPUT};
-    digitalinputs[DB03] = {DB03_PIN, "DB03", false, INPUT};
-    digitalinputs[Temp] = {Temp_PIN, "Temp", false, INPUT_PULLDOWN};
-    digitalinputs[GPI_1] = {GPI_1_PIN, "GPI_1", true, INPUT_PULLUP};
-    digitalinputs[DB01] = {DB01_PIN, "DB01", false, INPUT};
-    digitalinputs[DB02] = {DB02_PIN, "DB02", false, INPUT};
+    digitalinputs[Load_switched_Switch] = {Load_switched_Switch_PIN, Load_switched_Switch_INVERT, "Load_switched_Switch", true, Load_switched_Switch_TYPE};
+    digitalinputs[Main_Switch] = {Main_Switch_PIN, Main_Switch_INVERT, "Main_Switch", true, Main_Switch_TYPE};
+    digitalinputs[DIP1] = {DIP1_PIN, DIP1_INVERT, "DIP1", false, DIP1_TYPE};
+    digitalinputs[DIP2] = {DIP2_PIN, DIP2_INVERT, "DIP2", false, DIP2_TYPE};
+    digitalinputs[DIP3] = {DIP3_PIN, DIP3_INVERT, "DIP3", false, DIP3_TYPE};
+    digitalinputs[Temp] = {Temp_PIN, Temp_INVERT, "Temp", false, Temp_TYPE};
+    digitalinputs[DB01] = {DB01_PIN, DB01_INVERT, "DB01", false, DB01_TYPE};
+    digitalinputs[DB02] = {DB02_PIN, DB02_INVERT, "DB02", false, DB02_TYPE};
+    digitalinputs[DB03] = {DB03_PIN, DB03_INVERT, "DB03", false, DB03_TYPE};
+    digitalinputs[DB04] = {DB04_PIN, DB04_INVERT, "DB04", false, DB04_TYPE};
+    // initialise analogoutputs
+    analogoutputs[Vrev3V] = {Vrev3V_PIN, Vrev3V_GAIN, "+3V Vrev", "V", SCALE(0, 0, 1, 1, DIGETS)};
     // initialise digitaloutputs
-    digitaloutputs[DB06] = {DB06_PIN, "DB06", LOW, OUTPUT};
-    digitaloutputs[BU_C4] = {BU_4_PIN, "BU_C4", LOW, OUTPUT};
-    digitaloutputs[LED5] = {LED5_PIN, "LED5", LOW, OUTPUT};
-    digitaloutputs[LED4] = {LED4_PIN, "LED4", LOW, OUTPUT};
-    digitaloutputs[LED3] = {LED3_PIN, "LED3", LOW, OUTPUT};
-    digitaloutputs[LED2] = {LED2_PIN, "LED2", LOW, OUTPUT};
-    digitaloutputs[LED1] = {LED1_PIN, "LED1", HIGH, OUTPUT};
-    digitaloutputs[DB05] = {DB05_PIN, "DB05", LOW, OUTPUT};
-    digitaloutputs[GPO_Charge] = {GPO_Charge_PIN, "GPO_Charge", LOW, OUTPUT};
-    digitaloutputs[GPO_Load] = {GPO_Load_PIN, "GPO_Load ", LOW, OUTPUT};
-    digitaloutputs[MR_On] = {MR_On_PIN, "MR_On", LOW, OUTPUT};
-    digitaloutputs[MR_Off] = {MR_Off_PIN, "MR_Off", LOW, OUTPUT};
-    digitaloutputs[BU_C1] = {BU_C1_PIN, "BU_C1", LOW, OUTPUT};
-    digitaloutputs[BU_C2] = {BU_C2_PIN, "BU_C2", LOW, OUTPUT};
-    digitaloutputs[BU_C3] = {BU_C3_PIN, "BU_C3", LOW, OUTPUT};
-    digitaloutputs[GPO_Load_sw] = {GPO_Load_sw_PIN, "GPO_Load_sw", LOW, OUTPUT};
-    digitaloutputs[GPO_1] = {GPO_1_PIN, "GPO_1", LOW, OUTPUT};
-    digitaloutputs[GPO_2] = {GPO_2_PIN, "GPO_2", LOW, OUTPUT};
-    digitaloutputs[DB07] = {DB07_PIN, "DB07", LOW, OUTPUT};
-    digitaloutputs[GPO_3] = {GPO_3_PIN, "GPO_3", LOW, OUTPUT};
-    digitaloutputs[GPO_4] = {GPO_4_PIN, "GPO_4", LOW, OUTPUT};
-    digitaloutputs[GPO_5] = {GPO_5_PIN, "GPO_5", LOW, OUTPUT};
-    digitaloutputs[GPO_6] = {GPO_6_PIN, "GPO_6", LOW, OUTPUT};
-    digitaloutputs[DB08] = {DB08_PIN, "DB08", LOW, OUTPUT};
-    digitaloutputs[Vrev3V] = {Vrev3V_PIN, "Vrev3V"};
+    digitaloutputs[BU_C1] = {BU_C1_PIN, BU_C1_INVERT, "BU_C1", false, BU_C1_TYPE};
+    digitaloutputs[BU_C2] = {BU_C2_PIN, BU_C2_INVERT, "BU_C2", false, BU_C2_TYPE};
+    digitaloutputs[BU_C3] = {BU_C3_PIN, BU_C3_INVERT, "BU_C3", false, BU_C3_TYPE};
+    digitaloutputs[BU_C4] = {BU_C4_PIN, BU_C4_INVERT, "BU_C4", false, BU_C4_TYPE};
+    digitaloutputs[Charge_disconnect] = {Charge_disconnect_PIN, Charge_disconnect_INVERT, "Charge_disconnect", false, Charge_disconnect_TYPE};
+    digitaloutputs[Charge_Disconnect_Alarm] = {Charge_Disconnect_Alarm_PIN, Charge_Disconnect_Alarm_INVERT, "Charge_Disconnect_Alarm", false, Charge_Disconnect_Alarm_TYPE};
+    digitaloutputs[GPO_Charge] = {GPO_Charge_PIN, GPO_Charge_INVERT, "GPO_Charge", false, GPO_Charge_TYPE};
+    digitaloutputs[GPO_Load] = {GPO_Load_PIN, GPO_Load_INVERT, "GPO_Load ", false, GPO_Load_TYPE};
+    digitaloutputs[GPO_Load_sw] = {GPO_Load_sw_PIN, GPO_Load_sw_INVERT, "GPO_Load_sw", false, GPO_Load_sw_TYPE};
+    digitaloutputs[LED1] = {LED1_PIN, LED1_INVERT, "LED1", false, LED1_TYPE};
+    digitaloutputs[LED2] = {LED2_PIN, LED2_INVERT, "LED2", false, LED2_TYPE};
+    digitaloutputs[LED3] = {LED3_PIN, LED3_INVERT, "LED3", false, LED3_TYPE};
+    digitaloutputs[LED4] = {LED4_PIN, LED4_INVERT, "LED4", false, LED4_TYPE};
+    digitaloutputs[LED5] = {LED5_PIN, LED5_INVERT, "LED5", false, LED5_TYPE};
+    digitaloutputs[Load_disconnect] = {Load_disconnect_PIN, Load_disconnect_INVERT, "Load_disconnect", false, Load_disconnect_TYPE};
+    digitaloutputs[Load_Disconnect_Alarm] = {Load_Disconnect_Alarm_PIN, Load_Disconnect_Alarm_INVERT, "Load_Disconnect_Alarm", false, Load_Disconnect_Alarm_TYPE};
+    digitaloutputs[Main_On] = {Main_On_PIN, Main_On_INVERT, "Main_On", false, Main_On_TYPE};
+    digitaloutputs[MR_Off] = {MR_Off_PIN, MR_Off_INVERT, "MR_Off", false, MR_Off_TYPE};
+    digitaloutputs[MR_On] = {MR_On_PIN, MR_On_INVERT, "MR_On", false, MR_On_TYPE};
+    digitaloutputs[Sub_ON] = {Sub_ON_PIN, Sub_ON_INVERT, "Sub_ON", false, Sub_ON_TYPE};
+    digitaloutputs[VE_Bus_BMSChargeDisconnect] = {VE_Bus_BMSChargeDisconnect_PIN, VE_Bus_BMSChargeDisconnect_INVERT, "VE_Bus_BMSChargeDisconnect", false, VE_Bus_BMSChargeDisconnect_TYPE};
+    digitaloutputs[VE_Bus_BMSLoadDisconnect] = {VE_Bus_BMSLoadDisconnect_PIN, VE_Bus_BMSLoadDisconnect_INVERT, "VE_Bus_BMSLoadDisconnect", false, VE_Bus_BMSLoadDisconnect_TYPE};
+    digitaloutputs[GPO_1] = {GPO_1_PIN, GPO_1_INVERT, "GPO_1", false, GPO_1_TYPE};
+    digitaloutputs[GPO_2] = {GPO_2_PIN, GPO_2_INVERT, "GPO_2", false, GPO_2_TYPE};
+    digitaloutputs[GPO_3] = {GPO_3_PIN, GPO_3_INVERT, "GPO_3", false, GPO_3_TYPE};
+    digitaloutputs[GPO_4] = {GPO_4_PIN, GPO_4_INVERT, "GPO_4", false, GPO_4_TYPE};
+    digitaloutputs[DB05] = {DB05_PIN, DB05_INVERT, "DB05", false, DB05_TYPE};
+    digitaloutputs[DB06] = {DB06_PIN, DB06_INVERT, "DB06", false, DB06_TYPE};
+    digitaloutputs[DB07] = {DB07_PIN, DB07_INVERT, "DB07", false, DB07_TYPE};
+    digitaloutputs[DB08] = {DB08_PIN, DB08_INVERT, "DB08", false, DB08_TYPE};
 // Initialize Serial port
 #if defined(IROCK_V1)
     Serial.begin(9600);
@@ -368,14 +376,30 @@ void setuphardware()
 #endif // IROCK_V1
     Serial.setTimeout(5000);
     delay(2000);
-    pinMode(digitaloutputs[LED1].pin, digitaloutputs[LED1].type);
-    digitaloutputs[LED1].blink(1000);
     Serial.println("Welcome to iRock!");
     taskManager.execute(setupcommandline);
 
     // Initialise IO
     LL_SYSCFG_VREFINT_EnableADC();
     analogReference(AR_DEFAULT);
+    for (byte i = 0; i < DigitalOutputNumbersEnd; i++)
+    {
+
+        pinMode(digitaloutputs[i].pin, digitaloutputs[i].type);
+        digitaloutputs[i].setvalue(digitaloutputs[i].reset);
+    }
+    digitaloutputs[LED1].blink(1000);
+    analogReadResolution(ANALOGRESULUTION);
+    for (byte i = 0; i < AnalogInputNumbersEnd; i++)
+    {
+        pinMode(analoginputs[i].pin, INPUT_ANALOG);
+    }
+    digitaloutputs[LED2].blink(1000);
+    for (byte i = 0; i < DigitalInputNumbersEnd; i++)
+    {
+        pinMode(digitalinputs[i].pin, digitalinputs[i].type);
+    }
+    digitaloutputs[LED3].blink(1000);
     for (byte i = 0; i < DigitalOutputNumbersEnd; i++)
     {
         switch (i)
@@ -395,23 +419,9 @@ void setuphardware()
             }
             break;
         default:
-            pinMode(digitaloutputs[i].pin, digitaloutputs[i].type);
-            digitaloutputs[i].setvalue(digitaloutputs[i].reset);
             break;
         }
     }
-    digitaloutputs[LED2].blink(1000);
-    analogReadResolution(ANALOGRESULUTION);
-    for (byte i = 0; i < AnalogInputNumbersEnd; i++)
-    {
-        pinMode(analoginputs[i].pin, INPUT_ANALOG);
-    }
-    digitaloutputs[LED3].blink(1000);
-    for (byte i = 0; i < DigitalInputNumbersEnd; i++)
-    {
-        pinMode(digitalinputs[i].pin, digitalinputs[i].type);
-    }
-    digitaloutputs[LED4].blink(1000);
 
     // Read Calibration from EPROM
     int eeAddress = 0;
@@ -434,7 +444,7 @@ void setuphardware()
         EEPROM.get(eeAddress, analoginputs[i].cal.factor);
         eeAddress = eeAddress + sizeof(analoginputs[i].cal.factor);
     }
-    digitaloutputs[LED5].blink(1000);
+    digitaloutputs[LED4].blink(1000);
     for (byte i = 0; i < AnalogInputNumbersEnd; i++)
     {
         analoginputs[i].chargedisconnect.limit.setnolimit();

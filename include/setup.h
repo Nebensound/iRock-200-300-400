@@ -196,21 +196,21 @@ struct DigitalValue
 // human readabel list of the signal IDs on the analog inputs
 enum AnalogInputNumbers : byte
 {
-    AD_Shunt,       //
-    MP_C1,          // voltage on C1
-    MP_C2,          // voltage on C2
-    MP_C3,          // voltage on C3
-    MP_C4,          // voltage on C4
-    AD_Load_sw,     // current running to the switched loads
-    AD_Load,        // current running to all switched loads
-    AD_Charge,      // current running from the changer to the battery
-    MP_Load_sw_U,   // voltage on the switched loads
-    MP_Load_U,      // voltage on the loads
-    MP_Batt_U,      // voltage on the battery
-    MP_Charge,      // voltage on the charger
-    AD_Virtual_Gnd, //
-    CPU_TEMP,       // Temperatur CPU
-    VREF_INT,       // internal voltage refference
+    AD_Charge,      // Current the battery is getting charged with
+    AD_Load,        // Current the battery is getting discharged with
+    AD_Load_sw,     // Current running to the switched load
+    AD_Shunt,       // Sum of the current running in or out of the battery
+    AD_Virtual_Gnd, // Electric potential of virtual ground
+    CPU_TEMP,       // Temperature within the CPU
+    MP_Batt_U,      // Electric potential of the battery pack
+    MP_C1,          // Electric potential of the battery cell 1
+    MP_C2,          // Electric potential of the battery cell 2
+    MP_C3,          // Electric potential of the battery cell 3
+    MP_C4,          // Electric potential of the battery cell 4
+    MP_Charge,      // Electric potential of the charger
+    MP_Load_sw_U,   // Electric potential at the switched load
+    MP_Load_U,      // Electric potential at the load
+    VREF_INT,       // Electric potential of the content voltage source within the processor
     AnalogInputNumbersEnd
 };
 
@@ -240,15 +240,16 @@ extern struct AnalogIn analoginputs[AnalogInputNumbersEnd]; // contains all anal
 // human readabel list of the signal IDs on the digital inputs
 enum DigitalInputNumbers : byte
 {
-    GPI_4, // gerneral purpose input 4
-    GPI_2, // Load switched Switch
-    GPI_3, // gerneral purpose input 3
-    DB04,  // debug input 4
-    DB03,  // debug input 3
-    Temp,  // Temperatur Sensor
-    GPI_1, // Main Switch
-    DB01,  // debug input 1
-    DB02,  //debug input 2
+    Load_switched_Switch, // Button or switch that switches the switched load
+    Main_Switch,          // Button or switch that switches the load
+    DIP1,                 // Input of the dip switch on the PCB
+    DIP2,                 // Input of the dip switch on the PCB
+    DIP3,                 // Input of the dip switch on the PCB
+    Temp,                 // Temperatur switch within the battery pack. True means termperature is ok
+    DB01,                 // Debug input pin
+    DB02,                 // Debug input pin
+    DB03,                 // Debug input pin
+    DB04,                 // Debug input pin
     DigitalInputNumbersEnd
 };
 
@@ -256,6 +257,7 @@ enum DigitalInputNumbers : byte
 struct DigitalIn
 {
     unsigned int pin;                         // the pin the input is conectet to
+    bool invert;                              // is the value invertetd?
     String name;                              // the name of the input
     bool button;                              // is this a button?
     byte type;                                // the mode the input is used. Exampels would be INPUT, INPUT_PULLDOWN or INPUT_PULLUP
@@ -264,47 +266,65 @@ struct DigitalIn
 };
 extern struct DigitalIn digitalinputs[]; // contains all digital inputs
 
-/* // human readabel list of the signal IDs on the analog outputs
+// human readabel list of the signal IDs on the analog outputs
 enum AnalogOutputNumbers : byte
 {
+    Vrev3V, // Internal reference voltage form the processor.
+    AnalogOutputNumbersEnd
 };
 
 // structure of a digital output
 struct AnalogOut
 {
-    unsigned int pin; // the pin the output is conectet to
-    String name;      // the name of the output
+    unsigned int pin;                         // the pin the output is conectet to
+    int gain;                                 // the gain of the signal. Values under 0 are used as fraction: -2 for exampel will be 1/2
+    String name;                              // the name of the output
+    String unit;                              // the unit of the input e.g. V or °C
+    struct Scale scale;                       // the used scale for the input. eg 0,5V = -200A and 2,5V = 200A
+    struct Calibration cal;                   // values to calibrate the input after build via comandline
+    struct AnalogValue rawvalue;              // contains the messured rawvalue
+    void getvalue(unsigned int newraw);       // sets value
+    unsigned int rawv();                      // raw voltage on input
+    int comvalue();                           // takes rawvalue to calculate compensatet raw value
+    int scaledvalue();                        // takes compensated rawvalue and applys scale
+    int calvalue();                           // takes scaled value to calcutate calibratet value
+    String printvalue(bool printname = true); // gives back value as String with or wthout name.
 };
-extern struct AnalogOut analogoutputs[];*/
+extern struct AnalogOut analogoutputs[];
 
 // human readabel list of the signal IDs on the digital outputs
 enum DigitalOutputNumbers : byte
 {
-    DB06,        // debug output 6
-    LED5,        // LED 5
-    LED4,        // LED 4
-    LED3,        // LED 3
-    LED2,        // LED 2
-    LED1,        // LED 1
-    DB05,        // debug output 5
-    GPO_Charge,  // SSR Charge
-    GPO_Load,    // SSR Load
-    MR_On,       // Master Relais On
-    MR_Off,      // Master Relais Off
-    BU_C1,       // Balancer 1
-    BU_C2,       // Balancer 2
-    BU_C3,       // Balancer 3
-    BU_C4,       // Balancer 4
-    GPO_Load_sw, // SSR Load sw
-    GPO_1,       // gerneral purpose output 1
-    GPO_2,       // gerneral purpose output 2
-    DB07,        // debug output 7
-    GPO_3,       // Load disconnect
-    GPO_4,       // Charge disconnect
-    GPO_5,       // VE.Bus BMS Load disconnect
-    GPO_6,       // VE.Bus BMS Charge disconnect
-    DB08,        // debug output 8
-    Vrev3V,      // Vref_int for shunt
+    BU_C1,                      // Output for balancing unit. True means unit is working.
+    BU_C2,                      // Output for balancing unit. True means unit is working.
+    BU_C3,                      // Output for balancing unit. True means unit is working.
+    BU_C4,                      // Output for balancing unit. True means unit is working.
+    Charge_disconnect,          // Disconnects the charger externaly. True means charger is disconnected.
+    Charge_Disconnect_Alarm,    // Status of the charge disconnect alarm
+    GPO_Charge,                 // Disconnects the charger on the PCB. True means charger is disconnected.
+    GPO_Load,                   // Disconnects the load on the PCB. True means load is disconnected.
+    GPO_Load_sw,                // Disconnects the switched load on the PCB. True means switched load is disconnected.
+    LED1,                       // Status LED on PCB.
+    LED2,                       // Status LED on PCB.
+    LED3,                       // Status LED on PCB.
+    LED4,                       // Status LED on PCB.
+    LED5,                       // Status LED on PCB.
+    Load_disconnect,            // Disconnects the load externaly. True means load is disconnected.
+    Load_Disconnect_Alarm,      // Status of the load disconnect alarm
+    Main_On,                    //
+    MR_Off,                     // Turns the main relay of.
+    MR_On,                      // Turns the main relay of.
+    Sub_ON,                     //
+    VE_Bus_BMSChargeDisconnect, // Disconnects the charger externaly. True means charger is disconnected.
+    VE_Bus_BMSLoadDisconnect,   // Disconnects the load externaly. True means load is disconnected.
+    GPO_1,                      // General Purpur output, individual programmable through DIP status.
+    GPO_2,                      // General Purpur output, individual programmable through DIP status.
+    GPO_3,                      // General Purpur output, individual programmable through DIP status.
+    GPO_4,                      // General Purpur output, individual programmable through DIP status.
+    DB05,                       // Debug output pin
+    DB06,                       // Debug output pin
+    DB07,                       // Debug output pin
+    DB08,                       // Debug output pin
     DigitalOutputNumbersEnd
 };
 
@@ -312,8 +332,9 @@ enum DigitalOutputNumbers : byte
 struct DigitalOut
 {
     unsigned int pin;              // the pin the output is conectet to
+    bool invert;                   // is the value invertetd?
     String name;                   // the name of the output
-    byte reset;                    // the value of the output after reset
+    bool reset;                    // the value of the output after reset
     byte type;                     // the mode the input is used. Exampels would be OUTPUT or OUTPUT_OPEN_DRAIN
     void setvalue(bool newraw);    // methode to change output
     void blink(unsigned int time); // methode to turn on output for given amount of time

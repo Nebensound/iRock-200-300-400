@@ -5,13 +5,13 @@
 #include "readsensor.h"
 
 // Time to repeat button prossedure
-    unsigned int timebutton = timedigital;
+unsigned int timebutton = timedigital;
 
-    // Time to repeat status prossedure
-    unsigned int timestatus = timeanalog;
+// Time to repeat status prossedure
+unsigned int timestatus = timeanalog;
 
-    // Time to repeat status prossedure
-    unsigned int timebalancer = 10000;
+// Time to repeat status prossedure
+unsigned int timebalancer = 10000;
 
 void processdata()
 {
@@ -24,15 +24,16 @@ void processdata()
 // Checks the status of the buttons and takte action on buttonpress
 void checkbutton()
 {
-    if (digitalinputs[GPI_1].values.last != digitalinputs[GPI_1].values.plain() && digitalinputs[GPI_1].values.plain())
+    for (byte i = 0; i < DigitalInputNumbersEnd; i++)
     {
-        digitaloutputs[GPI_1].toggel();
-        digitaloutputs[LED4].toggel();
-    }
-    if (digitalinputs[GPI_2].values.last != digitalinputs[GPI_2].values.plain() && digitalinputs[GPI_2].values.plain())
-    {
-        digitaloutputs[GPO_Load_sw].toggel();
-        digitaloutputs[LED3].toggel();
+        if (digitalinputs[i].button)
+        {
+            if (digitalinputs[i].values.last != digitalinputs[i].values.plain() && digitalinputs[i].values.plain())
+            {
+                digitaloutputs[i].toggel();
+                digitaloutputs[LED4].blink(100);
+            }
+        }
     }
 }
 
@@ -104,7 +105,7 @@ void definestatus()
     // Do Final Shut Off
     if (Errors[finalshutoff].status && Errors[finalshutoff].laststatus != Errors[finalshutoff].status)
     {
-        digitaloutputs[MR_Off].blink(1000);
+        digitaloutputs[MR_Off].blink(500);
         Serial.println("ERROR: Final Shutoff (");
     }
 
@@ -160,8 +161,8 @@ void controlcharging()
     {
         if (analoginputs[MP_C1 + i].calvalue() + 1 / 100 * powint(10, DIGETS) > mean)
         {
-            digitaloutputs[BU_C1 + 1].blink(timebalancer*9/10);
+            digitaloutputs[BU_C1 + 1].blink(timebalancer * 9 / 10);
         }
     }
-    taskManager.yieldForMicros(timebalancer*95/100);
+    taskManager.yieldForMicros(timebalancer * 95 / 100);
 }
