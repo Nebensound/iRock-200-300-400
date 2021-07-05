@@ -378,7 +378,8 @@ void setuphardware()
 #endif // IROCK_V1
     Serial.setTimeout(5000);
     delay(2000);
-    Serial.println("Welcome to iRock!");
+    Serial.print("Welcome to iRock version ");
+    Serial.println(version);
     taskManager.execute(setupcommandline);
 
     // Initialise IO
