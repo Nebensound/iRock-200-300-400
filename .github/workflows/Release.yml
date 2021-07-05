@@ -30,4 +30,4 @@ jobs:
     - name: Run PlatformIO
       run: |
         pwd
-        pio run
+        pio run --verbose
