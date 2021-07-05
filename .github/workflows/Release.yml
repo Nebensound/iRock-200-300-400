@@ -41,12 +41,9 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
       with:
-        tag_name: steps.version.outputs.version_tag
-        release_name: github.event.head_commit.message
-        body: |
-          Changes in this Release
-          - First Change
-          - Second Change
+        tag_name: ${{ steps.version.outputs.version_tag }}
+        release_name: ${{ steps.version.outputs.version }}
+        body: ${{ github.event.head_commit.message }}
         draft: false
         prerelease: true
     - name: Upload Release Asset
@@ -56,6 +53,6 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps 
-        asset_path: ./my-artifact.zip
-        asset_name: my-artifact.zip
-        asset_content_type: application/zip
+        asset_path: ./.pio/iRock_v1/firmware.elf
+        asset_name: iRock_v1.elf
+        asset_content_type: application/elf
