@@ -29,4 +29,7 @@ jobs:
         pip install --upgrade platformio
     - name: Run PlatformIO
       run: |
+        pwd
+        cat ./platformio.ini
+        cat ./boards/iRock_v1.json
         pio run --verbose
