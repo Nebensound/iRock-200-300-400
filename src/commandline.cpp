@@ -3,31 +3,21 @@
 #include "TaskManagerIO.h"
 #include <climits>
 #include "setup.h"
+#include <ExecWithParameter.h>
 
 void setupcommandline()
 {
-    while (Serial.available())
-    {
-        // get the new byte:
-        char inChar = (char)Serial.read();
-        Serial.print(inChar);
-        // add it to the inputString:
-        command += inChar;
-        // if the incoming character is a newline, set a flag so the main loop can
-        // do something about it:
-        if (inChar == '\n')
+    /* if (Serial.available() >0)
         {
-            taskManager.execute(commandline);
-        }
-    }
+            command=Serial.readStringUntil('\n');
+            auto task = new ExecWithParameter<String>(commandline, command);
+            taskManager.execute(task);
+            command = "";
+        } */
 }
 
-void commandline()
-{
-    /* // Clean String
-    String newcommand;
-    newcommand = command;
-    command = "";
+void commandline(String newcommand)
+{/* 
     newcommand.trim();
     newcommand.toLowerCase();
     while (newcommand.indexOf("  ") != -1)
@@ -55,6 +45,5 @@ void commandline()
     }
     else if (commands[0] == "help")
     {
-        
     } */
 }

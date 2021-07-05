@@ -10,7 +10,7 @@
 #include "commandline.h"
 #include "stm32yyxx_ll_adc.h"
 
-const String version="###DEVELOPERVERSION###";
+const String version = "###DEVELOPERVERSION###";
 
 int Calibration::calibrate(int value)
 {
@@ -254,50 +254,10 @@ struct AnalogIn analoginputs[AnalogInputNumbersEnd];
 struct DigitalIn digitalinputs[DigitalInputNumbersEnd];
 
 // define empty analogoutputs struct
-struct AnalogOut analogoutputs [AnalogOutputNumbersEnd];
+struct AnalogOut analogoutputs[AnalogOutputNumbersEnd];
 
 // define empty digitaloutputs struct
 struct DigitalOut digitaloutputs[DigitalOutputNumbersEnd];
-
-/* // All Digital Inputs
-struct Digitalin digitalinputs[] = {
-    {GPI_4, "GPI_4", false, INPUT},
-    {GPI_2, "GPI_2", true, INPUT_PULLUP},
-    {GPI_3, "GPI_3", false, INPUT},
-    {DB04, "DB04", false, INPUT},
-    {DB03, "DB03", false, INPUT},
-    {Temp, "Temp", false, INPUT_PULLDOWN},
-    {GPI_1, "GPI_1", true, INPUT_PULLUP},
-    {DB01, "DB01", false, INPUT},
-    {DB02, "DB02", false, INPUT}};
- */
-/* // All Outputs
-struct Output outputs[] = {
-    {DB06, "DB06", LOW, OUTPUT},
-    {BU_C4, "BU_C4", LOW, OUTPUT},
-    {LED5, "LED5", LOW, OUTPUT},
-    {LED4, "LED4", LOW, OUTPUT},
-    {LED3, "LED3", LOW, OUTPUT},
-    {LED2, "LED2", LOW, OUTPUT},
-    {LED1, "LED1", LOW, OUTPUT},
-    {DB05, "DB05", LOW, OUTPUT},
-    {GPO_Charge, "GPO_Charge", LOW, OUTPUT},
-    {GPO_Load, "GPO_Load ", LOW, OUTPUT},
-    {MR_On, "MR_On", LOW, OUTPUT},
-    {MR_Off, "MR_Off", LOW, OUTPUT},
-    {BU_C1, "BU_C1", LOW, OUTPUT},
-    {BU_C2, "BU_C2", LOW, OUTPUT},
-    {BU_C3, "BU_C3", LOW, OUTPUT},
-    {GPO_Load_sw, "GPO_Load_sw", LOW, OUTPUT},
-    {GPO_1, "GPO_1", LOW, OUTPUT},
-    {GPO_2, "GPO_2", LOW, OUTPUT},
-    {DB07, "DB07", LOW, OUTPUT},
-    {GPO_3, "GPO_3", LOW, OUTPUT},
-    {GPO_4, "GPO_4", LOW, OUTPUT},
-    {GPO_5, "GPO_5", LOW, OUTPUT},
-    {GPO_6, "GPO_6", LOW, OUTPUT},
-    {DB08, "DB08", LOW, OUTPUT},
-    {Vrev3V, "Vrev3V"}}; */
 
 // Command for Commandline
 String command;
@@ -368,19 +328,13 @@ void setuphardware()
     digitaloutputs[DB06] = {DB06_PIN, DB06_INVERT, "DB06", false, DB06_TYPE};
     digitaloutputs[DB07] = {DB07_PIN, DB07_INVERT, "DB07", false, DB07_TYPE};
     digitaloutputs[DB08] = {DB08_PIN, DB08_INVERT, "DB08", false, DB08_TYPE};
-// Initialize Serial port
-#if defined(IROCK_V1)
+    // Initialize Serial port
     Serial.begin(9600);
-#elif defined(IROCK_V1_1)
-    Serial.begin(115200);
-#else
-    Serial.begin(9600);
-#endif // IROCK_V1
     Serial.setTimeout(5000);
     delay(2000);
     Serial.print("Welcome to iRock version ");
     Serial.println(version);
-    taskManager.execute(setupcommandline);
+    //taskManager.scheduleFixedRate(1000, setupcommandline);
 
     // Initialise IO
     LL_SYSCFG_VREFINT_EnableADC();
@@ -474,11 +428,13 @@ void setuphardware()
 
     // Start Run
     unsigned int delay = 1000;
-    taskManager.scheduleOnce(delay, readsensors, TIME_MILLIS);
-    taskManager.scheduleOnce(delay * 2, processdata, TIME_MILLIS);
+    taskManager.scheduleOnce(delay, readsensors);
+    taskManager.scheduleOnce(delay * 2, processdata);
 }
 
-void serialEvent()
+/* void serialEvent()
 {
-    taskManager.execute(setupcommandline);
+    char inChar = (char)Serial.peek();
+    Serial.print(inChar);
 }
+ */

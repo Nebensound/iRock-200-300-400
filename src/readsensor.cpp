@@ -5,7 +5,7 @@
 #include <ExecWithParameter.h>
 
 // should the read vealue be printet continuasly?
-bool print = false;
+bool print = true;
 
 // Time to repeat analog reads
 unsigned int timeanalog = 1000;
