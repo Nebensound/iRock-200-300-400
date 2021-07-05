@@ -4,17 +4,21 @@
 #include "setup.h"
 #include "readsensor.h"
 
-void processdata()
-{
-    // Time to repeat button prossedure
+// Time to repeat button prossedure
     unsigned int timebutton = timedigital;
 
     // Time to repeat status prossedure
     unsigned int timestatus = timeanalog;
 
+    // Time to repeat status prossedure
+    unsigned int timebalancer = 10000;
+
+void processdata()
+{
     // Sceduale apropiate tasks
     taskManager.scheduleFixedRate(timebutton, checkbutton);
     taskManager.scheduleFixedRate(timestatus, definestatus);
+    taskManager.scheduleFixedRate(timebalancer, controlcharging);
 }
 
 // Checks the status of the buttons and takte action on buttonpress
@@ -151,19 +155,13 @@ void definestatus()
 // Shorts cells to make even current
 void controlcharging()
 {
-    struct Batterys
+    int mean = (analoginputs[MP_C1].calvalue() + analoginputs[MP_C2].calvalue() + analoginputs[MP_C3].calvalue() + analoginputs[MP_C4].calvalue()) / 4;
+    for (byte i = 0; i < 4; i++)
     {
-        byte pin;
-        AnalogValue battery;
-    };
-
-    byte batterys[4] = {MP_C1, MP_C2, MP_C3, MP_C4};
-    int maxcell = 0;
-    for (byte i = 0; i < 4 - 1; i++)
-    {
-        if (maxcell < batterys[i])
+        if (analoginputs[MP_C1 + i].calvalue() + 1 / 100 * powint(10, DIGETS) > mean)
         {
-            maxcell = batterys[i];
+            digitaloutputs[BU_C1 + 1].blink(timebalancer*9/10);
         }
     }
+    taskManager.yieldForMicros(timebalancer*95/100);
 }

@@ -272,7 +272,7 @@ struct Digitalin digitalinputs[] = {
 /* // All Outputs
 struct Output outputs[] = {
     {DB06, "DB06", LOW, OUTPUT},
-    {BU_4, "BU_4", LOW, OUTPUT},
+    {BU_C4, "BU_C4", LOW, OUTPUT},
     {LED5, "LED5", LOW, OUTPUT},
     {LED4, "LED4", LOW, OUTPUT},
     {LED3, "LED3", LOW, OUTPUT},
@@ -334,7 +334,7 @@ void setuphardware()
     digitalinputs[DB02] = {DB02_PIN, "DB02", false, INPUT};
     // initialise digitaloutputs
     digitaloutputs[DB06] = {DB06_PIN, "DB06", LOW, OUTPUT};
-    digitaloutputs[BU_4] = {BU_4_PIN, "BU_4", LOW, OUTPUT};
+    digitaloutputs[BU_C4] = {BU_4_PIN, "BU_C4", LOW, OUTPUT};
     digitaloutputs[LED5] = {LED5_PIN, "LED5", LOW, OUTPUT};
     digitaloutputs[LED4] = {LED4_PIN, "LED4", LOW, OUTPUT};
     digitaloutputs[LED3] = {LED3_PIN, "LED3", LOW, OUTPUT};
@@ -463,7 +463,6 @@ void setuphardware()
     unsigned int delay = 1000;
     taskManager.scheduleOnce(delay, readsensors, TIME_MILLIS);
     taskManager.scheduleOnce(delay * 2, processdata, TIME_MILLIS);
-    Serial.println(analoginputs[CPU_TEMP].scale.lowref);
 }
 
 void serialEvent()

@@ -8,26 +8,23 @@ void setupcommandline()
 {
     while (Serial.available())
     {
-        char letter = Serial.read();
-        Serial.print(letter);
-        if (letter == '\n')
+        // get the new byte:
+        char inChar = (char)Serial.read();
+        Serial.print(inChar);
+        // add it to the inputString:
+        command += inChar;
+        // if the incoming character is a newline, set a flag so the main loop can
+        // do something about it:
+        if (inChar == '\n')
         {
             taskManager.execute(commandline);
-        }
-        else if (letter == char(8))
-        {
-            command = command.substring(0, command.length() - 1);
-        }
-        else
-        {
-            command = command + String(letter);
         }
     }
 }
 
 void commandline()
 {
-    // Clean String
+    /* // Clean String
     String newcommand;
     newcommand = command;
     command = "";
@@ -55,9 +52,9 @@ void commandline()
     if (commands[0] == "help")
     {
         Serial.println("iRock help\nYou may use help after every command to get help for this specific command. On top level you may use the following commands: \n- help\n- read\n- config");
-    } else if (commands[0] == "help")
-    {
-        /* code */
     }
-    
+    else if (commands[0] == "help")
+    {
+        
+    } */
 }

@@ -75,9 +75,9 @@ struct Status
 //struct that stores all errors for all inputs.
 struct StatusLight
 {
-    byte errorcode[2]= {noerror}; // the errorcode pased on enum ErrorCodes of the last known true state
-    bool status;              // error status: false says everything is all right
-    bool laststatus;          // last error status: false says everything was all right
+    byte errorcode[2] = {noerror}; // the errorcode pased on enum ErrorCodes of the last known true state
+    bool status;                   // error status: false says everything is all right
+    bool laststatus;               // last error status: false says everything was all right
 };
 extern struct StatusLight Errors[4];
 /* for (byte i = 0; i < AnalogInputNumbersEnd; i++)
@@ -281,7 +281,6 @@ extern struct AnalogOut analogoutputs[];*/
 enum DigitalOutputNumbers : byte
 {
     DB06,        // debug output 6
-    BU_4,        // Balancer 4
     LED5,        // LED 5
     LED4,        // LED 4
     LED3,        // LED 3
@@ -292,9 +291,10 @@ enum DigitalOutputNumbers : byte
     GPO_Load,    // SSR Load
     MR_On,       // Master Relais On
     MR_Off,      // Master Relais Off
-    BU_C1,       // Balancer 3
+    BU_C1,       // Balancer 1
     BU_C2,       // Balancer 2
-    BU_C3,       // Balancer 1
+    BU_C3,       // Balancer 3
+    BU_C4,       // Balancer 4
     GPO_Load_sw, // SSR Load sw
     GPO_1,       // gerneral purpose output 1
     GPO_2,       // gerneral purpose output 2
