@@ -29,6 +29,4 @@ jobs:
         pip install --upgrade platformio
     - name: Run PlatformIO
       run: |
-        cd $GITHUB_WORKSPACE
-        pwd
         pio run --verbose
