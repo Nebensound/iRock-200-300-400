@@ -8,7 +8,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
     - uses: actions/checkout@v2
+      with:
+        fetch-depth: 0
+    - name: Version
+      id: version
+      uses: paulhatch/semantic-version@v4.0.2
     - name: Cache pip
       uses: actions/cache@v2
       with:
