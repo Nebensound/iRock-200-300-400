@@ -10,7 +10,7 @@
 #include "commandline.h"
 #include "stm32yyxx_ll_adc.h"
 
-const String version = "###DEVELOPERVERSION###";
+const char version[] = "###DEVELOPERVERSION###";
 
 int Calibration::calibrate(int value)
 {
@@ -185,51 +185,48 @@ String AnalogIn::printvalue(bool printname)
     // Construct integer
     String valueassting = String(calvalue());
     String factor = String(powint(10, DIGETS));
-    String number;
-    if (valueassting.length() < DIGETS)
+    if (valueassting.length() <= DIGETS)
     {
-        number = "0." + factor.substring(valueassting.length() + 1) + valueassting;
+        valueassting = "0." + factor.substring(valueassting.length() + 1) + valueassting;
     }
     else
     {
-        number = String(calvalue() / powint(10, DIGETS)) + "." + valueassting.substring(valueassting.length() - DIGETS);
+        valueassting = String(calvalue() / powint(10, DIGETS)) + "." + valueassting.substring(valueassting.length() - DIGETS);
     }
 
     // Add unit
-    number = String(number + unit);
+    valueassting.concat(unit);
 
     // Add Name and return
     if (printname)
     {
-        return String(name + ": " + number);
+        return String(name + ": " + valueassting);
     }
     else
     {
-        return String(number);
+        return valueassting;
     }
 }
 
 String DigitalIn::printvalue(bool printname)
 {
     String value;
-    if (values.plain())
-    {
-        value = "true";
-    }
-    else
-    {
-        value = "false";
-    }
-
-    // Add Name and return
     if (printname)
     {
-        return String(name + ": " + value);
+        value = name;
+        value.concat(": ");
+    }
+
+    if (values.plain())
+    {
+        value.concat("true");
     }
     else
     {
-        return String(value);
+        value.concat("false");
     }
+
+    return value;
 }
 
 void DigitalOut::setvalue(bool newraw)
@@ -357,7 +354,7 @@ void setuphardware()
         pinMode(digitalinputs[i].pin, digitalinputs[i].type);
     }
     digitaloutputs[LED3].blink(1000);
-    for (byte i = 0; i < DigitalOutputNumbersEnd; i++)
+    for (byte i = 0; i < AnalogOutputNumbersEnd; i++)
     {
         switch (i)
         {
@@ -402,6 +399,7 @@ void setuphardware()
         eeAddress = eeAddress + sizeof(analoginputs[i].cal.factor);
     }
     digitaloutputs[LED4].blink(1000);
+    // Reset Limits
     for (byte i = 0; i < AnalogInputNumbersEnd; i++)
     {
         analoginputs[i].chargedisconnect.limit.setnolimit();

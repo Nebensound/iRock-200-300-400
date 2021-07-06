@@ -4,7 +4,7 @@
 #include "main.h"
 #include <climits>
 #ifndef DIGETS
-#define DIGETS 3
+#define DIGETS 4
 #endif // DIGETS
 
 #ifndef ANALOGRESULUTION
@@ -12,7 +12,7 @@
 #endif // ANALOGRESULUTION
 
 // version of the Software. set while build process.
-extern const String version;
+extern const char version[];
 
 // struct that stores the nessesary values for the calibration via comandline
 struct Calibration
@@ -222,8 +222,8 @@ struct AnalogIn
 {
     unsigned int pin = PNUM_NOT_DEFINED;      // the pin the input is conectet to
     int gain;                                 // the gain of the signal. Values under 0 are used as fraction: -2 for exampel will be 1/2
-    String name;                              // the name of the input
-    String unit;                              // the unit of the input e.g. V or °C
+    String name;                        // the name of the input
+    String unit;                        // the unit of the input e.g. V or °C
     struct Scale scale;                       // the used scale for the input. eg 0,5V = -200A and 2,5V = 200A
     struct Calibration cal;                   // values to calibrate the input after build via comandline
     struct AnalogValue rawvalue;              // contains the messured rawvalue
@@ -261,7 +261,7 @@ struct DigitalIn
 {
     unsigned int pin;                         // the pin the input is conectet to
     bool invert;                              // is the value invertetd?
-    String name;                              // the name of the input
+    String name;                        // the name of the input
     bool button;                              // is this a button?
     byte type;                                // the mode the input is used. Exampels would be INPUT, INPUT_PULLDOWN or INPUT_PULLUP
     struct DigitalValue values;               // contains the messured values
@@ -281,8 +281,8 @@ struct AnalogOut
 {
     unsigned int pin;                         // the pin the output is conectet to
     int gain;                                 // the gain of the signal. Values under 0 are used as fraction: -2 for exampel will be 1/2
-    String name;                              // the name of the output
-    String unit;                              // the unit of the input e.g. V or °C
+    String name;                        // the name of the output
+    String unit;                        // the unit of the input e.g. V or °C
     struct Scale scale;                       // the used scale for the input. eg 0,5V = -200A and 2,5V = 200A
     struct Calibration cal;                   // values to calibrate the input after build via comandline
     struct AnalogValue rawvalue;              // contains the messured rawvalue

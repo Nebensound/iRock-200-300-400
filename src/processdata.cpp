@@ -47,7 +47,7 @@ void definestatus()
         case finalshutoff:
             for (byte j = 0; j < AnalogInputNumbersEnd; j++)
             {
-                Errors[i].status = Errors[i].laststatus;
+                Errors[i].laststatus = Errors[i].status;
                 Errors[i].status = false;
                 if (analoginputs[j].finalshutoff.status(analoginputs[j].calvalue()))
                 {
@@ -60,7 +60,7 @@ void definestatus()
         case chargedisconnect:
             for (byte j = 0; j < AnalogInputNumbersEnd; j++)
             {
-                Errors[i].status = Errors[i].laststatus;
+                Errors[i].laststatus = Errors[i].status;
                 Errors[i].status = false;
                 if (analoginputs[j].chargedisconnect.status(analoginputs[j].calvalue()))
                 {
@@ -73,7 +73,7 @@ void definestatus()
         case loaddisconnect:
             for (byte j = 0; j < AnalogInputNumbersEnd; j++)
             {
-                Errors[i].status = Errors[i].laststatus;
+                Errors[i].laststatus = Errors[i].status;
                 Errors[i].status = false;
                 if (analoginputs[j].loaddisconnect.status(analoginputs[j].calvalue()))
                 {
@@ -86,7 +86,7 @@ void definestatus()
         case loadswdisconnect:
             for (byte j = 0; j < AnalogInputNumbersEnd; j++)
             {
-                Errors[i].status = Errors[i].laststatus;
+                Errors[i].laststatus = Errors[i].status;
                 Errors[i].status = false;
                 if (analoginputs[j].loadswdisconnect.status(analoginputs[j].calvalue()))
                 {

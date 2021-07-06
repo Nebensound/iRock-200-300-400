@@ -333,3 +333,10 @@
 #define DB08_PIN PD2
 #define DB08_TYPE OUTPUT
 
+// defining variables for VREF_INT
+#define VREF_INT_PIN AVREF
+#define VREF_INT_TYPE INPUT_ANALOG
+
+// defining variables for CPU_TEMP
+#define CPU_TEMP_PIN ATEMP
+#define CPU_TEMP_TYPE INPUT_ANALOG

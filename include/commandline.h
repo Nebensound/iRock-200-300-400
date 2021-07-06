@@ -4,6 +4,6 @@
 
 // initialization function
 void setupcommandline();
-void commandline(String newcommand);
+void commandline();
 
 #endif // COMMANDLINE_H

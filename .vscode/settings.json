@@ -21,7 +21,8 @@
         "initializer_list": "cpp",
         "limits": "cpp",
         "numeric": "cpp",
-        "streambuf": "cpp"
+        "streambuf": "cpp",
+        "typeinfo": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true
 }
