@@ -26,10 +26,10 @@ struct Calibration
 // struct to store the nessesary values to apply the scale to the input
 struct Scale
 {
-    int lowref = 0,           // x value of the lower point given
-        lowist = 0,           // y value of the lower point given
-        highref = 1,          // x value of the upper point given
-        highist = 1;          // y value of the upper point given
+    int lowist = 0,           // x value of the lower point given
+        lowref = 0,           // y value of the lower point given
+        highist = 1,          // x value of the upper point given
+        highref = 1;          // y value of the upper point given
     int gradient();           // the calculated gradient for the given points
     int offset();             // the calculated offset for the given points
     int calcscale(int value); // method to apply scale to given value

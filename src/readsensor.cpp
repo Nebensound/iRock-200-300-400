@@ -11,7 +11,7 @@ bool print = true;
 unsigned int timeanalog = 1000;
 
 // Time to repeat digital reads
-unsigned int timedigital = timeanalog / 10;
+unsigned int timedigital = timeanalog / 1;
 
 void readsensors()
 {
@@ -31,7 +31,7 @@ void readsensors()
             auto task = new ExecWith2Parameters<byte, bool>(readdigitalsensor, i, print);
             taskManager.scheduleFixedRate(timedigital, task, TIME_MILLIS, true);
         }
-    }
+    } 
 }
 
 // Read analog values

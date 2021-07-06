@@ -266,21 +266,21 @@ void setuphardware()
     unsigned int cputempcal2 = (int32_t)*TEMPSENSOR_CAL2_ADDR;
     cputempcal2 = (cputempcal2 * powint(10, DIGETS) * 3) / (powint(2, ANALOGRESULUTION) - 1);
     // initialise analoginputs
-    analoginputs[AD_Charge] = {AD_Charge_PIN, AD_Charge_GAIN, "AD_Charge", "A", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[AD_Load] = {AD_Load_PIN, AD_Load_GAIN, "AD_Load", "A", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[AD_Load_sw] = {AD_Load_sw_PIN, AD_Load_sw_GAIN, "AD_Load_sw", "A", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[AD_Shunt] = {AD_Shunt_PIN, AD_Shunt_GAIN, "AD_Shunt", "A", SCALE(5 / 10, -200, 25 / 10, 200, DIGETS)};
-    analoginputs[AD_Virtual_Gnd] = {AD_Virtual_Gnd_PIN, AD_Virtual_Gnd_GAIN, "AD_Virtual Gnd", "V", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[CPU_TEMP] = {CPU_TEMP_PIN, CPU_TEMP_GAIN, "CPU_TEMP", "°C", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[MP_Batt_U] = {MP_Batt_U_PIN, MP_Batt_U_GAIN, "MP_Batt_U", "V", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[MP_C1] = {MP_C1_PIN, MP_C1_GAIN, "MP_C1", "V", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[MP_C2] = {MP_C2_PIN, MP_C2_GAIN, "MP_C2", "V", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[MP_C3] = {MP_C3_PIN, MP_C3_GAIN, "MP_C3", "V", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[MP_C4] = {MP_C4_PIN, MP_C4_GAIN, "MP_C4", "V", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[MP_Charge] = {MP_Charge_PIN, MP_Charge_GAIN, "MP_Charge", "V", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[MP_Load_sw_U] = {MP_Load_sw_U_PIN, MP_Load_sw_U_GAIN, "MP_Load_sw_U", "V", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[MP_Load_U] = {MP_Load_U_PIN, MP_Load_U_GAIN, "MP_Load_U", "V", SCALE(0, 0, 1, 1, DIGETS)};
-    analoginputs[VREF_INT] = {VREF_INT_PIN, VREF_INT_GAIN, "VREF_INT", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analoginputs[AD_Charge] = {AD_Charge_PIN, AD_Charge_GAIN, "AD_Charge", "A", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[AD_Load] = {AD_Load_PIN, AD_Load_GAIN, "AD_Load", "A", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[AD_Load_sw] = {AD_Load_sw_PIN, AD_Load_sw_GAIN, "AD_Load_sw", "A", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[AD_Shunt] = {AD_Shunt_PIN, AD_Shunt_GAIN, "AD_Shunt", "A", SCALE(5, -2000, 25, 2000, DIGETS, 1)};
+    analoginputs[AD_Virtual_Gnd] = {AD_Virtual_Gnd_PIN, AD_Virtual_Gnd_GAIN, "AD_Virtual Gnd", "V", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[CPU_TEMP] = {CPU_TEMP_PIN, CPU_TEMP_GAIN, "CPU_TEMP", "°C", SCALE((*TEMPSENSOR_CAL1_ADDR * powint(10, DIGETS) * 3 / (powint(2, ANALOGRESULUTION) - 1)) * pow(10, 0), (TEMPSENSOR_CAL1_TEMP)*pow(10, 0), (*TEMPSENSOR_CAL2_ADDR * powint(10, DIGETS) * 3 / (powint(2, ANALOGRESULUTION) - 1)) * pow(10, 0), (TEMPSENSOR_CAL2_TEMP)*pow(10, 0), DIGETS, 0)};
+    analoginputs[MP_Batt_U] = {MP_Batt_U_PIN, MP_Batt_U_GAIN, "MP_Batt_U", "V", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[MP_C1] = {MP_C1_PIN, MP_C1_GAIN, "MP_C1", "V", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[MP_C2] = {MP_C2_PIN, MP_C2_GAIN, "MP_C2", "V", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[MP_C3] = {MP_C3_PIN, MP_C3_GAIN, "MP_C3", "V", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[MP_C4] = {MP_C4_PIN, MP_C4_GAIN, "MP_C4", "V", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[MP_Charge] = {MP_Charge_PIN, MP_Charge_GAIN, "MP_Charge", "V", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[MP_Load_sw_U] = {MP_Load_sw_U_PIN, MP_Load_sw_U_GAIN, "MP_Load_sw_U", "V", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[MP_Load_U] = {MP_Load_U_PIN, MP_Load_U_GAIN, "MP_Load_U", "V", SCALE(0, 0, 1, 1, DIGETS, 0)};
+    analoginputs[VREF_INT] = {VREF_INT_PIN, VREF_INT_GAIN, "VREF_INT", "V", SCALE(0, 0, 1, 1, DIGETS, 0)}; */
     // initialise digitalinputs
     digitalinputs[Load_switched_Switch] = {Load_switched_Switch_PIN, Load_switched_Switch_INVERT, "Load_switched_Switch", true, Load_switched_Switch_TYPE};
     digitalinputs[Main_Switch] = {Main_Switch_PIN, Main_Switch_INVERT, "Main_Switch", true, Main_Switch_TYPE};
@@ -293,7 +293,7 @@ void setuphardware()
     digitalinputs[DB03] = {DB03_PIN, DB03_INVERT, "DB03", false, DB03_TYPE};
     digitalinputs[DB04] = {DB04_PIN, DB04_INVERT, "DB04", false, DB04_TYPE};
     // initialise analogoutputs
-    analogoutputs[Vrev3V] = {Vrev3V_PIN, Vrev3V_GAIN, "+3V Vrev", "V", SCALE(0, 0, 1, 1, DIGETS)};
+    analogoutputs[Vrev3V] = {Vrev3V_PIN, Vrev3V_GAIN, "+3V Vrev", "V", SCALE(0, 4, 11000, 11000, DIGETS, 4)};
     // initialise digitaloutputs
     digitaloutputs[BU_C1] = {BU_C1_PIN, BU_C1_INVERT, "BU_C1", false, BU_C1_TYPE};
     digitaloutputs[BU_C2] = {BU_C2_PIN, BU_C2_INVERT, "BU_C2", false, BU_C2_TYPE};
@@ -424,10 +424,14 @@ void setuphardware()
     analoginputs[AD_Load].loaddisconnect.limit.setlowerlimit(-50 * powint(10, DIGETS), -40 * powint(10, DIGETS));
     analoginputs[AD_Load].loaddisconnect.limit.setupperlimit(200 * powint(10, DIGETS), 160 * powint(10, DIGETS));
 
+    Serial.println(analoginputs[AD_Shunt].scale.lowist);
+    Serial.println(analoginputs[AD_Shunt].scale.lowref);
+    Serial.println(analoginputs[AD_Shunt].scale.highist);
+    Serial.println(analoginputs[AD_Shunt].scale.highref);
     // Start Run
     unsigned int delay = 1000;
     taskManager.scheduleOnce(delay, readsensors);
-    taskManager.scheduleOnce(delay * 2, processdata);
+    //taskManager.scheduleOnce(delay * 2, processdata);
 }
 
 /* void serialEvent()
