@@ -15,6 +15,57 @@ const char version[] = "###DEVELOPERVERSION###";
 
 void setuphardware()
 {
+    // Initialize Serial port
+    Serial.begin(9600);
+    Serial.setTimeout(5000);
+    while (!Serial)
+        ;
+    Serial.print(F("Welcome to iRock version "));
+    Serial.println(version);
+    //taskManager.scheduleFixedRate(1000, setupcommandline);
 
-    //AD_Charge.create(&AD_ChargeName[0]);
+    /* // Initialise IO
+    LL_SYSCFG_VREFINT_EnableADC();
+    analogReference(AR_DEFAULT);
+    for (byte i = 0; i < DigitalOutputNumbersEnd; i++)
+    {
+
+        pinMode(digitaloutputs[i].pin, digitaloutputs[i].type);
+        digitaloutputs[i].setvalue(digitaloutputs[i].reset);
+    }
+    digitaloutputs[LED1].blink(1000);
+    analogReadResolution(ANALOGRESULUTION);
+    for (byte i = 0; i < AnalogInputNumbersEnd; i++)
+    {
+        pinMode(analoginputs[i].pin, INPUT_ANALOG);
+    }
+    digitaloutputs[LED2].blink(1000);
+    for (byte i = 0; i < DigitalInputNumbersEnd; i++)
+    {
+        pinMode(digitalinputs[i].pin, digitalinputs[i].type);
+    }
+    digitaloutputs[LED3].blink(1000); */
+    /* for (byte i = 0; i < AnalogOutputNumbersEnd; i++)
+    {
+        switch (i)
+        {
+        case Vrev3V:
+            switch (digitaloutputs[Vrev3V].pin)
+            {
+            case PB0:
+                HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB0);
+                break;
+            case PB1:
+                HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB1);
+                break;
+            default:
+                HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_NONE);
+                break;
+            }
+            break;
+        default:
+            break;
+        }
+    } */
+
 }

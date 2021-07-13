@@ -2,6 +2,7 @@
 #include "general.h"
 #include "stm32yyxx_ll_adc.h"
 #include "stm32l0xx_ll_system.h"
+#include "IO/names.h"
 
 // signal name as string
 #if AD_Charge_EXISTS == true

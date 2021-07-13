@@ -1,6 +1,15 @@
 #ifndef IO_GENERAL_H
 #define IO_GENERAL_H
 #include <Arduino.h>
+
+enum IOType : byte
+{
+    analoginput,
+    digitalinput,
+    digitaloutput,
+    analogoutput
+};
+
 // struct that stores the nessesary values for the calibration via comandline
 struct Calibration
 {
