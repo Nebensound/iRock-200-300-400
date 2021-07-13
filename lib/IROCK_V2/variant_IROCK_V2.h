@@ -142,170 +142,220 @@
 #endif
 
 // defining variables for BU_C4
+#define BU_C4_EXISTS true
 #define BU_C4_PIN PA0
 #define BU_C4_TYPE OUTPUT
 
 // defining variables for AD_Virtual_Gnd
+#define AD_Virtual_Gnd_EXISTS true
 #define AD_Virtual_Gnd_PIN PA1
 #define AD_Virtual_Gnd_TYPE INPUT_ANALOG
 
 // defining variables for DIP1
+#define DIP1_EXISTS true
 #define DIP1_PIN PA15
 #define DIP1_TYPE INPUT
 
 // defining variables for AD_Shunt
+#define AD_Shunt_EXISTS true
 #define AD_Shunt_PIN PA2
 #define AD_Shunt_GAIN 50
 #define AD_Shunt_TYPE INPUT_ANALOG
 
 // defining variables for MP_Charge
+#define MP_Charge_EXISTS true
 #define MP_Charge_PIN PA3
 #define MP_Charge_GAIN -7
 #define MP_Charge_TYPE INPUT_ANALOG
 
 // defining variables for MP_Batt_U
+#define MP_Batt_U_EXISTS true
 #define MP_Batt_U_PIN PA4
 #define MP_Batt_U_GAIN -7
 #define MP_Batt_U_TYPE INPUT_ANALOG
 
 // defining variables for MP_Load_U
+#define MP_Load_U_EXISTS true
 #define MP_Load_U_PIN PA5
 #define MP_Load_U_GAIN -7
 #define MP_Load_U_TYPE INPUT_ANALOG
 
 // defining variables for MP_Load_sw_U
+#define MP_Load_sw_U_EXISTS true
 #define MP_Load_sw_U_PIN PA6
 #define MP_Load_sw_U_GAIN -7
 #define MP_Load_sw_U_TYPE INPUT_ANALOG
 
 // defining variables for AD_Charge
+#define AD_Charge_EXISTS true
 #define AD_Charge_PIN PA7
 #define AD_Charge_GAIN 10
 #define AD_Charge_TYPE INPUT_ANALOG
 
 // defining variables for GPO_Charge
+#define GPO_Charge_EXISTS true
 #define GPO_Charge_PIN PA8
 #define GPO_Charge_TYPE OUTPUT
 
 // defining variables for Vrev3V
+#define Vrev3V_EXISTS true
 #define Vrev3V_PIN PB0
+#define Vrev3V_TYPE VREF_INT_EXTERN
 
 // defining variables for BU_C3
+#define BU_C3_EXISTS true
 #define BU_C3_PIN PB1
 #define BU_C3_TYPE OUTPUT
 
 // defining variables for BU_C1
+#define BU_C1_EXISTS true
 #define BU_C1_PIN PB12
 #define BU_C1_TYPE OUTPUT
 
 // defining variables for Temp
+#define Temp_EXISTS true
 #define Temp_PIN PB15
 #define Temp_TYPE INPUT_PULLDOWN
 
 // defining variables for BU_C2
+#define BU_C2_EXISTS true
 #define BU_C2_PIN PB2
 #define BU_C2_TYPE OUTPUT
 
 // defining variables for LED2
+#define LED2_EXISTS true
 #define LED2_PIN PB3
 #define LED2_TYPE OUTPUT
 
 // defining variables for LED1
+#define LED1_EXISTS true
 #define LED1_PIN PB4
 #define LED1_TYPE OUTPUT
 
 // defining variables for MR_Off
+#define MR_Off_EXISTS true
 #define MR_Off_PIN PB5
 #define MR_Off_TYPE OUTPUT
 
 // defining variables for Main_Switch
+#define Main_Switch_EXISTS true
 #define Main_Switch_PIN PB6
 #define Main_Switch_INVERT true
 #define Main_Switch_TYPE INPUT_PULLUP
 
 // defining variables for Load_switched_Switch
+#define Load_switched_Switch_EXISTS true
 #define Load_switched_Switch_PIN PB7
 #define Load_switched_Switch_INVERT true
 #define Load_switched_Switch_TYPE INPUT_PULLUP
 
 // defining variables for MP_C1
+#define MP_C1_EXISTS true
 #define MP_C1_PIN PC0
 #define MP_C1_GAIN -2
 #define MP_C1_TYPE INPUT_ANALOG
 
 // defining variables for MP_C2
+#define MP_C2_EXISTS true
 #define MP_C2_PIN PC1
 #define MP_C2_GAIN -2
 #define MP_C2_TYPE INPUT_ANALOG
 
 // defining variables for DIP2
+#define DIP2_EXISTS true
 #define DIP2_PIN PC10
 #define DIP2_TYPE INPUT
 
 // defining variables for DIP3
+#define DIP3_EXISTS true
 #define DIP3_PIN PC11
 #define DIP3_TYPE INPUT
 
 // defining variables for LED4
+#define LED4_EXISTS true
 #define LED4_PIN PC12
 #define LED4_TYPE OUTPUT
 
 // defining variables for GPO_1
+#define GPO_1_EXISTS true
 #define GPO_1_PIN PC13
 #define GPO_1_TYPE OUTPUT
 
 // defining variables for GPO_2
+#define GPO_2_EXISTS true
 #define GPO_2_PIN PC14
 #define GPO_2_TYPE OUTPUT
 
 // defining variables for GPO_3
+#define GPO_3_EXISTS true
 #define GPO_3_PIN PC15
 #define GPO_3_TYPE OUTPUT
 
 // defining variables for MP_C3
+#define MP_C3_EXISTS true
 #define MP_C3_PIN PC2
 #define MP_C3_GAIN -2
 #define MP_C3_TYPE INPUT_ANALOG
 
 // defining variables for MP_C4
+#define MP_C4_EXISTS true
 #define MP_C4_PIN PC3
 #define MP_C4_GAIN -2
 #define MP_C4_TYPE INPUT_ANALOG
 
 // defining variables for AD_Load
+#define AD_Load_EXISTS true
 #define AD_Load_PIN PC4
 #define AD_Load_GAIN 10
 #define AD_Load_TYPE INPUT_ANALOG
 
 // defining variables for AD_Load_sw
+#define AD_Load_sw_EXISTS true
 #define AD_Load_sw_PIN PC5
 #define AD_Load_sw_GAIN 10
 #define AD_Load_sw_TYPE INPUT_ANALOG
 
 // defining variables for VE_Bus_BMSLoadDisconnect
+#define VE_Bus_BMSLoadDisconnect_EXISTS true
 #define VE_Bus_BMSLoadDisconnect_PIN PC6
 #define VE_Bus_BMSLoadDisconnect_TYPE OUTPUT
 
 // defining variables for VE_Bus_BMSChargeDisconnect
+#define VE_Bus_BMSChargeDisconnect_EXISTS true
 #define VE_Bus_BMSChargeDisconnect_PIN PC7
 #define VE_Bus_BMSChargeDisconnect_TYPE OUTPUT
 
 // defining variables for GPO_Load_sw
+#define GPO_Load_sw_EXISTS true
 #define GPO_Load_sw_PIN PC8
 #define GPO_Load_sw_TYPE OUTPUT
 
 // defining variables for GPO_Load
+#define GPO_Load_EXISTS true
 #define GPO_Load_PIN PC9
 #define GPO_Load_TYPE OUTPUT
 
 // defining variables for LED3
+#define LED3_EXISTS true
 #define LED3_PIN PD2
 #define LED3_TYPE OUTPUT
 
 // defining variables for GPO_4
+#define GPO_4_EXISTS true
 #define GPO_4_PIN PH0
 #define GPO_4_TYPE OUTPUT
 
 // defining variables for MR_On
+#define MR_On_EXISTS true
 #define MR_On_PIN PH1
 #define MR_On_TYPE OUTPUT
+
+// defining variables for CPU_TEMP
+#define CPU_TEMP_EXISTS true
+#define CPU_TEMP_PIN ATEMP
+#define CPU_TEMP_TYPE INPUT_ANALOG
+
+// defining variables for VREF_INT
+#define VREF_INT_EXISTS true
+#define VREF_INT_PIN AVREF
+#define VREF_INT_TYPE INPUT_ANALOG

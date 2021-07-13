@@ -16,13 +16,13 @@ unsigned int timebalancer = 10000;
 void processdata()
 {
     // Sceduale apropiate tasks
-    taskManager.scheduleFixedRate(timebutton, checkbutton);
+    /* taskManager.scheduleFixedRate(timebutton, checkbutton);
     taskManager.scheduleFixedRate(timestatus, definestatus);
-    taskManager.scheduleFixedRate(timebalancer, controlcharging);
+    taskManager.scheduleFixedRate(timebalancer, controlcharging); */
 }
 
 // Checks the status of the buttons and takte action on buttonpress
-void checkbutton()
+/* void checkbutton()
 {
     for (byte i = 0; i < DigitalInputNumbersEnd; i++)
     {
@@ -106,14 +106,14 @@ void definestatus()
     if (Errors[finalshutoff].status && Errors[finalshutoff].laststatus != Errors[finalshutoff].status)
     {
         digitaloutputs[MR_Off].blink(500);
-        Serial.println("ERROR: Final Shutoff (");
+        Serial.println(F("ERROR: Final Shutoff"));
     }
 
     // Do loaddisconnect
     if (Errors[loaddisconnect].status)
     {
         digitaloutputs[GPO_Load].setvalue(LOW);
-        Serial.println("ERROR: loaddisconnect");
+        Serial.println(F("ERROR: loaddisconnect"));
     }
     else if (!Errors[loaddisconnect].status)
     {
@@ -124,7 +124,7 @@ void definestatus()
     if (Errors[loadswdisconnect].status)
     {
         digitaloutputs[GPO_Load_sw].setvalue(LOW);
-        Serial.println("ERROR: loadswdisconnect");
+        Serial.println(F("ERROR: loadswdisconnect"));
     }
     else if (!Errors[loadswdisconnect].status)
     {
@@ -135,7 +135,7 @@ void definestatus()
     if (Errors[chargedisconnect].status)
     {
         digitaloutputs[GPO_Load_sw].setvalue(LOW);
-        Serial.println("ERROR: chargedisconnect");
+        Serial.println(F("ERROR: chargedisconnect"));
     }
     else if (!Errors[chargedisconnect].status)
     {
@@ -165,4 +165,4 @@ void controlcharging()
         }
     }
     taskManager.yieldForMicros(timebalancer * 95 / 100);
-}
+} */

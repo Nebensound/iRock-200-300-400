@@ -2,7 +2,6 @@
 #include "TaskManagerIO.h"
 #include "main.h"
 #include "setup.h"
-#include <EEPROM.h>
 
 void setup()
 {

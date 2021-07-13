@@ -41,7 +41,7 @@ void commandline(String newcommand)
     }
     if (commands[0] == "help")
     {
-        Serial.println("iRock help\nYou may use help after every command to get help for this specific command. On top level you may use the following commands: \n- help\n- read\n- config");
+        Serial.println(F("iRock help\nYou may use help after every command to get help for this specific command. On top level you may use the following commands: \n- help\n- read\n- config"));
     }
     else if (commands[0] == "help")
     {

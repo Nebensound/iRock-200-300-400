@@ -1,5 +1,6 @@
-#ifndef MAIN_H
-#define MAIN_H
+#pragma once
+
+#define VREF_INT_EXTERN PNUM_NOT_DEFINED
 
 // pow function using integers
 int powint(
@@ -582,5 +583,3 @@ int powint(
 #ifndef Vrev3V_GAIN
 #define Vrev3V_GAIN 1
 #endif // Vrev3V_GAIN
-
-#endif // MAIN_H
