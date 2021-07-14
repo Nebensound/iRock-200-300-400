@@ -1,5 +1,5 @@
-#ifndef SETUPHARDWARE_H
-#define SETUPHARDWARE_H
+#ifndef SETUP_H
+#define SETUP_H
 #include <Arduino.h>
 #include "main.h"
 #include <climits>
@@ -17,4 +17,4 @@ extern const char version[];
 
 void setuphardware();
 
-#endif // SETUPHARDWARE_H
+#endif // SETUP_H

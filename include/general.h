@@ -1,5 +1,5 @@
-#ifndef IO_GENERAL_H
-#define IO_GENERAL_H
+#ifndef GENERAL_H
+#define GENERAL_H
 #include <Arduino.h>
 
 enum IOType : byte
@@ -79,4 +79,4 @@ struct Value
     unsigned int max;                             // max voltage on input
     void reset(bool min = true, bool max = true); // reset min and max values
 };
-#endif // IO_GENERAL_H
+#endif // GENERAL_H

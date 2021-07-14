@@ -1,8 +1,13 @@
-#pragma once
+#ifndef IO_H
+#define IO_H
 #include <Arduino.h>
 #include "setup.h"
 #include "general.h"
 #include "IO/names.h"
+#include "IO/ids.h"
+#include "IO/builderror.h"
+#include "IO/data.h"
+#include "IO/scale.h"
 
 class IO
 {
@@ -11,8 +16,8 @@ private:
     const int m_gain;                  // the gain of the signal. Values under 0 are used as fraction: -2 for exampel will be 1/2
     const char *m_name;                // the name of the input
     const char m_unit[4];              // the unit of the input e.g. V or °C
-    struct Scale m_scale;              // the used scale for the input. eg 0,5V = -200A and 2,5V = 200A
-    struct Calibration *m_cal;         // values to calibrate the input after build via comandline
+    scale m_scale;                     // the used scale for the input. eg 0,5V = -200A and 2,5V = 200A
+    struct calibration *m_cal;         // values to calibrate the input after build via comandline
     struct Value *m_rawvalue;          // contains the messured rawvalue
     struct Status *m_finalshutoff;     // struct taht contains the limits and the status for the final shutoff
     struct Status *m_chargedisconnect; // struct taht contains the limits and the status to disconnect the charger
@@ -30,7 +35,7 @@ public:
        byte physicaltype,                                 //
        const char unit[4],                                //
        const int gain,                                    //
-       struct Scale scale = SCALE(0, 0, 1, 1, DIGETS, 0), //
+       struct scale scale = SCALE(0, 0, 1, 1, DIGETS, 0), //
        const unsigned int resetvaluean = NULL);           // setup function
     IO(const IOType iotype,                               //
        const char *name,                                  //
@@ -48,3 +53,7 @@ public:
     void blink(unsigned int time);                        // methode to turn on output for given amount of time
     void toggel();                                        // methode to change walue of output
 };
+
+// arry with pointers to all IO objects used
+extern IO *ios[lastIOID];
+#endif // IO_H

@@ -1,7 +1,8 @@
-#pragma once
+#ifndef IO_NAMES_H
+#define IO_NAMES_H
 #include <Arduino.h>
 
-// signal name as string
+
 #if AD_Charge_EXISTS == true
 extern const char AD_ChargeName[];
 #endif
@@ -47,6 +48,7 @@ extern const char MP_Load_UName[];
 #if VREF_INT_EXISTS == true
 extern const char VREF_INTName[];
 #endif
+
 #if Load_switched_Switch_EXISTS == true
 extern const char Load_switched_SwitchName[];
 #endif
@@ -77,6 +79,7 @@ extern const char DB03Name[];
 #if DB04_EXISTS == true
 extern const char DB04Name[];
 #endif
+
 #if BU_C1_EXISTS == true
 extern const char BU_C1Name[];
 #endif
@@ -167,6 +170,8 @@ extern const char DB07Name[];
 #if DB08_EXISTS == true
 extern const char DB08Name[];
 #endif
+
 #if Vrev3V_EXISTS == true
 extern const char Vrev3VName[];
 #endif
+#endif // IO_NAMES_H
