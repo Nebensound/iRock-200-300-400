@@ -2,79 +2,95 @@
 #define DATA_H
 #include "IO.h"
 
+
 #if AD_Charge_EXISTS == true
 extern analogvalue AD_Chargevalue;
 extern scale AD_ChargeScale;
+extern calibration AD_ChargeCalibration;
 extern IO AD_Charge;
 #endif
 #if AD_Load_EXISTS == true
 extern analogvalue AD_Loadvalue;
 extern scale AD_LoadScale;
+extern calibration AD_LoadCalibration;
 extern IO AD_Load;
 #endif
 #if AD_Load_sw_EXISTS == true
 extern analogvalue AD_Load_swvalue;
 extern scale AD_Load_swScale;
+extern calibration AD_Load_swCalibration;
 extern IO AD_Load_sw;
 #endif
 #if AD_Shunt_EXISTS == true
 extern analogvalue AD_Shuntvalue;
 extern scale AD_ShuntScale;
+extern calibration AD_ShuntCalibration;
 extern IO AD_Shunt;
 #endif
 #if AD_Virtual_Gnd_EXISTS == true
 extern analogvalue AD_Virtual_Gndvalue;
 extern scale AD_Virtual_GndScale;
+extern calibration AD_Virtual_GndCalibration;
 extern IO AD_Virtual_Gnd;
 #endif
 #if CPU_TEMP_EXISTS == true
 extern analogvalue CPU_TEMPvalue;
 extern scale CPU_TEMPScale;
+extern calibration CPU_TEMPCalibration;
 extern IO CPU_TEMP;
 #endif
 #if MP_Batt_U_EXISTS == true
 extern analogvalue MP_Batt_Uvalue;
 extern scale MP_Batt_UScale;
+extern calibration MP_Batt_UCalibration;
 extern IO MP_Batt_U;
 #endif
 #if MP_C1_EXISTS == true
 extern analogvalue MP_C1value;
 extern scale MP_C1Scale;
+extern calibration MP_C1Calibration;
 extern IO MP_C1;
 #endif
 #if MP_C2_EXISTS == true
 extern analogvalue MP_C2value;
 extern scale MP_C2Scale;
+extern calibration MP_C2Calibration;
 extern IO MP_C2;
 #endif
 #if MP_C3_EXISTS == true
 extern analogvalue MP_C3value;
 extern scale MP_C3Scale;
+extern calibration MP_C3Calibration;
 extern IO MP_C3;
 #endif
 #if MP_C4_EXISTS == true
 extern analogvalue MP_C4value;
 extern scale MP_C4Scale;
+extern calibration MP_C4Calibration;
 extern IO MP_C4;
 #endif
 #if MP_Charge_EXISTS == true
 extern analogvalue MP_Chargevalue;
 extern scale MP_ChargeScale;
+extern calibration MP_ChargeCalibration;
 extern IO MP_Charge;
 #endif
 #if MP_Load_sw_U_EXISTS == true
 extern analogvalue MP_Load_sw_Uvalue;
 extern scale MP_Load_sw_UScale;
+extern calibration MP_Load_sw_UCalibration;
 extern IO MP_Load_sw_U;
 #endif
 #if MP_Load_U_EXISTS == true
 extern analogvalue MP_Load_Uvalue;
 extern scale MP_Load_UScale;
+extern calibration MP_Load_UCalibration;
 extern IO MP_Load_U;
 #endif
 #if VREF_INT_EXISTS == true
 extern analogvalue VREF_INTvalue;
 extern scale VREF_INTScale;
+extern calibration VREF_INTCalibration;
 extern IO VREF_INT;
 #endif
 
@@ -243,6 +259,7 @@ extern IO DB08;
 #if Vrev3V_EXISTS == true
 extern analogvalue Vrev3Vvalue;
 extern scale Vrev3VScale;
+extern calibration Vrev3VCalibration;
 extern IO Vrev3V;
 #endif
 #endif // DATA_H

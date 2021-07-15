@@ -171,11 +171,6 @@
 #endif
 #endif
 
-// defining variables for CPU_TEMP
-#define CPU_TEMP_EXISTS true
-#define CPU_TEMP_PIN ATEMP
-#define CPU_TEMP_TYPE INPUT_ANALOG
-
 // defining variables for VREF_INT
 #define VREF_INT_EXISTS true
 #define VREF_INT_PIN AVREF
@@ -192,11 +187,6 @@
 #define MP_C1_PIN PA1
 #define MP_C1_GAIN -2
 #define MP_C1_TYPE INPUT_ANALOG
-
-// defining variables for DB06
-#define DB06_EXISTS true
-#define DB06_PIN PA15
-#define DB06_TYPE OUTPUT
 
 // defining variables for MP_C2
 #define MP_C2_EXISTS true

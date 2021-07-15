@@ -18,6 +18,7 @@ void digitalvalue::setvalue(bool raw)
 {
   if (m_input)
   {
+    m_last = m_raw;
     m_raw = raw;
   }
 }

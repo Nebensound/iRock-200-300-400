@@ -4,5 +4,6 @@
 
 // initialization function
 void readsensors();
+void readsensor(byte alliosid);
 
 #endif // READSENSOR_H

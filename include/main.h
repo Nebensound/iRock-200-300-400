@@ -14,6 +14,10 @@ int powint(
 // Macro to expand by appropriate factor for digets
 #define EX(digets) powint(10, digets)
 
+#define STRING(a) a
+#define STRING2(a) #a
+
+#define FORMAT(digets, int) "%01d.%0 digets 0d", int / powint(10, digets), % (int / powint(10, digets))
 
 // defining missing variables for AD_Charge
 #ifndef AD_Charge_PIN
@@ -180,7 +184,6 @@ int powint(
 #define VREF_INT_GAIN 1
 #endif // VREF_INT_GAIN
 
-
 // defining missing variables for Load_switched_Switch
 #ifndef Load_switched_Switch_PIN
 #define Load_switched_Switch_PIN PNUM_NOT_DEFINED
@@ -320,7 +323,6 @@ int powint(
 #ifndef DB04_TYPE
 #define DB04_TYPE INPUT
 #endif // DB04_TYPE
-
 
 // defining missing variables for BU_C1
 #ifndef BU_C1_PIN
@@ -741,7 +743,6 @@ int powint(
 #ifndef DB08_TYPE
 #define DB08_TYPE OUTPUT
 #endif // DB08_TYPE
-
 
 // defining missing variables for Vrev3V
 #ifndef Vrev3V_PIN

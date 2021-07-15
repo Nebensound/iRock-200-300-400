@@ -15,11 +15,13 @@ void readsensors()
         {
         case analoginput:
         case digitalinput:
-        //taskManager.scheduleFixedRate(time, &(allios[i]->update), TIME_MILLIS, true);
-            break;
-
-        default:
+            auto task = new ExecWithParameter<byte>(readsensor, i);
+            taskManager.scheduleFixedRate(10000, task, TIME_MILLIS, true);
             break;
         }
     }
+}
+void readsensor(byte alliosid)
+{
+    allios[alliosid]->update();
 }

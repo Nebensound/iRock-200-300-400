@@ -22,8 +22,7 @@ private:
     const int m_gain;                  // the gain of the signal. Values under 0 are used as fraction: -2 for exampel will be 1/2
     const char *m_name;                // the name of the input
     const char m_unit[4];              // the unit of the input e.g. V or °C
-    scale *m_scale;                     // the used scale for the input. eg 0,5V = -200A and 2,5V = 200A
-    calibration *m_cal;                // values to calibrate the input after build via comandline
+    scale *m_scale;                    // the used scale for the input. eg 0,5V = -200A and 2,5V = 200A
     analogvalue *m_analogvalue;        // contains analog values
     digitalvalue *m_digitalvalue;      // contains digital values
     struct Status *m_finalshutoff;     // struct taht contains the limits and the status for the final shutoff
@@ -35,28 +34,31 @@ private:
     bool m_button;                     // is this a button?
     byte m_physicaltype;               // the mode the input is used. Exampels would be INPUT, INPUT_PULLDOWN or INPUT_PULLUP
 public:
-    IO(const IOType iotype,                               //
-       const char *name,                                  //
-       byte physicaltype,                                 //
-       byte pin,                                          //
-       const char unit[4],                                //
-       const int gain,                                    //
-       struct scale *scale = NULL, //
-       analogvalue *analogvalue = NULL);                  //setup function analog
-    IO(const IOType iotype,                               //
-       const char *name,                                  //
-       byte physicaltype,                                 //
-       byte pin,                                          //
-       bool button,                                       //
-       bool invert,                                       //
-       digitalvalue *digitalvalue = NULL);                // setup function digital
-    ~IO();                                                //
-    void readinput();                                     // reads current sensor data and stores it in value
-    const char *name();                                   // methode to get name of IO
-    void initpin();                                       // initialises pin
-    void blink(unsigned int time);                        // methode to turn on output for given amount of time
-    void update();                                        // will update the internal value for all inputs, does nothing for outputs
-    byte gettype(bool physical = false);                  // retunes the type of the IO
+    calibration *m_cal;                             // values to calibrate the input after build via comandline
+    IO(const IOType iotype,                         //
+       const char *name,                            //
+       byte physicaltype,                           //
+       byte pin,                                    //
+       const char unit[4],                          //
+       const int gain,                              //
+       struct scale *scale = NULL,                  //
+       analogvalue *analogvalue = NULL,             //
+       calibration *cal = NULL);                    //setup function analog
+    IO(const IOType iotype,                         //
+       const char *name,                            //
+       byte physicaltype,                           //
+       byte pin,                                    //
+       bool button,                                 //
+       bool invert,                                 //
+       digitalvalue *digitalvalue = NULL);          // setup function digital
+    ~IO();                                          //
+    const char *name();                             // methode to get name of IO
+    void initpin();                                 // initialises pin
+    void blink(unsigned int time);                  // methode to turn on output for given amount of time
+    void update();                                  // will update the internal value for all inputs, does nothing for outputs
+    byte gettype(bool physical = false);            // retunes the type of the IO
+    int readanalogvalue();                          // readout data
+    void print(bool name = true, bool unit = true); // prints current value to Serial
 
     /*void setvalue(unsigned int newraw);       // sets value
     void getvalue(unsigned int newraw);       // sets value
