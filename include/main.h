@@ -14,10 +14,14 @@ int powint(
 // Macro to expand by appropriate factor for digets
 #define EX(digets) powint(10, digets)
 
+
 // defining missing variables for AD_Charge
 #ifndef AD_Charge_PIN
 #define AD_Charge_PIN PNUM_NOT_DEFINED
 #endif // AD_Charge_PIN
+#ifndef AD_Charge_EXISTS
+#define AD_Charge_EXISTS false
+#endif // AD_Charge_EXISTS
 #ifndef AD_Charge_GAIN
 #define AD_Charge_GAIN 1
 #endif // AD_Charge_GAIN
@@ -26,6 +30,9 @@ int powint(
 #ifndef AD_Load_PIN
 #define AD_Load_PIN PNUM_NOT_DEFINED
 #endif // AD_Load_PIN
+#ifndef AD_Load_EXISTS
+#define AD_Load_EXISTS false
+#endif // AD_Load_EXISTS
 #ifndef AD_Load_GAIN
 #define AD_Load_GAIN 1
 #endif // AD_Load_GAIN
@@ -34,6 +41,9 @@ int powint(
 #ifndef AD_Load_sw_PIN
 #define AD_Load_sw_PIN PNUM_NOT_DEFINED
 #endif // AD_Load_sw_PIN
+#ifndef AD_Load_sw_EXISTS
+#define AD_Load_sw_EXISTS false
+#endif // AD_Load_sw_EXISTS
 #ifndef AD_Load_sw_GAIN
 #define AD_Load_sw_GAIN 1
 #endif // AD_Load_sw_GAIN
@@ -42,6 +52,9 @@ int powint(
 #ifndef AD_Shunt_PIN
 #define AD_Shunt_PIN PNUM_NOT_DEFINED
 #endif // AD_Shunt_PIN
+#ifndef AD_Shunt_EXISTS
+#define AD_Shunt_EXISTS false
+#endif // AD_Shunt_EXISTS
 #ifndef AD_Shunt_GAIN
 #define AD_Shunt_GAIN 1
 #endif // AD_Shunt_GAIN
@@ -50,6 +63,9 @@ int powint(
 #ifndef AD_Virtual_Gnd_PIN
 #define AD_Virtual_Gnd_PIN PNUM_NOT_DEFINED
 #endif // AD_Virtual_Gnd_PIN
+#ifndef AD_Virtual_Gnd_EXISTS
+#define AD_Virtual_Gnd_EXISTS false
+#endif // AD_Virtual_Gnd_EXISTS
 #ifndef AD_Virtual_Gnd_GAIN
 #define AD_Virtual_Gnd_GAIN 1
 #endif // AD_Virtual_Gnd_GAIN
@@ -58,6 +74,9 @@ int powint(
 #ifndef CPU_TEMP_PIN
 #define CPU_TEMP_PIN PNUM_NOT_DEFINED
 #endif // CPU_TEMP_PIN
+#ifndef CPU_TEMP_EXISTS
+#define CPU_TEMP_EXISTS false
+#endif // CPU_TEMP_EXISTS
 #ifndef CPU_TEMP_GAIN
 #define CPU_TEMP_GAIN 1
 #endif // CPU_TEMP_GAIN
@@ -66,6 +85,9 @@ int powint(
 #ifndef MP_Batt_U_PIN
 #define MP_Batt_U_PIN PNUM_NOT_DEFINED
 #endif // MP_Batt_U_PIN
+#ifndef MP_Batt_U_EXISTS
+#define MP_Batt_U_EXISTS false
+#endif // MP_Batt_U_EXISTS
 #ifndef MP_Batt_U_GAIN
 #define MP_Batt_U_GAIN 1
 #endif // MP_Batt_U_GAIN
@@ -74,6 +96,9 @@ int powint(
 #ifndef MP_C1_PIN
 #define MP_C1_PIN PNUM_NOT_DEFINED
 #endif // MP_C1_PIN
+#ifndef MP_C1_EXISTS
+#define MP_C1_EXISTS false
+#endif // MP_C1_EXISTS
 #ifndef MP_C1_GAIN
 #define MP_C1_GAIN 1
 #endif // MP_C1_GAIN
@@ -82,6 +107,9 @@ int powint(
 #ifndef MP_C2_PIN
 #define MP_C2_PIN PNUM_NOT_DEFINED
 #endif // MP_C2_PIN
+#ifndef MP_C2_EXISTS
+#define MP_C2_EXISTS false
+#endif // MP_C2_EXISTS
 #ifndef MP_C2_GAIN
 #define MP_C2_GAIN 1
 #endif // MP_C2_GAIN
@@ -90,6 +118,9 @@ int powint(
 #ifndef MP_C3_PIN
 #define MP_C3_PIN PNUM_NOT_DEFINED
 #endif // MP_C3_PIN
+#ifndef MP_C3_EXISTS
+#define MP_C3_EXISTS false
+#endif // MP_C3_EXISTS
 #ifndef MP_C3_GAIN
 #define MP_C3_GAIN 1
 #endif // MP_C3_GAIN
@@ -98,6 +129,9 @@ int powint(
 #ifndef MP_C4_PIN
 #define MP_C4_PIN PNUM_NOT_DEFINED
 #endif // MP_C4_PIN
+#ifndef MP_C4_EXISTS
+#define MP_C4_EXISTS false
+#endif // MP_C4_EXISTS
 #ifndef MP_C4_GAIN
 #define MP_C4_GAIN 1
 #endif // MP_C4_GAIN
@@ -106,6 +140,9 @@ int powint(
 #ifndef MP_Charge_PIN
 #define MP_Charge_PIN PNUM_NOT_DEFINED
 #endif // MP_Charge_PIN
+#ifndef MP_Charge_EXISTS
+#define MP_Charge_EXISTS false
+#endif // MP_Charge_EXISTS
 #ifndef MP_Charge_GAIN
 #define MP_Charge_GAIN 1
 #endif // MP_Charge_GAIN
@@ -114,6 +151,9 @@ int powint(
 #ifndef MP_Load_sw_U_PIN
 #define MP_Load_sw_U_PIN PNUM_NOT_DEFINED
 #endif // MP_Load_sw_U_PIN
+#ifndef MP_Load_sw_U_EXISTS
+#define MP_Load_sw_U_EXISTS false
+#endif // MP_Load_sw_U_EXISTS
 #ifndef MP_Load_sw_U_GAIN
 #define MP_Load_sw_U_GAIN 1
 #endif // MP_Load_sw_U_GAIN
@@ -122,6 +162,9 @@ int powint(
 #ifndef MP_Load_U_PIN
 #define MP_Load_U_PIN PNUM_NOT_DEFINED
 #endif // MP_Load_U_PIN
+#ifndef MP_Load_U_EXISTS
+#define MP_Load_U_EXISTS false
+#endif // MP_Load_U_EXISTS
 #ifndef MP_Load_U_GAIN
 #define MP_Load_U_GAIN 1
 #endif // MP_Load_U_GAIN
@@ -130,14 +173,21 @@ int powint(
 #ifndef VREF_INT_PIN
 #define VREF_INT_PIN PNUM_NOT_DEFINED
 #endif // VREF_INT_PIN
+#ifndef VREF_INT_EXISTS
+#define VREF_INT_EXISTS false
+#endif // VREF_INT_EXISTS
 #ifndef VREF_INT_GAIN
 #define VREF_INT_GAIN 1
 #endif // VREF_INT_GAIN
+
 
 // defining missing variables for Load_switched_Switch
 #ifndef Load_switched_Switch_PIN
 #define Load_switched_Switch_PIN PNUM_NOT_DEFINED
 #endif // Load_switched_Switch_PIN
+#ifndef Load_switched_Switch_EXISTS
+#define Load_switched_Switch_EXISTS false
+#endif // Load_switched_Switch_EXISTS
 #ifndef Load_switched_Switch_INVERT
 #define Load_switched_Switch_INVERT false
 #endif // Load_switched_Switch_INVERT
@@ -149,6 +199,9 @@ int powint(
 #ifndef Main_Switch_PIN
 #define Main_Switch_PIN PNUM_NOT_DEFINED
 #endif // Main_Switch_PIN
+#ifndef Main_Switch_EXISTS
+#define Main_Switch_EXISTS false
+#endif // Main_Switch_EXISTS
 #ifndef Main_Switch_INVERT
 #define Main_Switch_INVERT false
 #endif // Main_Switch_INVERT
@@ -160,6 +213,9 @@ int powint(
 #ifndef DIP1_PIN
 #define DIP1_PIN PNUM_NOT_DEFINED
 #endif // DIP1_PIN
+#ifndef DIP1_EXISTS
+#define DIP1_EXISTS false
+#endif // DIP1_EXISTS
 #ifndef DIP1_INVERT
 #define DIP1_INVERT false
 #endif // DIP1_INVERT
@@ -171,6 +227,9 @@ int powint(
 #ifndef DIP2_PIN
 #define DIP2_PIN PNUM_NOT_DEFINED
 #endif // DIP2_PIN
+#ifndef DIP2_EXISTS
+#define DIP2_EXISTS false
+#endif // DIP2_EXISTS
 #ifndef DIP2_INVERT
 #define DIP2_INVERT false
 #endif // DIP2_INVERT
@@ -182,6 +241,9 @@ int powint(
 #ifndef DIP3_PIN
 #define DIP3_PIN PNUM_NOT_DEFINED
 #endif // DIP3_PIN
+#ifndef DIP3_EXISTS
+#define DIP3_EXISTS false
+#endif // DIP3_EXISTS
 #ifndef DIP3_INVERT
 #define DIP3_INVERT false
 #endif // DIP3_INVERT
@@ -193,6 +255,9 @@ int powint(
 #ifndef Temp_PIN
 #define Temp_PIN PNUM_NOT_DEFINED
 #endif // Temp_PIN
+#ifndef Temp_EXISTS
+#define Temp_EXISTS false
+#endif // Temp_EXISTS
 #ifndef Temp_INVERT
 #define Temp_INVERT false
 #endif // Temp_INVERT
@@ -204,6 +269,9 @@ int powint(
 #ifndef DB01_PIN
 #define DB01_PIN PNUM_NOT_DEFINED
 #endif // DB01_PIN
+#ifndef DB01_EXISTS
+#define DB01_EXISTS false
+#endif // DB01_EXISTS
 #ifndef DB01_INVERT
 #define DB01_INVERT false
 #endif // DB01_INVERT
@@ -215,6 +283,9 @@ int powint(
 #ifndef DB02_PIN
 #define DB02_PIN PNUM_NOT_DEFINED
 #endif // DB02_PIN
+#ifndef DB02_EXISTS
+#define DB02_EXISTS false
+#endif // DB02_EXISTS
 #ifndef DB02_INVERT
 #define DB02_INVERT false
 #endif // DB02_INVERT
@@ -226,6 +297,9 @@ int powint(
 #ifndef DB03_PIN
 #define DB03_PIN PNUM_NOT_DEFINED
 #endif // DB03_PIN
+#ifndef DB03_EXISTS
+#define DB03_EXISTS false
+#endif // DB03_EXISTS
 #ifndef DB03_INVERT
 #define DB03_INVERT false
 #endif // DB03_INVERT
@@ -237,6 +311,9 @@ int powint(
 #ifndef DB04_PIN
 #define DB04_PIN PNUM_NOT_DEFINED
 #endif // DB04_PIN
+#ifndef DB04_EXISTS
+#define DB04_EXISTS false
+#endif // DB04_EXISTS
 #ifndef DB04_INVERT
 #define DB04_INVERT false
 #endif // DB04_INVERT
@@ -244,10 +321,14 @@ int powint(
 #define DB04_TYPE INPUT
 #endif // DB04_TYPE
 
+
 // defining missing variables for BU_C1
 #ifndef BU_C1_PIN
 #define BU_C1_PIN PNUM_NOT_DEFINED
 #endif // BU_C1_PIN
+#ifndef BU_C1_EXISTS
+#define BU_C1_EXISTS false
+#endif // BU_C1_EXISTS
 #ifndef BU_C1_INVERT
 #define BU_C1_INVERT false
 #endif // BU_C1_INVERT
@@ -259,6 +340,9 @@ int powint(
 #ifndef BU_C2_PIN
 #define BU_C2_PIN PNUM_NOT_DEFINED
 #endif // BU_C2_PIN
+#ifndef BU_C2_EXISTS
+#define BU_C2_EXISTS false
+#endif // BU_C2_EXISTS
 #ifndef BU_C2_INVERT
 #define BU_C2_INVERT false
 #endif // BU_C2_INVERT
@@ -270,6 +354,9 @@ int powint(
 #ifndef BU_C3_PIN
 #define BU_C3_PIN PNUM_NOT_DEFINED
 #endif // BU_C3_PIN
+#ifndef BU_C3_EXISTS
+#define BU_C3_EXISTS false
+#endif // BU_C3_EXISTS
 #ifndef BU_C3_INVERT
 #define BU_C3_INVERT false
 #endif // BU_C3_INVERT
@@ -281,6 +368,9 @@ int powint(
 #ifndef BU_C4_PIN
 #define BU_C4_PIN PNUM_NOT_DEFINED
 #endif // BU_C4_PIN
+#ifndef BU_C4_EXISTS
+#define BU_C4_EXISTS false
+#endif // BU_C4_EXISTS
 #ifndef BU_C4_INVERT
 #define BU_C4_INVERT false
 #endif // BU_C4_INVERT
@@ -292,6 +382,9 @@ int powint(
 #ifndef Charge_disconnect_PIN
 #define Charge_disconnect_PIN PNUM_NOT_DEFINED
 #endif // Charge_disconnect_PIN
+#ifndef Charge_disconnect_EXISTS
+#define Charge_disconnect_EXISTS false
+#endif // Charge_disconnect_EXISTS
 #ifndef Charge_disconnect_INVERT
 #define Charge_disconnect_INVERT false
 #endif // Charge_disconnect_INVERT
@@ -303,6 +396,9 @@ int powint(
 #ifndef Charge_Disconnect_Alarm_PIN
 #define Charge_Disconnect_Alarm_PIN PNUM_NOT_DEFINED
 #endif // Charge_Disconnect_Alarm_PIN
+#ifndef Charge_Disconnect_Alarm_EXISTS
+#define Charge_Disconnect_Alarm_EXISTS false
+#endif // Charge_Disconnect_Alarm_EXISTS
 #ifndef Charge_Disconnect_Alarm_INVERT
 #define Charge_Disconnect_Alarm_INVERT false
 #endif // Charge_Disconnect_Alarm_INVERT
@@ -314,6 +410,9 @@ int powint(
 #ifndef GPO_Charge_PIN
 #define GPO_Charge_PIN PNUM_NOT_DEFINED
 #endif // GPO_Charge_PIN
+#ifndef GPO_Charge_EXISTS
+#define GPO_Charge_EXISTS false
+#endif // GPO_Charge_EXISTS
 #ifndef GPO_Charge_INVERT
 #define GPO_Charge_INVERT false
 #endif // GPO_Charge_INVERT
@@ -325,6 +424,9 @@ int powint(
 #ifndef GPO_Load_PIN
 #define GPO_Load_PIN PNUM_NOT_DEFINED
 #endif // GPO_Load_PIN
+#ifndef GPO_Load_EXISTS
+#define GPO_Load_EXISTS false
+#endif // GPO_Load_EXISTS
 #ifndef GPO_Load_INVERT
 #define GPO_Load_INVERT false
 #endif // GPO_Load_INVERT
@@ -336,6 +438,9 @@ int powint(
 #ifndef GPO_Load_sw_PIN
 #define GPO_Load_sw_PIN PNUM_NOT_DEFINED
 #endif // GPO_Load_sw_PIN
+#ifndef GPO_Load_sw_EXISTS
+#define GPO_Load_sw_EXISTS false
+#endif // GPO_Load_sw_EXISTS
 #ifndef GPO_Load_sw_INVERT
 #define GPO_Load_sw_INVERT false
 #endif // GPO_Load_sw_INVERT
@@ -347,6 +452,9 @@ int powint(
 #ifndef LED1_PIN
 #define LED1_PIN PNUM_NOT_DEFINED
 #endif // LED1_PIN
+#ifndef LED1_EXISTS
+#define LED1_EXISTS false
+#endif // LED1_EXISTS
 #ifndef LED1_INVERT
 #define LED1_INVERT false
 #endif // LED1_INVERT
@@ -358,6 +466,9 @@ int powint(
 #ifndef LED2_PIN
 #define LED2_PIN PNUM_NOT_DEFINED
 #endif // LED2_PIN
+#ifndef LED2_EXISTS
+#define LED2_EXISTS false
+#endif // LED2_EXISTS
 #ifndef LED2_INVERT
 #define LED2_INVERT false
 #endif // LED2_INVERT
@@ -369,6 +480,9 @@ int powint(
 #ifndef LED3_PIN
 #define LED3_PIN PNUM_NOT_DEFINED
 #endif // LED3_PIN
+#ifndef LED3_EXISTS
+#define LED3_EXISTS false
+#endif // LED3_EXISTS
 #ifndef LED3_INVERT
 #define LED3_INVERT false
 #endif // LED3_INVERT
@@ -380,6 +494,9 @@ int powint(
 #ifndef LED4_PIN
 #define LED4_PIN PNUM_NOT_DEFINED
 #endif // LED4_PIN
+#ifndef LED4_EXISTS
+#define LED4_EXISTS false
+#endif // LED4_EXISTS
 #ifndef LED4_INVERT
 #define LED4_INVERT false
 #endif // LED4_INVERT
@@ -391,6 +508,9 @@ int powint(
 #ifndef LED5_PIN
 #define LED5_PIN PNUM_NOT_DEFINED
 #endif // LED5_PIN
+#ifndef LED5_EXISTS
+#define LED5_EXISTS false
+#endif // LED5_EXISTS
 #ifndef LED5_INVERT
 #define LED5_INVERT false
 #endif // LED5_INVERT
@@ -402,6 +522,9 @@ int powint(
 #ifndef Load_disconnect_PIN
 #define Load_disconnect_PIN PNUM_NOT_DEFINED
 #endif // Load_disconnect_PIN
+#ifndef Load_disconnect_EXISTS
+#define Load_disconnect_EXISTS false
+#endif // Load_disconnect_EXISTS
 #ifndef Load_disconnect_INVERT
 #define Load_disconnect_INVERT false
 #endif // Load_disconnect_INVERT
@@ -413,6 +536,9 @@ int powint(
 #ifndef Load_Disconnect_Alarm_PIN
 #define Load_Disconnect_Alarm_PIN PNUM_NOT_DEFINED
 #endif // Load_Disconnect_Alarm_PIN
+#ifndef Load_Disconnect_Alarm_EXISTS
+#define Load_Disconnect_Alarm_EXISTS false
+#endif // Load_Disconnect_Alarm_EXISTS
 #ifndef Load_Disconnect_Alarm_INVERT
 #define Load_Disconnect_Alarm_INVERT false
 #endif // Load_Disconnect_Alarm_INVERT
@@ -424,6 +550,9 @@ int powint(
 #ifndef Main_On_PIN
 #define Main_On_PIN PNUM_NOT_DEFINED
 #endif // Main_On_PIN
+#ifndef Main_On_EXISTS
+#define Main_On_EXISTS false
+#endif // Main_On_EXISTS
 #ifndef Main_On_INVERT
 #define Main_On_INVERT false
 #endif // Main_On_INVERT
@@ -435,6 +564,9 @@ int powint(
 #ifndef MR_Off_PIN
 #define MR_Off_PIN PNUM_NOT_DEFINED
 #endif // MR_Off_PIN
+#ifndef MR_Off_EXISTS
+#define MR_Off_EXISTS false
+#endif // MR_Off_EXISTS
 #ifndef MR_Off_INVERT
 #define MR_Off_INVERT false
 #endif // MR_Off_INVERT
@@ -446,6 +578,9 @@ int powint(
 #ifndef MR_On_PIN
 #define MR_On_PIN PNUM_NOT_DEFINED
 #endif // MR_On_PIN
+#ifndef MR_On_EXISTS
+#define MR_On_EXISTS false
+#endif // MR_On_EXISTS
 #ifndef MR_On_INVERT
 #define MR_On_INVERT false
 #endif // MR_On_INVERT
@@ -457,6 +592,9 @@ int powint(
 #ifndef Sub_ON_PIN
 #define Sub_ON_PIN PNUM_NOT_DEFINED
 #endif // Sub_ON_PIN
+#ifndef Sub_ON_EXISTS
+#define Sub_ON_EXISTS false
+#endif // Sub_ON_EXISTS
 #ifndef Sub_ON_INVERT
 #define Sub_ON_INVERT false
 #endif // Sub_ON_INVERT
@@ -468,6 +606,9 @@ int powint(
 #ifndef VE_Bus_BMSChargeDisconnect_PIN
 #define VE_Bus_BMSChargeDisconnect_PIN PNUM_NOT_DEFINED
 #endif // VE_Bus_BMSChargeDisconnect_PIN
+#ifndef VE_Bus_BMSChargeDisconnect_EXISTS
+#define VE_Bus_BMSChargeDisconnect_EXISTS false
+#endif // VE_Bus_BMSChargeDisconnect_EXISTS
 #ifndef VE_Bus_BMSChargeDisconnect_INVERT
 #define VE_Bus_BMSChargeDisconnect_INVERT false
 #endif // VE_Bus_BMSChargeDisconnect_INVERT
@@ -479,6 +620,9 @@ int powint(
 #ifndef VE_Bus_BMSLoadDisconnect_PIN
 #define VE_Bus_BMSLoadDisconnect_PIN PNUM_NOT_DEFINED
 #endif // VE_Bus_BMSLoadDisconnect_PIN
+#ifndef VE_Bus_BMSLoadDisconnect_EXISTS
+#define VE_Bus_BMSLoadDisconnect_EXISTS false
+#endif // VE_Bus_BMSLoadDisconnect_EXISTS
 #ifndef VE_Bus_BMSLoadDisconnect_INVERT
 #define VE_Bus_BMSLoadDisconnect_INVERT false
 #endif // VE_Bus_BMSLoadDisconnect_INVERT
@@ -490,6 +634,9 @@ int powint(
 #ifndef GPO_1_PIN
 #define GPO_1_PIN PNUM_NOT_DEFINED
 #endif // GPO_1_PIN
+#ifndef GPO_1_EXISTS
+#define GPO_1_EXISTS false
+#endif // GPO_1_EXISTS
 #ifndef GPO_1_INVERT
 #define GPO_1_INVERT false
 #endif // GPO_1_INVERT
@@ -501,6 +648,9 @@ int powint(
 #ifndef GPO_2_PIN
 #define GPO_2_PIN PNUM_NOT_DEFINED
 #endif // GPO_2_PIN
+#ifndef GPO_2_EXISTS
+#define GPO_2_EXISTS false
+#endif // GPO_2_EXISTS
 #ifndef GPO_2_INVERT
 #define GPO_2_INVERT false
 #endif // GPO_2_INVERT
@@ -512,6 +662,9 @@ int powint(
 #ifndef GPO_3_PIN
 #define GPO_3_PIN PNUM_NOT_DEFINED
 #endif // GPO_3_PIN
+#ifndef GPO_3_EXISTS
+#define GPO_3_EXISTS false
+#endif // GPO_3_EXISTS
 #ifndef GPO_3_INVERT
 #define GPO_3_INVERT false
 #endif // GPO_3_INVERT
@@ -523,6 +676,9 @@ int powint(
 #ifndef GPO_4_PIN
 #define GPO_4_PIN PNUM_NOT_DEFINED
 #endif // GPO_4_PIN
+#ifndef GPO_4_EXISTS
+#define GPO_4_EXISTS false
+#endif // GPO_4_EXISTS
 #ifndef GPO_4_INVERT
 #define GPO_4_INVERT false
 #endif // GPO_4_INVERT
@@ -534,6 +690,9 @@ int powint(
 #ifndef DB05_PIN
 #define DB05_PIN PNUM_NOT_DEFINED
 #endif // DB05_PIN
+#ifndef DB05_EXISTS
+#define DB05_EXISTS false
+#endif // DB05_EXISTS
 #ifndef DB05_INVERT
 #define DB05_INVERT false
 #endif // DB05_INVERT
@@ -545,6 +704,9 @@ int powint(
 #ifndef DB06_PIN
 #define DB06_PIN PNUM_NOT_DEFINED
 #endif // DB06_PIN
+#ifndef DB06_EXISTS
+#define DB06_EXISTS false
+#endif // DB06_EXISTS
 #ifndef DB06_INVERT
 #define DB06_INVERT false
 #endif // DB06_INVERT
@@ -556,6 +718,9 @@ int powint(
 #ifndef DB07_PIN
 #define DB07_PIN PNUM_NOT_DEFINED
 #endif // DB07_PIN
+#ifndef DB07_EXISTS
+#define DB07_EXISTS false
+#endif // DB07_EXISTS
 #ifndef DB07_INVERT
 #define DB07_INVERT false
 #endif // DB07_INVERT
@@ -567,6 +732,9 @@ int powint(
 #ifndef DB08_PIN
 #define DB08_PIN PNUM_NOT_DEFINED
 #endif // DB08_PIN
+#ifndef DB08_EXISTS
+#define DB08_EXISTS false
+#endif // DB08_EXISTS
 #ifndef DB08_INVERT
 #define DB08_INVERT false
 #endif // DB08_INVERT
@@ -574,11 +742,16 @@ int powint(
 #define DB08_TYPE OUTPUT
 #endif // DB08_TYPE
 
+
 // defining missing variables for Vrev3V
 #ifndef Vrev3V_PIN
 #define Vrev3V_PIN PNUM_NOT_DEFINED
 #endif // Vrev3V_PIN
+#ifndef Vrev3V_EXISTS
+#define Vrev3V_EXISTS false
+#endif // Vrev3V_EXISTS
 #ifndef Vrev3V_GAIN
 #define Vrev3V_GAIN 1
 #endif // Vrev3V_GAIN
+
 #endif // MAIN_H

@@ -36,16 +36,21 @@ void setuphardware()
     // Start Run
     unsigned int delay = 1000;
     taskManager.scheduleOnce(delay, readsensors);
-    //taskManager.scheduleOnce(delay * 2, processdata);
-    if (LED1_EXISTS)
-        LED1.blink(delay);
-    if (LED2_EXISTS)
-        LED2.blink(delay);
-    if (LED3_EXISTS)
-        LED3.blink(delay);
-    if (LED4_EXISTS)
-        LED4.blink(delay);
-    if (LED5_EXISTS)
-        LED5.blink(delay);
+//taskManager.scheduleOnce(delay * 2, processdata);
+#if LED1_EXISTS == true
+    LED1.blink(delay);
+#endif
+#if LED2_EXISTS == true
+    LED2.blink(delay);
+#endif
+#if LED3_EXISTS == true
+    LED3.blink(delay);
+#endif
+#if LED4_EXISTS == true
+    LED4.blink(delay);
+#endif
+#if LED5_EXISTS == true
+    LED5.blink(delay);
+#endif
     Serial.println(F("All LED's blinked once!"));
 }
