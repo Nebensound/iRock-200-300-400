@@ -3,94 +3,93 @@
 #if AD_Charge_EXISTS == true
 analogvalue AD_Chargevalue{0, true};
 scale AD_ChargeScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration AD_ChargeCalibration {0, powint(10, DIGETS)};
+calibration AD_ChargeCalibration {0};
 IO AD_Charge {analoginput, (const char *)AD_ChargeName, AD_Charge_TYPE, AD_Charge_PIN, "A", AD_Charge_GAIN, &AD_ChargeScale, &AD_Chargevalue, &AD_ChargeCalibration};
 #endif
 #if AD_Load_EXISTS == true
 analogvalue AD_Loadvalue{0, true};
 scale AD_LoadScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration AD_LoadCalibration {0, powint(10, DIGETS)};
+calibration AD_LoadCalibration {8};
 IO AD_Load {analoginput, (const char *)AD_LoadName, AD_Load_TYPE, AD_Load_PIN, "A", AD_Load_GAIN, &AD_LoadScale, &AD_Loadvalue, &AD_LoadCalibration};
 #endif
 #if AD_Load_sw_EXISTS == true
 analogvalue AD_Load_swvalue{0, true};
 scale AD_Load_swScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration AD_Load_swCalibration {0, powint(10, DIGETS)};
+calibration AD_Load_swCalibration {16};
 IO AD_Load_sw {analoginput, (const char *)AD_Load_swName, AD_Load_sw_TYPE, AD_Load_sw_PIN, "A", AD_Load_sw_GAIN, &AD_Load_swScale, &AD_Load_swvalue, &AD_Load_swCalibration};
 #endif
 #if AD_Shunt_EXISTS == true
 analogvalue AD_Shuntvalue{0, true};
 scale AD_ShuntScale{SCALE(5, -2000, 25, 2000, DIGETS, 1)};
-calibration AD_ShuntCalibration {0, powint(10, DIGETS)};
+calibration AD_ShuntCalibration {24};
 IO AD_Shunt {analoginput, (const char *)AD_ShuntName, AD_Shunt_TYPE, AD_Shunt_PIN, "A", AD_Shunt_GAIN, &AD_ShuntScale, &AD_Shuntvalue, &AD_ShuntCalibration};
 #endif
 #if AD_Virtual_Gnd_EXISTS == true
 analogvalue AD_Virtual_Gndvalue{0, true};
 scale AD_Virtual_GndScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration AD_Virtual_GndCalibration {0, powint(10, DIGETS)};
+calibration AD_Virtual_GndCalibration {32};
 IO AD_Virtual_Gnd {analoginput, (const char *)AD_Virtual_GndName, AD_Virtual_Gnd_TYPE, AD_Virtual_Gnd_PIN, "V", AD_Virtual_Gnd_GAIN, &AD_Virtual_GndScale, &AD_Virtual_Gndvalue, &AD_Virtual_GndCalibration};
 #endif
 #if CPU_TEMP_EXISTS == true
 analogvalue CPU_TEMPvalue{0, true};
 scale CPU_TEMPScale{SCALE((*TEMPSENSOR_CAL1_ADDR * powint(10, DIGETS) * 3 / (powint(2, ANALOGRESULUTION) - 1)) * pow(10, 0), (TEMPSENSOR_CAL1_TEMP) * pow(10, 0), (*TEMPSENSOR_CAL2_ADDR * powint(10, DIGETS) * 3 / (powint(2, ANALOGRESULUTION) - 1)) * pow(10, 0), (TEMPSENSOR_CAL2_TEMP) * pow(10, 0), DIGETS, 0)};
-calibration CPU_TEMPCalibration {0, powint(10, DIGETS)};
+calibration CPU_TEMPCalibration {40};
 IO CPU_TEMP {analoginput, (const char *)CPU_TEMPName, CPU_TEMP_TYPE, CPU_TEMP_PIN, "°C", CPU_TEMP_GAIN, &CPU_TEMPScale, &CPU_TEMPvalue, &CPU_TEMPCalibration};
 #endif
 #if MP_Batt_U_EXISTS == true
 analogvalue MP_Batt_Uvalue{0, true};
 scale MP_Batt_UScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration MP_Batt_UCalibration {0, powint(10, DIGETS)};
+calibration MP_Batt_UCalibration {48};
 IO MP_Batt_U {analoginput, (const char *)MP_Batt_UName, MP_Batt_U_TYPE, MP_Batt_U_PIN, "V", MP_Batt_U_GAIN, &MP_Batt_UScale, &MP_Batt_Uvalue, &MP_Batt_UCalibration};
 #endif
 #if MP_C1_EXISTS == true
 analogvalue MP_C1value{0, true};
 scale MP_C1Scale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration MP_C1Calibration {0, powint(10, DIGETS)};
+calibration MP_C1Calibration {56};
 IO MP_C1 {analoginput, (const char *)MP_C1Name, MP_C1_TYPE, MP_C1_PIN, "V", MP_C1_GAIN, &MP_C1Scale, &MP_C1value, &MP_C1Calibration};
 #endif
 #if MP_C2_EXISTS == true
 analogvalue MP_C2value{0, true};
 scale MP_C2Scale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration MP_C2Calibration {0, powint(10, DIGETS)};
+calibration MP_C2Calibration {64};
 IO MP_C2 {analoginput, (const char *)MP_C2Name, MP_C2_TYPE, MP_C2_PIN, "V", MP_C2_GAIN, &MP_C2Scale, &MP_C2value, &MP_C2Calibration};
 #endif
 #if MP_C3_EXISTS == true
 analogvalue MP_C3value{0, true};
 scale MP_C3Scale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration MP_C3Calibration {0, powint(10, DIGETS)};
+calibration MP_C3Calibration {72};
 IO MP_C3 {analoginput, (const char *)MP_C3Name, MP_C3_TYPE, MP_C3_PIN, "V", MP_C3_GAIN, &MP_C3Scale, &MP_C3value, &MP_C3Calibration};
 #endif
 #if MP_C4_EXISTS == true
 analogvalue MP_C4value{0, true};
 scale MP_C4Scale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration MP_C4Calibration {0, powint(10, DIGETS)};
+calibration MP_C4Calibration {80};
 IO MP_C4 {analoginput, (const char *)MP_C4Name, MP_C4_TYPE, MP_C4_PIN, "V", MP_C4_GAIN, &MP_C4Scale, &MP_C4value, &MP_C4Calibration};
 #endif
 #if MP_Charge_EXISTS == true
 analogvalue MP_Chargevalue{0, true};
 scale MP_ChargeScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration MP_ChargeCalibration {0, powint(10, DIGETS)};
+calibration MP_ChargeCalibration {88};
 IO MP_Charge {analoginput, (const char *)MP_ChargeName, MP_Charge_TYPE, MP_Charge_PIN, "V", MP_Charge_GAIN, &MP_ChargeScale, &MP_Chargevalue, &MP_ChargeCalibration};
 #endif
 #if MP_Load_sw_U_EXISTS == true
 analogvalue MP_Load_sw_Uvalue{0, true};
 scale MP_Load_sw_UScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration MP_Load_sw_UCalibration {0, powint(10, DIGETS)};
+calibration MP_Load_sw_UCalibration {96};
 IO MP_Load_sw_U {analoginput, (const char *)MP_Load_sw_UName, MP_Load_sw_U_TYPE, MP_Load_sw_U_PIN, "V", MP_Load_sw_U_GAIN, &MP_Load_sw_UScale, &MP_Load_sw_Uvalue, &MP_Load_sw_UCalibration};
 #endif
 #if MP_Load_U_EXISTS == true
 analogvalue MP_Load_Uvalue{0, true};
 scale MP_Load_UScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration MP_Load_UCalibration {0, powint(10, DIGETS)};
+calibration MP_Load_UCalibration {104};
 IO MP_Load_U {analoginput, (const char *)MP_Load_UName, MP_Load_U_TYPE, MP_Load_U_PIN, "V", MP_Load_U_GAIN, &MP_Load_UScale, &MP_Load_Uvalue, &MP_Load_UCalibration};
 #endif
 #if VREF_INT_EXISTS == true
 analogvalue VREF_INTvalue{3, true};
 scale VREF_INTScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration VREF_INTCalibration {0, powint(10, DIGETS)};
+calibration VREF_INTCalibration {112};
 IO VREF_INT {analoginput, (const char *)VREF_INTName, VREF_INT_TYPE, VREF_INT_PIN, "V", VREF_INT_GAIN, &VREF_INTScale, &VREF_INTvalue, &VREF_INTCalibration};
 #endif
-
 #if Load_switched_Switch_EXISTS == true
 digitalvalue Load_switched_Switchvalue{false, true};
 IO Load_switched_Switch {digitalinput, (const char *)Load_switched_SwitchName, Load_switched_Switch_TYPE, Load_switched_Switch_PIN, true, &Load_switched_Switchvalue};
@@ -131,7 +130,6 @@ IO DB03 {digitalinput, (const char *)DB03Name, DB03_TYPE, DB03_PIN, false, &DB03
 digitalvalue DB04value{false, true};
 IO DB04 {digitalinput, (const char *)DB04Name, DB04_TYPE, DB04_PIN, false, &DB04value};
 #endif
-
 #if BU_C1_EXISTS == true
 digitalvalue BU_C1value{false, false};
 IO BU_C1 {digitaloutput, (const char *)BU_C1Name, BU_C1_TYPE, BU_C1_PIN, false, &BU_C1value};
@@ -252,10 +250,9 @@ IO DB07 {digitaloutput, (const char *)DB07Name, DB07_TYPE, DB07_PIN, false, &DB0
 digitalvalue DB08value{false, false};
 IO DB08 {digitaloutput, (const char *)DB08Name, DB08_TYPE, DB08_PIN, false, &DB08value};
 #endif
-
 #if Vrev3V_EXISTS == true
 analogvalue Vrev3Vvalue{3, false};
 scale Vrev3VScale{SCALE(0, 0, 1, 1, DIGETS, 0)};
-calibration Vrev3VCalibration {0, powint(10, DIGETS)};
+calibration Vrev3VCalibration {120};
 IO Vrev3V {analogoutput, (const char *)Vrev3VName, Vrev3V_TYPE, Vrev3V_PIN, "V", Vrev3V_GAIN, &Vrev3VScale, &Vrev3Vvalue, &Vrev3VCalibration};
 #endif

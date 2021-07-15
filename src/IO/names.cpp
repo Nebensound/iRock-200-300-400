@@ -1,6 +1,5 @@
 #include "IO.h"
 
-
 #if AD_Charge_EXISTS == true
 const char AD_ChargeName[10] = "AD_Charge";
 #endif

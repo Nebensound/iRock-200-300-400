@@ -34,30 +34,6 @@ void setuphardware()
         allios[i]->initpin();
     }
 
-    // Calculate EEPROM addresses
-    unsigned int eeAddress = 0;
-    for (byte i = 0; analoginputs[i] != NULL; i++)
-    {
-        if (analoginputs[i]->m_cal != NULL)
-        {
-            Serial.print(F("set EEPROM adress "));
-            Serial.print(eeAddress);
-            eeAddress = analoginputs[i]->m_cal->setaddress(eeAddress);
-            Serial.print(F(" for IO "));
-            Serial.println(analoginputs[i]->name());
-        }
-    }
-    for (byte i = 0; analogoutputs[i] != NULL; i++)
-    {
-        if (analoginputs[i]->m_cal != NULL)
-        {
-            Serial.print(F("set EEPROM adress "));
-            Serial.print(eeAddress);
-            eeAddress = analoginputs[i]->m_cal->setaddress(eeAddress);
-            Serial.print(F(" for IO "));
-            Serial.println(analoginputs[i]->name());
-        }
-    }
     // Start Run
     unsigned int delay = 1000;
     taskManager.scheduleOnce(delay, readsensors);

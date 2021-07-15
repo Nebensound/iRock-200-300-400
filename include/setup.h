@@ -5,7 +5,7 @@
 #include <climits>
 
 #ifndef DIGETS
-#define DIGETS 4
+#define DIGETS 3
 #endif // DIGETS
 
 #ifndef ANALOGRESULUTION
