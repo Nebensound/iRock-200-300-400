@@ -179,7 +179,4 @@ enum IOIDs : byte
     lastIOID
 };
 
-// Array of all IOs
-//extern IO *ios[lastIOID];
-
 #endif // IO_IDS_H

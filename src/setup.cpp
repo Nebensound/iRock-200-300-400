@@ -6,10 +6,10 @@
 #include <ExecWithParameter.h>
 #include "readsensor.h"
 #include "processdata.h"
-#include "stm32l0xx_ll_system.h"
 #include "commandline.h"
-#include "stm32yyxx_ll_adc.h"
 #include "IO.h"
+#include "data.h"
+#include "lists.h"
 
 const char version[] = "###DEVELOPERVERSION###";
 
@@ -17,55 +17,35 @@ void setuphardware()
 {
     // Initialize Serial port
     Serial.begin(9600);
-    Serial.setTimeout(5000);
+    //Serial.setTimeout(5000);
     while (!Serial)
         ;
     Serial.print(F("Welcome to iRock version "));
     Serial.println(version);
+
     //taskManager.scheduleFixedRate(1000, setupcommandline);
 
-    /* // Initialise IO
+    // Initialise IO
     LL_SYSCFG_VREFINT_EnableADC();
     analogReference(AR_DEFAULT);
-    for (byte i = 0; i < DigitalOutputNumbersEnd; i++)
-    {
-
-        pinMode(digitaloutputs[i].pin, digitaloutputs[i].type);
-        digitaloutputs[i].setvalue(digitaloutputs[i].reset);
-    }
-    digitaloutputs[LED1].blink(1000);
     analogReadResolution(ANALOGRESULUTION);
-    for (byte i = 0; i < AnalogInputNumbersEnd; i++)
+    for (byte i = 0; allios[i] != NULL; i++)
     {
-        pinMode(analoginputs[i].pin, INPUT_ANALOG);
+        allios[i]->initpin();
     }
-    digitaloutputs[LED2].blink(1000);
-    for (byte i = 0; i < DigitalInputNumbersEnd; i++)
-    {
-        pinMode(digitalinputs[i].pin, digitalinputs[i].type);
-    }
-    digitaloutputs[LED3].blink(1000); */
-    /* for (byte i = 0; i < AnalogOutputNumbersEnd; i++)
-    {
-        switch (i)
-        {
-        case Vrev3V:
-            switch (digitaloutputs[Vrev3V].pin)
-            {
-            case PB0:
-                HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB0);
-                break;
-            case PB1:
-                HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB1);
-                break;
-            default:
-                HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_NONE);
-                break;
-            }
-            break;
-        default:
-            break;
-        }
-    } */
-
+    // Start Run
+    unsigned int delay = 1000;
+    taskManager.scheduleOnce(delay, readsensors);
+    //taskManager.scheduleOnce(delay * 2, processdata);
+    if (LED1_EXISTS)
+        LED1.blink(delay);
+    if (LED2_EXISTS)
+        LED2.blink(delay);
+    if (LED3_EXISTS)
+        LED3.blink(delay);
+    if (LED4_EXISTS)
+        LED4.blink(delay);
+    if (LED5_EXISTS)
+        LED5.blink(delay);
+    Serial.println(F("All LED's blinked once!"));
 }

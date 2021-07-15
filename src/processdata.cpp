@@ -4,15 +4,6 @@
 #include "setup.h"
 #include "readsensor.h"
 
-// Time to repeat button prossedure
-unsigned int timebutton = timedigital;
-
-// Time to repeat status prossedure
-unsigned int timestatus = timeanalog;
-
-// Time to repeat status prossedure
-unsigned int timebalancer = 10000;
-
 void processdata()
 {
     // Sceduale apropiate tasks

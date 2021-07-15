@@ -386,6 +386,6 @@
 #define DB01_TYPE INPUT
 
 // defining variables for DB02
-#define DB02_EXISTS true
+#define DB02_EXISTS false
 #define DB02_PIN PH1
 #define DB02_TYPE INPUT

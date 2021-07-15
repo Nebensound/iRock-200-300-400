@@ -10,10 +10,7 @@ int powint(
 );
 
 // Macro to mor easyly define scales
-#define SCALE(X1, Y1, X2, Y2, digets, expand)                                                                                                                                                          \
-    {                                                                                                                                                                                                  \
-        ((X1)*powint(10, digets)) / powint(10, expand), ((Y1)*powint(10, digets)) / powint(10, expand), ((X2)*powint(10, digets)) / powint(10, expand), ((Y2)*powint(10, digets)) / powint(10, expand) \
-    }
+#define SCALE(X1, Y1, X2, Y2, digets, expand) ((X1)*powint(10, digets)) / powint(10, expand), ((Y1)*powint(10, digets)) / powint(10, expand), ((X2)*powint(10, digets)) / powint(10, expand), ((Y2)*powint(10, digets)) / powint(10, expand)
 // Macro to expand by appropriate factor for digets
 #define EX(digets) powint(10, digets)
 

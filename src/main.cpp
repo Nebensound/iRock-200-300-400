@@ -6,7 +6,7 @@
 void setup()
 {
   // create Task to setup hardware
-  setuphardware();
+  taskManager.execute(setuphardware);
 }
 
 void loop()
