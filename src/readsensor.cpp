@@ -5,6 +5,7 @@
 #include <ExecWithParameter.h>
 #include "IO.h"
 #include "lists.h"
+#include "data.h"
 
 void readsensors()
 {
@@ -16,7 +17,7 @@ void readsensors()
         case analoginput:
         case digitalinput:
             auto task = new ExecWithParameter<byte>(readsensor, i);
-            taskManager.scheduleFixedRate(10000, task, TIME_MILLIS, true);
+            taskManager.scheduleFixedRate(1000, task, TIME_MILLIS, true);
             break;
         }
     }
@@ -24,4 +25,21 @@ void readsensors()
 void readsensor(byte alliosid)
 {
     allios[alliosid]->update();
+    allios[alliosid]->print();
+    switch (allios[alliosid]->gettype())
+    {
+    case analoginput:
+#if LED1_EXISTS == true
+        LED1.blink(10);
+#endif
+        break;
+    case digitalinput:
+#if LED2_EXISTS == true
+        LED2.blink(10);
+#endif
+        break;
+
+    default:
+        break;
+    }
 }

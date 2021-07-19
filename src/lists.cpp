@@ -176,7 +176,7 @@ IO *const allios[]
             &Vrev3V,
 #endif
             NULL
-};
+};/* 
 IO *const analoginputs[]
 {
 
@@ -365,3 +365,4 @@ IO *const digitaloutputs[]
 #endif
             NULL
 };
+ */

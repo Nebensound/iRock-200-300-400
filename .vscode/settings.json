@@ -22,7 +22,8 @@
         "limits": "cpp",
         "numeric": "cpp",
         "streambuf": "cpp",
-        "typeinfo": "cpp"
+        "typeinfo": "cpp",
+        "cstddef": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true
 }

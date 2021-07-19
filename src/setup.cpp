@@ -32,11 +32,20 @@ void setuphardware()
     for (byte i = 0; allios[i] != NULL; i++)
     {
         allios[i]->initpin();
+        switch (allios[i]->gettype())
+        {
+        case analoginput:
+            allios[i]->m_cal->reset();
+            break;
+        
+        default:
+            break;
+        }
     }
 
     // Start Run
     unsigned int delay = 1000;
-    taskManager.scheduleOnce(delay, readsensors);
+    taskManager.scheduleOnce(delay+1, readsensors);
 //taskManager.scheduleOnce(delay * 2, processdata);
 #if LED1_EXISTS == true
     LED1.blink(delay);

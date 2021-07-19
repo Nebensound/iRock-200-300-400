@@ -22,12 +22,12 @@ void analogvalue::reset(bool min, bool max)
     }
 }
 
-int analogvalue::getvalue()
+unsigned int analogvalue::getvalue()
 {
   return m_raw;
 }
 
-void analogvalue::setvalue(int raw)
+void analogvalue::setvalue(unsigned int raw)
 {
   if (m_input)
   {

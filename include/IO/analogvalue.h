@@ -13,8 +13,8 @@ public:
     analogvalue(unsigned int raw = 0, bool input = true);
     ~analogvalue();
     void reset(bool min = true, bool max = true);
-    int getvalue();
-    void setvalue(int raw);
+    unsigned int getvalue();
+    void setvalue(unsigned int raw);
 };
 
 #endif // IO_ANALOGVALUE_H

@@ -1,20 +1,7 @@
 #include "IO/scale.h"
-scale::scale(int lowist,
-             int lowref,
-             int highist,
-             int highref)
-    : m_lowist{lowist},
-      m_lowref{lowref},
-      m_highist{highist},
-      m_highref{highref}
-{
-}
-
-scale::scale()
-    : m_lowist{0},
-      m_lowref{0},
-      m_highist{1},
-      m_highref{1}
+#include "setup.h"
+scale::scale(const struct scaledata *data)
+    : m_data{data}
 {
 }
 
@@ -22,17 +9,24 @@ scale::~scale()
 {
 }
 
-int scale::gradient()
-{
-    return (m_highist - m_lowist) / (m_highref - m_lowref);
-}
-
-int scale::offset()
-{
-    return m_lowist - gradient() * m_lowref;
-}
-
 int scale::calcscale(int value)
 {
-    return gradient() * value + offset();
+    long result;
+    long gradient;
+
+    Serial.println(m_data->m_lowref);
+    /* Serial.println(m_data->m_lowist);
+    Serial.println(m_data->m_highref);
+    Serial.println(m_data->m_highref); */
+    /*
+    gradient = m_data->m_highist - m_data->m_lowist;
+    gradient = gradient * powint(10, DIGETS);
+    gradient = gradient / (m_data->m_highref - m_data->m_lowref);
+    result = m_data->m_highist * gradient;
+    result = m_data->m_highref - result;
+
+    result = result + value * gradient;
+    result = result / powint(10, DIGETS);*/
+    //return (int)result;
+    return 5;
 }
