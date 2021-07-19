@@ -9,4 +9,6 @@ enum IOType : byte
     digitaloutput,
     analogoutput
 };
+
+
 #endif // GENERAL_H

@@ -99,8 +99,7 @@ void IO::update()
   case analoginput:
     unsigned long avalue;
     avalue = analogRead(m_data->m_pin) * powint(10, DIGETS);
-    avalue = avalue * __LL_ADC_CALC_VREFANALOG_VOLTAGE(analogRead(AVREF), LL_ADC_RESOLUTION_12B);
-    avalue = avalue / 1000;
+    avalue = avalue * 3;
     avalue = avalue / (powint(2, 12) - 1);
     m_analogvalue->setvalue((unsigned int)avalue);
 
@@ -155,7 +154,7 @@ void IO::print(bool name, bool unit)
   {
   case analoginput:
   case analogoutput:
-
+    format[2] = (1 + '0');
     Serial.printf(format, getanalogvalue() / powint(10, DIGETS));
     Serial.print(F("."));
     format[2] = (DIGETS + '0');
@@ -178,7 +177,6 @@ void IO::print(bool name, bool unit)
     break;
   }
 }
-
 int IO::getanalogvalue()
 {
   int result;
