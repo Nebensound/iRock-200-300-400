@@ -97,11 +97,15 @@ void IO::update()
   switch (m_data->m_iotype)
   {
   case analoginput:
+    unsigned int raw;
+    raw = analogRead(m_data->m_pin);
+    unsigned int vref;
+    vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(analogRead(AVREF), LL_ADC_RESOLUTION_12B);
     unsigned long avalue;
-    avalue = analogRead(m_data->m_pin) * powint(10, DIGETS);
-    avalue = avalue * __LL_ADC_CALC_VREFANALOG_VOLTAGE(analogRead(AVREF), LL_ADC_RESOLUTION_12B);
-    avalue = avalue / 1000;
+    avalue = vref * DIGETS_F;
     avalue = avalue / (powint(2, 12) - 1);
+    avalue = avalue * raw;
+    avalue = avalue / 1000;
     m_analogvalue->setvalue((unsigned int)avalue);
 
     break;

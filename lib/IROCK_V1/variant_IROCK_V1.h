@@ -224,12 +224,6 @@
 #define AD_Charge_GAIN 10
 #define AD_Charge_TYPE INPUT_ANALOG
 
-// defining variables for Load_switched_Switch
-#define Load_switched_Switch_EXISTS true
-#define Load_switched_Switch_PIN PA8
-#define Load_switched_Switch_INVERT true
-#define Load_switched_Switch_TYPE INPUT_PULLUP
-
 // defining variables for Vrev3V
 #define Vrev3V_EXISTS true
 #define Vrev3V_PIN PB0
@@ -260,42 +254,8 @@
 #define LED1_PIN PB15
 #define LED1_TYPE OUTPUT
 
-// defining variables for MP_Load_sw_U
-#define MP_Load_sw_U_EXISTS true
-#define MP_Load_sw_U_PIN PC0
-#define MP_Load_sw_U_GAIN -7
-#define MP_Load_sw_U_TYPE INPUT_ANALOG
-
-// defining variables for MP_Load_U
-#define MP_Load_U_EXISTS true
-#define MP_Load_U_PIN PC1
-#define MP_Load_U_GAIN -7
-#define MP_Load_U_TYPE INPUT_ANALOG
-
-// defining variables for MP_Batt_U
-#define MP_Batt_U_EXISTS true
-#define MP_Batt_U_PIN PC2
-#define MP_Batt_U_GAIN -7
-#define MP_Batt_U_TYPE INPUT_ANALOG
-
-// defining variables for MP_Charge
-#define MP_Charge_EXISTS true
-#define MP_Charge_PIN PC3
-#define MP_Charge_GAIN -7
-#define MP_Charge_TYPE INPUT_ANALOG
-
 // defining variables for AD_Virtual_Gnd
 #define AD_Virtual_Gnd_EXISTS true
 #define AD_Virtual_Gnd_PIN PC4
 #define AD_Virtual_Gnd_TYPE INPUT_ANALOG
 
-// defining variables for Temp
-#define Temp_EXISTS true
-#define Temp_PIN PC6
-#define Temp_TYPE INPUT_PULLDOWN
-
-// defining variables for Main_Switch
-#define Main_Switch_EXISTS true
-#define Main_Switch_PIN PC9
-#define Main_Switch_INVERT true
-#define Main_Switch_TYPE INPUT_PULLUP

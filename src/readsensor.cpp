@@ -25,7 +25,10 @@ void readsensors()
 void readsensor(byte alliosid)
 {
     allios[alliosid]->update();
-    allios[alliosid]->print();
+    if (allios[alliosid]->name() == "MP_C1")
+    {
+        allios[alliosid]->print();
+    }
     switch (allios[alliosid]->gettype())
     {
     case analoginput:

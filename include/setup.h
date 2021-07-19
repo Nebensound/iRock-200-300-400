@@ -4,11 +4,9 @@
 #include "main.h"
 #include <climits>
 
-#ifndef DIGETS0 || DIGETS1 || DIGETS2 || DIGETS3 || DIGETS4 || DIGETS5 || DIGETS6 || DIGETS7 || DIGETS8 || DIGETS9
+#if !defined DIGETS0 || !defined DIGETS1 || !defined DIGETS2 || !defined DIGETS3 || !defined DIGETS4 || !defined DIGETS5 || !defined DIGETS6 || !defined DIGETS7 || !defined DIGETS8 || !defined DIGETS9
 #define DIGETS3
 #endif
-
-#define EX0
 
 #ifndef ANALOGRESULUTION
 #define ANALOGRESULUTION 12
