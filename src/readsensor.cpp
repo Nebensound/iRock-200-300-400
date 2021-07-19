@@ -3,57 +3,47 @@
 #include "TaskManagerIO.h"
 #include "setup.h"
 #include <ExecWithParameter.h>
-
-// should the read vealue be printet continuasly?
-bool print = true;
-
-// Time to repeat analog reads
-unsigned int timeanalog = 1000;
-
-// Time to repeat digital reads
-unsigned int timedigital = timeanalog / 10;
+#include "IO.h"
+#include "lists.h"
+#include "data.h"
 
 void readsensors()
 {
     // Sceduale apropiate tasks
-    for (byte i = 0; i < AnalogInputNumbersEnd; i++)
+    for (byte i = 0; allios[i] != NULL; i++)
     {
-        if (analoginputs[i].pin != PNUM_NOT_DEFINED)
+        switch (allios[i]->gettype())
         {
-            auto task = new ExecWith2Parameters<byte, bool>(readanalogsensor, i, print);
-            taskManager.scheduleFixedRate(timeanalog, task, TIME_MILLIS, true);
-        }
-    }
-    for (byte i = 0; i < DigitalInputNumbersEnd; i++)
-    {
-        if (digitalinputs[i].pin != PNUM_NOT_DEFINED)
-        {
-            auto task = new ExecWith2Parameters<byte, bool>(readdigitalsensor, i, print);
-            taskManager.scheduleFixedRate(timedigital, task, TIME_MILLIS, true);
+        case analoginput:
+        case digitalinput:
+            auto task = new ExecWithParameter<byte>(readsensor, i);
+            taskManager.scheduleFixedRate(100, task, TIME_MILLIS, true);
+            break;
         }
     }
 }
-
-// Read analog values
-void readanalogsensor(byte id, bool print)
+void readsensor(byte alliosid)
 {
-    // read raw values
-    analoginputs[id].setvalue(analogRead(analoginputs[id].pin));
-    if (print)
+    
+    allios[alliosid]->update();
+    if (alliosid == MP_C1ID||alliosid == MP_C2ID||alliosid == MP_C3ID||alliosid == MP_C4ID)
     {
-        Serial.println(analoginputs[id].printvalue());
+        allios[alliosid]->print();
     }
-    digitaloutputs[LED1].blink(10);
-}
+    switch (allios[alliosid]->gettype())
+    {
+    case analoginput:
+#if LED1_EXISTS == true
+        LED1.blink(10);
+#endif
+        break;
+    case digitalinput:
+#if LED2_EXISTS == true
+        LED2.blink(10);
+#endif
+        break;
 
-// read digital values
-void readdigitalsensor(byte id, bool print)
-{
-    // read raw value
-    digitalinputs[id].values.setvalue(digitalRead(digitalinputs[id].pin));
-    if (print)
-    {
-       Serial.println(digitalinputs[id].printvalue());
+    default:
+        break;
     }
-    digitaloutputs[LED2].blink(10);
 }
