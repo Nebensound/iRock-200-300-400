@@ -2,24 +2,21 @@
 #if AD_Charge_EXISTS == true
 const struct IOdata AD_Chargedata {AD_Charge_PIN, AD_Charge_GAIN, (const char *) &AD_ChargeName, "A", analoginput, AD_Charge_INVERT, AD_Charge_TYPE};
 analogvalue AD_Chargevalue{0, true};
-const struct scaledata AD_Chargescaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale AD_ChargeScale{&AD_Chargescaledata};
+scale AD_ChargeScale{&defaultscaledata};
 calibration AD_ChargeCalibration {0};
 IO AD_Charge {&AD_Chargedata, &AD_Chargevalue, &AD_ChargeCalibration};
 #endif
 #if AD_Load_EXISTS == true
 const struct IOdata AD_Loaddata {AD_Load_PIN, AD_Load_GAIN, (const char *) &AD_LoadName, "A", analoginput, AD_Load_INVERT, AD_Load_TYPE};
 analogvalue AD_Loadvalue{0, true};
-const struct scaledata AD_Loadscaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale AD_LoadScale{&AD_Loadscaledata};
+scale AD_LoadScale{&defaultscaledata};
 calibration AD_LoadCalibration {8};
 IO AD_Load {&AD_Loaddata, &AD_Loadvalue, &AD_LoadCalibration};
 #endif
 #if AD_Load_sw_EXISTS == true
 const struct IOdata AD_Load_swdata {AD_Load_sw_PIN, AD_Load_sw_GAIN, (const char *) &AD_Load_swName, "A", analoginput, AD_Load_sw_INVERT, AD_Load_sw_TYPE};
 analogvalue AD_Load_swvalue{0, true};
-const struct scaledata AD_Load_swscaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale AD_Load_swScale{&AD_Load_swscaledata};
+scale AD_Load_swScale{&defaultscaledata};
 calibration AD_Load_swCalibration {16};
 IO AD_Load_sw {&AD_Load_swdata, &AD_Load_swvalue, &AD_Load_swCalibration};
 #endif
@@ -34,8 +31,7 @@ IO AD_Shunt {&AD_Shuntdata, &AD_Shuntvalue, &AD_ShuntCalibration};
 #if AD_Virtual_Gnd_EXISTS == true
 const struct IOdata AD_Virtual_Gnddata {AD_Virtual_Gnd_PIN, AD_Virtual_Gnd_GAIN, (const char *) &AD_Virtual_GndName, "V", analoginput, AD_Virtual_Gnd_INVERT, AD_Virtual_Gnd_TYPE};
 analogvalue AD_Virtual_Gndvalue{0, true};
-const struct scaledata AD_Virtual_Gndscaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale AD_Virtual_GndScale{&AD_Virtual_Gndscaledata};
+scale AD_Virtual_GndScale{&defaultscaledata};
 calibration AD_Virtual_GndCalibration {32};
 IO AD_Virtual_Gnd {&AD_Virtual_Gnddata, &AD_Virtual_Gndvalue, &AD_Virtual_GndCalibration};
 #endif
@@ -50,72 +46,63 @@ IO CPU_TEMP {&CPU_TEMPdata, &CPU_TEMPvalue, &CPU_TEMPCalibration};
 #if MP_Batt_U_EXISTS == true
 const struct IOdata MP_Batt_Udata {MP_Batt_U_PIN, MP_Batt_U_GAIN, (const char *) &MP_Batt_UName, "V", analoginput, MP_Batt_U_INVERT, MP_Batt_U_TYPE};
 analogvalue MP_Batt_Uvalue{0, true};
-const struct scaledata MP_Batt_Uscaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale MP_Batt_UScale{&MP_Batt_Uscaledata};
+scale MP_Batt_UScale{&defaultscaledata};
 calibration MP_Batt_UCalibration {48};
 IO MP_Batt_U {&MP_Batt_Udata, &MP_Batt_Uvalue, &MP_Batt_UCalibration};
 #endif
 #if MP_C1_EXISTS == true
 const struct IOdata MP_C1data {MP_C1_PIN, MP_C1_GAIN, (const char *) &MP_C1Name, "V", analoginput, MP_C1_INVERT, MP_C1_TYPE};
 analogvalue MP_C1value{0, true};
-const struct scaledata MP_C1scaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale MP_C1Scale{&MP_C1scaledata};
+scale MP_C1Scale{&defaultscaledata};
 calibration MP_C1Calibration {56};
 IO MP_C1 {&MP_C1data, &MP_C1value, &MP_C1Calibration};
 #endif
 #if MP_C2_EXISTS == true
 const struct IOdata MP_C2data {MP_C2_PIN, MP_C2_GAIN, (const char *) &MP_C2Name, "V", analoginput, MP_C2_INVERT, MP_C2_TYPE};
 analogvalue MP_C2value{0, true};
-const struct scaledata MP_C2scaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale MP_C2Scale{&MP_C2scaledata};
+scale MP_C2Scale{&defaultscaledata};
 calibration MP_C2Calibration {64};
 IO MP_C2 {&MP_C2data, &MP_C2value, &MP_C2Calibration};
 #endif
 #if MP_C3_EXISTS == true
 const struct IOdata MP_C3data {MP_C3_PIN, MP_C3_GAIN, (const char *) &MP_C3Name, "V", analoginput, MP_C3_INVERT, MP_C3_TYPE};
 analogvalue MP_C3value{0, true};
-const struct scaledata MP_C3scaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale MP_C3Scale{&MP_C3scaledata};
+scale MP_C3Scale{&defaultscaledata};
 calibration MP_C3Calibration {72};
 IO MP_C3 {&MP_C3data, &MP_C3value, &MP_C3Calibration};
 #endif
 #if MP_C4_EXISTS == true
 const struct IOdata MP_C4data {MP_C4_PIN, MP_C4_GAIN, (const char *) &MP_C4Name, "V", analoginput, MP_C4_INVERT, MP_C4_TYPE};
 analogvalue MP_C4value{0, true};
-const struct scaledata MP_C4scaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale MP_C4Scale{&MP_C4scaledata};
+scale MP_C4Scale{&defaultscaledata};
 calibration MP_C4Calibration {80};
 IO MP_C4 {&MP_C4data, &MP_C4value, &MP_C4Calibration};
 #endif
 #if MP_Charge_EXISTS == true
 const struct IOdata MP_Chargedata {MP_Charge_PIN, MP_Charge_GAIN, (const char *) &MP_ChargeName, "V", analoginput, MP_Charge_INVERT, MP_Charge_TYPE};
 analogvalue MP_Chargevalue{0, true};
-const struct scaledata MP_Chargescaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale MP_ChargeScale{&MP_Chargescaledata};
+scale MP_ChargeScale{&defaultscaledata};
 calibration MP_ChargeCalibration {88};
 IO MP_Charge {&MP_Chargedata, &MP_Chargevalue, &MP_ChargeCalibration};
 #endif
 #if MP_Load_sw_U_EXISTS == true
 const struct IOdata MP_Load_sw_Udata {MP_Load_sw_U_PIN, MP_Load_sw_U_GAIN, (const char *) &MP_Load_sw_UName, "V", analoginput, MP_Load_sw_U_INVERT, MP_Load_sw_U_TYPE};
 analogvalue MP_Load_sw_Uvalue{0, true};
-const struct scaledata MP_Load_sw_Uscaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale MP_Load_sw_UScale{&MP_Load_sw_Uscaledata};
+scale MP_Load_sw_UScale{&defaultscaledata};
 calibration MP_Load_sw_UCalibration {96};
 IO MP_Load_sw_U {&MP_Load_sw_Udata, &MP_Load_sw_Uvalue, &MP_Load_sw_UCalibration};
 #endif
 #if MP_Load_U_EXISTS == true
 const struct IOdata MP_Load_Udata {MP_Load_U_PIN, MP_Load_U_GAIN, (const char *) &MP_Load_UName, "V", analoginput, MP_Load_U_INVERT, MP_Load_U_TYPE};
 analogvalue MP_Load_Uvalue{0, true};
-const struct scaledata MP_Load_Uscaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale MP_Load_UScale{&MP_Load_Uscaledata};
+scale MP_Load_UScale{&defaultscaledata};
 calibration MP_Load_UCalibration {104};
 IO MP_Load_U {&MP_Load_Udata, &MP_Load_Uvalue, &MP_Load_UCalibration};
 #endif
 #if VREF_INT_EXISTS == true
 const struct IOdata VREF_INTdata {VREF_INT_PIN, VREF_INT_GAIN, (const char *) &VREF_INTName, "V", analoginput, VREF_INT_INVERT, VREF_INT_TYPE};
 analogvalue VREF_INTvalue{3, true};
-const struct scaledata VREF_INTscaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale VREF_INTScale{&VREF_INTscaledata};
+scale VREF_INTScale{&defaultscaledata};
 calibration VREF_INTCalibration {112};
 IO VREF_INT {&VREF_INTdata, &VREF_INTvalue, &VREF_INTCalibration};
 #endif
@@ -322,8 +309,7 @@ IO DB08 {&DB08data, &DB08value, false};
 #if Vrev3V_EXISTS == true
 const struct IOdata Vrev3Vdata {Vrev3V_PIN, Vrev3V_GAIN, (const char *) &Vrev3VName, "V", analogoutput, Vrev3V_INVERT, Vrev3V_TYPE};
 analogvalue Vrev3Vvalue{3, false};
-const struct scaledata Vrev3Vscaledata{SCALE(0, 0, 1, 1, DIGETS_F, EX0)};
-scale Vrev3VScale{&Vrev3Vscaledata};
+scale Vrev3VScale{&defaultscaledata};
 calibration Vrev3VCalibration {120};
 IO Vrev3V {&Vrev3Vdata, &Vrev3Vvalue, &Vrev3VCalibration};
 #endif

@@ -100,13 +100,21 @@ void IO::update()
     unsigned int raw;
     raw = analogRead(m_data->m_pin);
     unsigned int vref;
-    vref=analogRead(AVREF);
+    vref = analogRead(AVREF);
     vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
     unsigned long avalue;
-    avalue = vref * DIGETS_F;
+    avalue = vref * DIGETS_F * DIGETS_F;
     avalue = avalue / (powint(2, 12) - 1);
     avalue = avalue * raw;
-    avalue = avalue / 1000;
+    if (m_data->m_gain < 0)
+    {
+      avalue = avalue * abs(m_data->m_gain);
+    }
+    else
+    {
+      avalue = avalue / m_data->m_gain;
+    }
+    avalue = avalue / 1000 / DIGETS_F;
     m_analogvalue->setvalue((unsigned int)avalue);
 
     break;
@@ -187,7 +195,7 @@ int IO::getanalogvalue()
 {
   int result;
   result = m_cal->calibrate(m_analogvalue->getvalue());
-  //result = m_scale->calcscale(result);
+  result = m_scale->calcscale(result);
   return result;
 }
 

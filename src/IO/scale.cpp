@@ -14,7 +14,7 @@ int scale::calcscale(int value)
     long result;
     long gradient;
 
-    Serial.println(m_data->m_lowref);
+    //Serial.println(m_data->m_lowref);
     /* Serial.println(m_data->m_lowist);
     Serial.println(m_data->m_highref);
     Serial.println(m_data->m_highref); */
@@ -28,5 +28,7 @@ int scale::calcscale(int value)
     result = result + value * gradient;
     result = result / powint(10, DIGETS);*/
     //return (int)result;
-    return 5;
+    return value;
 }
+
+const struct scaledata defaultscaledata;

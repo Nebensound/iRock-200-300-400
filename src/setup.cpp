@@ -29,6 +29,8 @@ void setuphardware()
     LL_SYSCFG_VREFINT_EnableADC();
     analogReference(AR_DEFAULT);
     analogReadResolution(ANALOGRESULUTION);
+    // ADC_SAMPLETIME_160CYCLES_5;
+    ADC_OVERSAMPLING_RATIO_16;
     for (byte i = 0; allios[i] != NULL; i++)
     {
         allios[i]->initpin();

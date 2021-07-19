@@ -4,7 +4,6 @@
 #if AD_Charge_EXISTS == true
 extern const struct IOdata AD_Chargedata;
 extern analogvalue AD_Chargevalue;
-extern const struct scaledata AD_Chargescaledata;
 extern scale AD_ChargeScale;
 extern calibration AD_ChargeCalibration;
 extern IO AD_Charge;
@@ -13,7 +12,6 @@ extern IO AD_Charge;
 extern const struct IOdata AD_Loaddata;
 extern analogvalue AD_Loadvalue;
 extern scale AD_LoadScale;
-extern const struct scaledata AD_Loadscaledata;
 extern calibration AD_LoadCalibration;
 extern IO AD_Load;
 #endif
@@ -21,7 +19,6 @@ extern IO AD_Load;
 extern const struct IOdata AD_Load_swdata;
 extern analogvalue AD_Load_swvalue;
 extern scale AD_Load_swScale;
-extern const struct scaledata AD_Load_swscaledata;
 extern calibration AD_Load_swCalibration;
 extern IO AD_Load_sw;
 #endif
@@ -37,7 +34,6 @@ extern IO AD_Shunt;
 extern const struct IOdata AD_Virtual_Gnddata;
 extern analogvalue AD_Virtual_Gndvalue;
 extern scale AD_Virtual_GndScale;
-extern const struct scaledata AD_Virtual_Gndscaledata;
 extern calibration AD_Virtual_GndCalibration;
 extern IO AD_Virtual_Gnd;
 #endif
@@ -53,7 +49,6 @@ extern IO CPU_TEMP;
 extern const struct IOdata MP_Batt_Udata;
 extern analogvalue MP_Batt_Uvalue;
 extern scale MP_Batt_UScale;
-extern const struct scaledata MP_Batt_Uscaledata;
 extern calibration MP_Batt_UCalibration;
 extern IO MP_Batt_U;
 #endif
@@ -61,7 +56,6 @@ extern IO MP_Batt_U;
 extern const struct IOdata MP_C1data;
 extern analogvalue MP_C1value;
 extern scale MP_C1Scale;
-extern const struct scaledata MP_C1scaledata;
 extern calibration MP_C1Calibration;
 extern IO MP_C1;
 #endif
@@ -69,7 +63,6 @@ extern IO MP_C1;
 extern const struct IOdata MP_C2data;
 extern analogvalue MP_C2value;
 extern scale MP_C2Scale;
-extern const struct scaledata MP_C2scaledata;
 extern calibration MP_C2Calibration;
 extern IO MP_C2;
 #endif
@@ -77,7 +70,6 @@ extern IO MP_C2;
 extern const struct IOdata MP_C3data;
 extern analogvalue MP_C3value;
 extern scale MP_C3Scale;
-extern const struct scaledata MP_C3scaledata;
 extern calibration MP_C3Calibration;
 extern IO MP_C3;
 #endif
@@ -85,7 +77,6 @@ extern IO MP_C3;
 extern const struct IOdata MP_C4data;
 extern analogvalue MP_C4value;
 extern scale MP_C4Scale;
-extern const struct scaledata MP_C4scaledata;
 extern calibration MP_C4Calibration;
 extern IO MP_C4;
 #endif
@@ -93,7 +84,6 @@ extern IO MP_C4;
 extern const struct IOdata MP_Chargedata;
 extern analogvalue MP_Chargevalue;
 extern scale MP_ChargeScale;
-extern const struct scaledata MP_Chargescaledata;
 extern calibration MP_ChargeCalibration;
 extern IO MP_Charge;
 #endif
@@ -101,7 +91,6 @@ extern IO MP_Charge;
 extern const struct IOdata MP_Load_sw_Udata;
 extern analogvalue MP_Load_sw_Uvalue;
 extern scale MP_Load_sw_UScale;
-extern const struct scaledata MP_Load_sw_Uscaledata;
 extern calibration MP_Load_sw_UCalibration;
 extern IO MP_Load_sw_U;
 #endif
@@ -109,7 +98,6 @@ extern IO MP_Load_sw_U;
 extern const struct IOdata MP_Load_Udata;
 extern analogvalue MP_Load_Uvalue;
 extern scale MP_Load_UScale;
-extern const struct scaledata MP_Load_Uscaledata;
 extern calibration MP_Load_UCalibration;
 extern IO MP_Load_U;
 #endif
@@ -117,7 +105,6 @@ extern IO MP_Load_U;
 extern const struct IOdata VREF_INTdata;
 extern analogvalue VREF_INTvalue;
 extern scale VREF_INTScale;
-extern const struct scaledata VREF_INTscaledata;
 extern calibration VREF_INTCalibration;
 extern IO VREF_INT;
 #endif
@@ -325,7 +312,6 @@ extern IO DB08;
 extern const struct IOdata Vrev3Vdata;
 extern analogvalue Vrev3Vvalue;
 extern scale Vrev3VScale;
-extern const struct scaledata Vrev3Vscaledata;
 extern calibration Vrev3VCalibration;
 extern IO Vrev3V;
 #endif

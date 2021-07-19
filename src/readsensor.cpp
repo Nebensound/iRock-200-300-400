@@ -17,7 +17,7 @@ void readsensors()
         case analoginput:
         case digitalinput:
             auto task = new ExecWithParameter<byte>(readsensor, i);
-            taskManager.scheduleFixedRate(1000, task, TIME_MILLIS, true);
+            taskManager.scheduleFixedRate(100, task, TIME_MILLIS, true);
             break;
         }
     }
@@ -26,10 +26,9 @@ void readsensor(byte alliosid)
 {
     
     allios[alliosid]->update();
-    if (alliosid == MP_C1ID)
+    if (alliosid == MP_C1ID||alliosid == MP_C2ID||alliosid == MP_C3ID||alliosid == MP_C4ID)
     {
         allios[alliosid]->print();
-        Serial.println(__LL_ADC_CALC_VREFANALOG_VOLTAGE(analogRead(AVREF), LL_ADC_RESOLUTION_12B));
     }
     switch (allios[alliosid]->gettype())
     {
