@@ -160,7 +160,8 @@ void IO::print(bool name, bool unit)
     Serial.print(F("."));
     format[2] = (DIGETS + '0');
     Serial.printf(format, getanalogvalue() % powint(10, DIGETS));
-    Serial.println(m_data->m_unit);
+    //Serial.println(m_data->m_unit);
+    Serial.println(F("V"));
     break;
   case digitalinput:
   case digitaloutput:
