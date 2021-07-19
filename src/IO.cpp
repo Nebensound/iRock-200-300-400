@@ -100,7 +100,8 @@ void IO::update()
     unsigned int raw;
     raw = analogRead(m_data->m_pin);
     unsigned int vref;
-    vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(analogRead(AVREF), LL_ADC_RESOLUTION_12B);
+    vref=analogRead(AVREF);
+    vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
     unsigned long avalue;
     avalue = vref * DIGETS_F;
     avalue = avalue / (powint(2, 12) - 1);

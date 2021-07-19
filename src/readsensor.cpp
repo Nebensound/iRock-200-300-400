@@ -24,10 +24,12 @@ void readsensors()
 }
 void readsensor(byte alliosid)
 {
+    
     allios[alliosid]->update();
-    if (allios[alliosid]->name() == "MP_C1")
+    if (alliosid == MP_C1ID)
     {
         allios[alliosid]->print();
+        Serial.println(__LL_ADC_CALC_VREFANALOG_VOLTAGE(analogRead(AVREF), LL_ADC_RESOLUTION_12B));
     }
     switch (allios[alliosid]->gettype())
     {

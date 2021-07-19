@@ -218,12 +218,6 @@
 #define AD_Load_GAIN 10
 #define AD_Load_TYPE INPUT_ANALOG
 
-// defining variables for AD_Charge
-#define AD_Charge_EXISTS true
-#define AD_Charge_PIN PA7
-#define AD_Charge_GAIN 10
-#define AD_Charge_TYPE INPUT_ANALOG
-
 // defining variables for Vrev3V
 #define Vrev3V_EXISTS true
 #define Vrev3V_PIN PB0
