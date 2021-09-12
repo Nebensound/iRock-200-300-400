@@ -37,6 +37,7 @@ void setuphardware()
         switch (allios[i]->gettype())
         {
         case analoginput:
+        
             allios[i]->m_cal->reset();
             break;
         

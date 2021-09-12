@@ -7,24 +7,48 @@ analogvalue::analogvalue(unsigned int raw, bool input)
 
 analogvalue::~analogvalue()
 {
-    if(m_input) reset(true, true);
+  if (m_input)
+    reset(true, true);
 }
 
-void analogvalue::reset(bool min, bool max)
+void analogvalue::reset(bool min, bool max, bool mean)
 {
   if (min)
-    {
-        min = UINT_MAX;
-    }
-    if (max)
-    {
-        max = 0;
-    }
+  {
+    m_min = UINT_MAX;
+  }
+
+  if (max)
+  {
+    m_max = 0;
+  }
+
+  if (mean)
+  {
+    m_mean = m_raw;
+  }
 }
 
-unsigned int analogvalue::getvalue()
+unsigned int analogvalue::getvalue(Datatype type)
 {
-  return m_raw;
+  switch (type)
+  {
+  case VAL:
+    return m_raw;
+    break;
+  case MIN:
+    return m_min;
+    break;
+  case MAX:
+    return m_max;
+    break;
+  case MEAN:
+    return m_mean;
+    break;
+
+  default:
+    break;
+  }
 }
 
 void analogvalue::setvalue(unsigned int raw)
@@ -34,11 +58,18 @@ void analogvalue::setvalue(unsigned int raw)
     m_raw = raw;
     if (raw < m_min)
     {
-        m_min = raw;
+      m_min = raw;
     }
     if (raw > m_max)
     {
-        m_max = raw;
+      m_max = raw;
     }
+    int factor = 24;
+    long mean;
+    mean = m_mean * factor;
+    mean = mean + raw;
+    factor++;
+    mean = mean / factor;
+    m_mean = mean;
   }
 }

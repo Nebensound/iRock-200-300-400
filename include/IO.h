@@ -53,8 +53,8 @@ public:
     void blink(unsigned int time = 1000);           // methode to turn on output for given amount of time
     void update();                                  // will update the internal value for all inputs, does nothing for outputs
     byte gettype(bool physical = false);            // retunes the type of the IO
-    int getanalogvalue();                           // readout analog data calibrated and scaled
-    bool getdigitalvalue();                          // readout digital data
+    int getanalogvalue(byte type = VAL);            // readout analog data calibrated and scaled
+    bool getdigitalvalue();                         // readout digital data
     void print(bool name = true, bool unit = true); // prints current value to Serial
 
     /*void setvalue(unsigned int newraw);       // sets value

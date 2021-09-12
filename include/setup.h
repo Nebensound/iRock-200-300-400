@@ -5,7 +5,7 @@
 #include <climits>
 
 #if !defined DIGETS0 || !defined DIGETS1 || !defined DIGETS2 || !defined DIGETS3 || !defined DIGETS4 || !defined DIGETS5 || !defined DIGETS6 || !defined DIGETS7 || !defined DIGETS8 || !defined DIGETS9
-#define DIGETS3
+#define DIGETS2
 #endif
 
 #ifndef ANALOGRESULUTION

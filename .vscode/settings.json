@@ -23,7 +23,8 @@
         "numeric": "cpp",
         "streambuf": "cpp",
         "typeinfo": "cpp",
-        "cstddef": "cpp"
+        "cstddef": "cpp",
+        "memory": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true
 }

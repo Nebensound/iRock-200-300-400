@@ -12,24 +12,26 @@ void readsensors()
     // Sceduale apropiate tasks
     for (byte i = 0; allios[i] != NULL; i++)
     {
+        auto task = new ExecWithParameter<byte>(printsensor, i);
+        auto task2 = new ExecWithParameter<byte>(readsensor, i);
         switch (allios[i]->gettype())
         {
         case analoginput:
+            taskManager.scheduleFixedRate(200, task2, TIME_MILLIS, true);
+            taskManager.scheduleFixedRate(1000, task, TIME_MILLIS, true);
+            break;
         case digitalinput:
-            auto task = new ExecWithParameter<byte>(readsensor, i);
-            taskManager.scheduleFixedRate(100, task, TIME_MILLIS, true);
+            taskManager.scheduleFixedRate(100, task2, TIME_MILLIS, true);
+            taskManager.scheduleFixedRate(1000, task, TIME_MILLIS, true);
             break;
         }
     }
 }
 void readsensor(byte alliosid)
 {
-    
+
     allios[alliosid]->update();
-    if (alliosid == MP_C1ID||alliosid == MP_C2ID||alliosid == MP_C3ID||alliosid == MP_C4ID)
-    {
-        allios[alliosid]->print();
-    }
+
     switch (allios[alliosid]->gettype())
     {
     case analoginput:
@@ -45,5 +47,12 @@ void readsensor(byte alliosid)
 
     default:
         break;
+    }
+}
+void printsensor(byte alliosid)
+{
+    if (alliosid == MP_C1ID || alliosid == MP_C2ID || alliosid == MP_C3ID || alliosid == MP_C4ID)
+    {
+        allios[alliosid]->print();
     }
 }
