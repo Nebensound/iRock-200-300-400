@@ -1,5 +1,5 @@
 #include <Arduino.h>
-#include "main.h"
+#include "general.h"
 #include "setup.h"
 #include <EEPROM.h>
 #include "TaskManagerIO.h"
@@ -11,17 +11,25 @@
 #include "data.h"
 #include "lists.h"
 
-const char version[] = "###DEVELOPERVERSION###";
-
-void setuphardware()
+void setuphardware(bool print)
 {
     // Initialize Serial port
     Serial.begin(9600);
     //Serial.setTimeout(5000);
     while (!Serial)
         ;
-    Serial.print(F("Welcome to iRock version "));
-    Serial.println(version);
+    PRINT("Welcome to iRock version ");
+    PRINT("###DEVELOPERVERSION###");
+#if defined(IROCK_V1)
+    PRINT(" (HW:1.0.0)");
+#endif /* IROCK_V2 */
+#if defined(IROCK_V1_1)
+    PRINT(" (HW:1.1.0)");
+#endif /* IROCK_V2 */
+#if defined(IROCK_V2)
+    PRINT(" (HW:2.0.0)");
+#endif /* IROCK_V2 */
+    PRINTLN("");
 
     //taskManager.scheduleFixedRate(1000, setupcommandline);
 
@@ -37,10 +45,10 @@ void setuphardware()
         switch (allios[i]->gettype())
         {
         case analoginput:
-        
+
             allios[i]->m_cal->reset();
             break;
-        
+
         default:
             break;
         }
@@ -48,7 +56,7 @@ void setuphardware()
 
     // Start Run
     unsigned int delay = 1000;
-    taskManager.scheduleOnce(delay+1, readsensors);
+    taskManager.scheduleOnce(delay + 1, readsensors);
 //taskManager.scheduleOnce(delay * 2, processdata);
 #if LED1_EXISTS == true
     LED1.blink(delay);
@@ -65,5 +73,5 @@ void setuphardware()
 #if LED5_EXISTS == true
     LED5.blink(delay);
 #endif
-    Serial.println(F("All LED's blinked once!"));
+    PRINTLN("All LED's blinked once!", print)
 }

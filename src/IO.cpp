@@ -1,4 +1,5 @@
 #include "IO.h"
+#include "formatint.h"
 
 IO::IO(const struct IOdata *data,
        analogvalue *analogvalue,
@@ -29,7 +30,7 @@ const char *IO::name()
   return m_data->m_name;
 }
 
-void IO::initpin()
+void IO::initpin(bool print)
 {
   if (m_data->m_physicaltype == VREF_INT_EXTERN)
   {
@@ -45,41 +46,41 @@ void IO::initpin()
       HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_NONE);
       break;
     }
-    Serial.println(F("External reference voltage set."));
+    PRINTLN("External reference voltage set.", print)
   }
   else
   {
     pinMode(m_data->m_pin, m_data->m_physicaltype);
-    Serial.print(m_data->m_name);
-    Serial.print(F(" set pin "));
-    Serial.print(m_data->m_pin);
-    Serial.print(F(" to IO type "));
-    Serial.print(m_data->m_physicaltype);
-    Serial.print(F(". Value is "));
+    PRINT(m_data->m_name, print, false);
+    PRINT(" set pin ", print);
+    PRINT(m_data->m_pin, print, false);
+    PRINT(" to IO type ", print);
+    PRINT(m_data->m_physicaltype, print, false);
+    PRINT(". Value is ", print);
     switch (m_data->m_iotype)
     {
     case analogoutput:
       analogWrite(m_data->m_pin, m_analogvalue->getvalue());
-      Serial.print(m_analogvalue->getvalue());
+      PRINT(m_analogvalue->getvalue(), print, false);
       break;
     case analoginput:
       m_analogvalue->setvalue(analogRead(m_data->m_pin));
       m_analogvalue->reset();
-      Serial.print(m_analogvalue->getvalue());
+      PRINT(m_analogvalue->getvalue(), print, false);
       break;
     case digitaloutput:
       digitalWrite(m_data->m_pin, m_digitalvalue->getvalue());
-      Serial.print(m_digitalvalue->getvalue());
+      PRINT(m_digitalvalue->getvalue(), print, false);
       break;
     case digitalinput:
       m_digitalvalue->setvalue(digitalRead(m_data->m_pin));
-      Serial.print(m_digitalvalue->getvalue());
+      PRINT(m_digitalvalue->getvalue(),print,false);
       break;
 
     default:
       break;
     }
-    Serial.println(F("."));
+    PRINTLN(".", print);
   }
 }
 
@@ -103,10 +104,9 @@ void IO::update()
     unsigned int vref;
     vref = analogRead(AVREF);
     vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
-    unsigned long avalue;
-    avalue = vref * DIGETS_F * DIGETS_F;
-    avalue = avalue / (powint(2, 12) - 1);
-    avalue = avalue * raw;
+    uint64_t avalue;
+    avalue = raw * vref * DIGETS_F;
+    avalue = avalue / 4095;
     if (m_data->m_gain < 0)
     {
       avalue = avalue * abs(m_data->m_gain);
@@ -115,9 +115,8 @@ void IO::update()
     {
       avalue = avalue / m_data->m_gain;
     }
-    avalue = avalue / 1000 / DIGETS_F;
+    avalue = avalue / 1000;
     m_analogvalue->setvalue((unsigned int)avalue);
-
     break;
   case digitalinput:
 
@@ -164,59 +163,44 @@ void IO::print(bool name, bool unit)
     Serial.print(m_data->m_name);
     Serial.print(F(": "));
   }
-  char format[]{"%01d"};
   switch (m_data->m_iotype)
   {
   case analoginput:
   case analogoutput:
-
-    Serial.printf(format, getanalogvalue(VAL) / powint(10, DIGETS));
-    Serial.print(F("."));
-    format[2] = (DIGETS + '0');
-    Serial.printf(format, getanalogvalue(VAL) % powint(10, DIGETS));
-    Serial.print(m_data->m_unit);
-    Serial.print(" (");
-    format[2] = ('1');
-    Serial.printf(format, getanalogvalue(MIN) / powint(10, DIGETS));
-    Serial.print(F("."));
-    format[2] = (DIGETS + '0');
-    Serial.printf(format, getanalogvalue(MIN) % powint(10, DIGETS));
-    Serial.print(m_data->m_unit);
-    Serial.print(", ");
-    format[2] = ('1');
-    Serial.printf(format, getanalogvalue(MEAN) / powint(10, DIGETS));
-    Serial.print(F("."));
-    format[2] = (DIGETS + '0');
-    Serial.printf(format, getanalogvalue(MEAN) % powint(10, DIGETS));
-    Serial.print(m_data->m_unit);
-    Serial.print(", ");
-    format[2] = ('1');
-    Serial.printf(format, getanalogvalue(MAX) / powint(10, DIGETS));
-    Serial.print(F("."));
-    format[2] = (DIGETS + '0');
-    Serial.printf(format, getanalogvalue(MAX) % powint(10, DIGETS));
-    Serial.print(m_data->m_unit);
-    Serial.println(")");
+    char number[13];
+    formatint(getanalogvalue(VAL), number, DIGETS);
+    Serial.print(number);
+    PRINT(" (");
+    formatint(getanalogvalue(MIN), number, DIGETS);
+    Serial.print(number);
+    PRINT(", ");
+    formatint(getanalogvalue(MEAN), number, DIGETS);
+    Serial.print(number);
+    PRINT(", ");
+    formatint(getanalogvalue(MAX), number, DIGETS);
+    Serial.print(number);
+    PRINT(")");
     break;
   case digitalinput:
   case digitaloutput:
     if (getdigitalvalue())
     {
-      Serial.println(F("true"));
+      PRINT("true");
     }
     else
     {
-      Serial.println(F("false"));
+      PRINT("false");
     }
     break;
   default:
     break;
   }
+  PRINTLN("");
 }
 
 int IO::getanalogvalue(byte type)
 {
-  long result;
+  int64_t result;
   switch (type)
   {
   case RAW:
@@ -231,13 +215,13 @@ int IO::getanalogvalue(byte type)
     return result;
     break;
   case MIN:
-  return m_analogvalue->getvalue(MIN);
+    return m_analogvalue->getvalue(MIN);
     break;
   case MAX:
-  return m_analogvalue->getvalue(MAX);
+    return m_analogvalue->getvalue(MAX);
     break;
   case MEAN:
-  return m_analogvalue->getvalue(MEAN);
+    return m_analogvalue->getvalue(MEAN);
     break;
 
   default:

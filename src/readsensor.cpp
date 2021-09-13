@@ -12,17 +12,17 @@ void readsensors()
     // Sceduale apropiate tasks
     for (byte i = 0; allios[i] != NULL; i++)
     {
-        auto task = new ExecWithParameter<byte>(printsensor, i);
-        auto task2 = new ExecWithParameter<byte>(readsensor, i);
+        auto print = new ExecWithParameter<byte>(printsensor, i);
+        auto read = new ExecWithParameter<byte>(readsensor, i);
         switch (allios[i]->gettype())
         {
         case analoginput:
-            taskManager.scheduleFixedRate(200, task2, TIME_MILLIS, true);
-            taskManager.scheduleFixedRate(1000, task, TIME_MILLIS, true);
+            taskManager.scheduleFixedRate(200, read, TIME_MILLIS, true);
+            taskManager.scheduleFixedRate(10000, print, TIME_MILLIS, true);
             break;
         case digitalinput:
-            taskManager.scheduleFixedRate(100, task2, TIME_MILLIS, true);
-            taskManager.scheduleFixedRate(1000, task, TIME_MILLIS, true);
+            taskManager.scheduleFixedRate(100, read, TIME_MILLIS, true);
+            taskManager.scheduleFixedRate(10000, print, TIME_MILLIS, true);
             break;
         }
     }

@@ -49,7 +49,7 @@ public:
        bool button = NULL);                         // setup function digital
     ~IO();                                          //
     const char *name();                             // methode to get name of IO
-    void initpin();                                 // initialises pin
+    void initpin(bool print = true);                // initialises pin
     void blink(unsigned int time = 1000);           // methode to turn on output for given amount of time
     void update();                                  // will update the internal value for all inputs, does nothing for outputs
     byte gettype(bool physical = false);            // retunes the type of the IO

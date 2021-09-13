@@ -11,8 +11,8 @@ scale::~scale()
 
 int scale::calcscale(int value)
 {
-    long result;
-    long gradient;
+    int64_t result;
+    int64_t gradient;
 
     //Serial.println(m_data->m_lowref);
     /* Serial.println(m_data->m_lowist);

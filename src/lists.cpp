@@ -176,7 +176,7 @@ IO *const allios[]
             &Vrev3V,
 #endif
             NULL
-};/* 
+}; /* 
 IO *const analoginputs[]
 {
 

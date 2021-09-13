@@ -1,3 +1,4 @@
+#include "Arduino.h"
 #include "IO/analogvalue.h"
 analogvalue::analogvalue(unsigned int raw, bool input)
     : m_raw{raw},
@@ -64,12 +65,12 @@ void analogvalue::setvalue(unsigned int raw)
     {
       m_max = raw;
     }
-    int factor = 24;
-    long mean;
+    int factor = 10;
+    uint64_t mean;
     mean = m_mean * factor;
     mean = mean + raw;
     factor++;
     mean = mean / factor;
-    m_mean = mean;
+    m_mean = (unsigned int) mean;
   }
 }

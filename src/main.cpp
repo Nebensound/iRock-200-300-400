@@ -1,29 +1,19 @@
 #include <Arduino.h>
 #include "TaskManagerIO.h"
-#include "main.h"
+#include "general.h"
 #include "setup.h"
+#include <ExecWithParameter.h>
+
+
 
 void setup()
 {
   // create Task to setup hardware
-  taskManager.execute(setuphardware);
+  auto task = new ExecWithParameter<bool>(setuphardware, true);
+            taskManager.execute(task);
 }
 
 void loop()
 {
   taskManager.runLoop();
-}
-
-// Function used to produce the floats
-int powint(int base, int exponent)
-{
-    int val = base;
-    for (byte i = 0; i <= exponent; i++)
-    {
-        if (i == 0)
-            val = 1;
-        else
-            val = val * base;
-    }
-    return val;
 }

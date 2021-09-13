@@ -1,2 +1,3 @@
 #include "general.h"
-#include <limits.h>
+#include "powint.h"
+

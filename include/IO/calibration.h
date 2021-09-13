@@ -12,7 +12,7 @@ public:
     calibration(unsigned int eeAddress);          // Adress in eeprom were the calibation is stored (first offset than fector)
     ~calibration();                               //
     void reset();                                 // reset EEPROM to offset 0 and factor 10^DIGETS
-    int calibrate(unsigned int value);   // method to apply calipration th given value
+    unsigned int calibrate(unsigned int value);   // method to apply calipration th given value
     void setcal(int offset, unsigned int factor); // method to set the calibration to given values
 };
 

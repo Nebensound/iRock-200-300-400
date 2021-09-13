@@ -1,6 +1,12 @@
 {
     "files.associations": {
-        "*.yaml": "home-assistant"
+        "*.yaml": "home-assistant",
+        "string_view": "cpp",
+        "system_error": "cpp",
+        "array": "cpp",
+        "initializer_list": "cpp",
+        "utility": "cpp",
+        "functional": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true
 }
