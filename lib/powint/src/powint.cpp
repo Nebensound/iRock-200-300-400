@@ -1,5 +1,10 @@
 #include "limits.h"
+#ifdef ARDUINO
 #include "Arduino.h"
+#else
+#include "stdint.h"
+#endif // ARDUINO
+
 // Function used to produce the floats
 int powint2(uint8_t exponent)
 {
