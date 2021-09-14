@@ -1,7 +1,6 @@
 #include "limits.h"
-#include "Arduino.h"
 // Function used to produce the floats
-int powint2(byte exponent)
+int powint2(unsigned int exponent)
 {
     int result = 1;
     if (exponent < 31)
@@ -12,7 +11,7 @@ int powint2(byte exponent)
     else
         return -1;
 }
-int powint10(byte exponent)
+int powint10(unsigned int exponent)
 {
     switch (exponent)
     {
@@ -51,7 +50,7 @@ int powint10(byte exponent)
         break;
     }
 }
-int powint(byte base, byte exponent)
+int powint(unsigned int base, unsigned int exponent)
 {
     int result;
     if (base == 2)

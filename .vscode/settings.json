@@ -6,7 +6,8 @@
         "array": "cpp",
         "initializer_list": "cpp",
         "utility": "cpp",
-        "functional": "cpp"
+        "functional": "cpp",
+        "cstddef": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true
 }
