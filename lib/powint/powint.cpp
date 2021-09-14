@@ -1,6 +1,7 @@
 #include "limits.h"
+#include "Arduino.h"
 // Function used to produce the floats
-int powint2(unsigned int exponent)
+int powint2(uint8_t exponent)
 {
     int result = 1;
     if (exponent < 31)
@@ -11,7 +12,7 @@ int powint2(unsigned int exponent)
     else
         return -1;
 }
-int powint10(unsigned int exponent)
+int powint10(uint8_t exponent)
 {
     switch (exponent)
     {
@@ -50,7 +51,7 @@ int powint10(unsigned int exponent)
         break;
     }
 }
-int powint(unsigned int base, unsigned int exponent)
+int powint(uint8_t base, unsigned int exponent)
 {
     int result;
     if (base == 2)
