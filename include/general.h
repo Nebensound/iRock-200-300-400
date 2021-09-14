@@ -1,4 +1,4 @@
-#define DIGETS2
+#define DIGETS4
 
 #ifndef GENERAL_H
 #define GENERAL_H

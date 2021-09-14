@@ -9,34 +9,73 @@
 // // clean stuff up here
 // }
 
-void test_function_pow_int_max(void)
+void test_function_powint_base_not_2_or_10(void)
 {
-    TEST_ASSERT_EQUAL(2147483647, powint(2147483647, 1));
+    unsigned int base = 3;
+    unsigned int exponent = 8;
+    TEST_ASSERT_EQUAL(-1, powint(base, exponent));
 }
-
-void test_function_pow_int_standart(void)
+void test_function_powint_base_2_exponent_bigger_30(void)
 {
-    TEST_ASSERT_EQUAL(4096, powint(2, 12));
+    unsigned int base = 2;
+    unsigned int exponent = 32;
+    TEST_ASSERT_EQUAL(-1, powint(base, exponent));
 }
-
-void test_function_pow_int_standart_negativ(void)
+void test_function_powint2_base_2_exponent_bigger_30(void)
 {
-    TEST_ASSERT_EQUAL(0, powint(-2, -12));
+    unsigned int base = 2;
+    unsigned int exponent = 32;
+    TEST_ASSERT_EQUAL(-1, powint2(exponent));
 }
-
-void test_function_pow_int_overmax(void)
+void test_function_powint_base_2_ok(void)
 {
-    TEST_IGNORE_MESSAGE ("Error handeling not yet implemented!");
-    TEST_ASSERT_EQUAL(4611686014132420000, powint(2147483647, 2));
+    unsigned int base = 2;
+    unsigned int exponent = 12;
+    TEST_ASSERT_EQUAL(4096, powint(base, exponent));
+}
+void test_function_powint2_base_2_ok(void)
+{
+    unsigned int base = 2;
+    unsigned int exponent = 12;
+    TEST_ASSERT_EQUAL(4096, powint2(exponent));
+}
+void test_function_powint_base_10_ok(void)
+{
+    unsigned int base = 10;
+    unsigned int exponent = 8;
+    TEST_ASSERT_EQUAL(100000000, powint(base, exponent));
+}
+void test_function_powint10_base_10_ok(void)
+{
+    unsigned int base = 10;
+    unsigned int exponent = 8;
+    TEST_ASSERT_EQUAL(100000000, powint10(exponent));
+}
+void test_function_powint_base_10_exponent_bigger_9(void)
+{
+    unsigned int base = 10;
+    unsigned int exponent = 12;
+    TEST_ASSERT_EQUAL(-1, powint(base, exponent));
+}
+void test_function_powint10_base_10_exponent_bigger_9(void)
+{
+    unsigned int base = 10;
+    unsigned int exponent = 12;
+    TEST_ASSERT_EQUAL(-1, powint10(exponent));
 }
 
 void process()
 {
     UNITY_BEGIN();
-    RUN_TEST(test_function_pow_int_overmax);
-    RUN_TEST(test_function_pow_int_standart);
-    RUN_TEST(test_function_pow_int_standart_negativ);
-    RUN_TEST(test_function_pow_int_max);
+    RUN_TEST(test_function_powint_base_not_2_or_10);
+    RUN_TEST(test_function_powint_base_2_exponent_bigger_30);
+    RUN_TEST(test_function_powint2_base_2_exponent_bigger_30);
+    RUN_TEST(test_function_powint_base_2_ok);
+    RUN_TEST(test_function_powint2_base_2_ok);
+    RUN_TEST(test_function_powint_base_10_ok);
+    RUN_TEST(test_function_powint10_base_10_ok);
+    RUN_TEST(test_function_powint_base_10_exponent_bigger_9);
+    RUN_TEST(test_function_powint10_base_10_exponent_bigger_9);
     UNITY_END();
 }
 

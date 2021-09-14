@@ -1,4 +1,4 @@
-#include "powint.h"
+#include "scalevalue.h"
 #include "unity.h"
 
 // void setUp(void) {
@@ -9,34 +9,66 @@
 // // clean stuff up here
 // }
 
-void test_function_pow_int_max(void)
+void test_function_scalevalue_x_equal_value_smaller_0(void)
 {
-    TEST_ASSERT_EQUAL(2147483647, powint(2147483647, 1));
+    scaledata scale = {4, -200, 4, 200};
+    int value = -75;
+    TEST_ASSERT_EQUAL(INT_MIN, calcscale(value, scale));
 }
-
-void test_function_pow_int_standart(void)
+void test_function_scalevalue_x_equal_value_0(void)
 {
-    TEST_ASSERT_EQUAL(4096, powint(2, 12));
+    scaledata scale = {4, -200, 4, 200};
+    int value = 0;
+    TEST_ASSERT_EQUAL(INT_MIN, calcscale(value, scale));
 }
-
-void test_function_pow_int_standart_negativ(void)
+void test_function_scalevalue_x_equal_value_bigger_0(void)
 {
-    TEST_ASSERT_EQUAL(0, powint(-2, -12));
+    scaledata scale = {4, -200, 4, 200};
+    int value = 75;
+    TEST_ASSERT_EQUAL(INT_MIN, calcscale(value, scale));
 }
-
-void test_function_pow_int_overmax(void)
+void test_function_scalevalue_ok_value_smaller_0(void)
 {
-    TEST_IGNORE_MESSAGE ("Error handeling not yet implemented!");
-    TEST_ASSERT_EQUAL(4611686014132420000, powint(2147483647, 2));
+    scaledata scale = {5, -2000, 25, 2000};
+    int value = -75;
+    TEST_ASSERT_EQUAL(INT_MIN, calcscale(value, scale));
+}
+void test_function_scalevalue_ok_value_0(void)
+{
+    scaledata scale = {5, -2000, 25, 2000};
+    int value = 0;
+    TEST_ASSERT_EQUAL(INT_MIN, calcscale(value, scale));
+}
+void test_function_scalevalue_ok_value_bigger_0(void)
+{
+    scaledata scale = {5, -2000, 25, 2000};
+    int value = 75;
+    TEST_ASSERT_EQUAL(INT_MIN, calcscale(value, scale));
+}
+void test_function_scalevalue_outoflimit_value_smaller_0(void)
+{
+    scaledata scale = {5, -2000, 25, 2000};
+    int value = -20000000;
+    TEST_ASSERT_EQUAL(INT_MIN, calcscale(value, scale));
+}
+void test_function_scalevalue_outoflimit_value_bigger_0(void)
+{
+    scaledata scale = {5, -2000, 25, 2000};
+    int value = 20000000;
+    TEST_ASSERT_EQUAL(INT_MIN, calcscale(value, scale));
 }
 
 void process()
 {
     UNITY_BEGIN();
-    RUN_TEST(test_function_pow_int_overmax);
-    RUN_TEST(test_function_pow_int_standart);
-    RUN_TEST(test_function_pow_int_standart_negativ);
-    RUN_TEST(test_function_pow_int_max);
+    RUN_TEST(test_function_scalevalue_x_equal_value_smaller_0);
+    RUN_TEST(test_function_scalevalue_x_equal_value_0);
+    RUN_TEST(test_function_scalevalue_x_equal_value_bigger_0);
+    RUN_TEST(test_function_scalevalue_ok_value_smaller_0);
+    RUN_TEST(test_function_scalevalue_ok_value_0);
+    RUN_TEST(test_function_scalevalue_ok_value_bigger_0);
+    RUN_TEST(test_function_scalevalue_outoflimit_value_smaller_0);
+    RUN_TEST(test_function_scalevalue_outoflimit_value_bigger_0);
     UNITY_END();
 }
 
