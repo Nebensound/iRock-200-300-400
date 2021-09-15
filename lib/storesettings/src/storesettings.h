@@ -34,10 +34,10 @@ struct settingsdata
 
 namespace setting
 {
-    caldata get(                // sets cal setting
+    caldata get(                // get cal setting
         settingID id,        // ID e.g. Setting_CAL_AD_Charge
         byte digets);        // persition
-        
+
     bool set(                // sets cal setting
         caldata calibration, // calibration data
         settingID id,        // ID e.g. Setting_CAL_AD_Charge
