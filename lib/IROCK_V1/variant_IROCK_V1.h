@@ -171,85 +171,59 @@
 #endif
 #endif
 
-// defining variables for VREF_INT
-#define VREF_INT_EXISTS true
-#define VREF_INT_PIN AVREF
-#define VREF_INT_TYPE INPUT_ANALOG
-
-// defining variables for AD_Shunt
-#define AD_Shunt_EXISTS true
-#define AD_Shunt_PIN PA0
-#define AD_Shunt_GAIN 50
-#define AD_Shunt_TYPE INPUT_ANALOG
-
-// defining variables for MP_C1
-#define MP_C1_EXISTS true
-#define MP_C1_PIN PA1
-#define MP_C1_GAIN -2
-#define MP_C1_TYPE INPUT_ANALOG
-
-// defining variables for MP_C2
-#define MP_C2_EXISTS true
-#define MP_C2_PIN PA2
-#define MP_C2_GAIN -2
-#define MP_C2_TYPE INPUT_ANALOG
-
-// defining variables for MP_C3
-#define MP_C3_EXISTS true
-#define MP_C3_PIN PA3
-#define MP_C3_GAIN -2
-#define MP_C3_TYPE INPUT_ANALOG
-
-// defining variables for MP_C4
-#define MP_C4_EXISTS true
-#define MP_C4_PIN PA4
-#define MP_C4_GAIN -2
-#define MP_C4_TYPE INPUT_ANALOG
-
-// defining variables for AD_Load_sw
-#define AD_Load_sw_EXISTS true
-#define AD_Load_sw_PIN PA5
-#define AD_Load_sw_GAIN 10
-#define AD_Load_sw_TYPE INPUT_ANALOG
-
-// defining variables for AD_Load
-#define AD_Load_EXISTS true
-#define AD_Load_PIN PA6
-#define AD_Load_GAIN 10
-#define AD_Load_TYPE INPUT_ANALOG
-
-// defining variables for Vrev3V
-#define Vrev3V_EXISTS true
-#define Vrev3V_PIN PB0
-#define Vrev3V_TYPE VREF_INT_EXTERN
-
-// defining variables for LED5
-#define LED5_EXISTS true
-#define LED5_PIN PB11
-#define LED5_TYPE OUTPUT
-
-// defining variables for LED4
-#define LED4_EXISTS true
-#define LED4_PIN PB12
-#define LED4_TYPE OUTPUT
-
-// defining variables for LED3
-#define LED3_EXISTS true
-#define LED3_PIN PB13
-#define LED3_TYPE OUTPUT
-
-// defining variables for LED2
-#define LED2_EXISTS true
-#define LED2_PIN PB14
-#define LED2_TYPE OUTPUT
-
-// defining variables for LED1
-#define LED1_EXISTS true
-#define LED1_PIN PB15
-#define LED1_TYPE OUTPUT
-
-// defining variables for AD_Virtual_Gnd
-#define AD_Virtual_Gnd_EXISTS true
-#define AD_Virtual_Gnd_PIN PC4
-#define AD_Virtual_Gnd_TYPE INPUT_ANALOG
-
+#define VREF_INT_EXISTS                  // defining variables for VREF_INT
+#define VREF_INT_PIN AVREF               //
+#define VREF_INT_TYPE INPUT_ANALOG       //
+#define AD_Shunt_EXISTS                  // defining variables for AD_Shunt
+#define AD_Shunt_PIN PA0                 //
+#define AD_Shunt_GAIN 50                 //
+#define AD_Shunt_TYPE INPUT_ANALOG       //
+#define MP_C1_EXISTS                     // defining variables for MP_C1
+#define MP_C1_PIN PA1                    //
+#define MP_C1_GAIN -2                    //
+#define MP_C1_TYPE INPUT_ANALOG          //
+#define MP_C2_EXISTS                     // defining variables for MP_C2
+#define MP_C2_PIN PA2                    //
+#define MP_C2_GAIN -2                    //
+#define MP_C2_TYPE INPUT_ANALOG          //
+#define MP_C3_EXISTS                     // defining variables for MP_C3
+#define MP_C3_PIN PA3                    //
+#define MP_C3_GAIN -2                    //
+#define MP_C3_TYPE INPUT_ANALOG          //
+#define MP_C4_EXISTS                     // defining variables for MP_C4
+#define MP_C4_PIN PA4                    //
+#define MP_C4_GAIN -2                    //
+#define MP_C4_TYPE INPUT_ANALOG          //
+#define AD_Load_sw_EXISTS                // defining variables for AD_Load_sw
+#define AD_Load_sw_PIN PA5               //
+#define AD_Load_sw_GAIN 10               //
+#define AD_Load_sw_TYPE INPUT_ANALOG     //
+#define AD_Load_EXISTS                   // defining variables for AD_Load
+#define AD_Load_PIN PA6                  //
+#define AD_Load_GAIN 10                  //
+#define AD_Load_TYPE INPUT_ANALOG        //
+#define AD_Charge_EXISTS                 // defining variables for AD_Charge
+#define AD_Charge_PIN PA7                //
+#define AD_Charge_GAIN 10                //
+#define AD_Charge_TYPE INPUT_ANALOG      //
+#define Vrev3V_EXISTS                    // defining variables for Vrev3V
+#define Vrev3V_PIN PB0                   //
+#define Vrev3V_TYPE VREF_INT_EXTERN      //
+#define LED5_EXISTS                      // defining variables for LED5
+#define LED5_PIN PB11                    //
+#define LED5_TYPE OUTPUT                 //
+#define LED4_EXISTS                      // defining variables for LED4
+#define LED4_PIN PB12                    //
+#define LED4_TYPE OUTPUT                 //
+#define LED3_EXISTS                      // defining variables for LED3
+#define LED3_PIN PB13                    //
+#define LED3_TYPE OUTPUT                 //
+#define LED2_EXISTS                      // defining variables for LED2
+#define LED2_PIN PB14                    //
+#define LED2_TYPE OUTPUT                 //
+#define LED1_EXISTS                      // defining variables for LED1
+#define LED1_PIN PB15                    //
+#define LED1_TYPE OUTPUT                 //
+#define AD_Virtual_Gnd_EXISTS            // defining variables for AD_Virtual_Gnd
+#define AD_Virtual_Gnd_PIN PC4           //
+#define AD_Virtual_Gnd_TYPE INPUT_ANALOG //
