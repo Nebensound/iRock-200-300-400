@@ -1022,11 +1022,11 @@
         }                           \
     }
 #define PRINT_X(x, A, B, C, FUNC, ...) FUNC
-
 #define PRINT(...) PRINT_X(, ##__VA_ARGS__,      \
                            PRINT_3(__VA_ARGS__), \
                            PRINT_2(__VA_ARGS__), \
                            PRINT_1(__VA_ARGS__))
+
 #define PRINTLN_1(text) Serial.println(F(text));
 #define PRINTLN_2(text, print)   \
     if (print)                   \
@@ -1046,7 +1046,6 @@
         }                             \
     }
 #define PRINTLN_X(x, A, B, C, FUNC, ...) FUNC
-
 #define PRINTLN(...) PRINTLN_X(, ##__VA_ARGS__,        \
                                PRINTLN_3(__VA_ARGS__), \
                                PRINTLN_2(__VA_ARGS__), \
@@ -1059,6 +1058,5 @@ enum IOType : byte
     digitaloutput,
     analogoutput
 };
-
 
 #endif // GENERAL_H
