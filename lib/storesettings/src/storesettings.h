@@ -3,10 +3,11 @@
 #include "calvalue.h"
 #include "EEPROM.h"
 
-#define CAL_VERSION 1
-#define CAL_DIGETS 1
+#define SETTINGSDATA(num) VERSION_STRING(num)
+#define VERSION_STRING(num) settingsdata##num
 
-#define settingsdata settingsdata##CAL_VERSION
+#define CAL_VERSION 1
+#define CAL_DIGETS 4
 
 enum settingID : byte
 {
@@ -26,24 +27,25 @@ enum settingID : byte
     LastSetting
 };
 
-struct settingsdata
+struct SETTINGSDATA(CAL_VERSION)
 {
-    unsigned int version = 0;       // version of the stored Data
-    struct caldata calsettings[13]; // stores the calibrition data
+    const unsigned int version = CAL_VERSION; // version of the stored Data
+    struct caldata calsettings[13];           // stores the calibrition data
 };
 
 namespace setting
 {
-    caldata get(                // get cal setting
-        settingID id,        // ID e.g. Setting_CAL_AD_Charge
-        byte digets);        // persition
+    caldata get(      // get cal setting
+        settingID id, // ID e.g. Setting_CAL_AD_Charge
+        byte digets); // persition
 
-    bool set(                // sets cal setting
+    void set(                // sets cal setting
         caldata calibration, // calibration data
         settingID id,        // ID e.g. Setting_CAL_AD_Charge
         byte digets);        // persition
 
-    bool set(settingsdata settings, byte digets); // set setting
+    void reset(); // CAUTION resets all settings
+
 } // namespace settings
 
 #endif // STORESETTINGS_H

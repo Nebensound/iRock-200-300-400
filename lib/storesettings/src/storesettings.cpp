@@ -1,22 +1,22 @@
 #include "calvalue.h"
 #include "EEPROM.h"
-#include "storsettings.h"
+#include "storesettings.h"
 #include "powint.h"
 
 namespace setting
 {
-    settingsdata reset() // gives out a settigsdata struct conform with the newes settingsdata-version
+    void reset() // gives out a settigsdata struct conform with the newes settingsdata-version
     {
-        settingsdata data;
-        data.version = CAL_VERSION;
+        SETTINGSDATA(CAL_VERSION)
+        data;
         for (byte i = 0; i < LastSetting; i++)
         {
             data.calsettings[i] = {0, powint10(CAL_DIGETS)};
         }
-        return data;
+        write(data);
     }
 
-    void write(settingsdata data) // function to write settings to EEPROM. CAUTION: settings must have the newes settingsdata-version.
+    void write(SETTINGSDATA(CAL_VERSION) data) // function to write settings to EEPROM. CAUTION: settings must have the newes settingsdata-version.
     {
         switch (data.version)
         {
@@ -27,47 +27,69 @@ namespace setting
             break;
         }
     }
-    
-    settingsdata read()
+
+    SETTINGSDATA(CAL_VERSION)
+    read()
     {
         unsigned int version;
         EEPROM.get(0, version);
         switch (version)
         {
         case 1:
-        settingsdata1 data;
-        EEPROM.get(0, data);
+            settingsdata1 data;
+            EEPROM.get(0, data);
+            switch (data.version)
+            {
+            case 1:
+                return data;
+                break;
+
+            default:
+                return {};
+                break;
+            }
             break;
         default:
             return {};
             break;
         }
-        switch (version)
-        {
-        case CAL_VERSION:
-            switch (data.version)
-            {
-            case CAL_VERSION:
-                return data;
-                break;
-            default:
-                data = reset(CAL_VERSION);
-                return data;
-                break;
-            }
-            break;
-        case 0:
-        default:
-            data = reset(CAL_VERSION);
-            return data;
-            break;
-        }
     }
 
-    bool set(caldata calibration, settingID id)
+    void set(caldata calibration, settingID id, byte digets)
     {
-        settingsdata data;
-        data = read(CAL_VERSION);
+
+        short digetdifference = CAL_DIGETS - digets;
+        if (digetdifference < 0)
+        {
+            calibration.factor = calibration.factor / powint10(abs(digetdifference));
+            calibration.offset = calibration.offset / powint10(abs(digetdifference));
+        }
+        else if (digetdifference > 0)
+        {
+            calibration.factor = calibration.factor * powint10(abs(digetdifference));
+            calibration.offset = calibration.offset * powint10(abs(digetdifference));
+        }
+        SETTINGSDATA(CAL_VERSION)
+        data = read();
+        data.calsettings[id] = calibration;
+        write(data);
     }
-    bool set(settingsdata settings, settingID id) {}
+    caldata get(settingID id, byte digets)
+    {
+        SETTINGSDATA(CAL_VERSION)
+        data = read();
+        caldata calibration = data.calsettings[id];
+        short digetdifference = CAL_DIGETS - digets;
+        if (digetdifference < 0)
+        {
+            calibration.factor = calibration.factor / powint10(abs(digetdifference));
+            calibration.offset = calibration.offset / powint10(abs(digetdifference));
+        }
+        else if (digetdifference > 0)
+        {
+            calibration.factor = calibration.factor * powint10(abs(digetdifference));
+            calibration.offset = calibration.offset * powint10(abs(digetdifference));
+        }
+        return calibration;
+    }
 }
