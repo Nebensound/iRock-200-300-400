@@ -1,0 +1,3 @@
+"name": "storesettings",
+"version": "1.0.0",
+"platforms": ["ststm32", "native"]

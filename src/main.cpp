@@ -4,13 +4,11 @@
 #include "setup.h"
 #include <ExecWithParameter.h>
 
-
-
 void setup()
 {
   // create Task to setup hardware
   auto task = new ExecWithParameter<bool>(setuphardware, true);
-            taskManager.execute(task);
+  taskManager.execute(task);
 }
 
 void loop()

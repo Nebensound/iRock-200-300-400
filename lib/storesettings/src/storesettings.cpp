@@ -5,17 +5,6 @@
 
 namespace setting
 {
-    void reset() // gives out a settigsdata struct conform with the newes settingsdata-version
-    {
-        SETTINGSDATA(CAL_VERSION)
-        data;
-        for (byte i = 0; i < LastSetting; i++)
-        {
-            data.calsettings[i] = {0, powint10(CAL_DIGETS)};
-        }
-        write(data);
-    }
-
     void write(SETTINGSDATA(CAL_VERSION) data) // function to write settings to EEPROM. CAUTION: settings must have the newes settingsdata-version.
     {
         switch (data.version)
@@ -36,6 +25,7 @@ namespace setting
         switch (version)
         {
         case 1:
+        {
             settingsdata1 data;
             EEPROM.get(0, data);
             switch (data.version)
@@ -45,16 +35,27 @@ namespace setting
                 break;
 
             default:
-                return {};
                 break;
             }
-            break;
+        }
+        break;
         default:
-            return {};
             break;
         }
+        SETTINGSDATA(CAL_VERSION)
+        data;
+        return data;
     }
-
+    void reset() // gives out a settigsdata struct conform with the newes settingsdata-version
+    {
+        SETTINGSDATA(CAL_VERSION)
+        data;
+        for (byte i = 0; i < LastSetting; i++)
+        {
+            data.calsettings[i] = {0, powint10(CAL_DIGETS)};
+        }
+        write(data);
+    }
     void set(caldata calibration, settingID id, byte digets)
     {
 

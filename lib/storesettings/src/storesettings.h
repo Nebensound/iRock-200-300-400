@@ -1,6 +1,7 @@
 #ifndef STORESETTINGS_H
 #define STORESETTINGS_H
 #include "calvalue.h"
+#include "Arduino.h"
 #include "EEPROM.h"
 
 #define SETTINGSDATA(num) VERSION_STRING(num)
