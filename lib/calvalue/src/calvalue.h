@@ -6,7 +6,7 @@ struct caldata
     int factor;          // factor to calibrate with
 };
 
-#include "storsettings.h"
+#include "storesettings.h"
 namespace cal // namespace that stores the nessesary values for the calibration via comandline
 {
     caldata get(signalID id, byte digets);                                  // get calibration data
