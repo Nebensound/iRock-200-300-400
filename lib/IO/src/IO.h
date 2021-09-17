@@ -1,6 +1,7 @@
 #ifndef IO_H
 #define IO_H
 #include <Arduino.h>
+#include "storesettings.h"
 
 #ifdef ARDUINO_IROCK_V1
 #include "variant_IROCK_V1.h"
@@ -19,7 +20,7 @@
 enum IOID : byte
 {
 #define X(SIGNAL) SIGNAL##ID,
-    IOS
+    IOS_all
 #undef X
         LastIOID
 };
@@ -48,10 +49,11 @@ private:
 public:
     IO(IOID id);
     ~IO();
+    settingID getsettingsid();
 };
 
 #define X(SIGNAL) IO SIGNAL;
-IOS
+IOS_all
 #undef X
 
     IO io[LastIOID];

@@ -10,11 +10,11 @@ IO::~IO()
 }
 
 #define X(SIGNAL) IO SIGNAL##(SIGNAL##ID);
-    IOS
+    IOS_all
 #undef X
 
 IO io[LastIOID] = {
 #define X(SIGNAL) SIGNAL,
-    IOS
+    IOS_all
 #undef X
 }
