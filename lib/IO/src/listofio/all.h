@@ -1,5 +1,5 @@
-#ifndef LISTOFIO_H
-#define LISTOFIO_H
+#ifndef LISTOFIO_ALL_H
+#define LISTOFIO_ALL_H
 
 #ifdef AD_Charge_EXISTS
 #define AD_Charge_X_ALL X(AD_Charge)
@@ -294,4 +294,4 @@
 
 #define IOS_all AD_Charge_X_ALL AD_Load_X_ALL AD_Load_sw_X_ALL AD_Shunt_X_ALL AD_Virtual_Gnd_X_ALL BU_C1_X_ALL BU_C2_X_ALL BU_C3_X_ALL BU_C4_X_ALL Charge_disconnect_X_ALL Charge_Disconnect_Alarm_X_ALL CPU_TEMP_X_ALL DB01_X_ALL DB02_X_ALL DB03_X_ALL DB04_X_ALL DB05_X_ALL DB06_X_ALL DB07_X_ALL DB08_X_ALL DIP1_X_ALL DIP2_X_ALL DIP3_X_ALL GPI_3_X_ALL GPI_4_X_ALL GPO_1_X_ALL GPO_2_X_ALL GPO_3_X_ALL GPO_4_X_ALL GPO_Charge_X_ALL GPO_Load_X_ALL GPO_Load_sw_X_ALL LED1_X_ALL LED2_X_ALL LED3_X_ALL LED4_X_ALL LED5_X_ALL Load_disconnect_X_ALL Load_Disconnect_Alarm_X_ALL Load_switched_Switch_X_ALL Main_On_X_ALL Main_Switch_X_ALL MP_Batt_U_X_ALL MP_C1_X_ALL MP_C2_X_ALL MP_C3_X_ALL MP_C4_X_ALL MP_Charge_X_ALL MP_Load_sw_U_X_ALL MP_Load_U_X_ALL MR_Off_X_ALL MR_On_X_ALL Sub_ON_X_ALL Temp_X_ALL VE_Bus_BMSChargeDisconnect_X_ALL VE_Bus_BMSLoadDisconnect_X_ALL VREF_INT_X_ALL Vrev3V_X_ALL 
 
-#endif // LISTOFIO_H
+#endif // LISTOFIO_ALL_H

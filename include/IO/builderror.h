@@ -1,174 +1,174 @@
 #ifndef IO_BUILDERROR_H
 #define IO_BUILDERROR_H
-#if AD_Charge_EXISTS != true
+#ifndef AD_Charge_EXISTS
 // AD_Charge is not marked as nessesary. no error executed while build.
 #endif
-#if AD_Load_EXISTS != true
+#ifndef AD_Load_EXISTS
 // AD_Load is not marked as nessesary. no error executed while build.
 #endif
-#if AD_Load_sw_EXISTS != true
+#ifndef AD_Load_sw_EXISTS
 // AD_Load_sw is not marked as nessesary. no error executed while build.
 #endif
-#if AD_Shunt_EXISTS != true
+#ifndef AD_Shunt_EXISTS
 // AD_Shunt is not marked as nessesary. no error executed while build.
 #endif
-#if AD_Virtual_Gnd_EXISTS != true
+#ifndef AD_Virtual_Gnd_EXISTS
 // AD_Virtual_Gnd is not marked as nessesary. no error executed while build.
 #endif
-#if CPU_TEMP_EXISTS != true
+#ifndef CPU_TEMP_EXISTS
 // CPU_TEMP is not marked as nessesary. no error executed while build.
 #endif
-#if MP_Batt_U_EXISTS != true
+#ifndef MP_Batt_U_EXISTS
 // MP_Batt_U is not marked as nessesary. no error executed while build.
 #endif
-#if MP_C1_EXISTS != true
+#ifndef MP_C1_EXISTS
 // MP_C1 is not marked as nessesary. no error executed while build.
 #endif
-#if MP_C2_EXISTS != true
+#ifndef MP_C2_EXISTS
 // MP_C2 is not marked as nessesary. no error executed while build.
 #endif
-#if MP_C3_EXISTS != true
+#ifndef MP_C3_EXISTS
 // MP_C3 is not marked as nessesary. no error executed while build.
 #endif
-#if MP_C4_EXISTS != true
+#ifndef MP_C4_EXISTS
 // MP_C4 is not marked as nessesary. no error executed while build.
 #endif
-#if MP_Charge_EXISTS != true
+#ifndef MP_Charge_EXISTS
 // MP_Charge is not marked as nessesary. no error executed while build.
 #endif
-#if MP_Load_sw_U_EXISTS != true
+#ifndef MP_Load_sw_U_EXISTS
 // MP_Load_sw_U is not marked as nessesary. no error executed while build.
 #endif
-#if MP_Load_U_EXISTS != true
+#ifndef MP_Load_U_EXISTS
 // MP_Load_U is not marked as nessesary. no error executed while build.
 #endif
-#if VREF_INT_EXISTS != true
+#ifndef VREF_INT_EXISTS
 // VREF_INT is not marked as nessesary. no error executed while build.
 #endif
 
-#if Load_switched_Switch_EXISTS != true
+#ifndef Load_switched_Switch_EXISTS
 // Load_switched_Switch is not marked as nessesary. no error executed while build.
 #endif
-#if Main_Switch_EXISTS != true
+#ifndef Main_Switch_EXISTS
 // Main_Switch is not marked as nessesary. no error executed while build.
 #endif
-#if DIP1_EXISTS != true
+#ifndef DIP1_EXISTS
 // DIP1 is not marked as nessesary. no error executed while build.
 #endif
-#if DIP2_EXISTS != true
+#ifndef DIP2_EXISTS
 // DIP2 is not marked as nessesary. no error executed while build.
 #endif
-#if DIP3_EXISTS != true
+#ifndef DIP3_EXISTS
 // DIP3 is not marked as nessesary. no error executed while build.
 #endif
-#if Temp_EXISTS != true
+#ifndef Temp_EXISTS
 // Temp is not marked as nessesary. no error executed while build.
 #endif
-#if DB01_EXISTS != true
+#ifndef DB01_EXISTS
 // DB01 is not marked as nessesary. no error executed while build.
 #endif
-#if DB02_EXISTS != true
+#ifndef DB02_EXISTS
 // DB02 is not marked as nessesary. no error executed while build.
 #endif
-#if DB03_EXISTS != true
+#ifndef DB03_EXISTS
 // DB03 is not marked as nessesary. no error executed while build.
 #endif
-#if DB04_EXISTS != true
+#ifndef DB04_EXISTS
 // DB04 is not marked as nessesary. no error executed while build.
 #endif
 
-#if BU_C1_EXISTS != true
+#ifndef BU_C1_EXISTS
 // BU_C1 is not marked as nessesary. no error executed while build.
 #endif
-#if BU_C2_EXISTS != true
+#ifndef BU_C2_EXISTS
 // BU_C2 is not marked as nessesary. no error executed while build.
 #endif
-#if BU_C3_EXISTS != true
+#ifndef BU_C3_EXISTS
 // BU_C3 is not marked as nessesary. no error executed while build.
 #endif
-#if BU_C4_EXISTS != true
+#ifndef BU_C4_EXISTS
 // BU_C4 is not marked as nessesary. no error executed while build.
 #endif
-#if Charge_disconnect_EXISTS != true
+#ifndef Charge_disconnect_EXISTS
 // Charge_disconnect is not marked as nessesary. no error executed while build.
 #endif
-#if Charge_Disconnect_Alarm_EXISTS != true
+#ifndef Charge_Disconnect_Alarm_EXISTS
 // Charge_Disconnect_Alarm is not marked as nessesary. no error executed while build.
 #endif
-#if GPO_Charge_EXISTS != true
+#ifndef GPO_Charge_EXISTS
 // GPO_Charge is not marked as nessesary. no error executed while build.
 #endif
-#if GPO_Load_EXISTS != true
+#ifndef GPO_Load_EXISTS
 // GPO_Load is not marked as nessesary. no error executed while build.
 #endif
-#if GPO_Load_sw_EXISTS != true
+#ifndef GPO_Load_sw_EXISTS
 // GPO_Load_sw is not marked as nessesary. no error executed while build.
 #endif
-#if LED1_EXISTS != true
+#ifndef LED1_EXISTS
 // LED1 is not marked as nessesary. no error executed while build.
 #endif
-#if LED2_EXISTS != true
+#ifndef LED2_EXISTS
 // LED2 is not marked as nessesary. no error executed while build.
 #endif
-#if LED3_EXISTS != true
+#ifndef LED3_EXISTS
 // LED3 is not marked as nessesary. no error executed while build.
 #endif
-#if LED4_EXISTS != true
+#ifndef LED4_EXISTS
 // LED4 is not marked as nessesary. no error executed while build.
 #endif
-#if LED5_EXISTS != true
+#ifndef LED5_EXISTS
 // LED5 is not marked as nessesary. no error executed while build.
 #endif
-#if Load_disconnect_EXISTS != true
+#ifndef Load_disconnect_EXISTS
 // Load_disconnect is not marked as nessesary. no error executed while build.
 #endif
-#if Load_Disconnect_Alarm_EXISTS != true
+#ifndef Load_Disconnect_Alarm_EXISTS
 // Load_Disconnect_Alarm is not marked as nessesary. no error executed while build.
 #endif
-#if Main_On_EXISTS != true
+#ifndef Main_On_EXISTS
 // Main_On is not marked as nessesary. no error executed while build.
 #endif
-#if MR_Off_EXISTS != true
+#ifndef MR_Off_EXISTS
 // MR_Off is not marked as nessesary. no error executed while build.
 #endif
-#if MR_On_EXISTS != true
+#ifndef MR_On_EXISTS
 // MR_On is not marked as nessesary. no error executed while build.
 #endif
-#if Sub_ON_EXISTS != true
+#ifndef Sub_ON_EXISTS
 // Sub_ON is not marked as nessesary. no error executed while build.
 #endif
-#if VE_Bus_BMSChargeDisconnect_EXISTS != true
+#ifndef VE_Bus_BMSChargeDisconnect_EXISTS
 // VE_Bus_BMSChargeDisconnect is not marked as nessesary. no error executed while build.
 #endif
-#if VE_Bus_BMSLoadDisconnect_EXISTS != true
+#ifndef VE_Bus_BMSLoadDisconnect_EXISTS
 // VE_Bus_BMSLoadDisconnect is not marked as nessesary. no error executed while build.
 #endif
-#if GPO_1_EXISTS != true
+#ifndef GPO_1_EXISTS
 // GPO_1 is not marked as nessesary. no error executed while build.
 #endif
-#if GPO_2_EXISTS != true
+#ifndef GPO_2_EXISTS
 // GPO_2 is not marked as nessesary. no error executed while build.
 #endif
-#if GPO_3_EXISTS != true
+#ifndef GPO_3_EXISTS
 // GPO_3 is not marked as nessesary. no error executed while build.
 #endif
-#if GPO_4_EXISTS != true
+#ifndef GPO_4_EXISTS
 // GPO_4 is not marked as nessesary. no error executed while build.
 #endif
-#if DB05_EXISTS != true
+#ifndef DB05_EXISTS
 // DB05 is not marked as nessesary. no error executed while build.
 #endif
-#if DB06_EXISTS != true
+#ifndef DB06_EXISTS
 // DB06 is not marked as nessesary. no error executed while build.
 #endif
-#if DB07_EXISTS != true
+#ifndef DB07_EXISTS
 // DB07 is not marked as nessesary. no error executed while build.
 #endif
-#if DB08_EXISTS != true
+#ifndef DB08_EXISTS
 // DB08 is not marked as nessesary. no error executed while build.
 #endif
 
-#if Vrev3V_EXISTS != true
+#ifndef Vrev3V_EXISTS
 // Vrev3V is not marked as nessesary. no error executed while build.
 #endif
 #endif // IO_BUILDERROR_H

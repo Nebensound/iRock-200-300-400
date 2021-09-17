@@ -1,21 +1,8 @@
 #ifndef IO_H
 #define IO_H
 #include <Arduino.h>
-#include "storesettings.h"
 
-#ifdef ARDUINO_IROCK_V1
-#include "variant_IROCK_V1.h"
-#endif // ARDUINO_IROCK_V1
-
-#ifdef ARDUINO_IROCK_V1_1
-#include "variant_IROCK_V1_1.h"
-#endif // ARDUINO_IROCK_V1
-
-#ifdef ARDUINO_IROCK_V2
-#include "variant_IROCK_V2.h"
-#endif // ARDUINO_IROCK_V1
-
-#include "listofio.h"
+#include "signals.h"
 
 enum IOID : byte
 {
@@ -24,6 +11,8 @@ enum IOID : byte
 #undef X
         LastIOID
 };
+
+#include "storesettings.h"
 
 class IO
 {

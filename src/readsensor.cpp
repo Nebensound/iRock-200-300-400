@@ -35,12 +35,12 @@ void readsensor(byte alliosid)
     switch (allios[alliosid]->gettype())
     {
     case analoginput:
-#if LED1_EXISTS == true
+#ifdef LED1_EXISTS
         LED1.blink(10);
 #endif
         break;
     case digitalinput:
-#if LED2_EXISTS == true
+#ifdef LED2_EXISTS
         LED2.blink(10);
 #endif
         break;

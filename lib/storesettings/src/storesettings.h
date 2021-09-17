@@ -3,6 +3,7 @@
 #include "calvalue.h"
 #include "Arduino.h"
 #include "EEPROM.h"
+#include "signals.h"
 
 #define SETTINGSDATA(num) VERSION_STRING(num)
 #define VERSION_STRING(num) settingsdata##num
@@ -12,20 +13,10 @@
 
 enum settingID : byte
 {
-    Setting_CAL_AD_Charge,
-    Setting_CAL_AD_Load,
-    Setting_CAL_AD_Load_sw,
-    Setting_CAL_AD_Shunt,
-    Setting_CAL_AD_Virtual_Gnd,
-    Setting_CAL_MP_Batt_U,
-    Setting_CAL_MP_C1,
-    Setting_CAL_MP_C2,
-    Setting_CAL_MP_C3,
-    Setting_CAL_MP_C4,
-    Setting_CAL_MP_Charge,
-    Setting_CAL_MP_Load_sw_U,
-    Setting_CAL_MP_Load_U,
-    LastSetting
+#define X(SIGNAL) Setting_CAL_##SIGNAL,
+    IOS_cal
+#undef X
+        LastSetting
 };
 
 struct settingsdata0
@@ -36,7 +27,7 @@ struct settingsdata0
 struct SETTINGSDATA(CAL_VERSION)
 {
     const unsigned int version = CAL_VERSION; // version of the stored Data
-    struct caldata calsettings[13];           // stores the calibrition data
+    struct caldata calsettings[LastSetting];           // stores the calibrition data
 };
 
 namespace setting
