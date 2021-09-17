@@ -77,7 +77,7 @@ void process()
 #include <Arduino.h>
 void setup()
 {
-#if LED1_EXISTS == true
+#ifdef LED1_EXISTS
     pinMode(LED1_PIN, LED1_TYPE);
 #endif // LED1_EXISTS
     // NOTE!!! Wait for >2 secs
@@ -89,7 +89,7 @@ void setup()
 
 void loop()
 {
-#if LED1_EXISTS == true
+#ifdef LED1_EXISTS
     digitalWrite(LED1_PIN, HIGH);
     delay(100);
     digitalWrite(LED1_PIN, LOW);

@@ -1,9 +1,9 @@
 #ifndef STORESETTINGS_H
 #define STORESETTINGS_H
+#include "signaldef.h"
 #include "calvalue.h"
 #include "Arduino.h"
 #include "EEPROM.h"
-#include "signaldef.h"
 
 #define SETTINGSDATA(num) VERSION_STRING(num)
 #define VERSION_STRING(num) settingsdata##num
