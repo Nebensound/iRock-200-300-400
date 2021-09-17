@@ -1,6 +1,6 @@
 #include "calvalue.h"
 #include "EEPROM.h"
-#include "storsettings.h"
+#include "storesettings.h"
 #include "powint.h"
 
 namespace setting
