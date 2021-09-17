@@ -3,7 +3,7 @@
 #include "calvalue.h"
 #include "Arduino.h"
 #include "EEPROM.h"
-#include "signals.h"
+#include "signaldef.h"
 
 #define SETTINGSDATA(num) VERSION_STRING(num)
 #define VERSION_STRING(num) settingsdata##num

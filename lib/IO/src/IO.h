@@ -2,9 +2,9 @@
 #define IO_H
 #include <Arduino.h>
 
-#include "signals.h"
+#include "signaldef.h"
 
-enum IOID : byte
+/* enum IOID : byte
 {
 #define X(SIGNAL) SIGNAL##ID,
     IOS_all
@@ -45,6 +45,6 @@ public:
 IOS_all
 #undef X
 
-    IO io[LastIOID];
+    IO io[LastIOID]; */
 
 #endif // IO_H

@@ -1,5 +1,5 @@
 #include "IO.h"
-
+/*
 IO::IO(IOID id)
 {
     m_id = id;
@@ -17,4 +17,4 @@ IO io[LastIOID] = {
 #define X(SIGNAL) SIGNAL,
     IOS_all
 #undef X
-}
+} */

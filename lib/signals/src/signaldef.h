@@ -1,5 +1,5 @@
-#ifndef SIGNALS_H
-#define SIGNALS_H
+#ifndef SIGNALDEF_H
+#define SIGNALDEF_H
 
 #ifdef ARDUINO_IROCK_V1
 #include "variant_IROCK_V1.h"
@@ -16,4 +16,4 @@
 #include "listofio/all.h"
 #include "listofio/cal.h"
 
-#endif // SIGNALS_H
+#endif // SIGNALDEF_H
