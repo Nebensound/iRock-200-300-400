@@ -1,3 +1,8 @@
-"name": "Calvalue",
-"version": "1.0.0",
-"platforms": ["ststm32", "native"]
+{
+    "name": "Calvalue",
+    "version": "1.0.0",
+    "platforms": [
+        "ststm32",
+        "native"
+    ]
+}

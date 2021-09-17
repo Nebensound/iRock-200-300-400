@@ -10,7 +10,7 @@
  *
  *******************************************************************************
  */
-#if defined(ARDUINO_IROCK_V1)
+#ifdef ARDUINO_IROCK_V1
 #include "pins_arduino.h"
 
 // Digital PinName array

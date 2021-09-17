@@ -11,6 +11,30 @@
 #include "data.h"
 #include "lists.h"
 
+#define A_EXISTS
+#define B_EXISTS
+//#define C_EXISTS
+
+#ifdef A_EXISTS
+#define A_TEXT = A
+#else
+#define A_TEXT
+#endif // A_EXISTS
+#ifdef B_EXISTS
+#define B_TEXT = B
+#else
+#define B_TEXT
+#endif // B_EXISTS
+#ifdef C_EXISTS
+#define C_TEXT = C
+#else
+#define C_TEXT
+#endif // C_EXISTS
+
+#define A(...) B(__VA_OPT__(, ) __VA_ARGS__)
+#define B(...) C(__VA_OPT__(, ) __VA_ARGS__)
+#define C(...) __VA_OPT__(, ) __VA_ARGS__
+
 void setuphardware(bool print)
 {
     // Initialize Serial port
@@ -73,5 +97,6 @@ void setuphardware(bool print)
 #if LED5_EXISTS == true
     LED5.blink(delay);
 #endif
-    PRINTLN("All LED's blinked once!", print)
+    PRINTLN("All LED's blinked once!", print);
+    Serial.println("C(C_TEXT)");
 }
