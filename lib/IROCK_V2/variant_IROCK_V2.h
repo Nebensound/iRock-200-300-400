@@ -173,6 +173,7 @@
 #define AD_Shunt_GAIN 50
 #define AD_Shunt_TYPE INPUT_ANALOG
 #define AD_Shunt_CAL
+#define AD_Shunt_SCALE (5, -2000, 25, 2000, 1)
 
 // defining variables for MP_Charge
 #define MP_Charge_EXISTS
@@ -257,13 +258,13 @@
 // defining variables for Main_Switch
 #define Main_Switch_EXISTS
 #define Main_Switch_PIN PB6
-#define Main_Switch_INVERT true
+#define Main_Switch_INVERT
 #define Main_Switch_TYPE INPUT_PULLUP
 
 // defining variables for Load_switched_Switch
 #define Load_switched_Switch_EXISTS
 #define Load_switched_Switch_PIN PB7
-#define Load_switched_Switch_INVERT true
+#define Load_switched_Switch_INVERT
 #define Load_switched_Switch_TYPE INPUT_PULLUP
 
 // defining variables for GPI_3
@@ -309,16 +310,19 @@
 #define GPO_1_EXISTS
 #define GPO_1_PIN PC13
 #define GPO_1_TYPE OUTPUT
+#define GPO_1_GPIO
 
 // defining variables for GPO_2
 #define GPO_2_EXISTS
 #define GPO_2_PIN PC14
 #define GPO_2_TYPE OUTPUT
+#define GPO_2_GPIO
 
 // defining variables for GPO_3
 #define GPO_3_EXISTS
 #define GPO_3_PIN PC15
 #define GPO_3_TYPE OUTPUT
+#define GPO_3_GPIO
 
 // defining variables for MP_C3
 #define MP_C3_EXISTS
@@ -377,6 +381,7 @@
 #define GPO_4_EXISTS
 #define GPO_4_PIN PH0
 #define GPO_4_TYPE OUTPUT
+#define GPO_4_GPIO
 
 // defining variables for MR_On
 #define MR_On_EXISTS

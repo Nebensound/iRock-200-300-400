@@ -5,6 +5,8 @@
 #define GENAUIGKEIT 4
 int calcscale(int value, scaledata scale)
 {
+    if (scale.m_highist == 0 && scale.m_highref == 0 && scale.m_lowist == 0 && scale.m_lowref == 0)
+        return value;
     if (scale.m_lowref == scale.m_lowref)
         return INT_MIN;
     int64_t result;

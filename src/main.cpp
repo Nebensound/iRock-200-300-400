@@ -15,3 +15,5 @@ void loop()
 {
   taskManager.runLoop();
 }
+
+INPUT_ANALOG

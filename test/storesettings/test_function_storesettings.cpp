@@ -3,6 +3,7 @@
 #include "Arduino.h"
 #include "EEPROM.h"
 #include "powint.h"
+#include "signaldef.h"
 
 struct settingdata1
 {
@@ -19,24 +20,22 @@ struct settingdata1
 // // clean stuff up here
 // }
 
+void test_function_storesettings_length_of_settings(void)
+{
+    int size0 = 4;
+    int size1 = 108;
+    TEST_ASSERT_EQUAL_INT(size0, sizeof(settingsdata0));
+    TEST_ASSERT_EQUAL_INT(size1, sizeof(settingsdata1));
+} 
+
 void test_function_storesettings_reset(void)
 {
     SETTINGSDATA(CAL_VERSION)
     expected = {1, // Version
                 {
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Charge
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load_sw
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Shunt
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Virtual_Gnd
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Batt_U
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C1
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C2
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C3
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C4
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Charge
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_sw_U
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_U
+#define X(SIGNAL) {0, powint10(CAL_DIGETS)},
+                    IOS_cal
+#undef X
                 }};
     setting::reset();
     SETTINGSDATA(CAL_VERSION)
@@ -53,21 +52,11 @@ void test_function_storesettings_get_caldata_ok(void)
     given.offset = 120;
     SETTINGSDATA(CAL_VERSION)
     input = {1, // Version
-             {
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Charge
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load_sw
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Shunt
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Virtual_Gnd
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Batt_U
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C1
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C2
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C3
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C4
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Charge
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_sw_U
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_U
-             }};
+                {
+#define X(SIGNAL) {0, powint10(CAL_DIGETS)},
+                    IOS_cal
+#undef X
+                }};
     input.calsettings[Setting_CAL_MP_C1] = given;
     EEPROM.put(0, input);
 
@@ -98,21 +87,11 @@ void test_function_storesettings_get_caldata_factor_to_big(void)
     given.offset = 120;
     SETTINGSDATA(CAL_VERSION)
     input = {1, // Version
-             {
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Charge
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load_sw
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Shunt
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Virtual_Gnd
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Batt_U
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C1
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C2
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C3
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C4
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Charge
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_sw_U
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_U
-             }};
+                {
+#define X(SIGNAL) {0, powint10(CAL_DIGETS)},
+                    IOS_cal
+#undef X
+                }};
     input.calsettings[Setting_CAL_MP_C2] = given;
     EEPROM.put(0, input);
 
@@ -144,21 +123,11 @@ void test_function_storesettings_get_caldata_factor_to_small(void)
     given.offset = 120;
     SETTINGSDATA(CAL_VERSION)
     input = {1, // Version
-             {
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Charge
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load_sw
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Shunt
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Virtual_Gnd
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Batt_U
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C1
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C2
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C3
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C4
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Charge
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_sw_U
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_U
-             }};
+                {
+#define X(SIGNAL) {0, powint10(CAL_DIGETS)},
+                    IOS_cal
+#undef X
+                }};
     input.calsettings[Setting_CAL_MP_C3] = given;
     EEPROM.put(0, input);
 
@@ -190,21 +159,11 @@ void test_function_storesettings_get_caldata_offset_to_big(void)
     given.offset = UINT_MAX - 2;
     SETTINGSDATA(CAL_VERSION)
     input = {1, // Version
-             {
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Charge
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load_sw
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Shunt
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Virtual_Gnd
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Batt_U
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C1
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C2
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C3
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C4
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Charge
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_sw_U
-                 {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_U
-             }};
+                {
+#define X(SIGNAL) {0, powint10(CAL_DIGETS)},
+                    IOS_cal
+#undef X
+                }};
     input.calsettings[Setting_CAL_MP_C4] = given;
     EEPROM.put(0, input);
 
@@ -424,19 +383,9 @@ void test_function_storesettings_migrate_0_to_current(void)
     SETTINGSDATA(CAL_VERSION)
     expected = {1, // Version
                 {
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Charge
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load_sw
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Shunt
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Virtual_Gnd
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Batt_U
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C1
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C2
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C3
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C4
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Charge
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_sw_U
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_U
+#define X(SIGNAL) {0, powint10(CAL_DIGETS)},
+                    IOS_cal
+#undef X
                 }};
 
     SETTINGSDATA(CAL_VERSION)
@@ -448,39 +397,19 @@ void test_function_storesettings_migrate_0_to_current(void)
 void test_function_storesettings_migrate_1_to_current(void)
 {
     settingsdata1 input = {1, // Version
-                           {
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Charge
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load_sw
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Shunt
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Virtual_Gnd
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Batt_U
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C1
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C2
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C3
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C4
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Charge
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_sw_U
-                               {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_U
-                           }};
+                {
+#define X(SIGNAL) {0, powint10(CAL_DIGETS)},
+                    IOS_cal
+#undef X
+                }};
     EEPROM.put(0, input);
 
     SETTINGSDATA(CAL_VERSION)
     expected = {1, // Version
                 {
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Charge
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Load_sw
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Shunt
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_AD_Virtual_Gnd
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Batt_U
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C1
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C2
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C3
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_C4
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Charge
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_sw_U
-                    {0, powint10(CAL_DIGETS)}, // Setting_CAL_MP_Load_U
+#define X(SIGNAL) {0, powint10(CAL_DIGETS)},
+                    IOS_cal
+#undef X
                 }};
 
     SETTINGSDATA(CAL_VERSION)
@@ -492,6 +421,7 @@ void test_function_storesettings_migrate_1_to_current(void)
 void process()
 {
     UNITY_BEGIN();
+    RUN_TEST(test_function_storesettings_length_of_settings);
     RUN_TEST(test_function_storesettings_reset);
     RUN_TEST(test_function_storesettings_get_caldata_ok);
     RUN_TEST(test_function_storesettings_get_caldata_factor_to_big);
