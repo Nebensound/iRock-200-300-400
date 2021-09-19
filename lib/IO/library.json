@@ -1,8 +1,16 @@
 {
     "name": "IO",
     "version": "1.0.0",
-    "platforms": [
-        "ststm32",
-        "native"
-    ]
+    "description": "The libary that spesivicly defines all the IO for iRock",
+    "authors": [
+        {
+            "name": "Joscha Wagner",
+            "email": "joscha@nebensound.com",
+            "maintainer": true
+        }
+    ],
+    "dependencies": {
+    },
+    "frameworks": "*",
+    "platforms": "*"
 }

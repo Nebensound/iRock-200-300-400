@@ -1,28 +1,26 @@
-#ifndef IO_H
-#define IO_H
-#include <Arduino.h>
+#pragma once
 
-#include "signaldef.h"
+#include <allsignals.h>
+#include <scalevalue.h>
+#include "IOdata/data.h"
+
+#include <Arduino.h>
 
 enum IOID : byte
 {
 #define X(SIGNAL) SIGNAL##ID,
-    IOS_all
+    ALL_IOS
 #undef X
         LastIOID
 };
 
-#include "storesettings.h"
-
 struct IOdata
 {
     const unsigned int m_pin;          // the pin the input or output is conectet to
-    const char m_name[27];             // the name of the input
-    const unsigned int m_physicaltype; // the mode the input is used. Exampels would be INPUT, INPUT_PULLDOWN or INPUT_PULLUP
     const int m_gain;                  // the gain of the signal. Values under 0 are used as fraction: -2 for exampel will be 1/2
-    const char m_unit[4];              // the unit of the input e.g. V or °C
     const bool m_invert;               // is the value invertetd?
-    const char m_description[84];      // description of the signal
+    const unsigned int m_physicaltype; // the mode the input is used. Exampels would be INPUT, INPUT_PULLDOWN or INPUT_PULLUP
+    const scaledata m_scale;           // scale used in this hardware
     const bool m_gpio;                 // if true tis is a pin that may be programed by dip switches or software
 };
 
@@ -57,5 +55,3 @@ public:
 };
 
 extern IO io[LastIOID];
-
-#endif // IO_H
