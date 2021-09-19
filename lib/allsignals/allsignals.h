@@ -1,8 +1,17 @@
 #pragma once
 
 #include "allsignaldata/data.h"
-#include <IO.h>
 #include <Arduino.h>
+
+enum SignalID : byte
+{
+#define X(SIGNAL) SIGNAL##SignalID,
+    ALL_SIGNALS
+#undef X
+        LastSignalID
+};
+
+#include <IO.h>
 
 enum SignalType : byte
 {
@@ -13,15 +22,7 @@ enum SignalType : byte
     LastIOtype
 };
 
-enum SignalID : byte
-{
-#define X(SIGNAL) SIGNAL,
-    ALL_SIGNALS
-#undef X
-        LastSignalID
-};
-
-struct signal
+struct Signal
 {
     const char m_name[13];        // name of the signal
     const char m_unit[3];         // unit the signal is messured in
@@ -29,7 +30,15 @@ struct signal
     const char m_description[84]; // dascription for the signal
 };
 
-struct analogvalues
+enum Analogvaluetype : byte
+{
+    RAW,
+    MIN,
+    MAX,
+    MEAN,
+};
+
+struct Analogvalue
 {
     unsigned int m_raw;  // raw analog value (not callibrated or scaled but corected with gain). In case of output current value.
     unsigned int m_min;  // min of analog values since start of runtime
@@ -37,26 +46,30 @@ struct analogvalues
     unsigned int m_max;  // max of analog values since start of runtime
 };
 
-struct digitalvalues
+struct Digitalvalue
 {
     bool m_raw;  // last set value. In case of output current value.
     bool m_last; // the value set befor raw value
 };
 
-class signalvalues
+union Signalvalues
 {
-private:
-    union values
-    {
-        analogvalues analogvalue;   // contains analog data
-        digitalvalues digitalvalue; // contains digital data
-    };
-    bool button; // set if input is button
-
-public:
-    signalvalues(/* args */);
-    ~signalvalues();
+    Analogvalue analogvalue;   // contains analog data
+    Digitalvalue digitalvalue; // contains digital data
 };
 
-extern const signal signaldata[LastSignalID];
-extern signalvalues signals[LastIOID];
+extern const Signal signaldata[LastSignalID]; // array containing all signal data (Signal ID)
+extern Signalvalues signalvalues[LastIOID];   // array containing all signalvalues (IOID)
+
+class Allsignals
+{
+private:
+    /* data */
+public:
+    Allsignals();
+    ~Allsignals();
+    unsigned int read(SignalID id, Analogvaluetype type); // read given analog data
+    bool read(SignalID id);                               // read digital data
+    bool write(SignalID id, unsigned int value);          // write analog data
+    bool write(SignalID id, bool value);                  // write digital data
+};

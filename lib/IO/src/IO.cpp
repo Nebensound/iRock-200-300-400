@@ -6,6 +6,11 @@ IO io[LastIOID] = {
 #undef X
 };
 
+byte IOIO_SignalID[LastIOID];
+#define X(SIGNAL) IOIO_SignalID[SIGNAL##IOID] = SIGNAL##SignalID;
+ALL_IOS
+#undef X
+
 const IOdata iodata[LastIOID] PROGMEM =
     {
 #define STR(VAR) #VAR

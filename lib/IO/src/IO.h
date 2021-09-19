@@ -9,11 +9,13 @@
 
 enum IOID : byte
 {
-#define X(SIGNAL) SIGNAL##ID,
+#define X(SIGNAL) SIGNAL##IOID,
     ALL_IOS
 #undef X
         LastIOID
 };
+
+extern byte IOIO_SignalID[LastIOID]; // stores the signal ID
 
 struct IOdata
 {

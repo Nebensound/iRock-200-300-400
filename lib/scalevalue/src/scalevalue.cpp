@@ -13,10 +13,10 @@ int calcscale(int value, scaledata scale)
     int64_t gradient;
     int64_t offset;
     gradient = scale.m_highist - scale.m_lowist;
-    gradient = gradient * powint(10, GENAUIGKEIT);
+    gradient = gradient * powint10(GENAUIGKEIT);
     gradient = gradient / (scale.m_highref - scale.m_lowref);
-    offset = scale.m_lowist - ((gradient * scale.m_lowref) / powint(10, GENAUIGKEIT));
-    result = offset + ((value * gradient) / powint(10, GENAUIGKEIT));
+    offset = scale.m_lowist - ((gradient * scale.m_lowref) / powint10(GENAUIGKEIT));
+    result = (offset + ((value * powint10(scale.m_digets) * gradient) / powint10(GENAUIGKEIT))) / powint10(scale.m_digets);
     if (result < (INT_MIN) || INT_MAX > result)
         return INT_MAX;
     return (int)result;

@@ -1,14 +1,14 @@
 #include "allsignals.h"
 
-signalvalues::signalvalues(/* args */)
+Allsignals::Allsignals()
 {
 }
 
-signalvalues::~signalvalues()
+Allsignals::~Allsignals()
 {
 }
 
-const signal signaldata[LastSignalID] PROGMEM =
+const Signal signaldata[LastSignalID] PROGMEM =
     {
 #define STR(VAR) #VAR
 #define X(VAR) {VAR##_NAME, VAR##_UNIT, VAR##_S_TYPE, VAR##_DES},
@@ -17,4 +17,6 @@ const signal signaldata[LastSignalID] PROGMEM =
 #undef STR
 };
 
-signalvalues signals[LastIOID];
+Signalvalues signalvalues[LastIOID];
+
+Allsignals allsignals;

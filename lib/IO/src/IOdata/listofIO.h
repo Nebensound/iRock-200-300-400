@@ -1,7 +1,5 @@
 #pragma once
 
-#include <allsignals.h>
-
 #if defined(AD_Charge_EXISTS) && defined(AD_Charge_SIG_IN_USE)
 #define AD_Charge_X_ALL_IO X(AD_Charge)
 #else
