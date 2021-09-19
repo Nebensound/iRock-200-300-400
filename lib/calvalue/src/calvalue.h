@@ -6,4 +6,5 @@ struct caldata
     int factor;          // factor to calibrate with
 };
 
+
 #endif // CALVALUE_H
