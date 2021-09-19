@@ -1,7 +1,7 @@
 {
     "name": "IO",
     "version": "1.0.0",
-    "description": "The libary that spesivicly defines all the IO for iRock",
+    "description": "The libary that defines all the Signals for any given iRock Hardware",
     "authors": [
         {
             "name": "Joscha Wagner",
@@ -9,8 +9,12 @@
             "maintainer": true
         }
     ],
-    "dependencies": {
-    },
     "frameworks": "*",
+    "dependencies": [
+        {
+            "name": "allsignals",
+            "version": ">=1.0.0"
+        }
+    ],
     "platforms": "*"
 }

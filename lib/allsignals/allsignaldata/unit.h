@@ -11,7 +11,7 @@
 #define BU_C4_UNIT ""
 #define Charge_disconnect_UNIT ""
 #define Charge_Disconnect_Alarm_UNIT ""
-#define CPU_TEMP_UNIT "°C"
+#define CPU_TEMP_UNIT "C"
 #define DB01_UNIT ""
 #define DB02_UNIT ""
 #define DB03_UNIT ""

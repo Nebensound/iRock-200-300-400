@@ -1,10 +1,11 @@
 #pragma once
 
-#include <allsignals.h>
 #include <scalevalue.h>
 #include "IOdata/data.h"
 
 #include <Arduino.h>
+
+#define VREF_INT_EXTERN 6
 
 enum IOID : byte
 {
@@ -24,29 +25,10 @@ struct IOdata
     const bool m_gpio;                 // if true tis is a pin that may be programed by dip switches or software
 };
 
-struct analogvalues
-{
-    unsigned int m_raw;
-    unsigned int m_min;
-    unsigned int m_mean;
-    unsigned int m_max;
-};
-
-struct digitalvalues
-{
-    bool m_raw;
-    bool m_last;
-};
-
 class IO
 {
 private:
     IOID m_id; // ID of the Signal
-    union data
-    {
-        analogvalues analog;
-        digitalvalues digital;
-    };
 
 public:
     IO(IOID id);

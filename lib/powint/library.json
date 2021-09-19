@@ -1,3 +1,15 @@
-{"name": "Powint",
-"version": "1.0.0",
-"platforms": ["ststm32", "native"]}
+{
+    "name": "powint",
+    "version": "1.0.0",
+    "description": "Libary that provides pow functions for ints",
+    "authors": [
+        {
+            "name": "Joscha Wagner",
+            "email": "joscha@nebensound.com",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "*",
+    "dependencies": [],
+    "platforms": "*"
+}

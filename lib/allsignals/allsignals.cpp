@@ -1,6 +1,5 @@
 #include "allsignals.h"
 
-
 signalvalues::signalvalues(/* args */)
 {
 }
@@ -9,7 +8,7 @@ signalvalues::~signalvalues()
 {
 }
 
-const signal signals[LastSignalID] PROGMEM =
+const signal signaldata[LastSignalID] PROGMEM =
     {
 #define STR(VAR) #VAR
 #define X(VAR) {VAR##_NAME, VAR##_UNIT, VAR##_S_TYPE, VAR##_DES},
@@ -18,4 +17,4 @@ const signal signals[LastSignalID] PROGMEM =
 #undef STR
 };
 
-int test =sizeof(signals);
+signalvalues signals[LastIOID];
