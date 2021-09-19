@@ -22,12 +22,15 @@ enum SignalType : byte
     LastIOtype
 };
 
-struct Signal
+#define SignaldataFixedDATA   \
+    const char m_name[13];    \
+    const char m_unit[3];     \
+    const SignalType m_stype; \
+    const char m_description[84];
+
+struct SignaldataFixed
 {
-    const char m_name[13];        // name of the signal
-    const char m_unit[3];         // unit the signal is messured in
-    const SignalType m_stype;     // IO Type of the signal
-    const char m_description[84]; // dascription for the signal
+    SignaldataFixedDATA
 };
 
 enum Analogvaluetype : byte
@@ -52,24 +55,45 @@ struct Digitalvalue
     bool m_last; // the value set befor raw value
 };
 
+#define SignaldataFlexDATA         \
+    union Signalvalues             \
+    {                              \
+        Analogvalue analogvalue;   \
+        Digitalvalue digitalvalue; \
+    };
+
+struct SignaldataFlex
+{
+    SignaldataFlexDATA
+};
+
+struct Signaldata
+{
+    SignaldataFixedDATA
+        SignaldataFlexDATA
+};
+
 union Signalvalues
 {
     Analogvalue analogvalue;   // contains analog data
     Digitalvalue digitalvalue; // contains digital data
 };
 
-extern const Signal signaldata[LastSignalID]; // array containing all signal data (Signal ID)
-extern Signalvalues signalvalues[LastIOID];   // array containing all signalvalues (IOID)
+extern const SignaldataFixed signaldataFI[LastSignalID]; // array containing all signal data (Signal ID)
+extern SignaldataFlex signaldataFL[LastIOID];            // array containing all signalvalues (IOID)
 
 class Allsignals
 {
 private:
-    /* data */
+    byte getIOID(SignalID id); // retuns appropriate IOID
+    byte getSignalID(IOID id); // retuns appropriate SignalID
 public:
     Allsignals();
     ~Allsignals();
-    unsigned int read(SignalID id, Analogvaluetype type); // read given analog data
-    bool read(SignalID id);                               // read digital data
-    bool write(SignalID id, unsigned int value);          // write analog data
-    bool write(SignalID id, bool value);                  // write digital data
+    int read(SignalID id, Analogvaluetype type); // read given analog data. returns INT_MAX or INT_MIN on error
+    bool read(SignalID id);                      // read digital data
+    bool write(SignalID id, unsigned int value); // write analog data
+    bool write(SignalID id, bool value);         // write digital data
+    Signaldata info(SignalID id);                // all info to the signal in one struct
+    bool button(SignalID id, bool istbutton);    // change inputtype for signal between button and switch
 };

@@ -2,10 +2,12 @@
 #include <TaskManagerIO.h>
 #include <ExecWithParameter.h>
 
+#if !defined(ARDUINO_IROCK_V1) && !defined(ARDUINO_IROCK_V1_1) && !defined(ARDUINO_IROCK_V2)
 // defining variables for LED1
 #define LED1_EXISTS
 #define LED1_PIN LED_BUILTIN
 #define LED1_TYPE OUTPUT
+#endif
 
 #include <allsignals.h>
 void setup()
@@ -23,7 +25,7 @@ void loop()
   delay(1000);
   for (size_t i = 0; i < LastSignalID; i++)
   {
-    Serial.println(signaldata[i].m_name);
+    Serial.println(signaldataFI[i].m_name);
   }
   taskManager.runLoop();
 }
