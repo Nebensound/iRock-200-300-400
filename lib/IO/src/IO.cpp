@@ -1,15 +1,14 @@
 #include "IO.h"
 
 IO io[LastIOID] = {
-#define X(SIGNAL) SIGNAL##ID,
+#define X(SIGNAL) SIGNAL##IOID,
     ALL_IOS
 #undef X
 };
 
-byte IOIO_SignalID[LastIOID];
-#define X(SIGNAL) IOIO_SignalID[SIGNAL##IOID] = SIGNAL##SignalID;
+/* #define X(SIGNAL) IOID_to_SignalID[SIGNAL##IOID] = SIGNAL##SignalID;
 ALL_IOS
-#undef X
+#undef X */
 
 const IOdata iodata[LastIOID] PROGMEM =
     {

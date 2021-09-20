@@ -9,6 +9,14 @@
 			],
 			"group": "build",
 			"label": "PlatformIO: Build"
+		},
+		{
+			"type": "PlatformIO",
+			"task": "Pre-Debug",
+			"problemMatcher": [
+				"$platformio"
+			],
+			"label": "PlatformIO: Build in debug mode"
 		}
 	]
 }

@@ -1,21 +1,18 @@
 #pragma once
 
+#define VREF_INT_EXTERN 6
+
 #include <scalevalue.h>
 #include "IOdata/data.h"
-
 #include <Arduino.h>
-
-#define VREF_INT_EXTERN 6
 
 enum IOID : byte
 {
 #define X(SIGNAL) SIGNAL##IOID,
-    ALL_IOS
+    REVEAL(ALL_IOS)
 #undef X
         LastIOID
 };
-
-extern byte IOIO_SignalID[LastIOID]; // stores the signal ID
 
 struct IOdata
 {

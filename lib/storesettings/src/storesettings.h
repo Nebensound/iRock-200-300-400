@@ -27,7 +27,7 @@ struct settingsdata0
 struct SETTINGSDATA(CAL_VERSION)
 {
     const unsigned int version = CAL_VERSION; // version of the stored Data
-    struct caldata calsettings[LastSetting];           // stores the calibrition data
+    struct caldata calsettings[LastSetting];  // stores the calibrition data
 };
 
 namespace setting
