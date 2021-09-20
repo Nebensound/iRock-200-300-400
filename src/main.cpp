@@ -28,13 +28,9 @@ void loop()
 {
   digitalWrite(LED1_PIN, !digitalRead(LED1_PIN));
   delay(1000);
-  for (byte i = 0; i < LastSignalID; i++)
+  for (size_t i = 0; i < LastSignalID; i++)
   {
     Serial.println(signaldataFI[i].m_name);
-  }
-  for (byte i = 0; i < LastSignalID; i++)
-  {
-    Serial.println(signaldataFL[i].value.analog.m_raw);
   }
   taskManager.runLoop();
 }

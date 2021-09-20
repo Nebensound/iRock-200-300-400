@@ -12,8 +12,7 @@
         "iosfwd": "cpp",
         "limits": "cpp",
         "streambuf": "cpp",
-        "*.tcc": "cpp",
-        "algorithm": "cpp"
+        "*.tcc": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true
 }

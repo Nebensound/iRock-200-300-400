@@ -13,8 +13,6 @@ enum SignalID : byte
 
 #include <IO.h>
 
-extern SignalID IOID_to_SignalID[LastIOID]; // stores the signal ID
-
 enum SignalType : byte
 {
     analoginput,
@@ -35,7 +33,7 @@ struct SignaldataFixed
     SignaldataFixedDATA
 };
 
-enum class Analogvaluetype : byte
+enum Analogvaluetype : byte
 {
     RAW,
     MIN,
@@ -57,14 +55,12 @@ struct Digitalvalue
     bool m_last; // the value set befor raw value
 };
 
-union Signalvalues
-{
-    Analogvalue analog;
-    Digitalvalue digital;
-};
-
-#define SignaldataFlexDATA \
-    Signalvalues value;
+#define SignaldataFlexDATA         \
+    union Signalvalues             \
+    {                              \
+        Analogvalue analogvalue;   \
+        Digitalvalue digitalvalue; \
+    };
 
 struct SignaldataFlex
 {
@@ -77,14 +73,20 @@ struct Signaldata
         SignaldataFlexDATA
 };
 
+union Signalvalues
+{
+    Analogvalue analogvalue;   // contains analog data
+    Digitalvalue digitalvalue; // contains digital data
+};
+
 extern const SignaldataFixed signaldataFI[LastSignalID]; // array containing all signal data (Signal ID)
 extern SignaldataFlex signaldataFL[LastIOID];            // array containing all signalvalues (IOID)
 
 class Allsignals
 {
 private:
-    IOID getIOID(SignalID id);     // retuns appropriate IOID
-    SignalID getSignalID(IOID id); // retuns appropriate SignalID
+    byte getIOID(SignalID id); // retuns appropriate IOID
+    byte getSignalID(IOID id); // retuns appropriate SignalID
 public:
     Allsignals();
     ~Allsignals();
