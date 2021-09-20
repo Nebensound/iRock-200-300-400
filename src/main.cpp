@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <TaskManagerIO.h>
 #include <ExecWithParameter.h>
+#include <cli.h>
 
 #if !defined(ARDUINO_IROCK_V1) && !defined(ARDUINO_IROCK_V1_1) && !defined(ARDUINO_IROCK_V2)
 // defining variables for LED1
@@ -8,6 +9,8 @@
 #define LED1_PIN LED_BUILTIN
 #define LED1_TYPE OUTPUT
 #endif
+
+Cli cli;
 
 #include <allsignals.h>
 void setup()
