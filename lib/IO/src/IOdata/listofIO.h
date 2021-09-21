@@ -10,6 +10,15 @@
  */
 #pragma once
 
+#if !defined(ARDUINO_IROCK_V1) && !defined(ARDUINO_IROCK_V1_1) && !defined(ARDUINO_IROCK_V2)
+// defining variables for LED1
+#define LED1_EXISTS
+#define LED1_PIN LED_BUILTIN
+#define LED1_TYPE OUTPUT
+#endif
+
+#include "allsignaldata/siginuse.h"
+
 #if defined(AD_Charge_EXISTS) && defined(AD_Charge_SIG_IN_USE)
 #define AD_Charge_X_ALL_IO X(AD_Charge)
 #else

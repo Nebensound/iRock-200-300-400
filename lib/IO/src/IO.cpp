@@ -67,12 +67,79 @@ IO::~IO()
  * @brief Initilises IO.
  * 
  * @param id IOID of the IO
- * @return bool 
+ * @return bool - false on error
  */
 bool IO::init(IOID id)
 {
-    if (id >= LastIOID || id <= 0)
+    if (id >= LastIOID || id < 0)
         return false;
-    pinMode(iodataFI[id].m_pin, iodataFI[id].m_physicaltype);
-    return true;
+    switch (iodataFI[id].m_physicaltype)
+    {
+    case INPUT:
+    case OUTPUT:
+    case INPUT_PULLUP:
+    case INPUT_PULLDOWN:
+    case INPUT_ANALOG:
+    case OUTPUT_OPEN_DRAIN:
+        pinMode(iodataFI[id].m_pin, iodataFI[id].m_physicaltype);
+        return true;
+        break;
+    case VREF_INT_EXTERN:
+        switch (iodataFI[id].m_pin)
+        {
+        case PB0:
+            HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB0);
+            return true;
+            break;
+        case PB1:
+            HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB1);
+            return true;
+            break;
+        default:
+            HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_NONE);
+            return false;
+            break;
+        }
+        break;
+    default:
+        return false;
+        break;
+    }
+}
+
+/**
+ * @brief prints the pin to the commandline
+ * 
+ * @param id IOID of the IO
+ * @param linebreake true if there should follow a linebreak after the pin
+ */
+void IO::printpin(IOID id, bool linebreake)
+{
+    Serial.print(iodataFI[id].m_pin);
+    if (linebreake)
+        Serial.println("");
+}
+
+/**
+ * @brief write value to output
+ * 
+ * @param id IOID of an output
+ * @param value value to set
+ * @return bool - false on error
+ */
+bool write(IOID id, int value)
+{
+    analogWrite(iodataFI[id].m_pin, value);
+}
+
+/**
+ * @brief write value to output
+ * 
+ * @param id IOID of an output
+ * @param value value to set
+ * @return bool - false on error
+ */
+bool write(IOID id, bool value)
+{
+    digitalWrite(iodataFI[id].m_pin, value);
 }

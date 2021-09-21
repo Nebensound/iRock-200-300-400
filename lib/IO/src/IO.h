@@ -62,4 +62,7 @@ public:
     IO();
     ~IO();
     bool init(IOID id);
+    void printpin(IOID id, bool linebreake = false);
+    bool write(IOID id, int value);
+    bool write(IOID id, bool value);
 };

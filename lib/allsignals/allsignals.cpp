@@ -12,6 +12,36 @@
 #include <Arduino.h>
 #include <TaskManagerIO.h>
 #include <ExecWithParameter.h>
+#include <IO.h>
+
+/**
+ * @brief Defines the struct with the fixed (stored only in flash) signal data.
+ * 
+ */
+struct SignaldataFixed
+{
+    SignaldataFixedDATA
+};
+/**
+ * @brief Defines the struct with the flexibel (stored in ram) signal data.
+ * 
+ */
+struct SignaldataFlex
+{
+    SignaldataFlexDATA
+};
+
+/**
+ * @brief Array containing all fixed signal data indexed by SingnalID.
+ * 
+ */
+extern const SignaldataFixed signaldataFI[LastSignalID];
+
+/**
+ * @brief Array containing all flexibel signal data indexed by IOID.
+ * 
+ */
+extern SignaldataFlex signaldataFL[LastIOID];
 
 IO io;
 
@@ -37,7 +67,7 @@ SignaldataFlex signaldataFL[LastIOID];
  * 
  */
 SignalID IOIDtoSignalID[LastIOID] = {
-#define X(VAR) {VAR##SignalID},
+#define X(VAR) VAR##SignalID,
     ALL_IOS
 #undef X
 };
@@ -85,17 +115,16 @@ void Allsignals::setup(bool print)
     // ADC_SAMPLETIME_160CYCLES_5;
     //ADC_OVERSAMPLING_RATIO_16;
 #endif // IROCK_V1 || IROCK_V1_1 || IROCK_V2
-    bool status;
     for (SignalID i = (SignalID)0; i != LastSignalID; i = (SignalID)(i + 1))
     {
-        status = init(i);
+        bool status = init(i);
         IOID ioid = getIOID(i);
         if (status)
         {
             Serial.print(F("Signal \""));
             Serial.print(signaldataFI[i].m_name);
             Serial.print(F("\" has been set up on IO \""));
-            //Serial.print(IOdataFI[ioid].m_pin);
+            io.printpin(ioid);
             Serial.println(F("\""));
         }
         else
@@ -138,6 +167,10 @@ void Allsignals::setup(bool print)
 IOID Allsignals::getIOID(SignalID id, byte index)
 {
     IOID result[POSSIBLE_IOS_PER_SIGNAL];
+    for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
+    {
+        result[i] = LastIOID;
+    }
 
     for (byte i = 0, j = 0; i < LastIOID; i++)
     {
@@ -173,8 +206,8 @@ bool Allsignals::init(SignalID id)
     bool status = true;
     for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
     {
-        IOID newid = getIOID(id);
-        if (newid == NULL)
+        IOID newid = getIOID(id, i);
+        if (newid == LastIOID)
         {
             if (i == 0)
                 return false;
@@ -182,7 +215,20 @@ bool Allsignals::init(SignalID id)
         }
         else
         {
-            status = status && io.init(newid);
+            switch (signaldataFI->m_stype)
+            {
+            case analogoutput:
+            case digitaloutput:
+                status = status && io.init(newid);
+                io.write(signaldataFL.analog);
+                break;
+            case analoginput:
+            case digitalinput:
+                status = status && io.init(newid);
+                break;
+            default:
+                break;
+            }
         }
     }
     return status;

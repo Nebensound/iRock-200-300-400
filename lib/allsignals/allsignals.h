@@ -82,6 +82,16 @@ struct Digitalvalue
 };
 
 /**
+ * @brief Defines the struct with the all (flexibel and fixed) signal data for transfer.
+ * 
+ */
+union Signalvalues
+{
+    Analogvalue analogvalue;   // contains analog data
+    Digitalvalue digitalvalue; // contains digital data
+};
+
+/**
  * Defines all Fixed values for 
  */
 #define SignaldataFixedDATA   \
@@ -89,15 +99,6 @@ struct Digitalvalue
     const char m_unit[3];     \
     const SignalType m_stype; \
     const char m_description[84];
-
-/**
- * @brief Defines the struct with the fixed (stored only in flash) signal data.
- * 
- */
-struct SignaldataFixed
-{
-    SignaldataFixedDATA
-};
 
 /**
  * Defines all flexibel values for the signal
@@ -109,42 +110,11 @@ struct SignaldataFixed
         Digitalvalue digitalvalue; \
     };
 
-/**
- * @brief Defines the struct with the flexibel (stored in ram) signal data.
- * 
- */
-struct SignaldataFlex
-{
-    SignaldataFlexDATA
-};
-
 struct Signaldata
 {
     SignaldataFixedDATA
         SignaldataFlexDATA
 };
-
-/**
- * @brief Defines the struct with the all (flexibel and fixed) signal data for transfer.
- * 
- */
-union Signalvalues
-{
-    Analogvalue analogvalue;   // contains analog data
-    Digitalvalue digitalvalue; // contains digital data
-};
-
-/**
- * @brief Array containing all fixed signal data indexed by SingnalID.
- * 
- */
-extern const SignaldataFixed signaldataFI[LastSignalID];
-
-/**
- * @brief Array containing all flexibel signal data indexed by IOID.
- * 
- */
-extern SignaldataFlex signaldataFL[LastIOID];
 
 /**
  * @brief Class providing all functions for signalhandeling.
