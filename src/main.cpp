@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <TaskManagerIO.h>
 #include <ExecWithParameter.h>
+#include <allsignals.h>
 #include <cli.h>
 
 #if !defined(ARDUINO_IROCK_V1) && !defined(ARDUINO_IROCK_V1_1) && !defined(ARDUINO_IROCK_V2)
@@ -10,17 +11,15 @@
 #define LED1_TYPE OUTPUT
 #endif
 
+Allsignals signals;
 Cli cli;
 
-#include <allsignals.h>
 void setup()
 {
   Serial.begin(9600);
-  pinMode(LED1_PIN, LED1_TYPE);
-  // create Task to setup hardware
-  /* auto task = new ExecWithParameter<bool>(setuphardware, true);
-  taskManager.execute(task); */
-
+  while (!Serial)
+    ;
+  signals.setup();
   cli.setup();
 }
 

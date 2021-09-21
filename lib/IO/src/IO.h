@@ -1,3 +1,13 @@
+/**
+ * @file IO.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief defines all the structs, enums and classes connectet to the IOs
+ * @version 0.1
+ * @date 21.09.2021
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
 #pragma once
 
 #include <scalevalue.h>
@@ -5,8 +15,12 @@
 
 #include <Arduino.h>
 
-#define VREF_INT_EXTERN 6
+#define VREF_INT_EXTERN 6 // Here a special IOtype is defined. Other exampels would be INPUT, INPUT_PULLDOWN or INPUT_PULLUP
 
+/**
+ * @brief the IOID is used for all harware relatetd arrays as index.
+ * 
+ */
 enum IOID : byte
 {
 #define X(SIGNAL) SIGNAL##IOID,
@@ -15,27 +29,37 @@ enum IOID : byte
         LastIOID
 };
 
-extern byte IOIO_SignalID[LastIOID]; // stores the signal ID
+/**
+ * Defines all flexibel data for the signal
+ */
+#define IOdataFlexibelDATA bool isbutton;
 
+/**
+ * Defines all fixed data for the signal
+ */
+#define IOdataFixedDATA                \
+    const unsigned int m_pin;          \
+    const int m_gain;                  \
+    const bool m_invert;               \
+    const unsigned int m_physicaltype; \
+    const scaledata m_scale;           \
+    const bool m_gpio;
+
+/**
+ * @brief contains all data for an IO for trasfer
+ *
+ */
 struct IOdata
 {
-    const unsigned int m_pin;          // the pin the input or output is conectet to
-    const int m_gain;                  // the gain of the signal. Values under 0 are used as fraction: -2 for exampel will be 1/2
-    const bool m_invert;               // is the value invertetd?
-    const unsigned int m_physicaltype; // the mode the input is used. Exampels would be INPUT, INPUT_PULLDOWN or INPUT_PULLUP
-    const scaledata m_scale;           // scale used in this hardware
-    const bool m_gpio;                 // if true tis is a pin that may be programed by dip switches or software
+    IOdataFixedDATA
+        IOdataFlexibelDATA
 };
 
 class IO
 {
 private:
-    IOID m_id; // ID of the Signal
-
 public:
-    IO(IOID id);
+    IO();
     ~IO();
-    void update(); // updates the value for the signal (read or write)
+    bool init(IOID id);
 };
-
-extern IO io[LastIOID];

@@ -1,3 +1,14 @@
+/**
+ * @file data.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief contains all includes to construct the ALL_IOS Macro
+ * @version 0.1
+ * @date 20.09.2021
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
+
 #pragma once
 
 #ifdef ARDUINO_IROCK_V1

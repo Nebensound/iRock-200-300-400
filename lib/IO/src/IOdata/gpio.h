@@ -1,3 +1,13 @@
+/**
+ * @file gpio.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief sets all _GPIO Macros to true if set if not to false
+ * @version 0.1
+ * @date 20.09.2021
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
 #pragma once
 
 #ifndef AD_Charge_GPIO

@@ -1,3 +1,13 @@
+/**
+ * @file data.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief defines the macro ALL_SIGNALS to be abel tu use the X() macro
+ * @version 0.1
+ * @date 21.09.2021
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
 #pragma once
 
 #include <IO.h>

@@ -1,3 +1,13 @@
+/**
+ * @file listofIO.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief Creates a X() Macro for every IO that exists and its signal is defined as in use
+ * @version 0.1
+ * @date 20.09.2021
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
 #pragma once
 
 #if defined(AD_Charge_EXISTS) && defined(AD_Charge_SIG_IN_USE)

@@ -1,3 +1,13 @@
+/**
+ * @file scale.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief sets all _SCALE Macros taht are not set to {0, 0, 0, 0, 0}
+ * @version 0.1
+ * @date 20.09.2021
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
 #pragma once
 #ifndef AD_Charge_SCALE
 #define AD_Charge_SCALE \
