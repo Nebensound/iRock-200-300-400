@@ -53,7 +53,7 @@ public:
     IO();
     ~IO();
     bool init(IOID id);
-    void printpin(IOID id, bool linebreake = false);
+    void printpin(IOID id, bool linebreake = false); // third e is too much
     bool write(IOID id, int value);
     bool write(IOID id, bool value);
 };
