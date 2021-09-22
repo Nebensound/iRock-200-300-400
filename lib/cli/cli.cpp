@@ -19,6 +19,7 @@ volatile uint8_t cli_taskId;
 void Cli::setup()
 {
     cli_taskId = taskManager.scheduleFixedRate(SERIAL_POLL_INTERVAL_MS, this);
+
     Serial.println("Setup CLI complete");
 }
 
@@ -84,7 +85,6 @@ void Cli::processCommand()
             // <TODO>
             // @Joscha:
             // Schedule task, reading values and printing them to serial.
-
             // </TODO>
         }
     }
@@ -217,4 +217,3 @@ uint16_t Cli::getRequestedInterval(std::vector<String> &inputVector)
     }
 
     return 0;
-}
