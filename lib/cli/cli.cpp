@@ -217,3 +217,4 @@ uint16_t Cli::getRequestedInterval(std::vector<String> &inputVector)
     }
 
     return 0;
+}
