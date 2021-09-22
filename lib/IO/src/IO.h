@@ -10,24 +10,10 @@
  */
 #pragma once
 
-#include <scalevalue.h>
-#include "IOdata/data.h"
-
 #include <Arduino.h>
-
-#define VREF_INT_EXTERN 6 // Here a special IOtype is defined. Other exampels would be INPUT, INPUT_PULLDOWN or INPUT_PULLUP
-
-/**
- * @brief the IOID is used for all harware relatetd arrays as index.
- * 
- */
-enum IOID : byte
-{
-#define X(SIGNAL) SIGNAL##IOID,
-    ALL_IOS
-#undef X
-        LastIOID
-};
+#include "IOID.h"
+#include <scalevalue.h>
+#include <storesettings.h>
 
 /**
  * Defines all flexibel data for the signal
@@ -58,6 +44,11 @@ struct IOdata
 class IO
 {
 private:
+    static byte digets;
+    static Settings settings;
+    static Cal cal;
+    void setup();
+
 public:
     IO();
     ~IO();
@@ -66,3 +57,5 @@ public:
     bool write(IOID id, int value);
     bool write(IOID id, bool value);
 };
+
+extern IO io;

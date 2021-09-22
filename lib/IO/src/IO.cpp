@@ -10,6 +10,8 @@
  */
 #include "IO.h"
 
+IO io;
+
 /**
  * @brief contains all permanent data datafor an IO
  *
@@ -56,6 +58,14 @@ IO::IO()
 }
 
 /**
+ * @brief setup classes
+ * 
+ */
+void IO::setup()
+{
+}
+
+/**
  * @brief Destroy the IO::IO object
  * 
  */
@@ -76,12 +86,14 @@ bool IO::init(IOID id)
     switch (iodataFI[id].m_physicaltype)
     {
     case INPUT:
-    case OUTPUT:
     case INPUT_PULLUP:
     case INPUT_PULLDOWN:
     case INPUT_ANALOG:
+        pinMode(iodataFI[id].m_pin, iodataFI[id].m_physicaltype);
+    case OUTPUT:
     case OUTPUT_OPEN_DRAIN:
         pinMode(iodataFI[id].m_pin, iodataFI[id].m_physicaltype);
+        //write(id, );
         return true;
         break;
     case VREF_INT_EXTERN:
@@ -129,7 +141,18 @@ void IO::printpin(IOID id, bool linebreake)
  */
 bool write(IOID id, int value)
 {
-    analogWrite(iodataFI[id].m_pin, value);
+    switch (iodataFI[id].m_physicaltype)
+    {
+    case OUTPUT:
+    case OUTPUT_OPEN_DRAIN:
+        analogWrite(iodataFI[id].m_pin, value);
+        return true;
+        break;
+
+    default:
+        return false;
+        break;
+    }
 }
 
 /**
@@ -141,5 +164,16 @@ bool write(IOID id, int value)
  */
 bool write(IOID id, bool value)
 {
-    digitalWrite(iodataFI[id].m_pin, value);
+    switch (iodataFI[id].m_physicaltype)
+    {
+    case OUTPUT:
+    case OUTPUT_OPEN_DRAIN:
+        digitalWrite(iodataFI[id].m_pin, value);
+        return true;
+        break;
+
+    default:
+        return false;
+        break;
+    }
 }

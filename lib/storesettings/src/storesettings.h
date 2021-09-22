@@ -1,56 +1,61 @@
-#ifndef STORESETTINGS_H
-#define STORESETTINGS_H
-#include "signaldef.h"
-#include "calvalue.h"
-#include "Arduino.h"
-#include "EEPROM.h"
+/**
+ * @file storesettings.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief store settings handels storing and reding data from EEPROM
+ * @version 0.1
+ * @date 21.09.2021
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
+
+#pragma once
 
 #define SETTINGSDATA(num) VERSION_STRING(num)
-#define VERSION_STRING(num) settingsdata##num
+#define VERSION_STRING(num) Settingsdata##num
 
 #define CAL_VERSION 1
 #define CAL_DIGETS 4
 
-enum settingID : byte
-{
-#define X(SIGNAL) Setting_CAL_##SIGNAL,
-    IOS_cal
-#undef X
-        LastSetting
-};
+#include "SettingID.h"
+#include <Arduino.h>
+#include <EEPROM.h>
+#include <IOID.h>
+#include <calvalue.h>
 
-struct settingsdata0
+struct Settingsdata0
 {
     const unsigned int version = 0; // version of the stored Data
 };
 
 struct SETTINGSDATA(CAL_VERSION)
 {
-    const unsigned int version = CAL_VERSION; // version of the stored Data
-    struct caldata calsettings[LastSetting];           // stores the calibrition data
+    const unsigned int version = CAL_VERSION;  // version of the stored Data
+    struct Caldata calsettings[LastSettingID]; // stores the calibrition data
 };
 
-namespace setting
+class Settings
 {
-    caldata get(      // get cal setting returnes max and min values if combination of digets and value are to high
-        settingID id, // ID e.g. Setting_CAL_AD_Charge
-        byte digets); // persition
-
+private:
+    static byte digets;
+    unsigned int getversion();
+    void write(SETTINGSDATA(CAL_VERSION) data);
     SETTINGSDATA(CAL_VERSION)
-    get(); // get raw settingsdata
-
-    bool set(                // sets cal setting returnes false on error
-        caldata calibration, // calibration data
-        settingID id,        // ID e.g. Setting_CAL_AD_Charge
-        byte digets);        // persition
-
-    void reset(); // CAUTION resets all settings
-
+    read();
     SETTINGSDATA(CAL_VERSION)
-    migrate(settingsdata0 input); // migrate settings version 0 to 1. CAUTION will allway result in reset.
+    migrate(Settingsdata0 input);
     SETTINGSDATA(CAL_VERSION)
-    migrate(SETTINGSDATA(CAL_VERSION) input); // migrate settings version 1 to 1
+    migrate(SETTINGSDATA(CAL_VERSION) input);
 
-} // namespace settings
+public:
+    Settings();
+    ~Settings();
+    SettingID getCalSettingID(IOID id);
+    Caldata get(IOID id);
+    SETTINGSDATA(CAL_VERSION)
+    get();
+    bool set(Caldata calibration, IOID id);
+    void reset();
+};
 
-#endif // STORESETTINGS_H
+extern Settings settings;

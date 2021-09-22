@@ -13,7 +13,14 @@
         "limits": "cpp",
         "streambuf": "cpp",
         "*.tcc": "cpp",
-        "algorithm": "cpp"
+        "algorithm": "cpp",
+        "memory": "cpp",
+        "tuple": "cpp",
+        "fstream": "cpp",
+        "istream": "cpp",
+        "ostream": "cpp",
+        "numeric": "cpp",
+        "sstream": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true
 }

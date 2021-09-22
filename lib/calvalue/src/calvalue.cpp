@@ -1,6 +1,40 @@
 #include "calvalue.h"
-#include "powint.h"
-#include "storesettings.h"
+#include <powint.h>
 #ifdef ARDUINO
-#include "Arduino.h"
+#include <Arduino.h>
 #endif // ARDUINO
+
+Cal cal;
+
+/**
+ * @brief Construct a new Cal object
+ * 
+ */
+Cal::Cal()
+{
+}
+
+/**
+ * @brief Destroy the Cal object
+ * 
+ */
+Cal::~Cal()
+{
+}
+
+/**
+ * @brief method to apply calipration to given value
+ * 
+ * @param data 
+ * @param value 
+ * @return int 
+ */
+int Cal::value(Caldata data, unsigned int value)
+{
+    int64_t result;
+    result = value * data.factor;
+    result = result / digets;
+    result = result + data.offset;
+
+    return (unsigned int)result;
+}

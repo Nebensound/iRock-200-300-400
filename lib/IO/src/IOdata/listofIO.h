@@ -10,8 +10,8 @@
  */
 #pragma once
 
+// Turn on LED1 for debugging
 #if !defined(ARDUINO_IROCK_V1) && !defined(ARDUINO_IROCK_V1_1) && !defined(ARDUINO_IROCK_V2)
-// defining variables for LED1
 #define LED1_EXISTS
 #define LED1_PIN LED_BUILTIN
 #define LED1_TYPE OUTPUT

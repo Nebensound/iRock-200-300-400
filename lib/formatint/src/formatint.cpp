@@ -1,6 +1,22 @@
+/**
+ * @file formatint.cpp
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief 
+ * @version 0.1
+ * @date 21.09.2021
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
 #include "powint.h"
-#include "Arduino.h"
 
+/**
+ * @brief formats an int into a char (floting point)
+ * 
+ * @param value value to format
+ * @param text pointer to char array. CAUTION: Make sure the array is long enought.
+ * @param digets 
+ */
 void formatint(int value, char *text, byte digets)
 {
     int rest = abs(value);
@@ -56,4 +72,25 @@ void formatint(int value, char *text, byte digets)
         }
     }
     text[charlength] = '\0';
+}
+
+/**
+ * @brief print formated int to comald line
+ * 
+ * @param value value to format
+ * @param digets 
+ * @param linebreake 
+ */
+void printformatint(int value, byte digets, bool linebreake)
+{
+    char text[13];
+    formatint(value, &text[0], digets);
+    if (linebreake)
+    {
+        Serial.println(text);
+    }
+    else
+    {
+        Serial.print(text);
+    }
 }

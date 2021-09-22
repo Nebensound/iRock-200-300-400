@@ -3,9 +3,13 @@
 #include <ExecWithParameter.h>
 #include <allsignals.h>
 #include <cli.h>
+#include <STM32LowPower.h>
+#include <STM32RTC.h>
 
-Allsignals signals;
+#define DIGETS 3
+
 Cli cli;
+byte digets = DIGETS;
 
 void setup()
 {
@@ -14,15 +18,21 @@ void setup()
     ;
   signals.setup(true);
   cli.setup();
+  LowPower.begin();
+  LowPower.enableWakeupFrom(&Serial, loop);
 }
 
 void loop()
 {
-  digitalWrite(LED1_PIN, !digitalRead(LED1_PIN));
-  delay(1000);
-  for (size_t i = 0; i < LastSignalID; i++)
-  {
-    //Serial.println(signaldataFI[i].m_name);
-  }
+  signals.blink(LED1SignalID, 1000, true);
   taskManager.runLoop();
+  int millisDelay = (taskManager.microsToNextTask() / 1000UL);
+  if (millisDelay > 100)
+  {
+    delay(5);
+    // LowPower.idle(millisDelay - 5);
+    // LowPower.sleep(millisDelay - 5);
+    LowPower.deepSleep(millisDelay - 5);
+    // LowPower.shutdown(millisDelay - 5);
+  }
 }

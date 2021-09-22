@@ -10,27 +10,17 @@
  */
 #pragma once
 
-#include "allsignaldata/data.h"
 #include <Arduino.h>
+#include "SignalID.h"
+#include <TaskManagerIO.h>
 
 // sets the possible IO's per signal.
 #define POSSIBLE_IOS_PER_SIGNAL 1
+#define UPDATE_INTERVAL 1000
 
 #ifndef POSSIBLE_IOS_PER_SIGNAL
 #define POSSIBLE_IOS_PER_SIGNAL 1
 #endif
-
-/**
- * @brief Contains all SignalID's, taht are used for the data arrays.
- * 
- */
-enum SignalID : byte
-{
-#define X(SIGNAL) SIGNAL##SignalID,
-    ALL_SIGNALS
-#undef X
-        LastSignalID
-};
 
 #include <IO.h>
 
@@ -120,10 +110,12 @@ struct Signaldata
  * @brief Class providing all functions for signalhandeling.
  * 
  */
-class Allsignals
+class Allsignals : public Executable
 {
 private:
-    IOID getIOID(SignalID id, byte index = 0);
+    static byte digets;
+    static IO io;
+    static IOID getIOID(SignalID id, byte index = 0);
     SignalID getSignalID(IOID id);
     bool init(SignalID id);
 
@@ -131,11 +123,20 @@ public:
     Allsignals();
     ~Allsignals();
     void setup(bool print = false);
+    void update();
     int read(SignalID id, Analogvaluetype type, bool print);
     bool read(SignalID id, bool print);
-    bool write(SignalID id, unsigned int value);
-    bool write(SignalID id, bool value);
+    static bool write(SignalID id, unsigned int value);
+    static bool write(SignalID id, bool value);
+    static void digitalwrite(SignalID id, bool value);
     Signaldata info(SignalID id);
     bool button(SignalID id, bool istbutton);
     bool button(SignalID id);
+    bool blink(SignalID id, unsigned int time, bool continues = false);
+    void exec() override
+    {
+        update();
+    }
 };
+
+extern Allsignals signals;

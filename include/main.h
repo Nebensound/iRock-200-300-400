@@ -10,5 +10,3 @@
  */
 
 #pragma once
-
-#define DIGETS4

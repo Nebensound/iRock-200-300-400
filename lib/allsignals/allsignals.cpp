@@ -14,6 +14,10 @@
 #include <ExecWithParameter.h>
 #include <IO.h>
 
+Allsignals signals;
+
+volatile uint8_t allsignals_taskId;
+
 /**
  * @brief Defines the struct with the fixed (stored only in flash) signal data.
  * 
@@ -42,8 +46,6 @@ extern const SignaldataFixed signaldataFI[LastSignalID];
  * 
  */
 extern SignaldataFlex signaldataFL[LastIOID];
-
-IO io;
 
 /**
  * Define signaldataFI in flash only
@@ -75,6 +77,7 @@ SignalID IOIDtoSignalID[LastIOID] = {
 /**
  * @brief Construct a new Allsignals:: Allsignals object
  * 
+ * @param digets global digets used
  */
 Allsignals::Allsignals()
 {
@@ -155,6 +158,8 @@ void Allsignals::setup(bool print)
     LED5.blink(delay);
 #endif
     PRINTLN("All LED's blinked once!", print) */
+    allsignals_taskId = taskManager.scheduleFixedRate(UPDATE_INTERVAL, this);
+    Serial.println("Setup Hardware complete");
 }
 
 /**
@@ -220,7 +225,7 @@ bool Allsignals::init(SignalID id)
             case analogoutput:
             case digitaloutput:
                 status = status && io.init(newid);
-                io.write(signaldataFL.analog);
+                //io.write(signaldataFL.analog);
                 break;
             case analoginput:
             case digitalinput:
@@ -259,6 +264,8 @@ int Allsignals::read(SignalID id, Analogvaluetype type, bool print)
     default:
         break;
     }
+    //dev
+    return 0;
 }
 
 /**
@@ -270,6 +277,8 @@ int Allsignals::read(SignalID id, Analogvaluetype type, bool print)
  */
 bool Allsignals::read(SignalID id, bool print)
 {
+    //dev
+    return true;
 }
 
 /**
@@ -288,12 +297,39 @@ bool Allsignals::write(SignalID id, unsigned int value)
  * @brief Write a value for a signal, here digital. Take care that may only signals of type output are written to.
  * 
  * @param id Signal ID of the signal, output only
- * @param value The analog RAW value that should be written to the digital output.
+ * @param value The digital RAW value that should be written to the digital output.
  * @return bool - false on error
  */
 bool Allsignals::write(SignalID id, bool value)
 {
-    return false;
+    bool status = true;
+    for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
+    {
+        IOID newid = getIOID(id, i);
+        if (newid == LastIOID)
+        {
+            if (i == 0)
+                return false;
+            break;
+        }
+        else
+        {
+            switch (signaldataFI[id].m_stype)
+            {
+            case analogoutput:
+            case digitaloutput:
+                status = status && io.write(newid, value);
+                break;
+            case analoginput:
+            case digitalinput:
+                return false;
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    return status;
 }
 
 /**
@@ -326,4 +362,55 @@ bool Allsignals::button(SignalID id, bool istbutton)
  */
 bool Allsignals::button(SignalID id)
 {
+    //dev
+    return true;
+}
+
+/**
+ * @brief copy of write() for automation
+ * 
+ * @param id SignalID of the Signal to write to. May be digital output.
+ * @param value 
+ * @return bool 
+ */
+void Allsignals::digitalwrite(SignalID id, bool value)
+{
+    write(id, value);
+}
+
+/**
+ * @brief blinked an led
+ * 
+ * @param id signal id
+ * @param time in ms
+ * @param continues should the signal blink permanent
+ * @return bool 
+ */
+bool Allsignals::blink(SignalID id, unsigned int time, bool continues)
+{
+    bool status;
+    auto task_blink_on = new ExecWith2Parameters<SignalID, bool>(digitalwrite, id, true);
+    auto task_blink_off = new ExecWith2Parameters<SignalID, bool>(digitalwrite, id, false);
+    unsigned int double_time = time * 2;
+    if (!continues)
+    {
+        taskManager.execute(task_blink_on, true);
+        taskManager.scheduleOnce(time, task_blink_off, TIME_MILLIS, true);
+    }
+    else
+    {
+        taskManager.scheduleFixedRate(double_time, task_blink_on, TIME_MILLIS, true);
+        taskManager.yieldForMicros(time);
+        taskManager.scheduleFixedRate(double_time, task_blink_off, TIME_MILLIS, true);
+    }
+    return status;
+}
+
+/**
+ * @brief regular update of the class
+ * 
+ */
+void Allsignals::update()
+{
+    delay(10);
 }
