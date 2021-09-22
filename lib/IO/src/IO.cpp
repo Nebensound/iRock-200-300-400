@@ -118,12 +118,12 @@ bool IO::init(IOID id)
  * @brief prints the pin to the commandline
  * 
  * @param id IOID of the IO
- * @param linebreake true if there should follow a linebreak after the pin
+ * @param linebreak true if there should follow a linebreak after the pin
  */
-void IO::printpin(IOID id, bool linebreake)
+void IO::printpin(IOID id, bool linebreak)
 {
     Serial.print(iodataFI[id].m_pin);
-    if (linebreake)
+    if (linebreak)
         Serial.println("");
 }
 

@@ -1,26 +1,6 @@
 {
     "files.associations": {
-        "string_view": "cpp",
-        "system_error": "cpp",
-        "array": "cpp",
-        "initializer_list": "cpp",
-        "utility": "cpp",
-        "functional": "cpp",
-        "cstddef": "cpp",
-        "string": "cpp",
-        "random": "cpp",
-        "iosfwd": "cpp",
-        "limits": "cpp",
-        "streambuf": "cpp",
-        "*.tcc": "cpp",
-        "algorithm": "cpp",
-        "memory": "cpp",
-        "tuple": "cpp",
-        "fstream": "cpp",
-        "istream": "cpp",
-        "ostream": "cpp",
-        "numeric": "cpp",
-        "sstream": "cpp"
+        "*.yaml": "home-assistant"
     },
     "C_Cpp.dimInactiveRegions": true
 }

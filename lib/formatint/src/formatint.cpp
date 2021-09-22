@@ -79,13 +79,13 @@ void formatint(int value, char *text, byte digets)
  * 
  * @param value value to format
  * @param digets 
- * @param linebreake 
+ * @param linebreak 
  */
-void printformatint(int value, byte digets, bool linebreake)
+void printformatint(int value, byte digets, bool linebreak)
 {
     char text[13];
     formatint(value, &text[0], digets);
-    if (linebreake)
+    if (linebreak)
     {
         Serial.println(text);
     }

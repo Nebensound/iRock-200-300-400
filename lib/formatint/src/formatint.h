@@ -13,4 +13,4 @@
 
 #include <Arduino.h>
 void formatint(int value, char *text, byte digets);
-void printformatint(int value, byte digets, bool linebreake);
+void printformatint(int value, byte digets, bool linebreak);
