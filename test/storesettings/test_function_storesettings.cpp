@@ -26,7 +26,7 @@ void test_function_storesettings_length_of_settings(void)
     int size1 = 108;
     TEST_ASSERT_EQUAL_INT(size0, sizeof(settingsdata0));
     TEST_ASSERT_EQUAL_INT(size1, sizeof(settingsdata1));
-} 
+}
 
 void test_function_storesettings_reset(void)
 {
@@ -52,11 +52,11 @@ void test_function_storesettings_get_caldata_ok(void)
     given.offset = 120;
     SETTINGSDATA(CAL_VERSION)
     input = {1, // Version
-                {
+             {
 #define X(SIGNAL) {0, powint10(CAL_DIGETS)},
-                    IOS_cal
+                 IOS_cal
 #undef X
-                }};
+             }};
     input.calsettings[Setting_CAL_MP_C1] = given;
     EEPROM.put(0, input);
 
@@ -87,11 +87,11 @@ void test_function_storesettings_get_caldata_factor_to_big(void)
     given.offset = 120;
     SETTINGSDATA(CAL_VERSION)
     input = {1, // Version
-                {
+             {
 #define X(SIGNAL) {0, powint10(CAL_DIGETS)},
-                    IOS_cal
+                 IOS_cal
 #undef X
-                }};
+             }};
     input.calsettings[Setting_CAL_MP_C2] = given;
     EEPROM.put(0, input);
 
@@ -123,11 +123,11 @@ void test_function_storesettings_get_caldata_factor_to_small(void)
     given.offset = 120;
     SETTINGSDATA(CAL_VERSION)
     input = {1, // Version
-                {
+             {
 #define X(SIGNAL) {0, powint10(CAL_DIGETS)},
-                    IOS_cal
+                 IOS_cal
 #undef X
-                }};
+             }};
     input.calsettings[Setting_CAL_MP_C3] = given;
     EEPROM.put(0, input);
 
@@ -159,11 +159,11 @@ void test_function_storesettings_get_caldata_offset_to_big(void)
     given.offset = UINT_MAX - 2;
     SETTINGSDATA(CAL_VERSION)
     input = {1, // Version
-                {
+             {
 #define X(SIGNAL) {0, powint10(CAL_DIGETS)},
-                    IOS_cal
+                 IOS_cal
 #undef X
-                }};
+             }};
     input.calsettings[Setting_CAL_MP_C4] = given;
     EEPROM.put(0, input);
 
@@ -397,11 +397,11 @@ void test_function_storesettings_migrate_0_to_current(void)
 void test_function_storesettings_migrate_1_to_current(void)
 {
     settingsdata1 input = {1, // Version
-                {
+                           {
 #define X(SIGNAL) {0, powint10(CAL_DIGETS)},
-                    IOS_cal
+                               IOS_cal
 #undef X
-                }};
+                           }};
     EEPROM.put(0, input);
 
     SETTINGSDATA(CAL_VERSION)

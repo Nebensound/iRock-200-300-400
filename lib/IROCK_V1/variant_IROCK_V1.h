@@ -268,4 +268,3 @@
 #define AD_Virtual_Gnd_PIN PC4
 #define AD_Virtual_Gnd_TYPE INPUT_ANALOG
 #define AD_Virtual_Gnd_CAL
-
