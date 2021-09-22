@@ -75,23 +75,6 @@ SignalID IOIDtoSignalID[LastIOID] = {
 };
 
 /**
- * @brief Construct a new Allsignals:: Allsignals object
- * 
- * @param digets global digets used
- */
-Allsignals::Allsignals()
-{
-}
-
-/**
- * @brief Destroy the Allsignals:: Allsignals object
- * 
- */
-Allsignals::~Allsignals()
-{
-}
-
-/**
  * @brief Setup of the signals and IO. Serial may be set up prior to calling.
  * 
  * @param print true if setup should be printed to serial.
@@ -201,7 +184,7 @@ SignalID Allsignals::getSignalID(IOID id)
 }
 
 /**
- * @brief Initialize a siganl.
+ * @brief Initialize a signal.
  * 
  * @param id SignalID
  * @return bool - false on error

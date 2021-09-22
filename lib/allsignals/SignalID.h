@@ -15,7 +15,7 @@
 #include <Arduino.h>
 
 /**
- * @brief Contains all SignalID's, taht are used for the data arrays.
+ * @brief Contains all SignalID's, that are used for the data arrays.
  * 
  */
 enum SignalID : byte

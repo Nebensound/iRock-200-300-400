@@ -32,7 +32,7 @@
     const bool m_gpio;
 
 /**
- * @brief contains all data for an IO for trasfer
+ * @brief contains all data for an IO for transfer
  *
  */
 struct IOdata

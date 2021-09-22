@@ -1,7 +1,7 @@
 /**
  * @file scale.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief sets all _SCALE Macros taht are not set to {0, 0, 0, 0, 0}
+ * @brief sets all _SCALE Macros that are not set to {0, 0, 0, 0, 0}
  * @version 0.1
  * @date 20.09.2021
  * 

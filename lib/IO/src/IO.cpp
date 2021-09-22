@@ -95,27 +95,22 @@ bool IO::init(IOID id)
         pinMode(iodataFI[id].m_pin, iodataFI[id].m_physicaltype);
         //write(id, );
         return true;
-        break;
     case VREF_INT_EXTERN:
         switch (iodataFI[id].m_pin)
         {
         case PB0:
             HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB0);
             return true;
-            break;
         case PB1:
             HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB1);
             return true;
-            break;
         default:
             HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_NONE);
             return false;
-            break;
         }
         break;
     default:
         return false;
-        break;
     }
 }
 
@@ -147,11 +142,9 @@ bool write(IOID id, int value)
     case OUTPUT_OPEN_DRAIN:
         analogWrite(iodataFI[id].m_pin, value);
         return true;
-        break;
 
     default:
         return false;
-        break;
     }
 }
 
@@ -170,10 +163,8 @@ bool write(IOID id, bool value)
     case OUTPUT_OPEN_DRAIN:
         digitalWrite(iodataFI[id].m_pin, value);
         return true;
-        break;
 
     default:
         return false;
-        break;
     }
 }
