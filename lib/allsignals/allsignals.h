@@ -103,7 +103,7 @@ union Signalvalues
 struct Signaldata
 {
     SignaldataFixedDATA
-    SignaldataFlexDATA
+        SignaldataFlexDATA
 };
 
 /**
@@ -121,11 +121,11 @@ namespace Allsignals
     void update();
     int read(SignalID id, Analogvaluetype type, bool print);
     bool read(SignalID id, bool print);
-    static bool write(SignalID id, unsigned int value);
-    static bool write(SignalID id, bool value);
-    static void digitalwrite(SignalID id, bool value);
-//    Signaldata info(SignalID id);
+    bool write(SignalID id, unsigned int value);
+    bool write(SignalID id, bool value);
+    void digitalwrite(SignalID id, bool value);
+    //    Signaldata info(SignalID id);
     bool button(SignalID id, bool istbutton);
     bool button(SignalID id);
-    bool blink(SignalID id, unsigned int time, bool continues = false);
+    void blink(SignalID id, unsigned int time);
 };

@@ -20,11 +20,12 @@ void setup()
   cli.setup();
   LowPower.begin();
   LowPower.enableWakeupFrom(&Serial, loop);
+  auto task_blink = new ExecWith2Parameters<SignalID, unsigned int>(Allsignals::blink, LED1SignalID, 1000);
+  taskManager.scheduleFixedRate(2000, task_blink);
 }
 
 void loop()
 {
-  Allsignals::blink(LED1SignalID, 1000, true);
   taskManager.runLoop();
   int millisDelay = (taskManager.microsToNextTask() / 1000UL);
   if (millisDelay > 100)
