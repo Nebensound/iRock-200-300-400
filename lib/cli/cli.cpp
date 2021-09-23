@@ -11,14 +11,15 @@ const String INFO_HELP = F("\nDisplays information about *TODO*\nSyntax: INFO VA
 const String CONFIG_HELP = F("\nUpdates the system configuration\nSyntax: CONFIG VALUE SETTING\nAvailable VALUES: *TODO*\nFlags:\n    -h, --help: Displays this help.\n");
 
 volatile uint8_t wip = 0;
-volatile uint8_t taskId;
+volatile uint8_t cli_taskId;
 
 /**
  * @brief Schedules the CLI watcher. 
  */
 void Cli::setup()
 {
-    taskId = taskManager.scheduleFixedRate(SERIAL_POLL_INTERVAL_MS, this);
+    cli_taskId = taskManager.scheduleFixedRate(SERIAL_POLL_INTERVAL_MS, this);
+
     Serial.println("Setup CLI complete");
 }
 
@@ -83,10 +84,7 @@ void Cli::processCommand()
 
             // <TODO>
             // @Joscha:
-            // Schedule task, reading values and printing them to serial. 
-           
-            
-
+            // Schedule task, reading values and printing them to serial.
             // </TODO>
         }
     }
@@ -167,7 +165,6 @@ bool Cli::checkForHelpRequest(std::vector<String> &inputVector)
 
     return false;
 }
-
 
 /**
  * @brief Determines if and which output formating is requested.

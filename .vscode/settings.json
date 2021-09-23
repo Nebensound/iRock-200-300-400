@@ -1,13 +1,27 @@
 {
     "files.associations": {
-        "string_view": "cpp",
-        "system_error": "cpp",
-        "array": "cpp",
-        "initializer_list": "cpp",
-        "utility": "cpp",
-        "functional": "cpp",
-        "cstddef": "cpp",
-        "string": "cpp"
+        "*.yaml": "home-assistant",
+        "bit": "cpp",
+        "*.tcc": "cpp",
+        "limits": "cpp"
     },
-    "C_Cpp.dimInactiveRegions": true
+    "C_Cpp.dimInactiveRegions": true,
+    "cSpell.words": [
+        "allsignals",
+        "ARDUINO",
+        "Batt",
+        "iodata",
+        "IOID",
+        "IROCK",
+        "isbutton",
+        "Joscha",
+        "listof",
+        "millis",
+        "Nebensound",
+        "Singnal",
+        "Svenja",
+        "VREF",
+        "VREFINT",
+        "Vrev"
+    ]
 }

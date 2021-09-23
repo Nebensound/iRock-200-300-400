@@ -1,3 +1,24 @@
-"name": "Calvalue",
-"version": "1.0.0",
-"platforms": ["ststm32", "native"]
+{
+    "name": "calvalue",
+    "version": "1.0.0",
+    "description": "Libary to calibrate given value",
+    "authors": [
+        {
+            "name": "Svenja Wagner",
+            "email": "svenja@arvernus.info",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "*",
+    "dependencies": [
+        {
+            "name": "IO",
+            "version": ">=1.0.0"
+        },
+        {
+            "name": "storesettings",
+            "version": ">=1.0.0"
+        }
+    ],
+    "platforms": "*"
+}

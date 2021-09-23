@@ -19,4 +19,3 @@ private:
 public:
     void setup();
 };
-

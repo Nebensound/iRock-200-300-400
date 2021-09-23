@@ -1,3 +1,15 @@
-"name": "storesettings",
-"version": "1.0.0",
-"platforms": ["ststm32", "native"]
+{
+    "name": "storesettings",
+    "version": "1.0.0",
+    "description": "Libary that stores settings to EEPROM",
+    "authors": [
+        {
+            "name": "Joscha Wagner",
+            "email": "joscha@nebensound.com",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "arduino",
+    "dependencies": [],
+    "platforms": "*"
+}

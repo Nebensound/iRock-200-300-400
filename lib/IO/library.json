@@ -1,3 +1,20 @@
-"name": "IO",
-"version": "1.0.0",
-"platforms": ["ststm32", "native"]
+{
+    "name": "IO",
+    "version": "1.0.0",
+    "description": "The libary that defines all the Signals for any given iRock Hardware",
+    "authors": [
+        {
+            "name": "Joscha Wagner",
+            "email": "joscha@nebensound.com",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "*",
+    "dependencies": [
+        {
+            "name": "allsignals",
+            "version": ">=1.0.0"
+        }
+    ],
+    "platforms": "*"
+}

@@ -33,7 +33,9 @@
     "libopencm3",
     "zephyr"
   ],
-  "platforms": ["ststm32"],
+  "platforms": [
+    "ststm32"
+  ],
   "name": "iRock v1.1.0",
   "upload": {
     "maximum_ram_size": 8192,
