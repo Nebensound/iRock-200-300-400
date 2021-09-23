@@ -61,7 +61,7 @@
 #define MP_Load_sw_U_DES "Electric potential at the switched load."
 #define MP_Load_U_DES "Electric potential at the load."
 #define MR_Off_DES "Turns the main relay off."
-#define MR_On_DES "Turns the main relay off."
+#define MR_On_DES "Turns the main relay on."
 #define Sub_ON_DES "Status of load switched."
 #define Temp_DES "Temperatur switch within the battery pack. True means termperature is ok."
 #define VE_Bus_BMSChargeDisconnect_DES "Disconnects the charger externaly. True means charger is disconnected."
