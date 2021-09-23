@@ -9,15 +9,15 @@
  * 
  */
 #include "powint.h"
+#include <definitions.h>
 
 /**
  * @brief formats an int into a char (floting point)
  * 
  * @param value value to format
  * @param text pointer to char array. CAUTION: Make sure the array is long enought.
- * @param digets 
  */
-void formatint(int value, char *text, byte digets)
+void formatint(int value, char *text)
 {
     int rest = abs(value);
     unsigned int intlength = 0;
@@ -33,23 +33,23 @@ void formatint(int value, char *text, byte digets)
         }
 
     unsigned int charlength = intlength;
-    while (!(charlength > digets))
+    while (!(charlength > DIGITS))
     {
         charlength++; // add 1 to charlength if there will be a leading zero sign
     }
     if (value < 0)
         charlength++; // set charlength (ending 0) and add 1 is there will be a minus sign
-    if (digets != 0)
+    if (DIGITS != 0)
         charlength++; // add 1 to charlength if there will be a dot sign used
     rest = value;
     {
         int j, i;
-        for (j = 0; intlength - j < digets + 1; j = j - 1)
+        for (j = 0; intlength - j < DIGITS + 1; j = j - 1)
         {
         }
         for (i = 0; i < charlength; i++)
         {
-            if (rest < 0) // add minus if nessesarry
+            if (rest < 0) // add minus if necessary
             {
                 text[i] = '-';
                 rest = abs(rest);
@@ -61,7 +61,7 @@ void formatint(int value, char *text, byte digets)
                 divider = powint(10, intlength - j - 1);
                 newrest = rest / divider;
                 newrest = newrest % 10;
-                if (intlength - j == digets)
+                if (intlength - j == DIGITS)
                 {
                     text[i] = '.';
                     i++;
@@ -76,15 +76,14 @@ void formatint(int value, char *text, byte digets)
 
 /**
  * @brief print formated int to comald line
- * 
+ *
  * @param value value to format
- * @param digets 
- * @param linebreak 
+ * @param linebreak
  */
-void printformatint(int value, byte digets, bool linebreak)
+void printformatint(int value, bool linebreak)
 {
     char text[13];
-    formatint(value, &text[0], digets);
+    formatint(value, &text[0]);
     if (linebreak)
     {
         Serial.println(text);
