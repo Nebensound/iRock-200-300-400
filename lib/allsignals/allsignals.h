@@ -127,5 +127,5 @@ namespace Allsignals
     //    Signaldata info(SignalID id);
     bool button(SignalID id, bool istbutton);
     bool button(SignalID id);
-    void blink(SignalID id, unsigned int time);
+    void blink(SignalID id, unsigned int time, bool continues = false);
 };

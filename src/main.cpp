@@ -7,31 +7,33 @@
 #include <STM32RTC.h>
 #include <definitions.h>
 
-//Cli cli;‚
+Cli cli;
+byte digits = DIGITS;
 
 void setup()
 {
   Serial.begin(9600);
-  while (!Serial);
+  while (!Serial)
+    ;
   Allsignals::setup(true);
-  //cli.setup();
+  cli.setup();
   LowPower.begin(); /*
   LowPower.enableWakeupFrom(&Serial, loop); */
-  auto task_blink = new ExecWith2Parameters<SignalID, unsigned int>(Allsignals::blink, LED1SignalID, 1000);
-  taskManager.scheduleFixedRate(2000, task_blink);
+
+  Allsignals::blink(LED1SignalID, 1000, true);
 }
 
 void loop()
 {
   taskManager.runLoop();
-  int millisDelay = (taskManager.microsToNextTask() / 1000UL);
+  /* int millisDelay = (taskManager.microsToNextTask() / 1000UL);
   if (millisDelay > 100)
   {
     Serial.println(millisDelay);
     delay(10);
-    LowPower.idle(millisDelay - 10);
+    // LowPower.idle(millisDelay - 20);
     // LowPower.sleep(millisDelay - 10);
-    // LowPower.deepSleep(millisDelay - 10);
+    LowPower.deepSleep(millisDelay - 30);
     // LowPower.shutdown(millisDelay - 10);
-  }
+  } */
 }

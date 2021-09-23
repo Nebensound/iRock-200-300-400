@@ -367,15 +367,26 @@ void Allsignals::digitalwrite(SignalID id, bool value)
  *
  * @param id signal id
  * @param time in ms
+ * @param continues should the signal blink permanent
  * @return bool
  */
-void Allsignals::blink(SignalID id, unsigned int time)
+void Allsignals::blink(SignalID id, unsigned int time, bool continues)
 {
     bool status;
     auto task_blink_on = new ExecWith2Parameters<SignalID, bool>(digitalwrite, id, true);
     auto task_blink_off = new ExecWith2Parameters<SignalID, bool>(digitalwrite, id, false);
-    taskManager.execute(task_blink_on, true);
-    taskManager.scheduleOnce(time, task_blink_off, TIME_MILLIS, true);
+    unsigned int double_time = time * 2;
+    if (!continues)
+    {
+        taskManager.execute(task_blink_on, true);
+        taskManager.scheduleOnce(time, task_blink_off, TIME_MILLIS, true);
+    }
+    else
+    {
+        taskManager.scheduleFixedRate(double_time, task_blink_on, TIME_MILLIS, true);
+        taskManager.yieldForMicros(time * 1000);
+        taskManager.scheduleFixedRate(double_time, task_blink_off, TIME_MILLIS, true);
+    }
 }
 
 /**
