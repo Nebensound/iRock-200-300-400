@@ -1,21 +1,21 @@
 /**
  * @file formatint.cpp
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief 
+ * @brief
  * @version 0.1
  * @date 21.09.2021
- * 
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #include "powint.h"
-#include <definitions.h>
+#include <../../../src/definitions.h>
 
 /**
- * @brief formats an int into a char (floting point)
- * 
+ * @brief formats an int into a char (floating point)
+ *
  * @param value value to format
- * @param text pointer to char array. CAUTION: Make sure the array is long enought.
+ * @param text pointer to char array. CAUTION: Make sure the array is long enough.
  */
 void formatint(int value, char *text)
 {
