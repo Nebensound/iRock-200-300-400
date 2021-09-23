@@ -1,12 +1,12 @@
 /**
  * @file allsignals.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Main include fill for the allsignals library.
- * @version 0.1
- * @date 21.09.2021
- * 
+ * @brief Main include file for the allsignals library
+ * @version 0.2
+ * @date 23.09.2021
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #pragma once
 
@@ -26,7 +26,7 @@
 
 /**
  * @brief Contains all Signal Types.
- * 
+ *
  */
 enum SignalType : byte
 {
@@ -39,7 +39,7 @@ enum SignalType : byte
 
 /**
  * @brief Contains the various analog value types
- * 
+ *
  */
 enum Analogvaluetype : byte
 {
@@ -51,11 +51,11 @@ enum Analogvaluetype : byte
 
 /**
  * @brief Holds all analog values
- * 
+ *
  */
 struct Analogvalue
 {
-    unsigned int m_raw;  // raw analog value (not callibrated or scaled but corected with gain). In case of output current value.
+    unsigned int m_raw;  // raw analog value (not callibrated or scaled but corrected with gain). In case of output current value.
     unsigned int m_min;  // min of analog values since start of runtime
     unsigned int m_mean; // mean (divided integral) of analog values since start of runtime
     unsigned int m_max;  // max of analog values since start of runtime
@@ -63,7 +63,7 @@ struct Analogvalue
 
 /**
  * @brief Holds all digital values
- * 
+ *
  */
 struct Digitalvalue
 {
@@ -72,8 +72,8 @@ struct Digitalvalue
 };
 
 /**
- * @brief Defines the struct with the all (flexibel and fixed) signal data for transfer.
- * 
+ * @brief Defines the struct with the all (flexible and fixed) signal data for transfer.
+ *
  */
 union Signalvalues
 {
@@ -82,7 +82,7 @@ union Signalvalues
 };
 
 /**
- * Defines all Fixed values for 
+ * Defines all Fixed values for
  */
 #define SignaldataFixedDATA   \
     const char m_name[13];    \
@@ -91,7 +91,7 @@ union Signalvalues
     const char m_description[84];
 
 /**
- * Defines all flexibel values for the signal
+ * Defines all flexible values for the signal
  */
 #define SignaldataFlexDATA         \
     union Signalvalues             \
@@ -103,25 +103,20 @@ union Signalvalues
 struct Signaldata
 {
     SignaldataFixedDATA
-        SignaldataFlexDATA
+    SignaldataFlexDATA
 };
 
 /**
  * @brief Class providing all functions for signalhandeling.
- * 
+ *
  */
-class Allsignals : public Executable
+namespace Allsignals
 {
-private:
     static byte digets;
-    static IO io;
     static IOID getIOID(SignalID id, byte index = 0);
     SignalID getSignalID(IOID id);
     bool init(SignalID id);
 
-public:
-    Allsignals();
-    ~Allsignals();
     void setup(bool print = false);
     void update();
     int read(SignalID id, Analogvaluetype type, bool print);
@@ -129,14 +124,8 @@ public:
     static bool write(SignalID id, unsigned int value);
     static bool write(SignalID id, bool value);
     static void digitalwrite(SignalID id, bool value);
-    Signaldata info(SignalID id);
+//    Signaldata info(SignalID id);
     bool button(SignalID id, bool istbutton);
     bool button(SignalID id);
     bool blink(SignalID id, unsigned int time, bool continues = false);
-    void exec() override
-    {
-        update();
-    }
 };
-
-extern Allsignals signals;

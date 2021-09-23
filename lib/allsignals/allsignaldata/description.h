@@ -4,9 +4,9 @@
  * @brief Contains all descriptions of all signals. It is output of "Signals.numbers".
  * @version 0.1
  * @date 21.09.2021
- * 
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #pragma once
 
@@ -19,7 +19,7 @@
 #define BU_C2_DES "Output for balancing unit. True means unit is working."
 #define BU_C3_DES "Output for balancing unit. True means unit is working."
 #define BU_C4_DES "Output for balancing unit. True means unit is working."
-#define Charge_disconnect_DES "Disconnects the charger externaly. True means charger is disconnected."
+#define Charge_disconnect_DES "Disconnects the charger externally. True means charger is disconnected."
 #define Charge_Disconnect_Alarm_DES "Status of the charge disconnect alarm."
 #define CPU_TEMP_DES "Temperature within the CPU."
 #define DB01_DES "Debug input pin."
@@ -35,10 +35,10 @@
 #define DIP3_DES "Input of the dip switch on the PCB."
 #define GPI_3_DES "General purpose In."
 #define GPI_4_DES "General purpose In."
-#define GPO_1_DES "General purpose output, individualy programmable through DIP status."
-#define GPO_2_DES "General purpose output, individualy programmable through DIP status."
-#define GPO_3_DES "General purpose output, individualy programmable through DIP status."
-#define GPO_4_DES "General purpose output, individualy programmable through DIP status."
+#define GPO_1_DES "General purpose output, individually programmable through DIP status."
+#define GPO_2_DES "General purpose output, individually programmable through DIP status."
+#define GPO_3_DES "General purpose output, individually programmable through DIP status."
+#define GPO_4_DES "General purpose output, individually programmable through DIP status."
 #define GPO_Charge_DES "Disconnects the charger on the PCB. True means charger is disconnected."
 #define GPO_Load_DES "Disconnects the load on the PCB. True means load is disconnected."
 #define GPO_Load_sw_DES "Disconnects the switched load on the PCB. True means switched load is disconnected."
@@ -47,7 +47,7 @@
 #define LED3_DES "Status LED on PCB."
 #define LED4_DES "Status LED on PCB."
 #define LED5_DES "Status LED on PCB."
-#define Load_disconnect_DES "Disconnects the load externaly. True means load is disconnected."
+#define Load_disconnect_DES "Disconnects the load externally. True means load is disconnected."
 #define Load_Disconnect_Alarm_DES "Status of the load disconnect alarm."
 #define Load_switched_Switch_DES "Button or switch that switches the switched load."
 #define Main_On_DES "Status of the main switch."
@@ -63,8 +63,8 @@
 #define MR_Off_DES "Turns the main relay off."
 #define MR_On_DES "Turns the main relay on."
 #define Sub_ON_DES "Status of load switched."
-#define Temp_DES "Temperatur switch within the battery pack. True means termperature is ok."
-#define VE_Bus_BMSChargeDisconnect_DES "Disconnects the charger externaly. True means charger is disconnected."
-#define VE_Bus_BMSLoadDisconnect_DES "Disconnects the load externaly. True means load is disconnected."
+#define Temp_DES "Temperatur switch within the battery pack. True means temperature is ok."
+#define VE_Bus_BMSChargeDisconnect_DES "Disconnects the charger externally. True means charger is disconnected."
+#define VE_Bus_BMSLoadDisconnect_DES "Disconnects the load externally. True means load is disconnected."
 #define VREF_INT_DES "Electric potential of the content voltage source within the processor."
 #define Vrev3V_DES "Internal reference voltage form the processor."

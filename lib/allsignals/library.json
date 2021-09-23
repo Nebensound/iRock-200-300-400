@@ -1,7 +1,7 @@
 {
     "name": "allsignals",
     "version": "1.0.0",
-    "description": "The libary that defines all the possible Signals for all iRock Hardware",
+    "description": "The library that defines all the possible Signals for all iRock Hardware",
     "authors": [
         {
             "name": "Joscha Wagner",

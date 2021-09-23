@@ -1,12 +1,12 @@
 /**
  * @file IO.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief defines all the structs, enums and classes connectet to the IOs
- * @version 0.1
- * @date 21.09.2021
- * 
+ * @brief defines all the structs, enums functions related to the IOs
+ * @version 0.2
+ * @date 23.09.2021
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #pragma once
 
@@ -16,9 +16,9 @@
 #include <storesettings.h>
 
 /**
- * Defines all flexibel data for the signal
+ * Defines all flexible data for the signal
  */
-#define IOdataFlexibelDATA bool isbutton;
+#define IOdataFlexibleDATA bool isbutton;
 
 /**
  * Defines all fixed data for the signal
@@ -38,24 +38,18 @@
 struct IOdata
 {
     IOdataFixedDATA
-        IOdataFlexibelDATA
+    IOdataFlexibleDATA
 };
 
-class IO
+namespace IO
 {
-private:
     static byte digets;
     static Settings settings;
     static Cal cal;
     void setup();
 
-public:
-    IO();
-    ~IO();
     bool init(IOID id);
     void printpin(IOID id, bool linebreak = false); // third e is too much
     bool write(IOID id, int value);
     bool write(IOID id, bool value);
 };
-
-extern IO io;

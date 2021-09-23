@@ -2,11 +2,11 @@
  * @file allsignals.cpp
  * @author Joscha Wagner (joscha@nebensound.com)
  * @brief contains all definitions for the signals and includes the IO to do so.
- * @version 0.1
- * @date 21.09.2021
- * 
+ * @version 0.2
+ * @date 23.09.2021
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #include "allsignals.h"
 #include <Arduino.h>
@@ -14,21 +14,20 @@
 #include <ExecWithParameter.h>
 #include <IO.h>
 
-Allsignals signals;
-
 volatile uint8_t allsignals_taskId;
 
 /**
  * @brief Defines the struct with the fixed (stored only in flash) signal data.
- * 
+ *
  */
 struct SignaldataFixed
 {
     SignaldataFixedDATA
 };
+
 /**
- * @brief Defines the struct with the flexibel (stored in ram) signal data.
- * 
+ * @brief Defines the struct with the flexible (stored in ram) signal data.
+ *
  */
 struct SignaldataFlex
 {
@@ -37,13 +36,13 @@ struct SignaldataFlex
 
 /**
  * @brief Array containing all fixed signal data indexed by SingnalID.
- * 
+ *
  */
 extern const SignaldataFixed signaldataFI[LastSignalID];
 
 /**
  * @brief Array containing all flexibel signal data indexed by IOID.
- * 
+ *
  */
 extern SignaldataFlex signaldataFL[LastIOID];
 
@@ -66,7 +65,7 @@ SignaldataFlex signaldataFL[LastIOID];
 
 /**
  * @brief Array that lists a SignalID for every IOID.
- * 
+ *
  */
 SignalID IOIDtoSignalID[LastIOID] = {
 #define X(VAR) VAR##SignalID,
@@ -76,7 +75,7 @@ SignalID IOIDtoSignalID[LastIOID] = {
 
 /**
  * @brief Setup of the signals and IO. Serial may be set up prior to calling.
- * 
+ *
  * @param print true if setup should be printed to serial.
  */
 void Allsignals::setup(bool print)
@@ -103,14 +102,14 @@ void Allsignals::setup(bool print)
 #endif // IROCK_V1 || IROCK_V1_1 || IROCK_V2
     for (SignalID i = (SignalID)0; i != LastSignalID; i = (SignalID)(i + 1))
     {
-        bool status = init(i);
+        bool status = Allsignals::init(i);
         IOID ioid = getIOID(i);
         if (status)
         {
             Serial.print(F("Signal \""));
             Serial.print(signaldataFI[i].m_name);
             Serial.print(F("\" has been set up on IO \""));
-            io.printpin(ioid);
+            IO::printpin(ioid);
             Serial.println(F("\""));
         }
         else
@@ -141,13 +140,13 @@ void Allsignals::setup(bool print)
     LED5.blink(delay);
 #endif
     PRINTLN("All LED's blinked once!", print) */
-    allsignals_taskId = taskManager.scheduleFixedRate(UPDATE_INTERVAL, this);
+    allsignals_taskId = taskManager.scheduleFixedRate(UPDATE_INTERVAL, Allsignals::update);
     Serial.println("Setup Hardware complete");
 }
 
 /**
  * @brief Get IOID from Signal ID.
- * 
+ *
  * @param id Signal ID
  * @param index The IOID, if there is more than one ID asosiated to a Signal.
  * @return IOID - LastIOID on error
@@ -174,9 +173,9 @@ IOID Allsignals::getIOID(SignalID id, byte index)
 
 /**
  * @brief Get the Signal ID from IOID
- * 
+ *
  * @param id IOID
- * @return SignalID 
+ * @return SignalID
  */
 SignalID Allsignals::getSignalID(IOID id)
 {
@@ -207,12 +206,12 @@ bool Allsignals::init(SignalID id)
             {
             case analogoutput:
             case digitaloutput:
-                status = status && io.init(newid);
+                status = status && IO::init(newid);
                 //io.write(signaldataFL.analog);
                 break;
             case analoginput:
             case digitalinput:
-                status = status && io.init(newid);
+                status = status && IO::init(newid);
                 break;
             default:
                 break;
@@ -224,11 +223,11 @@ bool Allsignals::init(SignalID id)
 
 /**
  * @brief Read a value for a signal, here analog inputs and outputs.
- * 
+ *
  * @param id Signal ID of the signal
  * @param type The value that sould be read, e.g. MAX or RAW.
  * @param print true if printed to commandline
- * @return int 
+ * @return int
  */
 int Allsignals::read(SignalID id, Analogvaluetype type, bool print)
 {
@@ -253,10 +252,10 @@ int Allsignals::read(SignalID id, Analogvaluetype type, bool print)
 
 /**
  * @brief Read a value for a signal, here digital inputs and outputs.
- * 
+ *
  * @param id Signal ID of the signal
  * @param print true if printed to commandline
- * @return bool 
+ * @return bool
  */
 bool Allsignals::read(SignalID id, bool print)
 {
@@ -266,7 +265,7 @@ bool Allsignals::read(SignalID id, bool print)
 
 /**
  * @brief Write a value for a signal, here analog. Take care that may only signals of type output are written to.
- * 
+ *
  * @param id Signal ID of the signal, output only
  * @param value The analog RAW value that should be written to the analog output. Take care the RAW value may be scaled and correctted by the cal values.
  * @return bool - false on error
@@ -278,7 +277,7 @@ bool Allsignals::write(SignalID id, unsigned int value)
 
 /**
  * @brief Write a value for a signal, here digital. Take care that may only signals of type output are written to.
- * 
+ *
  * @param id Signal ID of the signal, output only
  * @param value The digital RAW value that should be written to the digital output.
  * @return bool - false on error
@@ -301,7 +300,7 @@ bool Allsignals::write(SignalID id, bool value)
             {
             case analogoutput:
             case digitaloutput:
-                status = status && io.write(newid, value);
+                status = status && IO::write(newid, value);
                 break;
             case analoginput:
             case digitalinput:
@@ -317,17 +316,18 @@ bool Allsignals::write(SignalID id, bool value)
 
 /**
  * @brief Gives back a struct with all the infos for a signal.
- * 
+ *
  * @param id Signal ID of the signal
- * @return Signaldata 
+ * @return Signaldata
  */
-Signaldata Allsignals::info(SignalID id)
-{
-}
+//Signaldata Allsignals::info(SignalID id)
+//{
+//}
 
 /**
- * @brief Switches the type of a digital input between button and switch. If only id is providet return chages to currend value.
- * 
+ * @brief Switches the type of a digital input between button and switch.
+ *        If only id is provided return chages to currend value.
+ *
  * @param id Signal ID of the signal, digital input only
  * @param istbutton true if its a button
  * @return bool - false on error
@@ -338,8 +338,9 @@ bool Allsignals::button(SignalID id, bool istbutton)
 }
 
 /**
- * @brief Aswers if digital input is in switch or button mode. If additional boolean is provided sets status.
- * 
+ * @brief Aswers if digital input is in switch or button mode.
+ *        If additional boolean is provided sets status.
+ *
  * @param id Signal ID of the signal, digital input only
  * @return bool
  */
@@ -351,10 +352,10 @@ bool Allsignals::button(SignalID id)
 
 /**
  * @brief copy of write() for automation
- * 
+ *
  * @param id SignalID of the Signal to write to. May be digital output.
- * @param value 
- * @return bool 
+ * @param value
+ * @return bool
  */
 void Allsignals::digitalwrite(SignalID id, bool value)
 {
@@ -363,11 +364,11 @@ void Allsignals::digitalwrite(SignalID id, bool value)
 
 /**
  * @brief blinked an led
- * 
+ *
  * @param id signal id
  * @param time in ms
  * @param continues should the signal blink permanent
- * @return bool 
+ * @return bool
  */
 bool Allsignals::blink(SignalID id, unsigned int time, bool continues)
 {
@@ -391,7 +392,7 @@ bool Allsignals::blink(SignalID id, unsigned int time, bool continues)
 
 /**
  * @brief regular update of the class
- * 
+ *
  */
 void Allsignals::update()
 {

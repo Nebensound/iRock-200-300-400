@@ -1,6 +1,26 @@
 {
     "files.associations": {
-        "*.yaml": "home-assistant"
+        "*.yaml": "home-assistant",
+        "bit": "cpp",
+        "*.tcc": "cpp",
+        "limits": "cpp"
     },
-    "C_Cpp.dimInactiveRegions": true
+    "C_Cpp.dimInactiveRegions": true,
+    "cSpell.words": [
+        "allsignals",
+        "ARDUINO",
+        "Batt",
+        "iodata",
+        "IOID",
+        "IROCK",
+        "isbutton",
+        "Joscha",
+        "listof",
+        "millis",
+        "Nebensound",
+        "Singnal",
+        "VREF",
+        "VREFINT",
+        "Vrev"
+    ]
 }

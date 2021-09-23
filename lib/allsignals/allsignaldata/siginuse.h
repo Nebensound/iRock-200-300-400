@@ -1,12 +1,13 @@
 /**
  * @file siginuse.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Defines all signals that are calibrated for iRock. A signal may be excluded from the build be just commenting it out. It can be outputed of "Signals.numbers".
+ * @brief Defines all signals that are calibrated for iRock. A signal may be excluded from
+ *        the build be just commenting it out. It can be generated of "Signals.numbers".
  * @version 0.1
  * @date 21.09.2021
- * 
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #pragma once
 

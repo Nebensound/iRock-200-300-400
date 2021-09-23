@@ -1,12 +1,13 @@
 /**
  * @file listofsignals.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Defines _X_ALL_SIG macros based on the "siginuse.h" file, that will be part of the ALL_SIG macro. It is output of "Signals.numbers".
+ * @brief Defines _X_ALL_SIG macros based on the "siginuse.h" file,
+ *        that will be part of the ALL_SIG macro. It is output of "Signals.numbers".
  * @version 0.1
  * @date 21.09.2021
- * 
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #pragma once
 

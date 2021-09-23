@@ -4,9 +4,9 @@
  * @brief sets all _GAIN Macros if not allready set
  * @version 0.1
  * @date 20.09.2021
- * 
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #pragma once
 

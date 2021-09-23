@@ -6,17 +6,17 @@
 #include <STM32LowPower.h>
 #include <STM32RTC.h>
 
-#define DIGETS 3
+#define DIGITS 3
 
 Cli cli;
-byte digets = DIGETS;
+byte digits = DIGITS;
 
 void setup()
 {
   Serial.begin(9600);
   while (!Serial)
     ;
-  signals.setup(true);
+  Allsignals::setup(true);
   cli.setup();
   LowPower.begin();
   LowPower.enableWakeupFrom(&Serial, loop);
@@ -24,7 +24,7 @@ void setup()
 
 void loop()
 {
-  signals.blink(LED1SignalID, 1000, true);
+  Allsignals::blink(LED1SignalID, 1000, true);
   taskManager.runLoop();
   int millisDelay = (taskManager.microsToNextTask() / 1000UL);
   if (millisDelay > 100)

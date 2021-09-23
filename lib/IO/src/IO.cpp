@@ -1,16 +1,14 @@
 /**
  * @file IO.cpp
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief defines all IO opjects and provides the functions
- * @version 0.1
- * @date 21.09.2021
- * 
+ * @brief defines all IOs and provides the functions
+ * @version 0.2
+ * @date 23.09.2021
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #include "IO.h"
-
-IO io;
 
 /**
  * @brief contains all permanent data datafor an IO
@@ -22,60 +20,44 @@ struct IOdataFI
 };
 
 /**
- * @brief contains all flexibel data datafor an IO
+ * @brief contains all flexible data for an IO
  *
  */
 struct IOdataFL
 {
-    IOdataFlexibelDATA
+    IOdataFlexibleDATA
 };
 
 /**
  * @brief contains all fixed IO data
- * 
+ *
  */
 const IOdataFI iodataFI[LastIOID] PROGMEM =
-    {
+{
 #define STR(VAR) #VAR
 #define X(VAR) {VAR##_PIN, VAR##_GAIN, VAR##_INVERT, VAR##_TYPE, VAR##_SCALE, VAR##_GPIO},
-        REVEAL(ALL_IOS)
+    REVEAL(ALL_IOS)
 #undef X
 #undef STR
 };
 
 /**
- * @brief contains all flexibel data
- * 
+ * @brief contains all flexible data
+ *
  */
 IOdataFL iodataFL[LastIOID];
 
 /**
- * @brief Construct a new IO::IO object
- * 
- */
-IO::IO()
-{
-}
-
-/**
  * @brief setup classes
- * 
+ *
  */
 void IO::setup()
 {
 }
 
 /**
- * @brief Destroy the IO::IO object
- * 
- */
-IO::~IO()
-{
-}
-
-/**
- * @brief Initilises IO.
- * 
+ * @brief Initialises IO.
+ *
  * @param id IOID of the IO
  * @return bool - false on error
  */
@@ -116,7 +98,7 @@ bool IO::init(IOID id)
 
 /**
  * @brief prints the pin to the commandline
- * 
+ *
  * @param id IOID of the IO
  * @param linebreak true if there should follow a linebreak after the pin
  */
@@ -129,12 +111,12 @@ void IO::printpin(IOID id, bool linebreak)
 
 /**
  * @brief write value to output
- * 
+ *
  * @param id IOID of an output
  * @param value value to set
  * @return bool - false on error
  */
-bool write(IOID id, int value)
+bool IO::write(IOID id, int value)
 {
     switch (iodataFI[id].m_physicaltype)
     {
@@ -142,7 +124,6 @@ bool write(IOID id, int value)
     case OUTPUT_OPEN_DRAIN:
         analogWrite(iodataFI[id].m_pin, value);
         return true;
-
     default:
         return false;
     }
@@ -150,12 +131,12 @@ bool write(IOID id, int value)
 
 /**
  * @brief write value to output
- * 
+ *
  * @param id IOID of an output
  * @param value value to set
  * @return bool - false on error
  */
-bool write(IOID id, bool value)
+bool IO::write(IOID id, bool value)
 {
     switch (iodataFI[id].m_physicaltype)
     {
@@ -163,7 +144,6 @@ bool write(IOID id, bool value)
     case OUTPUT_OPEN_DRAIN:
         digitalWrite(iodataFI[id].m_pin, value);
         return true;
-
     default:
         return false;
     }

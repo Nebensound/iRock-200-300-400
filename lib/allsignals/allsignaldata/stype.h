@@ -1,12 +1,13 @@
 /**
  * @file stype.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Contains all _S_TYPE of all signals. It may be analoginput, analogoutput, digitalinput or digitaloutput. It is output of "Signals.numbers".
+ * @brief Contains all _S_TYPE of all signals. It may be analoginput, analogoutput,
+ *        digitalinput or digitaloutput. It is output of "Signals.numbers".
  * @version 0.1
  * @date 21.09.2021
- * 
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #pragma once
 

@@ -4,9 +4,9 @@
  * @brief sets all _SCALE Macros that are not set to {0, 0, 0, 0, 0}
  * @version 0.1
  * @date 20.09.2021
- * 
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #pragma once
 #ifndef AD_Charge_SCALE
