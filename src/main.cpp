@@ -8,7 +8,7 @@
 
 #define DIGITS 3
 
-Cli cli;
+//Cli cli;‚
 byte digits = DIGITS;
 
 void setup()
@@ -17,9 +17,9 @@ void setup()
   while (!Serial)
     ;
   Allsignals::setup(true);
-  cli.setup();
-  LowPower.begin();
-  LowPower.enableWakeupFrom(&Serial, loop);
+  //cli.setup();
+  LowPower.begin(); /* 
+  LowPower.enableWakeupFrom(&Serial, loop); */
   auto task_blink = new ExecWith2Parameters<SignalID, unsigned int>(Allsignals::blink, LED1SignalID, 1000);
   taskManager.scheduleFixedRate(2000, task_blink);
 }
@@ -30,10 +30,11 @@ void loop()
   int millisDelay = (taskManager.microsToNextTask() / 1000UL);
   if (millisDelay > 100)
   {
-    delay(5);
-    // LowPower.idle(millisDelay - 5);
-    // LowPower.sleep(millisDelay - 5);
-    LowPower.deepSleep(millisDelay - 5);
-    // LowPower.shutdown(millisDelay - 5);
+    Serial.println(millisDelay);
+    delay(10);
+    LowPower.idle(millisDelay - 10);
+    // LowPower.sleep(millisDelay - 10);
+    // LowPower.deepSleep(millisDelay - 10);
+    // LowPower.shutdown(millisDelay - 10);
   }
 }
