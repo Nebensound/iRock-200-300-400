@@ -103,7 +103,7 @@ union Signalvalues
 struct Signaldata
 {
     SignaldataFixedDATA
-        SignaldataFlexDATA
+    SignaldataFlexDATA
 };
 
 /**
@@ -112,11 +112,6 @@ struct Signaldata
  */
 namespace Allsignals
 {
-    static byte digets;
-    static IOID getIOID(SignalID id, byte index = 0);
-    SignalID getSignalID(IOID id);
-    bool init(SignalID id);
-
     void setup(bool print = false);
     void update();
     int read(SignalID id, Analogvaluetype type, bool print);

@@ -43,11 +43,6 @@ struct IOdata
 
 namespace IO
 {
-    static byte digets;
-    static Settings settings;
-    static Cal cal;
-    void setup();
-
     bool init(IOID id);
     void printpin(IOID id, bool linebreak = false); // third e is too much
     bool write(IOID id, int value);

@@ -41,7 +41,7 @@ struct SignaldataFlex
 extern const SignaldataFixed signaldataFI[LastSignalID];
 
 /**
- * @brief Array containing all flexibel signal data indexed by IOID.
+ * @brief Array containing all flexible signal data indexed by IOID.
  *
  */
 extern SignaldataFlex signaldataFL[LastIOID];
@@ -74,6 +74,72 @@ SignalID IOIDtoSignalID[LastIOID] = {
 };
 
 /**
+ * @brief Get IOID from Signal ID.
+ *
+ * @param id Signal ID
+ * @param index The IOID, if there is more than one ID associated to a Signal.
+ * @return IOID - LastIOID on error
+ */
+static IOID getIOID(SignalID id, byte index = 0)
+{
+    IOID result[POSSIBLE_IOS_PER_SIGNAL];
+    for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
+    {
+        result[i] = LastIOID;
+    }
+
+    for (byte i = 0, j = 0; i < LastIOID; i++)
+    {
+        if (IOIDtoSignalID[i] == id)
+        {
+            result[j] = (IOID)i;
+            j++;
+        }
+        return result[index];
+    }
+    return LastIOID;
+}
+
+/**
+ * @brief Initialize a signal.
+ *
+ * @param id SignalID
+ * @return bool - false on error
+ */
+static bool AllsignalsInit(SignalID id)
+{
+    bool status = true;
+    for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
+    {
+        IOID newid = getIOID(id, i);
+        if (newid == LastIOID)
+        {
+            if (i == 0)
+                return false;
+            break;
+        }
+        else
+        {
+            switch (signaldataFI->m_stype)
+            {
+            case analogoutput:
+            case digitaloutput:
+                status = status && IO::init(newid);
+                //io.write(signaldataFL.analog);
+                break;
+            case analoginput:
+            case digitalinput:
+                status = status && IO::init(newid);
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    return status;
+}
+
+/**
  * @brief Setup of the signals and IO. Serial may be set up prior to calling.
  *
  * @param print true if setup should be printed to serial.
@@ -102,7 +168,7 @@ void Allsignals::setup(bool print)
 #endif // IROCK_V1 || IROCK_V1_1 || IROCK_V2
     for (SignalID i = (SignalID)0; i != LastSignalID; i = (SignalID)(i + 1))
     {
-        bool status = Allsignals::init(i);
+        bool status = AllsignalsInit(i);
         IOID ioid = getIOID(i);
         if (status)
         {
@@ -145,87 +211,21 @@ void Allsignals::setup(bool print)
 }
 
 /**
- * @brief Get IOID from Signal ID.
- *
- * @param id Signal ID
- * @param index The IOID, if there is more than one ID asosiated to a Signal.
- * @return IOID - LastIOID on error
- */
-IOID Allsignals::getIOID(SignalID id, byte index)
-{
-    IOID result[POSSIBLE_IOS_PER_SIGNAL];
-    for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
-    {
-        result[i] = LastIOID;
-    }
-
-    for (byte i = 0, j = 0; i < LastIOID; i++)
-    {
-        if (IOIDtoSignalID[i] == id)
-        {
-            result[j] = (IOID)i;
-            j++;
-        }
-        return result[index];
-    }
-    return LastIOID;
-}
-
-/**
  * @brief Get the Signal ID from IOID
  *
  * @param id IOID
  * @return SignalID
  */
-SignalID Allsignals::getSignalID(IOID id)
+static SignalID getSignalID(IOID id)
 {
     return IOIDtoSignalID[id];
-}
-
-/**
- * @brief Initialize a signal.
- * 
- * @param id SignalID
- * @return bool - false on error
- */
-bool Allsignals::init(SignalID id)
-{
-    bool status = true;
-    for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
-    {
-        IOID newid = getIOID(id, i);
-        if (newid == LastIOID)
-        {
-            if (i == 0)
-                return false;
-            break;
-        }
-        else
-        {
-            switch (signaldataFI->m_stype)
-            {
-            case analogoutput:
-            case digitaloutput:
-                status = status && IO::init(newid);
-                //io.write(signaldataFL.analog);
-                break;
-            case analoginput:
-            case digitalinput:
-                status = status && IO::init(newid);
-                break;
-            default:
-                break;
-            }
-        }
-    }
-    return status;
 }
 
 /**
  * @brief Read a value for a signal, here analog inputs and outputs.
  *
  * @param id Signal ID of the signal
- * @param type The value that sould be read, e.g. MAX or RAW.
+ * @param type The value that should be read, e.g. MAX or RAW.
  * @param print true if printed to commandline
  * @return int
  */

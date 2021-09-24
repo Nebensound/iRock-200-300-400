@@ -11,7 +11,7 @@
 #include "IO.h"
 
 /**
- * @brief contains all permanent data datafor an IO
+ * @brief contains all permanent data for an IO
  *
  */
 struct IOdataFI
@@ -51,7 +51,7 @@ IOdataFL iodataFL[LastIOID];
  * @brief setup classes
  *
  */
-void IO::setup()
+static void IOsetup()
 {
 }
 
