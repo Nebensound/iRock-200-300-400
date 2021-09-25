@@ -107,7 +107,7 @@ struct Signaldata
 };
 
 /**
- * @brief Class providing all functions for signalhandeling.
+ * @brief Class functions for signal handeling.
  *
  */
 namespace Allsignals
@@ -120,6 +120,11 @@ namespace Allsignals
     bool write(SignalID id, bool value);
     void digitalwrite(SignalID id, bool value);
     //    Signaldata info(SignalID id);
+    const char *name(SignalID id);
+    const char *description(SignalID id);
+    const char *unit(SignalID id);
+    SignalType type(SignalID id);
+    bool readDigital(SignalID id, bool last=false);
     bool button(SignalID id, bool istbutton);
     bool button(SignalID id);
     void blink(SignalID id, unsigned int time, bool continues = false);

@@ -5,7 +5,8 @@
 #include <cli.h>
 #include <STM32LowPower.h>
 #include <STM32RTC.h>
-#include <definitions.h>
+#include <main.h>
+#include <Signals.h>
 
 Cli cli;
 byte digits = DIGITS;
@@ -21,6 +22,7 @@ void setup()
   LowPower.enableWakeupFrom(&Serial, loop); */
 
   Allsignals::blink(LED1SignalID, 1000, true);
+  Signals::Name(AD_Charge);
 }
 
 void loop()

@@ -3,7 +3,7 @@
 #ifdef ARDUINO
 #include <Arduino.h>
 #endif // ARDUINO
-#include <../../../src/definitions.h>
+#include <../../../include/main.h>
 
 Cal cal;
 

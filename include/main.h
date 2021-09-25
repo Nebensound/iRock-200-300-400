@@ -8,5 +8,6 @@
  * Copyright (c) Nebensound GmbH 2021
  * 
  */
-
 #pragma once
+
+#define DIGITS 3

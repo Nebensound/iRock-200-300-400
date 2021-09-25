@@ -325,6 +325,75 @@ bool Allsignals::write(SignalID id, bool value)
 //}
 
 /**
+ * @brief Returns the name of a signal.
+ *
+ * @param id Signal ID of the signal
+ * @return name
+ */
+const char *name(SignalID id)
+{
+    return signaldataFI[id].m_name;
+}
+
+/**
+ * @brief Returns the description of a signal.
+ *
+ * @param id Signal ID of the signal
+ * @return description
+ */
+const char *description(SignalID id)
+{
+    return signaldataFI[id].m_description;
+}
+
+/**
+ * @brief Returns the unit of a signal.
+ *
+ * @param id Signal ID of the signal
+ * @return unit
+ */
+const char *unit(SignalID id)
+{
+    return signaldataFI[id].m_unit;
+}
+
+/**
+ * @brief Returns the signaltype of a signal.
+ *
+ * @param id Signal ID of the signal
+ * @return SignalType
+ */
+SignalType type(SignalID id)
+{
+    return signaldataFI[id].m_stype;
+}
+
+/**
+ * @brief Reads the value of a digital signal.
+ *
+ * The function returns false if the signal is not a
+ * digital signal.
+ *
+ * @param id Signal ID of the signal
+ * @param last If set the last (previous) value of the
+ *        digital signal is returned instead of the
+ *        actual one
+ * @return value or last (previouse value) or false in
+ *         case of an error
+ */
+bool readDigital(SignalID id, bool last=false)
+{
+    switch (signaldataFI[id].m_stype)
+    {
+    case digitalinput:
+    case digitaloutput:
+        return false;
+    default:
+        return false;
+    }
+}
+
+/**
  * @brief Switches the type of a digital input between button and switch.
  *        If only id is provided return chages to currend value.
  *
@@ -363,7 +432,7 @@ void Allsignals::digitalwrite(SignalID id, bool value)
 }
 
 /**
- * @brief blinked an led
+ * @brief blink an led
  *
  * @param id signal id
  * @param time in ms

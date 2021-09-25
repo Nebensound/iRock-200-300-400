@@ -1,27 +1,27 @@
 /**
  * @file scalevalue.cpp
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief 
+ * @brief
  * @version 0.1
  * @date 24.09.2021
- * 
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 #include "scalevalue.h"
 #include "Arduino.h"
 #include "powint.h"
 #include "limits.h"
-#include <../../../src/definitions.h>
+#include "../../../include/main.h"
 
 #define GENAUIGKEIT 4
 
 /**
  * @brief caltuletes a new int scaled by a scale data stuct.
- * 
+ *
  * @param value the value to scale
  * @param scale the scale to scale it with
- * @return int 
+ * @return int
  */
 int calcscale(int value, scaledata scale)
 {

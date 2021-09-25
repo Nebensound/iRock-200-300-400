@@ -1,0 +1,14 @@
+{
+    "name": "Signals",
+    "version": "1.0.0",
+    "description": "Signal Library defining all Signals and for a given iRock Hardware",
+    "authors": [
+        {
+            "name": "Joscha Wagner",
+            "email": "joscha@nebensound.com",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "*",
+    "platforms": "*"
+}
