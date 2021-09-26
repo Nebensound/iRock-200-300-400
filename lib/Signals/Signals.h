@@ -12,13 +12,18 @@
 namespace Signals
 {
     typedef SignalDefinition_Id SignalId;
-    typedef SignalDefinition_PinId PinId;
     typedef SignalDefinition_Type SignalType;
+    typedef SignalDefinition_PinId PinId;
+    typedef SignalDefinition_PinType PinType;
 
     const char *Name(SignalId Id);
     const char *Description(SignalId Id);
     const char *Unit(SignalId Id);
     SignalType Type(SignalId Id);
+    unsigned int NoOfPins(SignalId Id);
+    const char *NameOfPin(SignalId Id, unsigned int PinNo);
+    PinId IdOfPin(SignalId Id, unsigned int PinNo);
+    PinType TypeOfPin(SignalId Id, unsigned int PinNo);
 
     // int read(SignalID id, Analogvaluetype type, bool print);
     // bool read(SignalID id, bool print);

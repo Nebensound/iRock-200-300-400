@@ -14,6 +14,8 @@
 #define NameLength 15
 #define UnitLength 4
 #define DescriptionLength 90
+#define PinNameLength 6
+#define NoPin 0
 
 /*
 * A signal is defined by the following parameters:
@@ -27,8 +29,18 @@
 *						* DigitalOutput
 *						* Switch
 *	* Unit			Name of the Unit measured (e.g. "A" for Ampere)
-*	* Pin			Id of the Pin associated with the Signal. Signals may have
-*					zero (no), one (normal) or multiple (only for outputs) Pins
+*	* Pin1			Id of the first Pin associated with the Signal or "NoPin".
+*					Signals may have zero (no), one (normal) or multiple (only
+*					for outputs) Pins
+*   * PinType1		PinType of the first Pin
+*   * Pin2			Id of the second Pin associated with the Signal or "NoPin".
+*   * PinType2		PinType of the second Pin
+*   * Pin3			Id of the third Pin associated with the Signal or "NoPin".
+*   * PinType3		PinType of the third Pin
+*   * Pin4			Id of the fourth Pin associated with the Signal or "NoPin".
+*   * PinType4		PinType of the fourth Pin
+*   * Pin5			Id of the fifth Pin associated with the Signal or "NoPin".
+*   * PinType5		PinType of the fifth Pin
 *	* ScaleX1		Scaling Parameter for Analog Signals
 *	* ScaleY1		Scaling Parameter for Analog Signals
 *	* ScaleX2		Scaling Parameter for Analog Signals
@@ -47,13 +59,38 @@ typedef enum
     Switch
 } SignalDefinition_Type;
 typedef byte SignalDefinition_PinId;
+typedef enum
+{
+	NotUsed,
+    InputAnalog,
+    OutputAnalog,
+    Input,
+    Output,
+    InputPullDown,
+	InputPullUp,
+	VRefIntExtern
+} SignalDefinition_PinType;
 typedef struct
 {
 	char Name[NameLength];
 	SignalDefinition_Type Type;
 	char Unit[UnitLength];
 	char Description[DescriptionLength];
-	SignalDefinition_PinId Pin;
+	SignalDefinition_PinId Pin1;
+	SignalDefinition_PinType PinType1;
+	char PinName1[PinNameLength];
+	SignalDefinition_PinId Pin2;
+	SignalDefinition_PinType PinType2;
+	char PinName2[PinNameLength];
+	SignalDefinition_PinId Pin3;
+	SignalDefinition_PinType PinType3;
+	char PinName3[PinNameLength];
+	SignalDefinition_PinId Pin4;
+	SignalDefinition_PinType PinType4;
+	char PinName4[PinNameLength];
+	SignalDefinition_PinId Pin5;
+	SignalDefinition_PinType PinType5;
+	char PinName5[PinNameLength];
 	int ScaleX1;
 	int ScaleY1;
 	int ScaleX2;
@@ -62,19 +99,10 @@ typedef struct
 	bool Calibration;
 } SignalDefinition;
 
-#define Signal(SignalId,Type,Unit,Pin,ScaleX1,ScaleY1,ScaleX2,ScaleY2,InitValue,Calibration,Description) \
+#define Signal(SignalId,Type,Unit,Pin1,PinType1,Pin2,PinType2,Pin3,PinType3,Pin4,PinType4,Pin5,PinType5,ScaleX1,ScaleY1,ScaleX2,ScaleY2,InitValue,Calibration,Description) \
 SignalId,
 
-/*************************************************************************************************
-*
-* Please define here the list of all Signals
-*/
-#define SignalList \
-Signal(AD_Charge,AnalogInput,"A",PA7,0,1,0,1,0,true,"Current the battery is getting charged with") \
-Signal(AD_Load,AnalogInput,"A",PC4,0,1,0,1,0,true,"Current the battery is getting discharged with") \
-Signal(AD_Load_sw,AnalogInput,"A",PC5,0,1,0,1,0,true,"Current running to the switched load")
-/*
-************************************************************************************************/
+#include "iRockV2.h"
 
 typedef enum { SignalList LastSignal } SignalDefinition_Id;
 #undef Signal
