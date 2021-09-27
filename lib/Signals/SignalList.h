@@ -1,5 +1,5 @@
 /**
- * @file iRockV2.h
+ * @file SignalList.h
  * @author Joscha Wagner (joscha@nebensound.com)
  * @brief Definition of all Signals for iRock V2
  *

@@ -76,6 +76,14 @@ The conversion is using three parameters:
 
 * ***Precision***: Specifies how many digits *Gain* and *Offset* have to allow to define precise parameters with a defined number of digits.
 
+> ## Tip
+>
+> If you do not want any scaling to happen use the following values:
+>
+> * *Gain* = 0
+> * *Offset* = 0
+> * *Precision* = 0
+
 An example of an Analog Input Signal makes the scaling easier to understand:
 
 * Input

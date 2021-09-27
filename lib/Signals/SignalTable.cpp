@@ -1,5 +1,5 @@
 /**
- * @file SignalDefinition.h
+ * @file SignalTable.cpp
  * @author Joscha Wagner (joscha@nebensound.com)
  * @brief Table of all Signals
  *

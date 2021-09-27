@@ -1,5 +1,5 @@
 /**
- * @file SignalsDefinition.h
+ * @file SignalTable.h
  * @author Joscha Wagner (joscha@nebensound.com)
  * @brief Definition of all Signals
  *
@@ -22,7 +22,7 @@ typedef enum {
 	DigitalInput,
 	DigitalOutput,
 	Switch,
-	Button
+	Button,
 } SignalTable_Type;
 
 typedef struct

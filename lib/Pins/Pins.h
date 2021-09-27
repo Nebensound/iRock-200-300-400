@@ -1,0 +1,20 @@
+/**
+ * @file Pins.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief Interface of the Pins Library defining all Pins
+ *
+ * Copyright (c) Nebensound GmbH 2021
+ */
+#pragma once
+#include "PinTable.h"
+
+namespace Pins
+{
+    typedef PinTable_Id PinId;
+    typedef PinTable_Type PinType;
+
+    const char *Name(PinId Id);
+    const char *Description(PinId Id);
+    PinType Type(PinId Id);
+    const char *TypeName(PinId Id);
+}

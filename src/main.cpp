@@ -6,6 +6,7 @@
 #include <STM32LowPower.h>
 #include <STM32RTC.h>
 #include <main.h>
+#include <Pins.h>
 #include <Signals.h>
 
 Cli cli;
@@ -23,6 +24,7 @@ void setup()
 
   Allsignals::blink(LED1SignalID, 1000, true);
   Serial.println(Signals::Name(AD_Charge));
+  Serial.println(Pins::Name(PinATEMP));
 }
 
 void loop()
