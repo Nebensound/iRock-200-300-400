@@ -9,7 +9,7 @@
  *
  */
 #include "powint.h"
-#include <../../../src/definitions.h>
+#include <../../../include/main.h>
 
 /**
  * @brief formats an int into a char (floating point)
@@ -17,7 +17,7 @@
  * @param value value to format
  * @param text pointer to char array. CAUTION: Make sure the array is long enough.
  */
-void formatint(int value, char *text)
+void formatint(int value, char *text, byte digets)
 {
     int rest = abs(value);
     unsigned int intlength = 0;
@@ -83,7 +83,7 @@ void formatint(int value, char *text)
 void printformatint(int value, bool linebreak)
 {
     char text[13];
-    formatint(value, &text[0]);
+    formatint(value, &text[0], DIGITS);
     if (linebreak)
     {
         Serial.println(text);

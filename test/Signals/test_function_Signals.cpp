@@ -16,6 +16,7 @@ void test_function_RetrieveAD_Charge(void)
     TEST_ASSERT_EQUAL_STRING("Current the battery is getting charged with", Description(AD_Charge));
     TEST_ASSERT_EQUAL_STRING("A", Unit(AD_Charge));
     TEST_ASSERT_EQUAL(AnalogInput, Type(AD_Charge));
+    TEST_ASSERT_EQUAL_STRING("AnalogInput", TypeName(AD_Charge));
 }
 void test_function_RetrieveLED1(void)
 {
@@ -23,6 +24,7 @@ void test_function_RetrieveLED1(void)
     TEST_ASSERT_EQUAL_STRING("Status LED 1 on PCB", Description(LED1));
     TEST_ASSERT_EQUAL_STRING("", Unit(LED1));
     TEST_ASSERT_EQUAL(DigitalOutput, Type(LED1));
+    TEST_ASSERT_EQUAL_STRING("DigitalOutput", TypeName(LED1));
 }
 
 void test_function_InvalidSignalId(void)
@@ -30,15 +32,16 @@ void test_function_InvalidSignalId(void)
     TEST_ASSERT_EQUAL_STRING("NoSignal", Name((SignalId)255));
     TEST_ASSERT_EQUAL_STRING("Not a Signal", Description((SignalId)255));
     TEST_ASSERT_EQUAL_STRING("", Unit((SignalId)255));
-    TEST_ASSERT_EQUAL(NoSignal, Type((SignalId)255));
+    TEST_ASSERT_EQUAL(NotASignal, Type((SignalId)255));
+    TEST_ASSERT_EQUAL_STRING("NotASignal", TypeName((SignalId)255));
 }
 
 void process()
 {
     UNITY_BEGIN();
     RUN_TEST(test_function_RetrieveAD_Charge);
-    RUN_TEST(test_function_InvalidSignalId);
     RUN_TEST(test_function_RetrieveLED1);
+    RUN_TEST(test_function_InvalidSignalId);
     UNITY_END();
 }
 #ifdef ARDUINO

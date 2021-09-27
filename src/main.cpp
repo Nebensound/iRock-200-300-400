@@ -22,7 +22,7 @@ void setup()
   LowPower.enableWakeupFrom(&Serial, loop); */
 
   Allsignals::blink(LED1SignalID, 1000, true);
-  Signals::Name(AD_Charge);
+  Serial.println(Signals::Name(AD_Charge));
 }
 
 void loop()

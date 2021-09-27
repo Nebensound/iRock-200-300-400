@@ -3,7 +3,7 @@
 #include "Arduino.h"
 #include "EEPROM.h"
 #include "powint.h"
-#include "signaldef.h"
+//#include "signaldef.h"
 
 /* void setUp(void)
 {

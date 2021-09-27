@@ -10,93 +10,49 @@ using namespace Signals;
 
 const char *Signals::Name(SignalId Id)
 {
-    return SignalDefinition_Table[Id].Name;
+    if ((Id >= 0) && (Id < NoSignal))
+        return SignalTable[Id].Name;
+    else
+        return "NoSignal";
 };
 
 const char *Signals::Description(SignalId Id)
 {
-    return SignalDefinition_Table[Id].Description;
+    if ((Id >= 0) && (Id < NoSignal))
+        return SignalTable[Id].Description;
+    else
+        return "Not a Signal";
 };
 
 const char *Signals::Unit(SignalId Id)
 {
-    return SignalDefinition_Table[Id].Unit;
+    if ((Id >= 0) && (Id < NoSignal))
+        return SignalTable[Id].Unit;
+    else
+        return "";
 };
 
 SignalType Signals::Type(SignalId Id)
 {
-    return SignalDefinition_Table[Id].Type;
+    if ((Id >= 0) && (Id < NoSignal))
+        return SignalTable[Id].Type;
+    else
+        return NotASignal;
 };
 
-unsigned int Signals::NoOfPins(SignalId Id)
+const char *Signals::TypeName(SignalId Id)
 {
-    unsigned int Pins = 0;
-    if (SignalDefinition_Table[Id].Pin1 != NoPin)
-        Pins++;
-    if (SignalDefinition_Table[Id].Pin2 != NoPin)
-        Pins++;
-    if (SignalDefinition_Table[Id].Pin3 != NoPin)
-        Pins++;
-    if (SignalDefinition_Table[Id].Pin4 != NoPin)
-        Pins++;
-    if (SignalDefinition_Table[Id].Pin5 != NoPin)
-        Pins++;
-    return Pins;
-};
-
-const char *Signals::NameOfPin(SignalId Id, unsigned int PinNo)
-{
-    switch (PinNo)
-    {
-        case 0:
-            return SignalDefinition_Table[Id].PinName1;
-        case 1:
-            return SignalDefinition_Table[Id].PinName2;
-        case 2:
-            return SignalDefinition_Table[Id].PinName3;
-        case 3:
-            return SignalDefinition_Table[Id].PinName4;
-        case 4:
-            return SignalDefinition_Table[Id].PinName5;
-        default:
-            return "----";
-    }
-};
-
-PinId Signals::IdOfPin(SignalId Id, unsigned int PinNo)
-{
-    switch (PinNo)
-    {
-        case 0:
-            return SignalDefinition_Table[Id].Pin1;
-        case 1:
-            return SignalDefinition_Table[Id].Pin2;
-        case 2:
-            return SignalDefinition_Table[Id].Pin3;
-        case 3:
-            return SignalDefinition_Table[Id].Pin4;
-        case 4:
-            return SignalDefinition_Table[Id].Pin5;
-        default:
-            return NoPin;
-    }
-};
-
-PinType Signals::TypeOfPin(SignalId Id, unsigned int PinNo)
-{
-    switch (PinNo)
-    {
-        case 0:
-            return SignalDefinition_Table[Id].PinType1;
-        case 1:
-            return SignalDefinition_Table[Id].PinType2;
-        case 2:
-            return SignalDefinition_Table[Id].PinType3;
-        case 3:
-            return SignalDefinition_Table[Id].PinType4;
-        case 4:
-            return SignalDefinition_Table[Id].PinType5;
-        default:
-            return NotUsed;
-    }
+    if ((Id >= 0) && (Id < NoSignal))
+        switch (SignalTable[Id].Type)
+        {
+            case AnalogInput: return "AnalogInput";
+            case AnalogOutput: return "AnalogOutput";
+            case DigitalInput: return "DigitalInput";
+            case DigitalOutput: return "DigitalOutput";
+            case Switch: return "Switch";
+            case Button: return "Button";
+            default: return "NotASignal";
+        }
+    else
+        return "NotASignal";
 };

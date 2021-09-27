@@ -14,10 +14,10 @@
 #include "limits.h"
 #include "../../../include/main.h"
 
-#define GENAUIGKEIT 4
+#define PRECISION 4
 
 /**
- * @brief caltuletes a new int scaled by a scale data stuct.
+ * @brief calculates a new int scaled by a scale data stuct.
  *
  * @param value the value to scale
  * @param scale the scale to scale it with
@@ -27,16 +27,16 @@ int calcscale(int value, scaledata scale)
 {
     if (scale.m_highist == 0 && scale.m_highref == 0 && scale.m_lowist == 0 && scale.m_lowref == 0)
         return value;
-    if (scale.m_lowref == scale.m_lowref)
+    if ((scale.m_highref - scale.m_lowref) == 0)
         return INT_MIN;
     int64_t result;
     int64_t gradient;
     int64_t offset;
     gradient = scale.m_highist - scale.m_lowist;
-    gradient = gradient * powint10(GENAUIGKEIT);
+    gradient = gradient * powint10(PRECISION);
     gradient = gradient / (scale.m_highref - scale.m_lowref);
-    offset = scale.m_lowist - ((gradient * scale.m_lowref) / powint10(GENAUIGKEIT));
-    result = (offset + ((value * powint10(DIGITS) * gradient) / powint10(GENAUIGKEIT))) / powint10(DIGITS);
+    offset = scale.m_lowist - ((gradient * scale.m_lowref) / powint10(PRECISION));
+    result = (offset + ((value * powint10(DIGITS) * gradient) / powint10(PRECISION))) / powint10(DIGITS);
     if (result < (INT_MIN) || INT_MAX > result)
         return INT_MAX;
     return (int)result;
