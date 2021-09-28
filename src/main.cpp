@@ -10,6 +10,14 @@
 Cli cli;
 byte digits = DIGITS;
 
+void read()
+{
+  for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
+  {
+    Serial.println();
+  }
+}
+
 void setup()
 {
   Serial.begin(9600);
@@ -17,10 +25,15 @@ void setup()
     ;
   Allsignals::setup(true);
   cli.setup();
-  LowPower.begin(); /*
-  LowPower.enableWakeupFrom(&Serial, loop); */
+  LowPower.begin();
+  // LowPower.enableWakeupFrom(&Serial, loop);
 
   Allsignals::blink(LED1SignalID, 1000, true);
+  Allsignals::blink(LED2SignalID, 1000, false);
+  Allsignals::blink(LED3SignalID, 1000, false);
+  Allsignals::blink(LED4SignalID, 1000, false);
+  Allsignals::blink(LED5SignalID, 1000, false);
+  taskManager.scheduleFixedRate(1000, read);
 }
 
 void loop()

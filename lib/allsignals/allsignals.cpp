@@ -395,5 +395,22 @@ void Allsignals::blink(SignalID id, unsigned int time, bool continues)
  */
 void Allsignals::update()
 {
-    delay(10);
+    for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
+    {
+        }
+}
+
+/**
+ * @brief Print Signal data
+ * 
+ */
+void Allsignals::print()
+{
+    int value;
+    for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
+    {
+        Serial.print(signaldataFI[i].m_name);
+        Serial.print(": ");
+        Serial.println(signaldataFI[i].m_unit);
+    }
 }
