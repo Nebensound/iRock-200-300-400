@@ -225,7 +225,7 @@ bool Allsignals::init(SignalID id)
  * @brief Read a value for a signal, here analog inputs and outputs.
  *
  * @param id Signal ID of the signal
- * @param type The value that sould be read, e.g. MAX or RAW.
+ * @param type The value that should be read, e.g. MAX or RAW.
  * @param print true if printed to commandline
  * @return int
  */
@@ -236,17 +236,30 @@ int Allsignals::read(SignalID id, Analogvaluetype type, bool print)
     case analoginput:
 
     case digitalinput:
+
+        if(print){
+            Serial.print(F("Signal \""));
+            Serial.print(signaldataFI[id].m_name);
+            Serial.print(F("\" is set to \""));
+            IO::printpin(getIOID(id));
+            Serial.println(F("\""));
+        } 
         /* code */
         break;
     case analogoutput:
     case digitaloutput:
-        /* code */
+        if(print){
+            Serial.print(F("Signal \""));
+            Serial.print(signaldataFI[id].m_name);
+            Serial.print(F("\" is set to \""));
+            IO::printpin(getIOID(id));
+            Serial.println(F("\""));
+        } 
+        return IO::read(getIOID(id));
         break;
-
     default:
         break;
     }
-    //dev
     return 0;
 }
 
@@ -272,7 +285,34 @@ bool Allsignals::read(SignalID id, bool print)
  */
 bool Allsignals::write(SignalID id, unsigned int value)
 {
-    return false;
+    bool status = true;
+    for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
+    {
+        IOID newid = getIOID(id, i);
+        if (newid == LastIOID)
+        {
+            if (i == 0)
+                return false;
+        }
+        else
+        {
+            switch (signaldataFI[id].m_stype)
+            {
+            case analogoutput:
+                bool thisstatus =IO::write(newid, (int)value);
+                status = status && thisstatus;
+                if (thisstatus)
+                {
+                    signaldataFL [id].
+                }
+                
+                break;
+            default:
+                return false;
+            }
+        }
+    }
+    return status;
 }
 
 /**
@@ -292,22 +332,15 @@ bool Allsignals::write(SignalID id, bool value)
         {
             if (i == 0)
                 return false;
-            break;
         }
         else
         {
             switch (signaldataFI[id].m_stype)
             {
-            case analogoutput:
             case digitaloutput:
                 status = status && IO::write(newid, value);
-                break;
-            case analoginput:
-            case digitalinput:
-                return false;
-                break;
             default:
-                break;
+                return false;
             }
         }
     }
@@ -332,13 +365,13 @@ bool Allsignals::write(SignalID id, bool value)
  * @param istbutton true if its a button
  * @return bool - false on error
  */
-bool Allsignals::button(SignalID id, bool istbutton)
+bool Allsignals::button(SignalID id, bool isbutton)
 {
     return false;
 }
 
 /**
- * @brief Aswers if digital input is in switch or button mode.
+ * @brief Answers if digital input is in switch or button mode.
  *        If additional boolean is provided sets status.
  *
  * @param id Signal ID of the signal, digital input only
@@ -397,7 +430,19 @@ void Allsignals::update()
 {
     for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
     {
-        }
+
+    }
+}
+
+/**
+ * @brief Print Signal data
+ *
+ */
+void Allsignals::print(SignalID id)
+{
+    Serial.print(signaldataFI[id].m_name);
+    Serial.print(": ");
+    Serial.println(signaldataFI[id].m_unit);
 }
 
 /**
@@ -406,7 +451,6 @@ void Allsignals::update()
  */
 void Allsignals::print()
 {
-    int value;
     for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
     {
         Serial.print(signaldataFI[i].m_name);

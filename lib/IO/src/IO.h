@@ -49,7 +49,7 @@ namespace IO
     void setup();
 
     bool init(IOID id);
-    void printpin(IOID id, bool linebreak = false); // third e is too much
+    void printpin(IOID id, bool linebreak = false);
     bool write(IOID id, int value);
     bool write(IOID id, bool value);
 };
