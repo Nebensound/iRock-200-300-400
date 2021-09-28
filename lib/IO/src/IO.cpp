@@ -9,6 +9,7 @@
  *
  */
 #include "IO.h"
+#include <limits.h>
 
 /**
  * @brief contains all permanent data datafor an IO
@@ -157,4 +158,18 @@ bool IO::write(IOID id, bool value)
  */
 int IO::read(IOID id)
 {
+    switch (iodataFI[id].m_physicaltype)
+    {
+    case INPUT:
+    case INPUT_PULLUP:
+    case INPUT_PULLDOWN:
+        if (digitalRead(iodataFI[id].m_pin) == HIGH)
+            return 1;
+        else
+            return 0;
+    case INPUT_ANALOG:
+        return analogRead(iodataFI[id].m_pin);
+    default:
+        return INT_MIN;
+    }
 }
