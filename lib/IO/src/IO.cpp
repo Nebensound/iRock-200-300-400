@@ -33,10 +33,10 @@ struct IOdataFL
  *
  */
 const IOdataFI iodataFI[LastIOID] PROGMEM =
-{
+    {
 #define STR(VAR) #VAR
 #define X(VAR) {VAR##_PIN, VAR##_GAIN, VAR##_INVERT, VAR##_TYPE, VAR##_SCALE, VAR##_GPIO},
-    REVEAL(ALL_IOS)
+        REVEAL(ALL_IOS)
 #undef X
 #undef STR
 };
@@ -147,4 +147,14 @@ bool IO::write(IOID id, bool value)
     default:
         return false;
     }
+}
+
+/**
+ * @brief reds value from pin
+ * 
+ * @param id 
+ * @return int - INT_MIN on error, (int)0 = (bool)false, (int)1 = (bool)true
+ */
+int IO::read(IOID id)
+{
 }

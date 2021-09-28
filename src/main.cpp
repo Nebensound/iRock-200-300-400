@@ -15,7 +15,7 @@ void read()
   for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
   {
     Serial.println();
-  }
+   }
 }
 
 void setup()

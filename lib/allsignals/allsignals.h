@@ -102,8 +102,8 @@ union Signalvalues
 
 struct Signaldata
 {
-    SignaldataFixedDATA
-        SignaldataFlexDATA
+    SignaldataFixedDATA;
+    SignaldataFlexDATA
 };
 
 /**

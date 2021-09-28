@@ -38,7 +38,7 @@
 struct IOdata
 {
     IOdataFixedDATA
-    IOdataFlexibleDATA
+        IOdataFlexibleDATA
 };
 
 namespace IO
@@ -52,4 +52,5 @@ namespace IO
     void printpin(IOID id, bool linebreak = false);
     bool write(IOID id, int value);
     bool write(IOID id, bool value);
+    int read(IOID id);
 };
