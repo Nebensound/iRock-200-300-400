@@ -13,6 +13,8 @@
 #include <Arduino.h>
 #include <../../../src/definitions.h>
 #include <powint.h>
+#include "stm32yyxx_ll_adc.h"
+#include "stm32l0xx_ll_system.h"
 
 /**
  * @brief contains all fixed IO data

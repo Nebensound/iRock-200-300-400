@@ -82,7 +82,11 @@ void Allsignals::setup(bool print)
             Serial.print(signaldataFI[i].m_name);
             Serial.print(F("\" has been set up on IO \""));
             IO::printpin(ioid);
-            Serial.println(F("\""));
+            Serial.print(F("\" ("));
+            Serial.print(i);
+            Serial.print(F("|"));
+            Serial.print(ioid);
+            Serial.println(F(")"));
         }
         else
         {
