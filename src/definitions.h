@@ -9,4 +9,4 @@
  *
  */
 
-#define DIGITS
+#define DIGITS 3
