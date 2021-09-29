@@ -499,47 +499,50 @@ void Allsignals::blink(SignalID id, unsigned int time, bool continues)
  */
 void Allsignals::update()
 {
+    int multi = 3;
+    int divi = 3;
     int value = 0;
     for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
     {
         IOID ioid = getIOID(i);
-        if (signaldataFI[i].m_stype == analoginput|| signaldataFI[i].m_stype == digitalinput){
+        switch (signaldataFI[i].m_stype)
+        {
+        case analoginput:
             value = IO::read(ioid);
-        }
-        if (value == INT_MIN)
-        {
-            Serial.println("Data could not be read.");
-            Serial.println(ioid);
-            Serial.println(i);
-            Serial.println(value);
-            value = 0;
-        }
-        else if (signaldataFI[i].m_stype == analoginput)
-        {
-            signaldataFL[ioid].signalvalues.analogvalue.m_raw = value;
-            if (signaldataFL[getIOID(i)].signalvalues.analogvalue.m_raw < signaldataFL[getIOID(i)].signalvalues.analogvalue.m_min)
+            if (value == INT_MIN)
             {
-                signaldataFL[getIOID(i)].signalvalues.analogvalue.m_min = signaldataFL[getIOID(i)].signalvalues.analogvalue.m_raw;
+                Serial.println("Data could not be read.");
+            } else {
+                signaldataFL[ioid].signalvalues.analogvalue.m_mean = (int) (((signaldataFL[ioid].signalvalues.analogvalue.m_raw*multi)+value)/(divi+1));
+                signaldataFL[ioid].signalvalues.analogvalue.m_raw = value;
+                if (value < signaldataFL[getIOID(i)].signalvalues.analogvalue.m_min)
+                {
+                    signaldataFL[getIOID(i)].signalvalues.analogvalue.m_min = value;
+                }
+                else if (value > signaldataFL[getIOID(i)].signalvalues.analogvalue.m_max)
+                {
+                    signaldataFL[getIOID(i)].signalvalues.analogvalue.m_max = value;
+                }
             }
-            else if (signaldataFL[getIOID(i)].signalvalues.analogvalue.m_raw > signaldataFL[getIOID(i)].signalvalues.analogvalue.m_max)
+            break;
+        case digitalinput:
+            value = IO::read(ioid);
+            if (value == INT_MIN)
             {
-                signaldataFL[getIOID(i)].signalvalues.analogvalue.m_max = signaldataFL[getIOID(i)].signalvalues.analogvalue.m_raw;
-            }
-        }
-        else if (signaldataFI[i].m_stype == digitalinput)
-        {
-            if (IO::read(getIOID(i)) == 0)
+                Serial.println("Data could not be read.");
+            } else if (IO::read(getIOID(i)) == 0)
             {
                 signaldataFL[getIOID(i)].signalvalues.digitalvalue.m_raw = false;
             }
             else if (IO::read(getIOID(i)) == 1)
             {
                 signaldataFL[getIOID(i)].signalvalues.digitalvalue.m_raw = true;
+            } else {
+                Serial.println("Integer is no Boolean.");
             }
-            else
-            {
-                Serial.println("Problem with dataprocessing.");
-            }
+            break;
+        default:
+            break;
         }
     }
 }
