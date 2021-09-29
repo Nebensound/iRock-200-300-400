@@ -504,6 +504,7 @@ void Allsignals::update()
         {
             Serial.println("Data could not be read.");
             Serial.println(ioid);
+            Serial.println(i);
             Serial.println(value);
         }
         else if (signaldataFI[i].m_stype == analoginput)
