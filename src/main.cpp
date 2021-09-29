@@ -12,9 +12,8 @@ byte digits = DIGITS;
 
 void printtoserial()
 {
-  /* Allsignals::print(DIP1SignalID, RAW);
-  Allsignals::print(DIP2SignalID, RAW);
-  Allsignals::print(DIP3SignalID, RAW);
+  Allsignals::print(AD_ShuntSignalID, RAW);
+  /*Allsignals::print(DIP3SignalID, RAW);
    Allsignals::print(MP_C2SignalID);
   Allsignals::print(MP_C3SignalID);
   Allsignals::print(MP_C4SignalID); */
@@ -30,11 +29,13 @@ void setup()
   LowPower.begin();
   // LowPower.enableWakeupFrom(&Serial, loop);
 
-  //Allsignals::blink(LED1SignalID, 1000, true);
-  //Allsignals::blink(LED2SignalID, 1000, false);
-  //Allsignals::blink(LED3SignalID, 1000, false);
+  Allsignals::blink(LED1SignalID, 1000, true);
+  Allsignals::blink(LED2SignalID, 1000, false);
+  Allsignals::blink(LED3SignalID, 1000, false);
   Allsignals::blink(LED4SignalID, 1000, false);
   taskManager.scheduleFixedRate(500, printtoserial);
+
+  // Allsignals::blink(BU_C2SignalID, 5000, true);
 }
 
 void loop()

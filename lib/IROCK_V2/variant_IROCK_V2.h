@@ -313,19 +313,19 @@
 // defining variables for GPO_1
 #define GPO_1_EXISTS
 #define GPO_1_PIN PC13
-#define GPO_1_TYPE OUTPUT
+#define GPO_1_TYPE OUTPUT_OPEN_DRAIN
 #define GPO_1_GPIO
 
 // defining variables for GPO_2
 #define GPO_2_EXISTS
 #define GPO_2_PIN PC14
-#define GPO_2_TYPE OUTPUT
+#define GPO_2_TYPE OUTPUT_OPEN_DRAIN
 #define GPO_2_GPIO
 
 // defining variables for GPO_3
 #define GPO_3_EXISTS
 #define GPO_3_PIN PC15
-#define GPO_3_TYPE OUTPUT
+#define GPO_3_TYPE OUTPUT_OPEN_DRAIN
 #define GPO_3_GPIO
 
 // defining variables for MP_C3
@@ -384,7 +384,7 @@
 // defining variables for GPO_4
 #define GPO_4_EXISTS
 #define GPO_4_PIN PH0
-#define GPO_4_TYPE OUTPUT
+#define GPO_4_TYPE OUTPUT_OPEN_DRAIN
 #define GPO_4_GPIO
 
 // defining variables for MR_On
