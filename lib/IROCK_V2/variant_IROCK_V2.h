@@ -15,7 +15,6 @@
 /*----------------------------------------------------------------------------
  *        Pins
  *----------------------------------------------------------------------------*/
-
 #define PA0 PIN_A0
 #define PA1 PIN_A1
 #define PA2 PIN_A2
@@ -72,7 +71,7 @@
 #define PA2_ALT1 (PA2 | ALT1)
 #define PA3_ALT1 (PA3 | ALT1)
 
-#define NUM_DIGITAL_PINS 50
+#define NUM_DIGITAL_PINS 51
 #define NUM_ANALOG_INPUTS 16
 
 // On-board LED pin number
@@ -271,12 +270,14 @@
 // defining variables for GPI_3
 #define GPI_3_EXISTS
 #define GPI_3_PIN PB8
-#define GPI_3_TYPE INPUT
+#define GPI_3_INVERT
+#define GPI_3_TYPE INPUT_PULLUP
 
 // defining variables for GPI_4
 #define GPI_4_EXISTS
 #define GPI_4_PIN PB9
-#define GPI_4_TYPE INPUT
+#define GPI_4_INVERT
+#define GPI_4_TYPE INPUT_PULLUP
 
 // defining variables for MP_C1
 #define MP_C1_EXISTS

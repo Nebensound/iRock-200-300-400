@@ -505,9 +505,8 @@ void Allsignals::blink(SignalID id, unsigned int time, bool continues)
  */
 void Allsignals::update()
 {
-    int multi = 3;
-    int divi = 3;
-    int value = 0;
+    int value=0;
+    int multi = 50;;
     for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
     {
         IOID ioid = getIOID(i);
@@ -519,7 +518,7 @@ void Allsignals::update()
             {
                 Serial.println("Data could not be read.");
             } else {
-                signaldataFL[ioid].signalvalues.analogvalue.m_mean = (int) (((signaldataFL[ioid].signalvalues.analogvalue.m_raw*multi)+value)/(divi+1));
+                signaldataFL[ioid].signalvalues.analogvalue.m_mean = (int) (((signaldataFL[ioid].signalvalues.analogvalue.m_mean*multi)+value)/(multi+1));
                 signaldataFL[ioid].signalvalues.analogvalue.m_raw = value;
                 if (value < signaldataFL[getIOID(i)].signalvalues.analogvalue.m_min)
                 {
@@ -557,7 +556,7 @@ void Allsignals::update()
  * @brief Print Signal data
  *
  */
-void Allsignals::print(SignalID id)
+void Allsignals::print(SignalID id, Analogvaluetype type)
 {
     switch (signaldataFI[id].m_stype)
     {
@@ -565,7 +564,7 @@ void Allsignals::print(SignalID id)
     case analogoutput:
         Serial.print(signaldataFI[id].m_name);
         Serial.print(": ");
-        printformatint(read(id, MEAN, false), false);
+        printformatint(read(id, type, false), false);
         Serial.println(signaldataFI[id].m_unit);
         break;
     case digitalinput:
@@ -588,6 +587,6 @@ void Allsignals::print()
 {
     for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
     {
-        print(i);
+        print(i, MEAN);
     }
 }

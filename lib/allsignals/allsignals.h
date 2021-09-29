@@ -154,6 +154,6 @@ namespace Allsignals
     bool button(SignalID id, bool istbutton);
     bool button(SignalID id);
     void blink(SignalID id, unsigned int time, bool continues = false);
-    void print(SignalID id);
+    void print(SignalID id, Analogvaluetype type);
     void print();
 };
