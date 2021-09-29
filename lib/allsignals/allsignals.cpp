@@ -512,6 +512,7 @@ void Allsignals::update()
             Serial.println(ioid);
             Serial.println(i);
             Serial.println(value);
+            value = 0;
         }
         else if (signaldataFI[i].m_stype == analoginput)
         {
