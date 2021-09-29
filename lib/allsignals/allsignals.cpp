@@ -401,7 +401,13 @@ bool Allsignals::write(SignalID id, bool value)
                 }
                 else if (IO::read(getIOID(id)) == 1)
                 {
-                    signaldataFL[getIOID(id)].signalvalues.digitalvalue.m_raw = true;
+                    if (signaldataFI[id].m_name == MR_Off_NAME || signaldataFI[id].m_name == MR_On_NAME){
+                        signaldataFL[getIOID(id)].signalvalues.digitalvalue.m_raw = true;
+                        taskManager.yieldForMicros(500000);
+                        signaldataFL[getIOID(id)].signalvalues.digitalvalue.m_raw = false;
+                    } else{
+                        signaldataFL[getIOID(id)].signalvalues.digitalvalue.m_raw = true;
+                    }
                 }
                 else
                 {
