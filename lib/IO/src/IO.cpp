@@ -163,15 +163,17 @@ int IO::read(IOID id)
         raw = analogRead(iodataFI[id].m_pin);
         vref = analogRead(AVREF);
         vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
-        avalue = raw * vref * powint10(DIGITS);
+        avalue = raw * vref;
         avalue = avalue / 4095;
-        if (iodataFI[id].m_gain < 0)
+        avalue = avalue * powint10(DIGITS);
+        avalue = avalue / 1000;
+        if (iodataFI[id].m_gain > 0)
         {
-            avalue = avalue / abs(iodataFI[id].m_gain);
+            avalue = avalue / iodataFI[id].m_gain;
         }
         else
         {
-            avalue = avalue * iodataFI[id].m_gain;
+            avalue = avalue * abs(iodataFI[id].m_gain);
         }
         thisvalue = (int)avalue;
         return thisvalue;

@@ -270,12 +270,12 @@
 // defining variables for GPI_3
 #define GPI_3_EXISTS
 #define GPI_3_PIN PB8
-#define GPI_3_TYPE OUTPUT
+#define GPI_3_TYPE INPUT
 
 // defining variables for GPI_4
 #define GPI_4_EXISTS
 #define GPI_4_PIN PB9
-#define GPI_4_TYPE OUTPUT
+#define GPI_4_TYPE INPUT
 
 // defining variables for MP_C1
 #define MP_C1_EXISTS

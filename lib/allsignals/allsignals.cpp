@@ -503,7 +503,8 @@ void Allsignals::update()
     for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
     {
         IOID ioid = getIOID(i);
-        if (signaldataFI[i].m_stype == analoginput|| signaldataFI[i].m_stype == digitalinput){
+        if (signaldataFI[i].m_stype == analoginput || signaldataFI[i].m_stype == digitalinput)
+        {
             value = IO::read(ioid);
         }
         if (value == INT_MIN)
@@ -555,7 +556,7 @@ void Allsignals::print(SignalID id)
     case analogoutput:
         Serial.print(signaldataFI[id].m_name);
         Serial.print(": ");
-        printformatint(read(id, RAW, false), false);
+        printformatint(read(id, MEAN, false), false);
         Serial.println(signaldataFI[id].m_unit);
         break;
     case digitalinput:
