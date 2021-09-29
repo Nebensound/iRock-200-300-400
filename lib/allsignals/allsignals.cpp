@@ -503,7 +503,7 @@ void Allsignals::update()
     for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
     {
         IOID ioid = getIOID(i);
-        if (signaldataFI[i].m_stype == analoginput||digitalinput){
+        if (signaldataFI[i].m_stype == analoginput|| signaldataFI[i].m_stype == digitalinput){
             value = IO::read(ioid);
         }
         if (value == INT_MIN)
