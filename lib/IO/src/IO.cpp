@@ -12,24 +12,6 @@
 #include <limits.h>
 
 /**
- * @brief contains all permanent data datafor an IO
- *
- */
-struct IOdataFI
-{
-    IOdataFixedDATA
-};
-
-/**
- * @brief contains all flexible data for an IO
- *
- */
-struct IOdataFL
-{
-    IOdataFlexibleDATA
-};
-
-/**
  * @brief contains all fixed IO data
  *
  */
@@ -158,6 +140,7 @@ bool IO::write(IOID id, bool value)
  */
 int IO::read(IOID id)
 {
+    int thisvalue;
     switch (iodataFI[id].m_physicaltype)
     {
     case INPUT:
@@ -168,7 +151,9 @@ int IO::read(IOID id)
         else
             return 0;
     case INPUT_ANALOG:
-        return analogRead(iodataFI[id].m_pin);
+        thisvalue = analogRead(iodataFI[id].m_pin);
+        thisvalue = ;
+        return thisvalue;
     default:
         return INT_MIN;
     }

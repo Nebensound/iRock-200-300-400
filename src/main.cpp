@@ -10,12 +10,9 @@
 Cli cli;
 byte digits = DIGITS;
 
-void read()
+void printtoserial()
 {
-  for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
-  {
-    Serial.println();
-   }
+  Allsignals::print(MP_C1SignalID);
 }
 
 void setup()
@@ -32,8 +29,7 @@ void setup()
   Allsignals::blink(LED2SignalID, 1000, false);
   Allsignals::blink(LED3SignalID, 1000, false);
   Allsignals::blink(LED4SignalID, 1000, false);
-  Allsignals::blink(LED5SignalID, 1000, false);
-  taskManager.scheduleFixedRate(1000, read);
+  taskManager.scheduleFixedRate(500, printtoserial);
 }
 
 void loop()

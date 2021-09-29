@@ -14,38 +14,9 @@
 #include <ExecWithParameter.h>
 #include <IO.h>
 #include <limits.h>
+#include <formatint.h>
 
 volatile uint8_t allsignals_taskId;
-
-/**
- * @brief Defines the struct with the fixed (stored only in flash) signal data.
- *
- */
-struct SignaldataFixed
-{
-    SignaldataFixedDATA
-};
-
-/**
- * @brief Defines the struct with the flexible (stored in ram) signal data.
- *
- */
-struct SignaldataFlex
-{
-    SignaldataFlexDATA
-};
-
-/**
- * @brief Array containing all fixed signal data indexed by SingnalID.
- *
- */
-extern const SignaldataFixed signaldataFI[LastSignalID];
-
-/**
- * @brief Array containing all flexibel signal data indexed by IOID.
- *
- */
-extern SignaldataFlex signaldataFL[LastIOID];
 
 /**
  * Define signaldataFI in flash only
@@ -117,7 +88,10 @@ void Allsignals::setup(bool print)
         {
             Serial.print(F("There was a problem setting up Signal \""));
             Serial.print(signaldataFI[i].m_name);
-            Serial.println(F("\"!"));
+            Serial.print(F("\"("));
+            Serial.print(ioid);
+            //Serial.print(iodataFI[ioid].m_pin);
+            Serial.println(F(")!"));
         }
     }
 
@@ -167,9 +141,8 @@ IOID Allsignals::getIOID(SignalID id, byte index)
             result[j] = (IOID)i;
             j++;
         }
-        return result[index];
     }
-    return LastIOID;
+    return result[index];
 }
 
 /**
@@ -233,25 +206,27 @@ bool Allsignals::init(SignalID id)
 int Allsignals::read(SignalID id, Analogvaluetype type, bool print)
 {
     int result = 0;
-    
+
     switch (signaldataFI[id].m_stype)
     {
     case analoginput:
-        switch (type){
-            case RAW:
-                result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw;
-                break;
-            case MIN:
-                result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_min;
-                break;
-            case MAX:
-                result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_max;
-                break;
-            case MEAN:
-                result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_mean;
-                break;
+        switch (type)
+        {
+        case RAW:
+            result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw;
+            break;
+        case MIN:
+            result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_min;
+            break;
+        case MAX:
+            result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_max;
+            break;
+        case MEAN:
+            result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_mean;
+            break;
         }
-        if(print){
+        if (print)
+        {
             Serial.print(F("Signal \""));
             Serial.print(signaldataFI[id].m_name);
             Serial.print(F("\" is set to \""));
@@ -263,21 +238,23 @@ int Allsignals::read(SignalID id, Analogvaluetype type, bool print)
         Serial.println("Digitalinputs do not have analogvalues.");
         break;
     case analogoutput:
-        switch (type){
-            case RAW:
-                result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw;
-                break;
-            case MIN:
-                result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_min;
-                break;
-            case MAX:
-                result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_max;
-                break;
-            case MEAN:
-                result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_mean;
-                break;
+        switch (type)
+        {
+        case RAW:
+            result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw;
+            break;
+        case MIN:
+            result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_min;
+            break;
+        case MAX:
+            result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_max;
+            break;
+        case MEAN:
+            result = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_mean;
+            break;
         }
-        if(print){
+        if (print)
+        {
             Serial.print(F("Signal \""));
             Serial.print(signaldataFI[id].m_name);
             Serial.print(F("\" is set to \""));
@@ -304,7 +281,7 @@ int Allsignals::read(SignalID id, Analogvaluetype type, bool print)
 bool Allsignals::read(SignalID id, bool print)
 {
     bool result;
-    
+
     switch (signaldataFI[id].m_stype)
     {
     case analoginput:
@@ -312,7 +289,8 @@ bool Allsignals::read(SignalID id, bool print)
         break;
     case digitalinput:
         result = signaldataFL[getIOID(id)].signalvalues.digitalvalue.m_raw;
-        if(print){
+        if (print)
+        {
             Serial.print(F("Signal \""));
             Serial.print(signaldataFI[id].m_name);
             Serial.print(F("\" is set to \""));
@@ -325,7 +303,8 @@ bool Allsignals::read(SignalID id, bool print)
         break;
     case digitaloutput:
         result = signaldataFL[getIOID(id)].signalvalues.digitalvalue.m_raw;
-        if(print){
+        if (print)
+        {
             Serial.print(F("Signal \""));
             Serial.print(signaldataFI[id].m_name);
             Serial.print(F("\" is set to \""));
@@ -357,21 +336,22 @@ bool Allsignals::write(SignalID id, unsigned int value)
         if (newid == LastIOID)
         {
             //if (i == 0)
-                //return false;
+            //return false;
         }
         else
         {
             switch (signaldataFI[id].m_stype)
             {
             case analogoutput:
-                exec = IO::write(newid, (int) value);
+                exec = IO::write(newid, (int)value);
                 if (exec)
                 {
                     signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw = value;
                     if (signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw < signaldataFL[getIOID(id)].signalvalues.analogvalue.m_min)
                     {
                         signaldataFL[getIOID(id)].signalvalues.analogvalue.m_min = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw;
-                    } else if (signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw>signaldataFL[getIOID(id)].signalvalues.analogvalue.m_max)
+                    }
+                    else if (signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw > signaldataFL[getIOID(id)].signalvalues.analogvalue.m_max)
                     {
                         signaldataFL[getIOID(id)].signalvalues.analogvalue.m_max = signaldataFL[getIOID(id)].signalvalues.analogvalue.m_raw;
                     }
@@ -411,14 +391,17 @@ bool Allsignals::write(SignalID id, bool value)
             {
             case digitaloutput:
                 exec = IO::write(newid, value);
-                if (IO::read(getIOID(id))==0)
+                if (IO::read(getIOID(id)) == 0)
                 {
                     signaldataFL[getIOID(id)].signalvalues.digitalvalue.m_raw = false;
-                } else if (IO::read(getIOID(id))==1)
+                }
+                else if (IO::read(getIOID(id)) == 1)
                 {
                     signaldataFL[getIOID(id)].signalvalues.digitalvalue.m_raw = true;
-                } else {
-                    Serial.println("Problem with dataprocessing.");
+                }
+                else
+                {
+                    // Serial.println("Problem with dataprocessing.");
                     return false;
                 }
                 status = status && exec;
@@ -520,30 +503,34 @@ void Allsignals::update()
         if (value == INT_MIN)
         {
             Serial.println("Data could not be read.");
-        } else if ( signaldataFI[i].m_stype == analoginput )
+        }
+        else if (signaldataFI[i].m_stype == analoginput)
         {
-            signaldataFL[ioid].signalvalues.analogvalue.m_raw = (unsigned int)value;
+            signaldataFL[ioid].signalvalues.analogvalue.m_raw = value;
             if (signaldataFL[getIOID(i)].signalvalues.analogvalue.m_raw < signaldataFL[getIOID(i)].signalvalues.analogvalue.m_min)
             {
                 signaldataFL[getIOID(i)].signalvalues.analogvalue.m_min = signaldataFL[getIOID(i)].signalvalues.analogvalue.m_raw;
-            } else if (signaldataFL[getIOID(i)].signalvalues.analogvalue.m_raw>signaldataFL[getIOID(i)].signalvalues.analogvalue.m_max)
+            }
+            else if (signaldataFL[getIOID(i)].signalvalues.analogvalue.m_raw > signaldataFL[getIOID(i)].signalvalues.analogvalue.m_max)
             {
                 signaldataFL[getIOID(i)].signalvalues.analogvalue.m_max = signaldataFL[getIOID(i)].signalvalues.analogvalue.m_raw;
             }
-        } else if (signaldataFI[i].m_stype == digitalinput)
+        }
+        else if (signaldataFI[i].m_stype == digitalinput)
         {
-            if (IO::read(getIOID(i))==0)
+            if (IO::read(getIOID(i)) == 0)
             {
                 signaldataFL[getIOID(i)].signalvalues.digitalvalue.m_raw = false;
-            } else if (IO::read(getIOID(i))==1)
+            }
+            else if (IO::read(getIOID(i)) == 1)
             {
                 signaldataFL[getIOID(i)].signalvalues.digitalvalue.m_raw = true;
-            } else {
+            }
+            else
+            {
                 Serial.println("Problem with dataprocessing.");
             }
-            
         }
-        
     }
 }
 
@@ -553,10 +540,25 @@ void Allsignals::update()
  */
 void Allsignals::print(SignalID id)
 {
-    Serial.print(signaldataFI[id].m_name);
-    Serial.print(": ");
-    read(id, true);
-    Serial.println(signaldataFI[id].m_unit);
+    switch (signaldataFI[id].m_stype)
+    {
+    case analoginput:
+    case analogoutput:
+        Serial.print(signaldataFI[id].m_name);
+        Serial.print(": ");
+        printformatint(read(id, RAW, false), false);
+        Serial.println(signaldataFI[id].m_unit);
+        break;
+    case digitalinput:
+    case digitaloutput:
+        Serial.print(signaldataFI[id].m_name);
+        Serial.print(": ");
+        Serial.println(read(id, false));
+        break;
+
+    default:
+        break;
+    }
 }
 
 /**
@@ -567,9 +569,6 @@ void Allsignals::print()
 {
     for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
     {
-        Serial.print(signaldataFI[i].m_name);
-        Serial.print(": ");
-        read(i, true);
-        Serial.println(signaldataFI[i].m_unit);
+        print(i);
     }
 }
