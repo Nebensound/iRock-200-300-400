@@ -10,6 +10,9 @@
  */
 #include "IO.h"
 #include <limits.h>
+#include <Arduino.h>
+#include <../../../src/definitions.h>
+#include <powint.h>
 
 /**
  * @brief contains all fixed IO data
@@ -140,7 +143,11 @@ bool IO::write(IOID id, bool value)
  */
 int IO::read(IOID id)
 {
+
+    uint64_t avalue;
     int thisvalue;
+    unsigned int raw;
+    unsigned int vref;
     switch (iodataFI[id].m_physicaltype)
     {
     case INPUT:
@@ -151,9 +158,22 @@ int IO::read(IOID id)
         else
             return 0;
     case INPUT_ANALOG:
-        thisvalue = analogRead(iodataFI[id].m_pin);
-        thisvalue = ;
+        raw = analogRead(iodataFI[id].m_pin);
+        vref = analogRead(AVREF);
+        vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
+        avalue = raw * vref * powint10(DIGITS);
+        avalue = avalue / 4095;
+        if (iodataFI[id].m_gain < 0)
+        {
+            avalue = avalue / abs(iodataFI[id].m_gain);
+        }
+        else
+        {
+            avalue = avalue * iodataFI[id].m_gain;
+        }
+        thisvalue = (int)avalue;
         return thisvalue;
+
     default:
         return INT_MIN;
     }
