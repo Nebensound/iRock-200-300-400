@@ -9,6 +9,12 @@
 // // clean stuff up here
 // }
 
+void test_function_scalevalue_0(void)
+{
+    scaledata scale = {0, 0, 0, 0};
+    int value = -75;
+    TEST_ASSERT_EQUAL(value, calcscale(value, scale));
+}
 void test_function_scalevalue_x_equal_value_smaller_0(void)
 {
     scaledata scale = {4, -200, 4, 200};
@@ -61,6 +67,7 @@ void test_function_scalevalue_outoflimit_value_bigger_0(void)
 void process()
 {
     UNITY_BEGIN();
+    RUN_TEST(test_function_scalevalue_0);
     RUN_TEST(test_function_scalevalue_x_equal_value_smaller_0);
     RUN_TEST(test_function_scalevalue_x_equal_value_0);
     RUN_TEST(test_function_scalevalue_x_equal_value_bigger_0);
@@ -77,7 +84,7 @@ void process()
 #include <Arduino.h>
 void setup()
 {
-#if LED1_EXISTS == true
+#ifdef LED1_EXISTS
     pinMode(LED1_PIN, LED1_TYPE);
 #endif // LED1_EXISTS
     // NOTE!!! Wait for >2 secs
@@ -89,7 +96,7 @@ void setup()
 
 void loop()
 {
-#if LED1_EXISTS == true
+#ifdef LED1_EXISTS
     digitalWrite(LED1_PIN, HIGH);
     delay(100);
     digitalWrite(LED1_PIN, LOW);

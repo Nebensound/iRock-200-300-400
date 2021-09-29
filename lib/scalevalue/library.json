@@ -1,0 +1,15 @@
+{
+    "name": "scalevalue",
+    "version": "1.0.0",
+    "description": "Libary that provides function to scale a given value",
+    "authors": [
+        {
+            "name": "Joscha Wagner",
+            "email": "joscha@nebensound.com",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "arduino",
+    "dependencies": [],
+    "platforms": "*"
+}

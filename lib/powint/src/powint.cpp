@@ -1,11 +1,22 @@
-#include "limits.h"
-#ifdef ARDUINO
-#include "Arduino.h"
-#else
-#include "stdint.h"
-#endif // ARDUINO
+/**
+ * @file powint.cpp
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief
+ * @version 0.1
+ * @date 21.09.2021
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
 
-// Function used to produce the floats
+#include "powint.h"
+
+/**
+ * @brief Function to calculate the nth power of an 2.
+ * 
+ * @param exponent 
+ * @return int - -1 on error 
+ */
 int powint2(uint8_t exponent)
 {
     int result = 1;
@@ -17,6 +28,13 @@ int powint2(uint8_t exponent)
     else
         return -1;
 }
+
+/**
+ * @brief Function to calculate the nth power of an 10.
+ * 
+ * @param exponent 
+ * @return int - -1 on error 
+ */
 int powint10(uint8_t exponent)
 {
     switch (exponent)
@@ -56,6 +74,14 @@ int powint10(uint8_t exponent)
         break;
     }
 }
+
+/**
+ * @brief Function to calculate the power of an integer.
+ * 
+ * @param base At the moment only bases 2 and 10 are alowed.
+ * @param exponent 
+ * @return int - -1 on error
+ */
 int powint(uint8_t base, unsigned int exponent)
 {
     int result;
