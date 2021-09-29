@@ -165,7 +165,8 @@
 // defining variables for DIP1
 #define DIP1_EXISTS
 #define DIP1_PIN PA15
-#define DIP1_TYPE INPUT
+#define DIP1_TYPE INPUT_PULLUP
+#define DIP1_INVERT
 
 // defining variables for AD_Shunt
 #define AD_Shunt_EXISTS
@@ -294,12 +295,14 @@
 // defining variables for DIP2
 #define DIP2_EXISTS
 #define DIP2_PIN PC10
-#define DIP2_TYPE INPUT
+#define DIP2_TYPE INPUT_PULLUP
+#define DIP2_INVERT
 
 // defining variables for DIP3
 #define DIP3_EXISTS
 #define DIP3_PIN PC11
-#define DIP3_TYPE INPUT
+#define DIP3_TYPE INPUT_PULLUP
+#define DIP3_INVERT
 
 // defining variables for LED4
 #define LED4_EXISTS

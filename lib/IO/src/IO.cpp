@@ -150,15 +150,20 @@ int IO::read(IOID id)
     int thisvalue;
     unsigned int raw;
     unsigned int vref;
+
     switch (iodataFI[id].m_physicaltype)
     {
     case INPUT:
     case INPUT_PULLUP:
     case INPUT_PULLDOWN:
         if (digitalRead(iodataFI[id].m_pin) == HIGH)
-            return 1;
+            thisvalue = 1;
         else
-            return 0;
+            thisvalue = 0;
+        if (iodataFI[id].m_invert)
+            thisvalue = !thisvalue;
+        return thisvalue;
+
     case INPUT_ANALOG:
         raw = analogRead(iodataFI[id].m_pin);
         vref = analogRead(AVREF);

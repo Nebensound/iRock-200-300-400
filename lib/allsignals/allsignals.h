@@ -16,7 +16,7 @@
 
 // sets the possible IO's per signal.
 #define POSSIBLE_IOS_PER_SIGNAL 1
-#define UPDATE_INTERVAL 100
+#define UPDATE_INTERVAL 500
 
 #ifndef POSSIBLE_IOS_PER_SIGNAL
 #define POSSIBLE_IOS_PER_SIGNAL 1
