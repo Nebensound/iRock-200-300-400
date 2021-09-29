@@ -94,11 +94,7 @@ union Signalvalues
  * Defines all flexible values for the signal
  */
 #define SignaldataFlexDATA         \
-    union Signalvalues             \
-    {                              \
-        Analogvalue analogvalue;   \
-        Digitalvalue digitalvalue; \
-    };
+    Signalvalues signalvalues;     \
 
 struct Signaldata
 {
