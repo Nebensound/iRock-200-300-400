@@ -180,10 +180,11 @@ int IO::read(IOID id)
         {
             avalue = avalue * abs(iodataFI[id].m_gain);
         }
-        // ab hier
-        avalue = avalue - ((15 * powint10(DIGITS)) / 10);
-        avalue = avalue * 200;
-        // bis hier
+        if (id = AD_ShuntIOID)
+        {
+            avalue = avalue - ((15 * powint10(DIGITS)) / 10);
+            avalue = avalue * 200;
+        }
         thisvalue = (int)avalue;
         return thisvalue;
 
