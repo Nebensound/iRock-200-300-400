@@ -495,7 +495,7 @@ void Allsignals::blink(SignalID id, unsigned int time, bool continues)
  */
 void Allsignals::update()
 {
-    int value;
+    int value = 0;
     for (SignalID i = (SignalID)0; i < LastSignalID; i = (SignalID)(i + 1))
     {
         IOID ioid = getIOID(i);
@@ -503,6 +503,8 @@ void Allsignals::update()
         if (value == INT_MIN)
         {
             Serial.println("Data could not be read.");
+            Serial.println(ioid);
+            Serial.println(value);
         }
         else if (signaldataFI[i].m_stype == analoginput)
         {
