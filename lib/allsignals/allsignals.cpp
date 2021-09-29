@@ -559,7 +559,7 @@ void Allsignals::print(SignalID id)
     case analogoutput:
         Serial.print(signaldataFI[id].m_name);
         Serial.print(": ");
-        printformatint(read(id, RAW, false), false);
+        printformatint(read(id, MEAN, false), false);
         Serial.println(signaldataFI[id].m_unit);
         break;
     case digitalinput:
