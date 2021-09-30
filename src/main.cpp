@@ -50,15 +50,15 @@ void setup()
   //Allsignals::write(GPO_Load_swSignalID, true);
 
   //Allsignals::write(GPO_ChargeSignalID, true);
-  Allsignals::write(GPO_LoadSignalID, true);
-  Allsignals::write(GPO_Load_swSignalID, true);
+  //Allsignals::write(GPO_LoadSignalID, true);
+  //Allsignals::write(GPO_Load_swSignalID, true);
 }
 
 void loop()
 {
   Allsignals::write(GPO_ChargeSignalID, Allsignals::read(Main_SwitchSignalID, false));
-  //Allsignals::write(GPO_LoadSignalID, Allsignals::read(Load_switched_SwitchSignalID, false));
-  //Allsignals::write(GPO_Load_swSignalID, Allsignals::read(GPI_3SignalID, false));
+  Allsignals::write(GPO_LoadSignalID, Allsignals::read(Load_switched_SwitchSignalID, false));
+  Allsignals::write(GPO_Load_swSignalID, Allsignals::read(GPI_3SignalID, false));
 
   Allsignals::write(BU_C1SignalID, Allsignals::read(DIP1SignalID, false));
   Allsignals::write(BU_C2SignalID, Allsignals::read(DIP2SignalID, false));
