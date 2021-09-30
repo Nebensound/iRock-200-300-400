@@ -12,7 +12,15 @@ byte digits = DIGITS;
 
 void printtoserial()
 {
-  Allsignals::print(AD_ShuntSignalID, MEAN); /* 
+  /* Allsignals::print(MP_C1SignalID, RAW);
+  Allsignals::print(MP_C2SignalID, RAW);
+  Allsignals::print(MP_C3SignalID, RAW);
+  Allsignals::print(MP_C4SignalID, RAW); */
+
+  Allsignals::print(AD_ShuntSignalID, MEAN);
+
+  /*Allsignals::print(AD_LoadSignalID, RAW);
+  Allsignals::print(AD_Load_swSignalID, RAW);  
   Allsignals::print(MP_ChargeSignalID, RAW);
   Allsignals::print(MP_Batt_USignalID, RAW);
   Allsignals::print(MP_Load_USignalID, RAW);
@@ -37,18 +45,26 @@ void setup()
   Allsignals::blink(MR_OnSignalID, 500, false);
   taskManager.scheduleFixedRate(500, printtoserial);
 
-  Allsignals::write(BU_C2SignalID, true);
+  //Allsignals::write(BU_C2SignalID, true);
   //Allsignals::write(GPO_LoadSignalID, true);
   //Allsignals::write(GPO_Load_swSignalID, true);
 
   //Allsignals::write(GPO_ChargeSignalID, true);
+  Allsignals::write(GPO_LoadSignalID, true);
+  Allsignals::write(GPO_Load_swSignalID, true);
 }
 
 void loop()
 {
   Allsignals::write(GPO_ChargeSignalID, Allsignals::read(Main_SwitchSignalID, false));
-  Allsignals::write(GPO_LoadSignalID, Allsignals::read(Load_switched_SwitchSignalID, false));
-  Allsignals::write(GPO_Load_swSignalID, Allsignals::read(GPI_3SignalID, false));
+  //Allsignals::write(GPO_LoadSignalID, Allsignals::read(Load_switched_SwitchSignalID, false));
+  //Allsignals::write(GPO_Load_swSignalID, Allsignals::read(GPI_3SignalID, false));
+
+  Allsignals::write(BU_C1SignalID, Allsignals::read(DIP1SignalID, false));
+  Allsignals::write(BU_C2SignalID, Allsignals::read(DIP2SignalID, false));
+  Allsignals::write(BU_C3SignalID, Allsignals::read(DIP3SignalID, false));
+  Allsignals::write(BU_C4SignalID, Allsignals::read(GPI_4SignalID, false));
+
   taskManager.runLoop();
   /* int millisDelay = (taskManager.microsToNextTask() / 1000UL);
   if (millisDelay > 100)

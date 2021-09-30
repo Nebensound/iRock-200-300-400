@@ -583,6 +583,8 @@ void Allsignals::update()
 /**
  * @brief Print Signal data
  *
+ * @param id Signal ID of the signal, digital input only
+ * @param type possible MIN MAX MEAN RAW
  */
 void Allsignals::print(SignalID id, Analogvaluetype type)
 {
