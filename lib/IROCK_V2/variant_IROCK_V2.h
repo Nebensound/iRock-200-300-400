@@ -170,7 +170,6 @@
 // defining variables for AD_Shunt
 #define AD_Shunt_EXISTS
 #define AD_Shunt_PIN PA2
-#define AD_Shunt_GAIN 50
 #define AD_Shunt_TYPE INPUT_ANALOG
 #define AD_Shunt_CAL
 #define AD_Shunt_SCALE (5, -2000, 25, 2000, 1)

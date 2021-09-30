@@ -12,15 +12,16 @@ byte digits = DIGITS;
 
 void printtoserial()
 {
-  Allsignals::print(AD_ShuntSignalID, RAW);
-  /*Allsignals::print(DIP3SignalID, RAW);
-   Allsignals::print(MP_C2SignalID);
-  Allsignals::print(MP_C3SignalID);
-  Allsignals::print(MP_C4SignalID); */
+  Allsignals::print(AD_ShuntSignalID, MEAN); /* 
+  Allsignals::print(MP_ChargeSignalID, RAW);
+  Allsignals::print(MP_Batt_USignalID, RAW);
+  Allsignals::print(MP_Load_USignalID, RAW);
+  Allsignals::print(MP_Load_sw_USignalID, RAW); */
 }
 
 void setup()
 {
+
   Serial.begin(9600);
   while (!Serial)
     ;
@@ -29,17 +30,25 @@ void setup()
   LowPower.begin();
   // LowPower.enableWakeupFrom(&Serial, loop);
 
-  Allsignals::blink(LED1SignalID, 1000, true);
+  Allsignals::blink(LED1SignalID, 1000, false);
   Allsignals::blink(LED2SignalID, 1000, false);
   Allsignals::blink(LED3SignalID, 1000, false);
-  Allsignals::blink(LED4SignalID, 1000, false);
+  Allsignals::blink(LED4SignalID, 1000, true);
+  Allsignals::blink(MR_OnSignalID, 500, false);
   taskManager.scheduleFixedRate(500, printtoserial);
 
-  // Allsignals::blink(BU_C2SignalID, 5000, true);
+  Allsignals::write(BU_C2SignalID, true);
+  //Allsignals::write(GPO_LoadSignalID, true);
+  //Allsignals::write(GPO_Load_swSignalID, true);
+
+  //Allsignals::write(GPO_ChargeSignalID, true);
 }
 
 void loop()
 {
+  Allsignals::write(GPO_ChargeSignalID, Allsignals::read(Main_SwitchSignalID, false));
+  Allsignals::write(GPO_LoadSignalID, Allsignals::read(Load_switched_SwitchSignalID, false));
+  Allsignals::write(GPO_Load_swSignalID, Allsignals::read(GPI_3SignalID, false));
   taskManager.runLoop();
   /* int millisDelay = (taskManager.microsToNextTask() / 1000UL);
   if (millisDelay > 100)

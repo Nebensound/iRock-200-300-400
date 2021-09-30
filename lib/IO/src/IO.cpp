@@ -146,9 +146,10 @@ bool IO::write(IOID id, bool value)
 int IO::read(IOID id)
 {
 
-    uint64_t avalue;
+    int64_t avalue;
     int thisvalue;
     unsigned int raw;
+    unsigned int raw2;
     unsigned int vref;
 
     switch (iodataFI[id].m_physicaltype)
@@ -165,26 +166,47 @@ int IO::read(IOID id)
         return thisvalue;
 
     case INPUT_ANALOG:
-        raw = analogRead(iodataFI[id].m_pin);
-        vref = analogRead(AVREF);
-        vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
-        avalue = raw * vref;
-        avalue = avalue / 4095;
-        avalue = avalue * powint10(DIGITS);
-        avalue = avalue / 1000;
-        if (iodataFI[id].m_gain > 0)
+        if (id == AD_ShuntIOID)
         {
-            avalue = avalue / iodataFI[id].m_gain;
+            raw = analogRead(iodataFI[id].m_pin);
+            raw2 = analogRead(iodataFI[AD_Virtual_GndIOID].m_pin);
+            vref = analogRead(AVREF);
+            vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
+            avalue = raw;
+            avalue = avalue - raw2;
+            avalue = avalue * vref;
+            avalue = avalue / 4095;
+            avalue = avalue * powint10(DIGITS);
+            avalue = avalue / 1000;
+            if (iodataFI[id].m_gain > 0)
+            {
+                avalue = avalue / iodataFI[id].m_gain;
+            }
+            else
+            {
+                avalue = avalue * abs(iodataFI[id].m_gain);
+            }
+            avalue = avalue * 180;
         }
         else
         {
-            avalue = avalue * abs(iodataFI[id].m_gain);
+            raw = analogRead(iodataFI[id].m_pin);
+            vref = analogRead(AVREF);
+            vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
+            avalue = raw * vref;
+            avalue = avalue / 4095;
+            avalue = avalue * powint10(DIGITS);
+            avalue = avalue / 1000;
+            if (iodataFI[id].m_gain > 0)
+            {
+                avalue = avalue / iodataFI[id].m_gain;
+            }
+            else
+            {
+                avalue = avalue * abs(iodataFI[id].m_gain);
+            }
         }
-        if (id == AD_ShuntIOID)
-        {
-            avalue = avalue - ((15 * powint10(DIGITS)) / 10);
-            avalue = avalue * 200;
-        }
+
         thisvalue = (int)avalue;
         return thisvalue;
 
