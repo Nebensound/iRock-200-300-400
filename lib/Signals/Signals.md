@@ -18,11 +18,11 @@ A Signal consists of the following attributes:
 
 * ***Description***: This is a string describing the Signal. Please note that the maximal number of characters for the Description string is defined in the SignalTable.h as SignalTableDescriptionLength.
 
-* ***Gain***: This is the scaling factor for the Signal(please see section Scaling of Signal Values).
+* ***Gain***: This is the scaling factor for the Signal (please see section Scaling of Signal Values).
 
-* ***Offset***: This is the scaling Offset for the Signal(please see section Scaling of Signal Values).
+* ***Offset***: This is the scaling Offset for the  Signal (please see section Scaling of Signal Values).
 
-* ***Precision***: This is the scaling Precision for the Signal(please see section Scaling of Signal Values).
+* ***Precision***: This is the scaling Precision for the Signal (please see section Scaling of Signal Values).
 
 * ***InitValue***: This is the initial value an Output Signal will become at reset. For Digital Signals the value 0 represents false, and all other values are interpreted as true. For Input Signals the attribute is ignored and should be set to 0, Except for the *SignalType* *Button* where it allows to define the initial state of the "switch".
 
@@ -52,9 +52,11 @@ Signals support multiple types of Signals. Depending on the *SignalType* which i
 
 * ***NotASignal***: This SignalType represents a not existing *SignalType* and is returned by functions which return a *SignalType* if there is no Signal or *SignalType* found or an other error has happened.
 
-* ***AnalogInput***: This is an Analog Input Signal which allows to read analog values. Values are scales automatically with the defined scale if defined.
+* ***AnalogInput***: This is an Analog Input Signal which allows to read analog values. Values are scaled automatically with the defined scale if defined.
 
-* ***AnalogOutput***: This is an Analog Output Signal which allows to set analog values. Values are scales automatically with the defined scale if defined.
+* ***AnalogOutput***: This is an Analog Output Signal which allows to set analog values. Values are scaled automatically with the defined scale if defined.
+
+* ***DifferentialInput***: This is a variant of the *AnalogInput*. It consists of two Analog Input Pins where the Signal is the difference of both values.
 
 * ***DigitalInput***: This is a Digital Input Signal which allows to read digital values.
 

@@ -14,6 +14,7 @@
 *	* Type			Type of the Signal. One of the following values:
 *						* AnalogInput
 *						* AnalogOutput
+*                       * DifferentialInput
 *						* DigitalInput
 *						* DigitalOutput
 *						* Switch
