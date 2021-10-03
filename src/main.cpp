@@ -8,6 +8,7 @@
 #include <main.h>
 #include <Pins.h>
 #include <Signals.h>
+#include <Mapping.h>
 
 Cli cli;
 byte digits = DIGITS;
@@ -23,6 +24,7 @@ void setup()
   LowPower.enableWakeupFrom(&Serial, loop); */
 
   Allsignals::blink(LED1SignalID, 1000, true);
+  Mapping::Init();
   Serial.println(Signals::Name(AD_Charge));
   Serial.println(Pins::Name(PinATEMP));
 }

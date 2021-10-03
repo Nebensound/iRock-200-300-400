@@ -1,0 +1,31 @@
+/**
+ * @file MappingTable.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief Definition of all Mappings of Pins to Signals
+ *
+ * Copyright (c) Nebensound GmbH 2021
+ */
+
+#pragma once
+#include <Arduino.h>
+#include <Pins.h>
+#include <Signals.h>
+#include <Mapping.h>
+
+/* Some Global Parameters for Pins
+*/
+#define MaxPinsPerSignal 5
+
+typedef struct
+{
+	byte List;
+	Signals::SignalId Signal;
+	Pins::PinId Pin;
+} MappingTableRecord;
+
+#define MapPin(List, SignalId, PinId) \
+	{ List, SignalId, PinId },
+
+#include "MappingList.h"
+
+extern const MappingTableRecord MappingTable[];
