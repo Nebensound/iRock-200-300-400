@@ -7,14 +7,16 @@
  */
 
 /*
-* A Mapping of a Pin to a Signal is defined by the SignalId and the PinId:
+* A Mapping of a Pin to a Signal is defined:
 *
 *   * List          Number of the list ot add the entry to:
 *                       * 0: Base List
 *                       * 1-<MaxVariants> Variant x
+*   * Signal        The Signal the Pin will be assigned to
+*   * Pin           The Pin to assign to the Signal
 *
 * Please define here the list of all Mappings
 */
-#define MappingList \
-    MapPin(0, AD_Charge, PinPA0) \
-    MapPin(0, AD_Load, PinPA1)
+#define MappingList            \
+MapPin(0, AD_Charge, PinPA0) \
+MapPin(0, AD_Load, PinPA1)

@@ -8,13 +8,12 @@
 #pragma once
 #include "PinTable.h"
 
-namespace Pins
-{
-    typedef PinTable_Id PinId;
-    typedef PinTable_Type PinType;
+namespace Pins {
+  typedef PinTable_Id PinId;
+  typedef PinTable_Type PinType;
 
-    const char *Name(PinId Id);
-    const char *Description(PinId Id);
-    PinType Type(PinId Id);
-    const char *TypeName(PinId Id);
+  const char *Name(PinId Id);
+  const char *Description(PinId Id);
+  PinType Type(PinId Id);
+  const char *TypeName(PinId Id);
 }

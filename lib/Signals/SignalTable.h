@@ -16,31 +16,31 @@
 #define SignalTableDescriptionLength 90
 
 typedef enum {
-	NotASignal,
-	AnalogInput,
-	AnalogOutput,
-	DigitalInput,
-	DigitalOutput,
-	Switch,
-	Button,
+  NotASignal,
+  AnalogInput,
+  AnalogOutput,
+  DigitalInput,
+  DigitalOutput,
+  Switch,
+  Button,
 } SignalTable_Type;
 
 typedef struct
 {
-	char Name[SignalTableIdLength+1];
-	SignalTable_Type Type;
-	char Unit[SignalTableUnitLength+1];
-	char Description[SignalTableDescriptionLength+1];
-	int Gain;
-	int Offset;
-	int Precision;
-	int InitValue;
-	bool Calibration;
-	bool Generic;
+  char Name[SignalTableIdLength + 1];
+  SignalTable_Type Type;
+  char Unit[SignalTableUnitLength + 1];
+  char Description[SignalTableDescriptionLength + 1];
+  int Gain;
+  int Offset;
+  int Precision;
+  int InitValue;
+  bool Calibration;
+  bool Generic;
 } SignalTableRecord;
 
 #define Signal(SignalId, Type, Unit, Gain, Offset, Precision, InitValue, Calibration, Generic, Description) \
-	SignalId,
+  SignalId,
 
 #include "SignalList.h"
 

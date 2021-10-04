@@ -5,8 +5,8 @@
  *
  * Copyright (c) Nebensound GmbH 2021
  */
-#include "Mapping.h"
-#include "MappingTable.h"
+#include <Mapping.h>
+#include <MappingTable.h>
 
 static MappingTableRecord DynMap[Mapping::MaxDynamicMappings];
 static Pins::PinId ActMapping[NoSignal][MaxPinsPerSignal];

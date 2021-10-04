@@ -8,9 +8,9 @@
 
 #pragma once
 #include <Arduino.h>
+#include <Mapping.h>
 #include <Pins.h>
 #include <Signals.h>
-#include <Mapping.h>
 
 /* Some Global Parameters for Pins
 */
@@ -18,13 +18,13 @@
 
 typedef struct
 {
-	byte List;
-	Signals::SignalId Signal;
-	Pins::PinId Pin;
+  byte List;
+  Signals::SignalId Signal;
+  Pins::PinId Pin;
 } MappingTableRecord;
 
 #define MapPin(List, SignalId, PinId) \
-	{ List, SignalId, PinId },
+  {List, SignalId, PinId},
 
 #include "MappingList.h"
 

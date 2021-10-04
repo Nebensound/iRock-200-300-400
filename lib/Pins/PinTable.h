@@ -15,31 +15,31 @@
 #define PinTableDescriptionLength 30
 
 typedef enum {
-	NotAPin,
-	AnalogInputPin,
-	AnalogOutputPin,
-	DigitalInputPin,
-	DigitalInputPullUpPin,
-	DigitalInputPullDownPin,
-	DigitalOutputPin,
-	VrefIntExternPin
+  NotAPin,
+  AnalogInputPin,
+  AnalogOutputPin,
+  DigitalInputPin,
+  DigitalInputPullUpPin,
+  DigitalInputPullDownPin,
+  DigitalOutputPin,
+  VrefIntExternPin
 } PinTable_Type;
 
 typedef struct
 {
-	char Name[PinTableIdLength+1];
-	int PinNo;
-	PinTable_Type Type;
-	char Description[PinTableDescriptionLength+1];
-	int Gain;
-	int Offset;
-	int Precision;
-	bool Inverted;
-	bool Generic;
+  char Name[PinTableIdLength + 1];
+  int PinNo;
+  PinTable_Type Type;
+  char Description[PinTableDescriptionLength + 1];
+  int Gain;
+  int Offset;
+  int Precision;
+  bool Inverted;
+  bool Generic;
 } PinTableRecord;
 
 #define Pin(PinId, PinNo, Type, Gain, Offset, Precision, Inverted, Generic, Description) \
-	PinId,
+  PinId,
 
 #include "PinList.h"
 

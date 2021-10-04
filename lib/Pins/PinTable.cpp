@@ -9,6 +9,6 @@
 #include <PinTable.h>
 
 #define Pin(PinId, PinNo, Type, Gain, Offset, Precision, Inverted, Generic, Description) \
-    { #PinId, PinNo, Type, Description, Gain, Offset, Precision, Inverted, Generic },
-const PinTableRecord PinTable[] = { PinList };
+  {#PinId, PinNo, Type, Description, Gain, Offset, Precision, Inverted, Generic},
+const PinTableRecord PinTable[] = {PinList};
 #undef Pin
