@@ -32,13 +32,31 @@
     const bool m_gpio;
 
 /**
+ * @brief contains all permanent data datafor an IO
+ *
+ */
+struct IOdataFI
+{
+    IOdataFixedDATA
+};
+
+/**
+ * @brief contains all flexible data for an IO
+ *
+ */
+struct IOdataFL
+{
+    IOdataFlexibleDATA
+};
+
+/**
  * @brief contains all data for an IO for transfer
  *
  */
 struct IOdata
 {
     IOdataFixedDATA
-    IOdataFlexibleDATA
+        IOdataFlexibleDATA
 };
 
 namespace IO
@@ -47,4 +65,7 @@ namespace IO
     void printpin(IOID id, bool linebreak = false);
     bool write(IOID id, int value);
     bool write(IOID id, bool value);
+    int read(IOID id);
 };
+
+extern const IOdataFI iodataFI[LastIOID];

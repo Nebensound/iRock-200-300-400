@@ -9,34 +9,22 @@
  *
  */
 #include "IO.h"
-
-/**
- * @brief contains all permanent data for an IO
- *
- */
-struct IOdataFI
-{
-    IOdataFixedDATA
-};
-
-/**
- * @brief contains all flexible data for an IO
- *
- */
-struct IOdataFL
-{
-    IOdataFlexibleDATA
-};
+#include <limits.h>
+#include <Arduino.h>
+#include <../../../src/definitions.h>
+#include <powint.h>
+#include "stm32yyxx_ll_adc.h"
+#include "stm32l0xx_ll_system.h"
 
 /**
  * @brief contains all fixed IO data
  *
  */
 const IOdataFI iodataFI[LastIOID] PROGMEM =
-{
+    {
 #define STR(VAR) #VAR
 #define X(VAR) {VAR##_PIN, VAR##_GAIN, VAR##_INVERT, VAR##_TYPE, VAR##_SCALE, VAR##_GPIO},
-    REVEAL(ALL_IOS)
+        REVEAL(ALL_IOS)
 #undef X
 #undef STR
 };
@@ -146,5 +134,83 @@ bool IO::write(IOID id, bool value)
         return true;
     default:
         return false;
+    }
+}
+
+/**
+ * @brief reds value from pin
+ * 
+ * @param id 
+ * @return int - INT_MIN on error, (int)0 = (bool)false, (int)1 = (bool)true
+ */
+int IO::read(IOID id)
+{
+
+    int64_t avalue;
+    int thisvalue;
+    unsigned int raw;
+    unsigned int raw2;
+    unsigned int vref;
+
+    switch (iodataFI[id].m_physicaltype)
+    {
+    case INPUT:
+    case INPUT_PULLUP:
+    case INPUT_PULLDOWN:
+        if (digitalRead(iodataFI[id].m_pin) == HIGH)
+            thisvalue = 1;
+        else
+            thisvalue = 0;
+        if (iodataFI[id].m_invert)
+            thisvalue = !thisvalue;
+        return thisvalue;
+
+    case INPUT_ANALOG:
+        if (id == AD_ShuntIOID)
+        {
+            raw = analogRead(iodataFI[id].m_pin);
+            raw2 = analogRead(iodataFI[AD_Virtual_GndIOID].m_pin);
+            vref = analogRead(AVREF);
+            vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
+            avalue = raw;
+            avalue = avalue - raw2;
+            avalue = avalue * vref;
+            avalue = avalue / 4095;
+            avalue = avalue * powint10(DIGITS);
+            avalue = avalue / 1000;
+            if (iodataFI[id].m_gain > 0)
+            {
+                avalue = avalue / iodataFI[id].m_gain;
+            }
+            else
+            {
+                avalue = avalue * abs(iodataFI[id].m_gain);
+            }
+            avalue = avalue * 180;
+        }
+        else
+        {
+            raw = analogRead(iodataFI[id].m_pin);
+            vref = analogRead(AVREF);
+            vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
+            avalue = raw * vref;
+            avalue = avalue / 4095;
+            avalue = avalue * powint10(DIGITS);
+            avalue = avalue / 1000;
+            if (iodataFI[id].m_gain > 0)
+            {
+                avalue = avalue / iodataFI[id].m_gain;
+            }
+            else
+            {
+                avalue = avalue * abs(iodataFI[id].m_gain);
+            }
+        }
+
+        thisvalue = (int)avalue;
+        return thisvalue;
+
+    default:
+        return INT_MIN;
     }
 }

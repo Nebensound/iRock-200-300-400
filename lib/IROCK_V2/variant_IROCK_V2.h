@@ -15,7 +15,6 @@
 /*----------------------------------------------------------------------------
  *        Pins
  *----------------------------------------------------------------------------*/
-
 #define PA0 PIN_A0
 #define PA1 PIN_A1
 #define PA2 PIN_A2
@@ -72,7 +71,7 @@
 #define PA2_ALT1 (PA2 | ALT1)
 #define PA3_ALT1 (PA3 | ALT1)
 
-#define NUM_DIGITAL_PINS 50
+#define NUM_DIGITAL_PINS 51
 #define NUM_ANALOG_INPUTS 16
 
 // On-board LED pin number
@@ -165,12 +164,12 @@
 // defining variables for DIP1
 #define DIP1_EXISTS
 #define DIP1_PIN PA15
-#define DIP1_TYPE INPUT
+#define DIP1_TYPE INPUT_PULLUP
+#define DIP1_INVERT
 
 // defining variables for AD_Shunt
 #define AD_Shunt_EXISTS
 #define AD_Shunt_PIN PA2
-#define AD_Shunt_GAIN 50
 #define AD_Shunt_TYPE INPUT_ANALOG
 #define AD_Shunt_CAL
 #define AD_Shunt_SCALE (5, -2000, 25, 2000, 1)
@@ -270,12 +269,14 @@
 // defining variables for GPI_3
 #define GPI_3_EXISTS
 #define GPI_3_PIN PB8
-#define GPI_3_TYPE OUTPUT
+#define GPI_3_INVERT
+#define GPI_3_TYPE INPUT_PULLUP
 
 // defining variables for GPI_4
 #define GPI_4_EXISTS
 #define GPI_4_PIN PB9
-#define GPI_4_TYPE OUTPUT
+#define GPI_4_INVERT
+#define GPI_4_TYPE INPUT_PULLUP
 
 // defining variables for MP_C1
 #define MP_C1_EXISTS
@@ -294,12 +295,14 @@
 // defining variables for DIP2
 #define DIP2_EXISTS
 #define DIP2_PIN PC10
-#define DIP2_TYPE INPUT
+#define DIP2_TYPE INPUT_PULLUP
+#define DIP2_INVERT
 
 // defining variables for DIP3
 #define DIP3_EXISTS
 #define DIP3_PIN PC11
-#define DIP3_TYPE INPUT
+#define DIP3_TYPE INPUT_PULLUP
+#define DIP3_INVERT
 
 // defining variables for LED4
 #define LED4_EXISTS
@@ -309,19 +312,19 @@
 // defining variables for GPO_1
 #define GPO_1_EXISTS
 #define GPO_1_PIN PC13
-#define GPO_1_TYPE OUTPUT
+#define GPO_1_TYPE OUTPUT_OPEN_DRAIN
 #define GPO_1_GPIO
 
 // defining variables for GPO_2
 #define GPO_2_EXISTS
 #define GPO_2_PIN PC14
-#define GPO_2_TYPE OUTPUT
+#define GPO_2_TYPE OUTPUT_OPEN_DRAIN
 #define GPO_2_GPIO
 
 // defining variables for GPO_3
 #define GPO_3_EXISTS
 #define GPO_3_PIN PC15
-#define GPO_3_TYPE OUTPUT
+#define GPO_3_TYPE OUTPUT_OPEN_DRAIN
 #define GPO_3_GPIO
 
 // defining variables for MP_C3
@@ -380,7 +383,7 @@
 // defining variables for GPO_4
 #define GPO_4_EXISTS
 #define GPO_4_PIN PH0
-#define GPO_4_TYPE OUTPUT
+#define GPO_4_TYPE OUTPUT_OPEN_DRAIN
 #define GPO_4_GPIO
 
 // defining variables for MR_On

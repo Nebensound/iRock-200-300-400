@@ -16,7 +16,8 @@
 
 // sets the possible IO's per signal.
 #define POSSIBLE_IOS_PER_SIGNAL 1
-#define UPDATE_INTERVAL 1000
+#define UPDATE_INTERVAL 100
+#define MEAN_ARRAY_LENGTH 20
 
 #ifndef POSSIBLE_IOS_PER_SIGNAL
 #define POSSIBLE_IOS_PER_SIGNAL 1
@@ -55,10 +56,11 @@ enum Analogvaluetype : byte
  */
 struct Analogvalue
 {
-    unsigned int m_raw;  // raw analog value (not callibrated or scaled but corrected with gain). In case of output current value.
-    unsigned int m_min;  // min of analog values since start of runtime
-    unsigned int m_mean; // mean (divided integral) of analog values since start of runtime
-    unsigned int m_max;  // max of analog values since start of runtime
+    int m_raw;  // raw analog value (not callibrated or scaled but corrected with gain). In case of output current value.
+    int m_min;  // min of analog values since start of runtime
+    int m_mean; // mean (divided integral) of analog values since start of runtime
+    int m_max;  // max of analog values since start of runtime
+    int m_mean_array[MEAN_ARRAY_LENGTH];
 };
 
 /**
@@ -93,25 +95,56 @@ union Signalvalues
 /**
  * Defines all flexible values for the signal
  */
-#define SignaldataFlexDATA         \
-    union Signalvalues             \
-    {                              \
-        Analogvalue analogvalue;   \
-        Digitalvalue digitalvalue; \
-    };
+#define SignaldataFlexDATA \
+    Signalvalues signalvalues;
 
 struct Signaldata
 {
-    SignaldataFixedDATA
+    SignaldataFixedDATA;
     SignaldataFlexDATA
 };
 
 /**
- * @brief Class functions for signal handeling.
+ * @brief Defines the struct with the fixed (stored only in flash) signal data.
+ *
+ */
+struct SignaldataFixed
+{
+    SignaldataFixedDATA
+};
+
+/**
+ * @brief Defines the struct with the flexible (stored in ram) signal data.
+ *
+ */
+struct SignaldataFlex
+{
+    SignaldataFlexDATA
+};
+
+/**
+ * @brief Array containing all fixed signal data indexed by SingnalID.
+ *
+ */
+extern const SignaldataFixed signaldataFI[LastSignalID];
+
+/**
+ * @brief Array containing all flexibel signal data indexed by IOID.
+ *
+ */
+extern SignaldataFlex signaldataFL[LastIOID];
+
+/**
+ * @brief Class providing all functions for signalhandeling.
  *
  */
 namespace Allsignals
 {
+    static byte digets;
+    IOID getIOID(SignalID id, byte index = 0);
+    SignalID getSignalID(IOID id);
+    bool init(SignalID id);
+
     void setup(bool print = false);
     void update();
     int read(SignalID id, Analogvaluetype type, bool print);
@@ -128,4 +161,6 @@ namespace Allsignals
     bool button(SignalID id, bool istbutton);
     bool button(SignalID id);
     void blink(SignalID id, unsigned int time, bool continues = false);
+    void print(SignalID id, Analogvaluetype type);
+    void print();
 };

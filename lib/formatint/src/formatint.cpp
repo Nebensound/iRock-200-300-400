@@ -2,8 +2,6 @@
  * @file formatint.cpp
  * @author Joscha Wagner (joscha@nebensound.com)
  * @brief
- * @version 0.1
- * @date 21.09.2021
  *
  * Copyright (c) Nebensound GmbH 2021
  *
