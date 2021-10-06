@@ -29,4 +29,4 @@ typedef struct
 #include "MappingList.h"
 
 extern const MappingTableRecord MappingTable[];
-extern const unsigned int NoOfMappings;
+extern const unsigned int NoOfAllMappings;

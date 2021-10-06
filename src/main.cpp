@@ -23,7 +23,7 @@ void printtoserial()
   Allsignals::print(AD_ShuntSignalID, MEAN);
 
   /*Allsignals::print(AD_LoadSignalID, RAW);
-  Allsignals::print(AD_Load_swSignalID, RAW);  
+  Allsignals::print(AD_Load_swSignalID, RAW);
   Allsignals::print(MP_ChargeSignalID, RAW);
   Allsignals::print(MP_Batt_USignalID, RAW);
   Allsignals::print(MP_Load_USignalID, RAW);
