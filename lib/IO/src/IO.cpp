@@ -11,7 +11,7 @@
 #include "IO.h"
 #include <limits.h>
 #include <Arduino.h>
-#include <../../../src/definitions.h>
+#include <../../../include/main.h>
 #include <powint.h>
 #include "stm32yyxx_ll_adc.h"
 #include "stm32l0xx_ll_system.h"
@@ -166,10 +166,10 @@ int IO::read(IOID id)
         return thisvalue;
 
     case INPUT_ANALOG:
-        if (id == AD_ShuntIOID)
+        if (id == AD_Shunt_PIN)
         {
             raw = analogRead(iodataFI[id].m_pin);
-            raw2 = analogRead(iodataFI[AD_Virtual_GndIOID].m_pin);
+            raw2 = analogRead(iodataFI[AD_Virtual_Gnd_PIN].m_pin);
             vref = analogRead(AVREF);
             vref = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
             avalue = raw;

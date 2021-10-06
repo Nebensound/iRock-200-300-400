@@ -9,5 +9,5 @@
 #include <MappingTable.h>
 
 const MappingTableRecord MappingTable[] = {MappingList};
-const unsigned int NoOfMappings = sizeof(MappingTable) / sizeof(MappingTableRecord);
+const unsigned int NoOfAllMappings = sizeof(MappingTable) / sizeof(MappingTableRecord);
 #undef AddPin

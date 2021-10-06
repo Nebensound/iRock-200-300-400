@@ -13,11 +13,27 @@ namespace Mapping {
   const unsigned int MaxVariants = 8;
   const unsigned int MaxDynamicMappings = 30;
 
+  typedef enum {
+    Ok,
+    InvalidVariant,
+    InvalidSignal,
+    AlreadyMapped,
+    TooManyPins,
+    PinNotMapped,
+    TooManyMappings,
+    ErrorLoadingDynamicMapping,
+    ErrorStoringDynamicMapping
+  } ErrorCode;
   void Init();
-  int SwitchMap(unsigned int Variant);
+  ErrorCode SwitchMap(unsigned int Variant);
   Pins::PinId GetPin(Signals::SignalId Signal, unsigned int n);
   unsigned int NoOfPins(Signals::SignalId Signal);
-  int ClearSignal(Signals::SignalId Signal);
-  int RemovePin(Signals::SignalId Signal, Pins::PinId Pin);
-  int AddPin(Signals::SignalId Signal, Pins::PinId Pin);
+  ErrorCode ClearSignal(Signals::SignalId Signal);
+  ErrorCode RemovePin(Signals::SignalId Signal, Pins::PinId Pin);
+  ErrorCode AddPin(Signals::SignalId Signal, Pins::PinId Pin);
+  ErrorCode ClearMap(void);
+  ErrorCode CopyMap(unsigned int Variant);
+  unsigned int NoOfMappings(unsigned int Variant);
+  Signals::SignalId MappedSignal(unsigned int Variant, unsigned int MappingNo);
+  Pins::PinId MappedPin(unsigned int Variant, unsigned int MappingNo);
 }

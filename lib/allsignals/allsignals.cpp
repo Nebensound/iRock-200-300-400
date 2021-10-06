@@ -46,33 +46,6 @@ SignalID IOIDtoSignalID[LastIOID] = {
 };
 
 /**
- * @brief Get IOID from Signal ID.
- *
- * @param id Signal ID
- * @param index The IOID, if there is more than one ID associated to a Signal.
- * @return IOID - LastIOID on error
- */
-static IOID getIOID(SignalID id, byte index = 0)
-{
-    IOID result[POSSIBLE_IOS_PER_SIGNAL];
-    for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
-    {
-        result[i] = LastIOID;
-    }
-
-    for (byte i = 0, j = 0; i < LastIOID; i++)
-    {
-        if (IOIDtoSignalID[i] == id)
-        {
-            result[j] = (IOID)i;
-            j++;
-        }
-        return result[index];
-    }
-    return LastIOID;
-}
-
-/**
  * @brief Initialize a signal.
  *
  * @param id SignalID
@@ -83,7 +56,7 @@ static bool AllsignalsInit(SignalID id)
     bool status = true;
     for (byte i = 0; i < POSSIBLE_IOS_PER_SIGNAL; i++)
     {
-        IOID newid = getIOID(id, i);
+        IOID newid = Allsignals::getIOID(id, i);
         if (newid == LastIOID)
         {
             if (i == 0)

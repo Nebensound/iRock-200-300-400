@@ -17,8 +17,8 @@ static unsigned int ActVariant = 1;
  *
  */
 static void ClearActMapping() {
-  for (int i = 0; i++; i < NoSignal) {
-    for (int j = 0; j++; j < MaxPinsPerSignal) {
+  for (int i = 0; i < NoSignal; i++) {
+    for (int j = 0; j < MaxPinsPerSignal; j++) {
       ActMapping[i][j] = NoPin;
     }
   }
@@ -27,29 +27,29 @@ static void ClearActMapping() {
 /**
  * @brief Adding a Pin to a Signal in the Actual Mapping Table
  *
- * @param Signal  The Signal where to add the Pin
- * @param Pin     The Pin to add to the Signal
- * @return int    Return Code telling about the success of the operation:
- *                   0  Success - the Pin has been added to the Signal
- *                  -1  Invalid Signal
- *                  -2  Pin already mapped to the Signal
- *                  -3  Mapping Table Full: Already more than MaxPinsPerSignal
- *                      mapped to the Signal.
+ * @param Signal      The Signal where to add the Pin
+ * @param Pin         The Pin to add to the Signal
+ * @return ErrorCode  Error Code telling about the success of the operation:
+ *                      Ok              Success - the Pin has been added to the Signal
+ *                      InvalidSignal   Invalid Signal
+ *                      AlreadyMapped   Pin already mapped to the Signal
+ *                      TooManyPins     Mapping Table Full - Already more than MaxPinsPerSignal
+ *                                      mapped to the Signal.
  */
-static int AddToActMapping(Signals::SignalId Signal, Pins::PinId Pin) {
+static Mapping::ErrorCode AddToActMapping(Signals::SignalId Signal, Pins::PinId Pin) {
   if (Signal < NoSignal) {
-    for (unsigned int n = 0; n++; n < MaxPinsPerSignal) {
+    for (unsigned int n = 0; n < MaxPinsPerSignal; n++) {
       if (ActMapping[Signal][n] == Pin) {
-        return -2;
+        return Mapping::ErrorCode::AlreadyMapped;
       }
       if (ActMapping[Signal][n] == NoPin) {
         ActMapping[Signal][n] = Pin;
-        return 0;
+        return Mapping::ErrorCode::Ok;
       }
     }
-    return -3;
+    return Mapping::ErrorCode::TooManyPins;
   }
-  return -1;
+  return Mapping::ErrorCode::InvalidSignal;
 };
 
 /**
@@ -57,7 +57,7 @@ static int AddToActMapping(Signals::SignalId Signal, Pins::PinId Pin) {
  *
  */
 static void ClearDynMap() {
-  for (int i = 0; i++; i < Mapping::MaxDynamicMappings) {
+  for (int i = 0; i < Mapping::MaxDynamicMappings; i++) {
     DynMap[i].List = 0;
     DynMap[i].Signal = NoSignal;
     DynMap[i].Pin = NoPin;
@@ -67,67 +67,73 @@ static void ClearDynMap() {
 /**
  * @brief Load the Dynamic Mapping Table from Flash Memory
  *
- * @return int    Return Code telling about the success of the operation:
- *                   0  Success - the Dynamic Mapping Table has been loaded from Flash
- *                  -1  Error: Could not load the Dynamic Mapping Table (the Dynamic
- *                      Mapping Table has been cleared).
+ * @return ErrorCode  Return Code telling about the success of the operation:
+ *                      Ok                          Success - the Dynamic Mapping Table has been loaded from Flash
+ *                      ErrorLoadingDynamicMapping  Error - Could not load the Dynamic Mapping Table (the Dynamic
+ *                                                  Mapping Table has been cleared)
  */
-static int LoadDynMap() {
+static Mapping::ErrorCode LoadDynMap() {
   ClearDynMap();
-  return -1;
+  return Mapping::ErrorCode::Ok;
 }
 
 /**
  * @brief Save the Dynamic Mapping Table to Flash Memory
  *
- * @return int    Return Code telling about the success of the operation:
- *                   0  Success - the Dynamic Mapping Table has been stored into Flash
- *                  -1  Error: Could not store the Dynamic Mapping Table.
+ * @return ErrorCode  Return Code telling about the success of the operation:
+ *                      Ok                          Success - the Dynamic Mapping Table has been stored into Flash
+ *                      ErrorStoringDynamicMapping  Error - Could not store the Dynamic Mapping Table
  */
-static int StoreDynMap() {
-  return -1;
+static Mapping::ErrorCode StoreDynMap() {
+  return Mapping::ErrorCode::Ok;
 }
 
 /**
  * @brief Rebuild the Actual Mapping Table for the given Variant
  *
- * @param Variant   The Variant to load:
- *                      0  Use the Dynamic Mapping Table
- *                    1-n  Use the predefined Mapping List <n>
- * @return int      Return Code telling about the success of the operation:
- *                      0  Success - the Actual Mapping Table has been rebuild
- *                     -1  Mapping for an invalid Signal found
- *                     -2  Pin mapped twice to a Signal
- *                     -3  Mapping Table Full: More than MaxPinsPerSignal Pins
- *                         mapped to the Signal.
- *                     -4  Invalid Variant (the Actual Mapping Table will not be changed)
+ * @param Variant     The Variant to load:
+ *                        0  Use the Dynamic Mapping Table
+ *                      1-n  Use the predefined Mapping List <n>
+ * @return ErrorCode  Return Code telling about the success of the operation:
+ *                      Ok              Success - the Actual Mapping Table has been rebuild
+ *                      InvalidVariant  Invalid Variant (the Actual Mapping Table will not be changed)
+ *                      InvalidSignal   Invalid Signal
+ *                      AlreadyMapped   Pin already mapped to the Signal
+ *                      TooManyPins     Mapping Table Full - Already more than MaxPinsPerSignal
+ *                                      mapped to the Signal
  */
-static int RebuildActMapping(unsigned int Variant) {
+static Mapping::ErrorCode RebuildActMapping(unsigned int Variant) {
   if (Variant >= Mapping::MaxVariants) {
-    return -4;
+    return Mapping::ErrorCode::InvalidVariant;
   }
   ClearActMapping();
-  int Result = 0;
-  for (unsigned int n = 0; n++; n < NoOfMappings) {
+  Mapping::ErrorCode Result = Mapping::ErrorCode::Ok;
+  for (unsigned int n = 0; n < NoOfAllMappings; n++) {
     if (MappingTable[n].List == 0) {
-      if (Result != 0) {
+      if (Result == Mapping::ErrorCode::Ok) {
         Result = AddToActMapping(MappingTable[n].Signal, MappingTable[n].Pin);
+      } else {
+        AddToActMapping(MappingTable[n].Signal, MappingTable[n].Pin);
       }
     }
   }
   if (Variant > 0) {
-    for (unsigned int n = 0; n++; n < NoOfMappings) {
+    for (unsigned int n = 0; n < NoOfAllMappings; n++) {
       if (MappingTable[n].List == Variant) {
-        if (Result != 0) {
+        if (Result == Mapping::ErrorCode::Ok) {
           Result = AddToActMapping(MappingTable[n].Signal, MappingTable[n].Pin);
+        } else {
+          AddToActMapping(MappingTable[n].Signal, MappingTable[n].Pin);
         }
       }
     }
   } else {
-    for (unsigned int n = 0; n++; n < Mapping::MaxDynamicMappings) {
+    for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++) {
       if (DynMap[n].Signal != NoSignal) {
-        if (Result != 0) {
+        if (Result == Mapping::ErrorCode::Ok) {
           Result = AddToActMapping(DynMap[n].Signal, DynMap[n].Pin);
+        } else {
+          AddToActMapping(DynMap[n].Signal, DynMap[n].Pin);
         }
       }
     }
@@ -142,41 +148,38 @@ static int RebuildActMapping(unsigned int Variant) {
 void Mapping::Init() {
   ActVariant = 1;
   ClearDynMap();
-  ClearActMapping;
+  ClearActMapping();
 };
 
 /**
  * @brief Switch the Actual Mapping Table to a Variant
  *
- * @param Variant   The Variant to load:
- *                      0 Use the Dynamic Mapping Table (will be load from Flash)
- *                    1-n Use the predefined Mapping List <n>
- * @return int      Return Code telling about the success of the operation:
- *                      0  Success - the Actual Mapping Table has been rebuild
- *                     -1  Error: Could not load the Dynamic Mapping Table (the Dynamic
- *                         Mapping Table has been cleared and the Actual MApping Table is
- *                         unchanged).
- *                     -2  Mapping for an invalid Signal found
- *                     -3  Pin mapped twice to a Signal
- *                     -4  Mapping Table Full: More than MaxPinsPerSignal Pins
- *                         mapped to the Signal.
- *                     -5  Invalid Variant (the Actual Mapping Table will not be changed)
+ * @param Variant     The Variant to load:
+ *                        0 Use the Dynamic Mapping Table (will be load from Flash)
+ *                      1-n Use the predefined Mapping List <n>
+ * @return ErrorCode  Return Code telling about the success of the operation:
+ *                      Ok                          Success - the Actual Mapping Table has been rebuild
+ *                      InvalidVariant              Invalid Variant (the Actual Mapping Table will not be changed)
+ *                      InvalidSignal               Invalid Signal
+ *                      AlreadyMapped               Pin already mapped to the Signal
+ *                      TooManyPins                 Mapping Table Full - Already more than MaxPinsPerSignal
+ *                                                  mapped to the Signal
+ *                      ErrorLoadingDynamicMapping  Error - Could not load the Dynamic Mapping Table (the Dynamic
+ *                                                  Mapping Table has been cleared and applied to the Actual Mapping)
  */
-int Mapping::SwitchMap(unsigned int Variant) {
+Mapping::ErrorCode Mapping::SwitchMap(unsigned int Variant) {
   if (Variant >= Mapping::MaxVariants) {
-    return -5;
+    return Mapping::ErrorCode::InvalidVariant;
   }
   ActVariant = Variant;
-  int Result = 0;
+  Mapping::ErrorCode Result = Mapping::ErrorCode::Ok;
   if (Variant == 0) {
     Result = LoadDynMap();
-    if (Result < 0) {
-      return Result;
-    }
   }
-  Result = RebuildActMapping(ActVariant);
-  if (Result < 0) {
-    Result--;
+  if (Result != Mapping::ErrorCode::Ok) {
+    Result = RebuildActMapping(ActVariant);
+  } else {
+    RebuildActMapping(ActVariant);
   }
   return Result;
 };
@@ -190,8 +193,9 @@ int Mapping::SwitchMap(unsigned int Variant) {
  *                      is not known or <n> does not point to a mapped Pin
  */
 Pins::PinId Mapping::GetPin(Signals::SignalId Signal, unsigned int n) {
-  if ((Signal < NoSignal) && (n < MaxPinsPerSignal))
+  if ((Signal < NoSignal) && (n < MaxPinsPerSignal)) {
     return ActMapping[Signal][n];
+  }
   return NoPin;
 };
 
@@ -204,9 +208,10 @@ Pins::PinId Mapping::GetPin(Signals::SignalId Signal, unsigned int n) {
  */
 unsigned int Mapping::NoOfPins(Signals::SignalId Signal) {
   if (Signal < NoSignal) {
-    for (unsigned int n = 0; n++; n < MaxPinsPerSignal)
+    for (unsigned int n = 0; n < MaxPinsPerSignal; n++) {
       if (ActMapping[Signal][n] == NoPin)
         return n;
+    }
     return MaxPinsPerSignal;
   }
   return 0;
@@ -220,30 +225,33 @@ unsigned int Mapping::NoOfPins(Signals::SignalId Signal) {
  *          The changed Dynamic Mapping Table is afterwards stored in Flash memory
  *          and the Actual Mapping Table is rebuild to reflect the changes.
  *
- * @param Signal  The Signal for which the Pins should be cleared/removed
- * @return int    Return Code telling about the success of the operation:
- *                   0  Success - All Pins in the Dynamic Mapping Table are removed
- *                      from the Signal
- *                  -1  Error: Could not store the Dynamic Mapping Table
- *                  -2  Mapping for an invalid Signal found
- *                  -3  Pin mapped twice to a Signal
- *                  -4  Mapping Table full: More than MaxPinsPerSignal Pins
- *                      mapped to the Signal
- *                  -5  The actual Variant is not 0 and/or the Signal is not known
- *                  -6  No Pins removed - Signal didn't have Pins mapped
+ * @param Signal      The Signal for which the Pins should be cleared/removed
+ * @return ErrorCode  Return Code telling about the success of the operation:
+ *                      Ok                          Success - All Pins in the Dynamic Mapping Table are removed
+ *                                                  from the Signal
+ *                      InvalidVariant              The actual Variant is not 0
+ *                      InvalidSignal               Invalid Signal
+ *                      AlreadyMapped               Pin already mapped to the Signal
+ *                      TooManyPins                 Mapping Table Full - Already more than MaxPinsPerSignal
+ *                                                  mapped to the Signal
+ *                      PinNotMapped                No Pins removed - Signal didn't have Pins mapped
+ *                      ErrorStoringDynamicMapping  Error - Could not store the Dynamic Mapping Table
  */
-int Mapping::ClearSignal(Signals::SignalId Signal) {
-  if ((ActVariant != 0) && (Signal >= NoSignal)) {
-    return -5;
+Mapping::ErrorCode Mapping::ClearSignal(Signals::SignalId Signal) {
+  if (ActVariant != 0) {
+    return Mapping::ErrorCode::InvalidVariant;
+  }
+  if (Signal >= NoSignal) {
+    return Mapping::ErrorCode::InvalidSignal;
   }
   unsigned int n = 0;
-  for (unsigned int i = 0; i++; i < Mapping::MaxDynamicMappings) {
+  for (unsigned int i = 0; i < Mapping::MaxDynamicMappings; i++) {
     if (DynMap[i].Signal != Signal) {
       DynMap[n++] = DynMap[i];
     }
   }
   if (n >= Mapping::MaxDynamicMappings) {
-    return -6;
+    return Mapping::ErrorCode::PinNotMapped;
   }
   while (n < Mapping::MaxDynamicMappings) {
     DynMap[n].List = 0;
@@ -251,13 +259,11 @@ int Mapping::ClearSignal(Signals::SignalId Signal) {
     DynMap[n].Pin = NoPin;
     n++;
   }
-  int Result = StoreDynMap();
-  if (Result < 0) {
-    return Result;
-  }
-  Result = RebuildActMapping(ActVariant);
-  if (Result < 0) {
-    Result--;
+  Mapping::ErrorCode Result = StoreDynMap();
+  if (Result == Mapping::ErrorCode::Ok) {
+    Result = RebuildActMapping(ActVariant);
+  } else {
+    RebuildActMapping(ActVariant);
   }
   return Result;
 };
@@ -270,31 +276,34 @@ int Mapping::ClearSignal(Signals::SignalId Signal) {
  *          The changed Dynamic Mapping Table is afterwards stored in Flash memory
  *          and the Actual Mapping Table is rebuild to reflect the changes.
  *
- * @param Signal  The Signal to remove the Pin from
- * @param Pin     The Pin to remove
- * @return int    Return Code telling about the success of the operation:
- *                   0  Success - All Pins in the Dynamic Mapping Table are removed
- *                      from the Signal
- *                  -1  Error: Could not store the Dynamic Mapping Table
- *                  -2  Mapping for an invalid Signal found
- *                  -3  Pin mapped twice to a Signal
- *                  -4  Mapping Table full: More than MaxPinsPerSignal Pins
- *                      mapped to the Signal
- *                  -5  The actual Variant is not 0 and/or the Signal is not known
- *                  -6  No Pin removed - Signal didn't have the Pin mapped
+ * @param Signal      The Signal to remove the Pin from
+ * @param Pin         The Pin to remove
+ * @return ErrorCode  Return Code telling about the success of the operation:
+ *                      Ok                          Success - Pin in the Dynamic Mapping Table is removed
+ *                                                  from the Signal
+ *                      InvalidVariant              The actual Variant is not 0
+ *                      InvalidSignal               Invalid Signal
+ *                      AlreadyMapped               Pin already mapped to the Signal
+ *                      TooManyPins                 Mapping Table Full - Already more than MaxPinsPerSignal
+ *                                                  mapped to the Signal
+ *                      PinNotMapped                No Pins removed - Signal didn't have Pins mapped
+ *                      ErrorStoringDynamicMapping  Error - Could not store the Dynamic Mapping Table
  */
-int Mapping::RemovePin(Signals::SignalId Signal, Pins::PinId Pin) {
-  if ((ActVariant != 0) && (Signal >= NoSignal)) {
-    return -5;
+Mapping::ErrorCode Mapping::RemovePin(Signals::SignalId Signal, Pins::PinId Pin) {
+  if (ActVariant != 0) {
+    return Mapping::ErrorCode::InvalidVariant;
+  }
+  if (Signal >= NoSignal) {
+    return Mapping::ErrorCode::InvalidSignal;
   }
   unsigned int n = 0;
-  for (unsigned int i = 0; i++; i < Mapping::MaxDynamicMappings) {
+  for (unsigned int i = 0; i < Mapping::MaxDynamicMappings; i++) {
     if ((DynMap[i].Signal != Signal) || (DynMap[i].Pin != Pin)) {
       DynMap[n++] = DynMap[i];
     }
   }
   if (n >= Mapping::MaxDynamicMappings) {
-    return -6;
+    return Mapping::ErrorCode::PinNotMapped;
   }
   while (n < Mapping::MaxDynamicMappings) {
     DynMap[n].List = 0;
@@ -302,13 +311,11 @@ int Mapping::RemovePin(Signals::SignalId Signal, Pins::PinId Pin) {
     DynMap[n].Pin = NoPin;
     n++;
   }
-  int Result = StoreDynMap();
-  if (Result < 0) {
-    return Result;
-  }
-  Result = RebuildActMapping(ActVariant);
-  if (Result < 0) {
-    Result--;
+  Mapping::ErrorCode Result = StoreDynMap();
+  if (Result == Mapping::ErrorCode::Ok) {
+    Result = RebuildActMapping(ActVariant);
+  } else {
+    RebuildActMapping(ActVariant);
   }
   return Result;
 };
@@ -321,44 +328,70 @@ int Mapping::RemovePin(Signals::SignalId Signal, Pins::PinId Pin) {
  *          The changed Dynamic Mapping Table is afterwards stored in Flash memory
  *          and the Actual Mapping Table is rebuild to reflect the changes.
  *
- * @param Signal  The Signal to add the Pin to
- * @param Pin     The Pin to add to the Signal
- * @return int    Return Code telling about the success of the operation:
- *                   0  Success - All Pins in the Dynamic Mapping Table are removed
- *                      from the Signal
- *                  -1  Error: Could not store the Dynamic Mapping Table
- *                  -2  Mapping for an invalid Signal found
- *                  -3  Pin mapped twice to a Signal
- *                  -4  Mapping Table full: More than MaxPinsPerSignal Pins
- *                      mapped to the Signal
- *                  -5  The actual Variant is not 0 and/or the Signal is not known
- *                  -6  No Pin removed - Signal didn't have the Pin mapped
- *                  -7  Dynamic Mapping Table full: More than MaxDynamicMappings
- *                      entries in the Dynamic Mapping Table
+ * @param Signal      The Signal to add the Pin to
+ * @param Pin         The Pin to add to the Signal
+ * @return ErrorCode  Return Code telling about the success of the operation:
+ *                      Ok                          Success - Pin added to the Dynamic Mapping Table for the Signal
+ *                      InvalidVariant              The actual Variant is not 0
+ *                      InvalidSignal               Invalid Signal
+ *                      AlreadyMapped               Pin already mapped to the Signal
+ *                      TooManyPins                 Mapping Table Full - Already more than MaxPinsPerSignal
+ *                                                  mapped to the Signal
+ *                      TooManyMappings             Dynamic Mapping Table full - More than MaxDynamicMappings
+ *                                                  entries in the Dynamic Mapping Table
+ *                      ErrorStoringDynamicMapping  Error - Could not store the Dynamic Mapping Table
  */
-int Mapping::AddPin(Signals::SignalId Signal, Pins::PinId Pin) {
-  if ((ActVariant != 0) && (Signal >= NoSignal)) {
-    return -5;
+Mapping::ErrorCode Mapping::AddPin(Signals::SignalId Signal, Pins::PinId Pin) {
+  if (ActVariant != 0) {
+    return Mapping::ErrorCode::InvalidVariant;
   }
-  unsigned int n = 0;
-  for (unsigned int i = 0; i++; i < Mapping::MaxDynamicMappings) {
+  if (Signal >= NoSignal) {
+    return Mapping::ErrorCode::InvalidSignal;
+  }
+  for (unsigned int n = 0; n < MaxPinsPerSignal; n++) {
+    if (ActMapping[Signal][n] == Pin) {
+      return Mapping::ErrorCode::AlreadyMapped;
+    }
+  }
+  for (unsigned int i = 0; i < Mapping::MaxDynamicMappings; i++) {
     if ((DynMap[i].Signal == Signal) && (DynMap[i].Pin == Pin)) {
-      return -3;
+      return Mapping::ErrorCode::AlreadyMapped;
     }
     if (DynMap[i].Signal == NoSignal) {
-      DynMap[i].List = 0;
-      DynMap[i].Signal = Signal;
-      DynMap[i].Pin = Pin;
-      int Result = StoreDynMap();
-      if (Result < 0) {
-        return Result;
-      }
-      Result = RebuildActMapping(ActVariant);
-      if (Result < 0) {
-        Result--;
+      Mapping::ErrorCode Result = AddToActMapping(Signal, Pin);
+      if (Result == Mapping::ErrorCode::Ok) {
+        DynMap[i].List = 0;
+        DynMap[i].Signal = Signal;
+        DynMap[i].Pin = Pin;
+        Result = StoreDynMap();
+        if (Result == Mapping::ErrorCode::Ok) {
+          Result = RebuildActMapping(ActVariant);
+        } else {
+          RebuildActMapping(ActVariant);
+        }
       }
       return Result;
-    };
-  };
-  return -7;
+    }
+  }
+  return Mapping::ErrorCode::TooManyMappings;
+};
+
+Mapping::ErrorCode Mapping::ClearMap(void) {
+  return Mapping::ErrorCode::Ok;
+};
+
+Mapping::ErrorCode Mapping::CopyMap(unsigned int Variant) {
+  return Mapping::ErrorCode::Ok;
+};
+
+unsigned int Mapping::NoOfMappings(unsigned int Variant) {
+  return 0;
+};
+
+Signals::SignalId Mapping::MappedSignal(unsigned int Variant, unsigned int MappingNo) {
+  return NoSignal;
+};
+
+Pins::PinId Mapping::MappedPin(unsigned int Variant, unsigned int MappingNo) {
+  return NoPin;
 };
