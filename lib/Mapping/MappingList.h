@@ -19,4 +19,6 @@
 */
 #define MappingList \
 MapPin(0, AD_Charge, PinPA0) \
-MapPin(0, AD_Load, PinPA1)
+MapPin(1, AD_Load, PinPA2) \
+MapPin(0, AD_Load, PinPA1) \
+MapPin(1, AD_Load, PinPA3)

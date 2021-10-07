@@ -376,22 +376,177 @@ Mapping::ErrorCode Mapping::AddPin(Signals::SignalId Signal, Pins::PinId Pin) {
   return Mapping::ErrorCode::TooManyMappings;
 };
 
+/**
+ * @brief Clear the complete Dynamic Mapping Table
+ *
+ * @return ErrorCode  Return Code telling about the success of the operation:
+ *                      Ok                          Success - The Dynamic Mapping Table has been cleared
+ *                      InvalidVariant              The actual Variant is not 0
+ *                      InvalidSignal               Invalid Signal
+ *                      AlreadyMapped               Pin already mapped to the Signal
+ *                      TooManyPins                 Mapping Table Full - Already more than MaxPinsPerSignal
+ *                                                  mapped to the Signal
+ *                      TooManyMappings             Dynamic Mapping Table full - More than MaxDynamicMappings
+ *                                                  entries in the Dynamic Mapping Table
+ *                      ErrorStoringDynamicMapping  Error - Could not store the Dynamic Mapping Table
+ */
 Mapping::ErrorCode Mapping::ClearMap(void) {
-  return Mapping::ErrorCode::Ok;
+  if (ActVariant != 0) {
+    return Mapping::ErrorCode::InvalidVariant;
+  }
+  ClearDynMap();
+  Mapping::ErrorCode Result = StoreDynMap();
+  if (Result == Mapping::ErrorCode::Ok) {
+    Result = RebuildActMapping(ActVariant);
+  } else {
+    RebuildActMapping(ActVariant);
+  }
+  return Result;
 };
 
+/**
+ * @brief Copy a Variant into the Dynamic Mapping Table
+ *
+ * @param Variant     The Variant to copy into the Dynamic Mapping Table
+ * @return ErrorCode  Return Code telling about the success of the operation:
+ *                      Ok                          Success - The Dynamic Mapping Table has been cleared
+ *                      InvalidVariant              The actual Variant is not 0 or the specifiec Variant to
+ *                                                  copy from is invalid
+ *                      InvalidSignal               Invalid Signal
+ *                      AlreadyMapped               Pin already mapped to the Signal
+ *                      TooManyPins                 Mapping Table Full - Already more than MaxPinsPerSignal
+ *                                                  mapped to the Signal
+ *                      TooManyMappings             Dynamic Mapping Table full - More than MaxDynamicMappings
+ *                                                  entries in the Dynamic Mapping Table, there may be other
+ *                                                  mappings for the Variant which are not copied, the partial
+ *                                                  list of Dynamic Mappings will be activated
+ *                      ErrorStoringDynamicMapping  Error - Could not store the Dynamic Mapping Table
+ */
 Mapping::ErrorCode Mapping::CopyMap(unsigned int Variant) {
-  return Mapping::ErrorCode::Ok;
+  if (ActVariant != 0) {
+    return Mapping::ErrorCode::InvalidVariant;
+  }
+  if (Variant >= Mapping::MaxVariants) {
+    return Mapping::ErrorCode::InvalidVariant;
+  }
+  ClearDynMap();
+  Mapping::ErrorCode Result = Mapping::ErrorCode::Ok;
+  unsigned int n = 0;
+  for (unsigned int i = 0; i < NoOfAllMappings; i++) {
+    if (MappingTable[i].List == Variant) {
+      DynMap[n++] = MappingTable[i];
+    }
+    if (n >= Mapping::MaxDynamicMappings) {
+      Result = Mapping::ErrorCode::TooManyMappings;
+      break;
+    }
+  }
+  if (Result == Mapping::ErrorCode::Ok) {
+    Result = StoreDynMap();
+  } else {
+    StoreDynMap();
+  }
+  if (Result == Mapping::ErrorCode::Ok) {
+    Result = RebuildActMapping(ActVariant);
+  } else {
+    RebuildActMapping(ActVariant);
+  }
+  return Result;
 };
 
+/**
+ * @brief Get the number of Mappings in a Variant
+ *
+ * @details If the Variant given is 0 the Dynamic Mapping Table is
+ *          referenced, otherwise the hard-coded Variant from the
+ *          main Mapping Table is referenced
+ *
+ * @param Variant   The Variant to report about (0 means Dynamic Mapping Table)
+ * @return int      The number of Mappings for the referenced Variant or -1 in Case of an error
+ */
 unsigned int Mapping::NoOfMappings(unsigned int Variant) {
-  return 0;
+  if (Variant >= Mapping::MaxVariants) {
+    return -1;
+  }
+  unsigned int n = 0;
+  if (Variant != 0) {
+    for (unsigned int i = 0; i < NoOfAllMappings; i++) {
+      if (MappingTable[i].List == Variant) {
+        n++;
+      }
+    }
+  } else {
+    for (unsigned int i = 0; i < MaxDynamicMappings; i++) {
+      if (DynMap[i].Signal != NoSignal) {
+        n++;
+      }
+    }
+  }
+  return n;
 };
 
+/**
+ * @brief Get the Signal of a Mapping in a Variant
+ *
+ * @details If the Variant given is 0 the Dynamic Mapping Table is
+ *          referenced, otherwise the hard-coded Variant from the
+ *          main Mapping Table is referenced
+ *
+ * @param Variant     The Variant to report about (0 means Dynamic Mapping Table)
+ * @param MappingNo   The number of the Mapping in the Variant to report about
+ * @return SignalId   The Signal mapped in the referenced Mapping or NoSignal in case of an error
+ */
 Signals::SignalId Mapping::MappedSignal(unsigned int Variant, unsigned int MappingNo) {
+  if (Variant >= Mapping::MaxVariants) {
+    return NoSignal;
+  }
+  unsigned int n = 0;
+  if (Variant != 0) {
+    for (unsigned int i = 0; i < NoOfAllMappings; i++) {
+      if (MappingTable[i].List == Variant) {
+        if (n == MappingNo) {
+          return MappingTable[i].Signal;
+        }
+        n++;
+      }
+    }
+  } else {
+    if (MappingNo < MaxDynamicMappings) {
+      return DynMap[MappingNo].Signal;
+    }
+  }
   return NoSignal;
 };
 
+/**
+ * @brief Get the Pin of a Mapping in a Variant
+ *
+ * @details If the Variant given is 0 the Dynamic Mapping Table is
+ *          referenced, otherwise the hard-coded Variant from the
+ *          main Mapping Table is referenced
+ *
+ * @param Variant     The Variant to report about (0 means Dynamic Mapping Table)
+ * @param MappingNo   The number of the Mapping in the Variant to report about
+ * @return SignalId   The Pin mapped in the referenced Mapping or NoPin in case of an error
+ */
 Pins::PinId Mapping::MappedPin(unsigned int Variant, unsigned int MappingNo) {
+  if (Variant >= Mapping::MaxVariants) {
+    return NoPin;
+  }
+  unsigned int n = 0;
+  if (Variant != 0) {
+    for (unsigned int i = 0; i < NoOfAllMappings; i++) {
+      if (MappingTable[i].List == Variant) {
+        if (n == MappingNo) {
+          return MappingTable[i].Pin;
+        }
+        n++;
+      }
+    }
+  } else {
+    if (MappingNo < MaxDynamicMappings) {
+      return DynMap[MappingNo].Pin;
+    }
+  }
   return NoPin;
 };
