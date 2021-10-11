@@ -41,7 +41,7 @@ typedef struct
 #define Pin(PinId, PinNo, Type, Gain, Offset, Precision, Inverted, Generic, Description) \
   PinId,
 
-#include "PinList.h"
+#include <PinList.h>
 
 typedef enum { PinList NoPin } PinTable_Id;
 #undef Pin

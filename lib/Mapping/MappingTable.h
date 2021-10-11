@@ -26,7 +26,7 @@ typedef struct
 #define MapPin(List, SignalId, PinId) \
   {List, SignalId, PinId},
 
-#include "MappingList.h"
+#include <MappingList.h>
 
 extern const MappingTableRecord MappingTable[];
 extern const unsigned int NoOfAllMappings;
