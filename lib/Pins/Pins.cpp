@@ -9,6 +9,159 @@
 using namespace Pins;
 
 /**
+ * @brief Configure a Pin
+ *
+ * @param Pin The pin to configure
+ */
+static void ConfigurePin(PinId Pin) {
+  if (Pin >= NoPin) {
+    return;
+  }
+  switch (PinTable[Pin].Type) {
+    case DigitalInputPin:
+      pinMode(PinTable[Pin].PinNo, INPUT);
+      return;
+    case DigitalInputPullUpPin:
+      pinMode(PinTable[Pin].PinNo, INPUT_PULLUP);
+      return;
+    case DigitalInputPullDownPin:
+      pinMode(PinTable[Pin].PinNo, INPUT_PULLDOWN);
+      return;
+    case DigitalOutputPin:
+      pinMode(PinTable[Pin].PinNo, OUTPUT);
+      return;
+    case DigitalOutputOpenDrainPin:
+      pinMode(PinTable[Pin].PinNo, OUTPUT_OPEN_DRAIN);
+      return;
+    case AnalogInputPin:
+      pinMode(PinTable[Pin].PinNo, INPUT);
+      return;
+    case AnalogOutputPin:
+      return;
+    case VrefIntExternPin:
+      switch (PinTable[Pin].PinNo) {
+        case PB0:
+          HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB0);
+          return;
+        case PB1:
+          HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB1);
+          return;
+        default:
+          HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_NONE);
+          return;
+      }
+    case NotAPin:
+    default:
+      return;
+  }
+}
+
+/**
+ * @brief Initialise the Pins Module
+ *
+ * @details During the initialisation also the Pins will be configured
+ *
+ */
+void Pins::Init(void) {
+  for (unsigned int n = 0; n < NoPin; n++) {
+    ConfigurePin((PinId)n);
+  }
+}
+
+/**
+ * @brief Write a Digital Output
+ *
+ * @param Pin     Id of the Pin to write
+ * @param Value   The Value to write to the Pin
+ */
+void Pins::WriteDigital(PinId Pin, bool Value)
+{
+  if (Pin >= NoPin) {
+    return;
+  }
+  switch (PinTable[Pin].Type) {
+    case DigitalOutputPin:
+    case DigitalOutputOpenDrainPin:
+      digitalWrite(PinTable[Pin].PinNo, Value);
+      return;
+    default:
+      return;
+  }
+}
+
+/**
+ * @brief Write an Analog Output
+ *
+ * @param Pin     Id of the Pin to write
+ * @param Value   The Value to write to the Pin
+ */
+void Pins::WriteAnalog(PinId Pin, int Value)
+{
+  if (Pin >= NoPin) {
+    return;
+  }
+  switch (PinTable[Pin].Type) {
+    case AnalogOutputPin:
+      analogWrite(PinTable[Pin].PinNo, Value);
+      return;
+    default:
+      return;
+  }
+}
+
+/**
+ * @brief Write a Digital Output
+ *
+ * @param Pin     Id of the Pin to write
+ * @param Value   The Value to write to the Pin
+ */
+bool Pins::ReadDigital(PinId Pin)
+{
+  if (Pin >= NoPin) {
+    return false;
+  }
+  switch (PinTable[Pin].Type) {
+    case DigitalInputPin:
+    case DigitalInputPullUpPin:
+    case DigitalInputPullDownPin:
+      if (digitalRead(PinTable[Pin].PinNo) == HIGH) {
+        if (PinTable[Pin].Inverted) {
+          return false;
+        } else {
+          return true;
+        }
+      } else {
+        if (PinTable[Pin].Inverted) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+    default:
+      return false;
+  }
+}
+
+/**
+ * @brief Write an Analog Output
+ *
+ * @param Pin     Id of the Pin to write
+ * @param Value   The Value to write to the Pin
+ */
+int Pins::ReadAnalog(PinId Pin)
+{
+  if (Pin >= NoPin) {
+    return false;
+  }
+  switch (PinTable[Pin].Type) {
+    case AnalogInputPin:
+      return analogRead(PinTable[Pin].PinNo);
+    default:
+      return false;
+  }
+}
+
+/**
  * @brief Get the name of a Pin
  *
  * @param Id            The Pin to get the name

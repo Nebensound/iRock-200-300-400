@@ -9,6 +9,14 @@
 using namespace Signals;
 
 /**
+ * @brief Initialise the Signals Module
+ *
+ */
+void Signals::Init() {
+  return;
+}
+
+/**
  * @brief Get the name of a Signal
  *
  * @param Id            The Signal which name we want

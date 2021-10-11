@@ -36,43 +36,33 @@ void setup()
   Serial.begin(9600);
   while (!Serial)
     ;
+  Pins::Init();
+  Signals::Init();
+  Mapping::Init();
+
 //  Allsignals::setup(true);
   cli.setup();
 //  LowPower.begin();
   // LowPower.enableWakeupFrom(&Serial, loop);
 
 //  Allsignals::blink(LED1SignalID, 1000, true);
-  Mapping::Init();
   Serial.println(Signals::Name(AD_Charge));
   Serial.println(Pins::Name(PinPA1));
-  pinMode(LED1_PIN, OUTPUT);
 }
 
 void loop()
 {
-//  Allsignals::write(GPO_ChargeSignalID, Allsignals::read(Main_SwitchSignalID, false));
-//  Allsignals::write(GPO_LoadSignalID, Allsignals::read(Load_switched_SwitchSignalID, false));
-//  Allsignals::write(GPO_Load_swSignalID, Allsignals::read(GPI_3SignalID, false));
-
-//  Allsignals::write(BU_C1SignalID, Allsignals::read(DIP1SignalID, false));
-//  Allsignals::write(BU_C2SignalID, Allsignals::read(DIP2SignalID, false));
-//  Allsignals::write(BU_C3SignalID, Allsignals::read(DIP3SignalID, false));
-//  Allsignals::write(BU_C4SignalID, Allsignals::read(GPI_4SignalID, false));
-
-digitalWrite(LED1_PIN, HIGH);
-delay(1000);
-digitalWrite(LED1_PIN, LOW);
-delay(1000);
-
+  Pins::WriteDigital(PinPB15,true);
+  Pins::WriteDigital(PinPB14,false);
+  Pins::WriteDigital(PinPB13,true);
+  Pins::WriteDigital(PinPB12,false);
+  Pins::WriteDigital(PinPB11,true);
+  delay(500);
+  Pins::WriteDigital(PinPB15,false);
+  Pins::WriteDigital(PinPB14,true);
+  Pins::WriteDigital(PinPB13,false);
+  Pins::WriteDigital(PinPB12,true);
+  Pins::WriteDigital(PinPB11,false);
+  delay(500);
   taskManager.runLoop();
-  /* int millisDelay = (taskManager.microsToNextTask() / 1000UL);
-  if (millisDelay > 100)
-  {
-    Serial.println(millisDelay);
-    delay(10);
-    // LowPower.idle(millisDelay - 20);
-    // LowPower.sleep(millisDelay - 10);
-    LowPower.deepSleep(millisDelay - 30);
-    // LowPower.shutdown(millisDelay - 10);
-  } */
 }

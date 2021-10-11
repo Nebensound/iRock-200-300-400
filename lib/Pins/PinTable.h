@@ -22,6 +22,7 @@ typedef enum {
   DigitalInputPullUpPin,
   DigitalInputPullDownPin,
   DigitalOutputPin,
+  DigitalOutputOpenDrainPin,
   VrefIntExternPin
 } PinTable_Type;
 

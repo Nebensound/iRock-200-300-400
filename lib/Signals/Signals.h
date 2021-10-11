@@ -12,6 +12,7 @@ namespace Signals {
   typedef SignalTable_Id SignalId;
   typedef SignalTable_Type SignalType;
 
+  void Init();
   const char *Name(SignalId Id);
   const char *Description(SignalId Id);
   const char *Unit(SignalId Id);

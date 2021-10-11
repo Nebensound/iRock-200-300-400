@@ -12,6 +12,11 @@ namespace Pins {
   typedef PinTable_Id PinId;
   typedef PinTable_Type PinType;
 
+  void Init();
+  void WriteDigital(PinId Pin, bool Value);
+  void WriteAnalog(PinId Pin, int Value);
+  bool ReadDigital(PinId Pin);
+  int ReadAnalog(PinId Pin);
   const char *Name(PinId Id);
   const char *Description(PinId Id);
   PinType Type(PinId Id);
