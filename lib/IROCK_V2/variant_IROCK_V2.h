@@ -257,14 +257,14 @@
 // defining variables for Main_Switch
 #define Main_Switch_EXISTS
 #define Main_Switch_PIN PB6
-#define Main_Switch_INVERT
 #define Main_Switch_TYPE INPUT_PULLUP
+#define Main_Switch_INVERT
 
 // defining variables for Load_switched_Switch
 #define Load_switched_Switch_EXISTS
 #define Load_switched_Switch_PIN PB7
-#define Load_switched_Switch_INVERT
 #define Load_switched_Switch_TYPE INPUT_PULLUP
+#define Load_switched_Switch_INVERT
 
 // defining variables for GPI_3
 #define GPI_3_EXISTS

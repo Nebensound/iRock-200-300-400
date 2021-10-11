@@ -12,13 +12,15 @@ byte digits = DIGITS;
 
 void printtoserial()
 {
-  /* Allsignals::print(MP_C1SignalID, RAW);
-  Allsignals::print(MP_C2SignalID, RAW);
-  Allsignals::print(MP_C3SignalID, RAW);
-  Allsignals::print(MP_C4SignalID, RAW); */
+  Allsignals::print(MP_C1SignalID, MEAN);
+  Allsignals::print(MP_C2SignalID, MEAN);
+  Allsignals::print(MP_C3SignalID, MEAN);
+  Allsignals::print(MP_C4SignalID, MEAN);
 
-  Allsignals::print(AD_ShuntSignalID, MEAN);
+  //Allsignals::print(AD_ShuntSignalID, MEAN);
 
+  Allsignals::print(Main_SwitchSignalID, RAW);
+  Allsignals::print(Load_switched_SwitchSignalID, RAW);
   /*Allsignals::print(AD_LoadSignalID, RAW);
   Allsignals::print(AD_Load_swSignalID, RAW);  
   Allsignals::print(MP_ChargeSignalID, RAW);
@@ -58,7 +60,7 @@ void loop()
 {
   Allsignals::write(GPO_ChargeSignalID, Allsignals::read(Main_SwitchSignalID, false));
   Allsignals::write(GPO_LoadSignalID, Allsignals::read(Load_switched_SwitchSignalID, false));
-  Allsignals::write(GPO_Load_swSignalID, Allsignals::read(GPI_3SignalID, false));
+  //Allsignals::write(GPO_Load_swSignalID, Allsignals::read(GPI_3SignalID, false));
 
   Allsignals::write(BU_C1SignalID, Allsignals::read(DIP1SignalID, false));
   Allsignals::write(BU_C2SignalID, Allsignals::read(DIP2SignalID, false));
