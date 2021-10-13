@@ -16,7 +16,8 @@
 
 // sets the possible IO's per signal.
 #define POSSIBLE_IOS_PER_SIGNAL 1
-#define UPDATE_INTERVAL 500
+#define UPDATE_INTERVAL 100
+#define MEAN_ARRAY_LENGTH 20
 
 #ifndef POSSIBLE_IOS_PER_SIGNAL
 #define POSSIBLE_IOS_PER_SIGNAL 1
@@ -59,6 +60,7 @@ struct Analogvalue
     int m_min;  // min of analog values since start of runtime
     int m_mean; // mean (divided integral) of analog values since start of runtime
     int m_max;  // max of analog values since start of runtime
+    int m_mean_array[MEAN_ARRAY_LENGTH];
 };
 
 /**
@@ -154,6 +156,6 @@ namespace Allsignals
     bool button(SignalID id, bool istbutton);
     bool button(SignalID id);
     void blink(SignalID id, unsigned int time, bool continues = false);
-    void print(SignalID id);
+    void print(SignalID id, Analogvaluetype type);
     void print();
 };
