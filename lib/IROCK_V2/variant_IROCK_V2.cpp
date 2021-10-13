@@ -50,22 +50,22 @@ const PinName digitalPin[] = {
     PC_0,  // D33/A10
     PC_1,  // D34/A11
     PC_2,  // D35/A12
-    PC_3,
-    PC_4,  // D36/A13
-    PC_5,  // D37/A14
-    PC_6,  // D38
-    PC_7,  // D39
-    PC_8,  // D40
-    PC_9,  // D41
-    PC_10, // D42
-    PC_11, // D43
-    PC_12, // D44
-    PC_13, // D45
-    PC_14, // D46
-    PC_15, // D47
-    PD_2,  // D48
-    PH_0,  // D49
-    PH_1   // D50
+    PC_3,  // D36/A13
+    PC_4,  // D37/A14
+    PC_5,  // D38
+    PC_6,  // D39
+    PC_7,  // D40
+    PC_8,  // D41
+    PC_9,  // D42
+    PC_10, // D43
+    PC_11, // D44
+    PC_12, // D45
+    PC_13, // D46
+    PC_14, // D47
+    PC_15, // D48
+    PD_2,  // D49
+    PH_0,  // D50
+    PH_1   // D51
 };
 
 // Analog (Ax) pin number array
