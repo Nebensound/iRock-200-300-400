@@ -32,17 +32,20 @@ typedef struct
   int PinNo;
   PinTable_Type Type;
   char Description[PinTableDescriptionLength + 1];
-  int Gain;
-  int Offset;
-  int Precision;
+  float Gain;
+  float Offset;
   bool Inverted;
   bool Generic;
 } PinTableRecord;
 
-#define Pin(PinId, PinNo, Type, Gain, Offset, Precision, Inverted, Generic, Description) \
+#define Pin(PinId, PinNo, Type, Gain, Offset, Inverted, Generic, Description) \
   PinId,
 
+#ifdef UNIT_TEST
+#include <PinListTest.h>
+#else
 #include <PinList.h>
+#endif
 
 typedef enum { PinList NoPin } PinTable_Id;
 #undef Pin

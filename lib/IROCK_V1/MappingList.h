@@ -18,7 +18,7 @@
 * Please define here the list of all Mappings
 */
 #define MappingList \
-MapPin(0, AD_Charge, PinPA0) \
-MapPin(1, AD_Load, PinPA2) \
-MapPin(0, AD_Load, PinPA1) \
-MapPin(1, AD_Load, PinPA3)
+    MapPin(0, AD_Charge, PinPA0) \
+    MapPin(1, AD_Load, PinPA2) \
+    MapPin(0, AD_Load, PinPA1) \
+    MapPin(1, AD_Load, PinPA3)

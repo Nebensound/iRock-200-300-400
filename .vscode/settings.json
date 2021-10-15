@@ -24,6 +24,7 @@
         "ATEMP",
         "AVREF",
         "Batt",
+        "Decs",
         "iodata",
         "IOID",
         "IROCK",

@@ -9,6 +9,9 @@
 #include <Pins.h>
 #include <Signals.h>
 #include <Mapping.h>
+#include <Scale.h>
+
+#ifndef UNIT_TEST
 
 Cli cli;
 byte digits = DIGITS;
@@ -30,10 +33,11 @@ void printtoserial()
   Allsignals::print(MP_Load_sw_USignalID, RAW); */
 }
 
+int n = 0;
 void setup()
 {
 
-  Serial.begin(9600);
+  Serial.begin(115200);
   while (!Serial)
     ;
   Pins::Init();
@@ -42,10 +46,7 @@ void setup()
 
 //  Allsignals::setup(true);
   cli.setup();
-//  LowPower.begin();
-  // LowPower.enableWakeupFrom(&Serial, loop);
-
-//  Allsignals::blink(LED1SignalID, 1000, true);
+  delay(2000);
   Serial.println(Signals::Name(AD_Charge));
   Serial.println(Pins::Name(PinPA1));
 }
@@ -65,4 +66,18 @@ void loop()
   Pins::WriteDigital(PinPB11,false);
   delay(500);
   taskManager.runLoop();
+
+  Serial.print(n++);
+  Serial.print(": ");
+  for (int i = 0; i < NoPin; i++) {
+    if (Pins::Type((Pins::PinId)i) == AnalogInputPin) {
+      Serial.print(Pins::Name((Pins::PinId)i));
+      Serial.print("=");
+      Serial.print(Pins::ReadAnalog((Pins::PinId)i), 4);
+      Serial.print(" ");
+    }
+  }
+  Serial.println();
 }
+
+#endif

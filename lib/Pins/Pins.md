@@ -22,8 +22,6 @@ A Pin consists of the following attributes:
 
 * ***Offset***: This is the scaling Offset for the Pin (please see section Scaling of Pin Values).
 
-* ***Precision***: This is the scaling Precision for the Pin (please see section Scaling of Pin Values).
-
 * ***Inverted***: Defining if a Digital Pin is inverted or not.
 
 * ***Generic***: This boolean attribute defines if a Pin is a Generic Pin and can be added to a Signal at run-time. Only Output Pins can be dynamically added to Signals at run-time. For other Pins the attribute is ignored and should be set to false.
@@ -54,70 +52,71 @@ Pins support multiple types of Pins. Depending on the *PinType* which is an enum
 
 * ***AnalogOutputPin***: This is an Analog Output Pin which allows to set analog values. Values are scaled automatically with the defined scale if defined.
 
-* ***DigitalInput***: This is a Digital Input Pin which allows to read digital values.
+* ***DigitalInputPin***: This is a Digital Input Pin which allows to read digital values.
 
-* ***DigitalOutput***: This is a Digital Output Pin which allows to set digital values.
+* ***DigitalInputPullUpPin***: This is a Digital Input Pin with Pull-Up which allows to read digital values.
 
-* ***Switch***: This is a Switch Input Pin which allows to read the value of a switch.
+* ***DigitalInputPullUpPin***: This is a Digital Input Pin with Pull-Up which allows to read digital values.
 
-* ***Button***: This is a Button Input Pin which allows to read the value of a button. It provides also the status of a toggled value which can be switched on and off with the button.
+* ***DigitalInputPullDownPin***: This is a Digital Input Pin with Pull-Down which allows to read digital values.
+
+* ***DigitalOutputPin***: This is a Digital Output Pin which allows to set digital values.
+
+* ***DigitalOutputOpenDrainPin***: This is an Open Drain Digital Output Pin which allows to set digital values.
+
+* ***VrefIntExternPin***: This is a special Pin type which defines this Pin to Output the internal Reference voltage. This can only be defined for particular Pins please check the documentation of your processor. No value can be set or read for a Pin of that type.
 
 ## Scaling of Pin Values
 
-Analog Pins can be scaled. Scaling means that the read value or the value set will be converted into an "raw" value which is then used to get/set the Pin.
+Analog Pins can be scaled. Scaling means that the "raw" value read or the value set will be converted into or from a scaled value which is visible to the application. The value visible to the application is a float value. There are also functions to read and set the "raw" values.
 
-The conversion is using three parameters:
+The conversion is using two parameters:
 
 * ***Gain***: Gain is the factor the Pin value is multiplied with.
 
 * ***Offset***: Offset is added to the Pin value.
 
-* ***Precision***: Specifies how many digits *Gain* and *Offset* have to allow to define precise parameters with a defined number of digits.
-
 > ## Tip
 >
 > If you do not want any scaling to happen use the following values:
 >
-> * *Gain* = 0
-> * *Offset* = 0
-> * *Precision* = 0
+> * *Gain* = 0.0
+> * *Offset* = 0.0
 
 An example of an Analog Input Pin makes the scaling easier to understand:
 
 * Input
   * Pin Value: 4711
-  * Gain: 5
-  * Offset: -7110
-  * Precision: 1
+  * Gain: 0.5
+  * Offset: -711.0
 
 * Calculation
   * Gain -> 0.5
-  * Offset -> -711
-  * "raw" -> (4711 + Offset) x Gain
-          -> (4711 + -711) x 0.5
-          -> 4000 x 0.5
-          -> 2000
+  * Offset -> -711.0
+  * -> (4711 + Offset) x Gain
+    -> (4711 + -711.0) x 0.5
+    -> 4000.0 x 0.5
+    -> 2000.0
 
 * Output
-  * "raw" value: 2000
+  * value: 2000.0
 
 In the case of an Input the calculation is exactly as above shown. In case of an Output the calculation is different as the following sample shows:
 
 * Input
-  * "raw": 2000
-  * Gain: 5
-  * Offset: -7110
-  * Precision: 1
+  * Value: 2000.0
+  * Gain: 0.5
+  * Offset: -711.0
 
 * Calculation
   * Gain -> 0.5
-  * Offset -> -711
-  * Pin Value -> (2000 / Gain) - Offset
-              -> (2000 / 0.5) - -711
-              -> 4000 + 711
-              -> 4711
+  * Offset -> -711.0
+  * -> (2000.0 / Gain) - Offset
+    -> (2000.0 / 0.5) - -711.0
+    -> 4000.0 + 711.0
+    -> 4711
 
 * Output
-  * Pin Value: 4711
+  * "raw" value: 4711
 
-This way the scaling allows to use the same parameters to scale Input and for Output Pins in a consistent way.
+This way the scaling allows to use the same parameters to scale Input and Output Pins in a consistent way.
