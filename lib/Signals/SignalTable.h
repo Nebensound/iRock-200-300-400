@@ -23,6 +23,7 @@ typedef enum {
   DigitalOutput,
   Switch,
   Button,
+  MappingVariant
 } SignalTable_Type;
 
 typedef struct
@@ -31,15 +32,14 @@ typedef struct
   SignalTable_Type Type;
   char Unit[SignalTableUnitLength + 1];
   char Description[SignalTableDescriptionLength + 1];
-  int Gain;
-  int Offset;
-  int Precision;
+  float Gain;
+  float Offset;
   int InitValue;
   bool Calibration;
   bool Generic;
 } SignalTableRecord;
 
-#define Signal(SignalId, Type, Unit, Gain, Offset, Precision, InitValue, Calibration, Generic, Description) \
+#define Signal(SignalId, Type, Unit, Gain, Offset, InitValue, Calibration, Generic, Description) \
   SignalId,
 
 #include "SignalList.h"

@@ -22,8 +22,6 @@ A Signal consists of the following attributes:
 
 * ***Offset***: This is the scaling Offset for the  Signal (please see section Scaling of Signal Values).
 
-* ***Precision***: This is the scaling Precision for the Signal (please see section Scaling of Signal Values).
-
 * ***InitValue***: This is the initial value an Output Signal will become at reset. For Digital Signals the value 0 represents false, and all other values are interpreted as true. For Input Signals the attribute is ignored and should be set to 0, Except for the *SignalType* *Button* where it allows to define the initial state of the "switch".
 
 * ***Calibration***: A boolean attribute defining if the Signal allows/needs calibration. Only Analog Input Signals allow calibration. For other Signals the attribute is ignored and should be set to false.
@@ -66,62 +64,59 @@ Signals support multiple types of Signals. Depending on the *SignalType* which i
 
 * ***Button***: This is a Button Input Signal which allows to read the value of a button. It provides also the status of a toggled value which can be switched on and off with the button.
 
+* ***MappingVariant***: This is a special Signal which is used to define the Variant of the Mapping Table used to map Pins to Signals. The value of this Signal is the number of the Variant used. The value can only be read but not set.
+
 ## Scaling of Signal Values
 
-AnalogSignals like Analog Pins can be scaled. Scaling means that the read value or the value set will be converted into an "raw" value which is then be used with the Pin to get/set the Pin.
+AnalogSignals like Analog Pins can be scaled. Scaling means that the unscaled value read or the value set will be converted into or from a scaled value which is visible to the application. The value visible to the application is a float value. There are also functions to read and set the unscaled values.
 
-The conversion is using three parameters:
+The conversion is using two parameters:
 
 * ***Gain***: Gain is the factor the Signal value is multiplied with.
 
 * ***Offset***: Offset is added to the Signal value.
 
-* ***Precision***: Specifies how many digits *Gain* and *Offset* have to allow to define precise parameters with a defined number of digits.
-
 > ## Tip
 >
 > If you do not want any scaling to happen use the following values:
 >
-> * *Gain* = 0
-> * *Offset* = 0
-> * *Precision* = 0
+> * *Gain* = 0.0
+> * *Offset* = 0.0
 
 An example of an Analog Input Signal makes the scaling easier to understand:
 
 * Input
-  * Signal Value: 4711
-  * Gain: 5
-  * Offset: -7110
-  * Precision: 1
+  * Unscaled Value: 4711
+  * Gain: 0.5
+  * Offset: -711.0
 
 * Calculation
   * Gain -> 0.5
-  * Offset -> -711
-  * "raw" -> (4711 + Offset) x Gain
-          -> (4711 + -711) x 0.5
-          -> 4000 x 0.5
-          -> 2000
+  * Offset -> -711.0
+  * -> (4711 + Offset) x Gain
+    -> (4711 + -711.0) x 0.5
+    -> 4000.0 x 0.5
+    -> 2000.0
 
 * Output
-  * "raw" value: 2000
+  * Scaled value: 2000.0
 
 In the case of an Input the calculation is exactly as above shown. In case of an Output the calculation is different as the following sample shows:
 
 * Input
-  * "raw": 2000
-  * Gain: 5
-  * Offset: -7110
-  * Precision: 1
+  * Scaled Value: 2000.0
+  * Gain: 0.5
+  * Offset: -711.0
 
 * Calculation
   * Gain -> 0.5
-  * Offset -> -711
-  * Signal Value -> (2000 / Gain) - Offset
-                 -> (2000 / 0.5) - -711
-                 -> 4000 + 711
-                 -> 4711
+  * Offset -> -711.0
+  * -> (2000.0 / Gain) - Offset
+    -> (2000.0 / 0.5) - -711.0
+    -> 4000.0 + 711.0
+    -> 4711
 
 * Output
-  * Signal Value: 4711
+  * Unscaled value: 4711
 
-This way the scaling allows to use the same parameters to scale Input and for Output Signals in a consistent way.
+This way the scaling allows to use the same parameters to scale Input and Output Signals in a consistent way.
