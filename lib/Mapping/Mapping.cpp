@@ -185,6 +185,15 @@ Mapping::ErrorCode Mapping::SwitchMap(unsigned int Variant) {
 };
 
 /**
+ * @brief Get the actual configured Mapping Variant
+ *
+ * @return unsigned int   The actual configured Mapping Variant (0 = Dynamic Mapping List)
+ */
+unsigned int Mapping::ActualMap() {
+  return ActVariant;
+}
+
+/**
  * @brief Get the <n>-th Pin of a Signal
  *
  * @param Signal        The Signal for which to get the Pin for

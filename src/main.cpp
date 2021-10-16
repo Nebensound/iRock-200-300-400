@@ -1,11 +1,9 @@
 #include <Arduino.h>
 #include <TaskManagerIO.h>
 #include <ExecWithParameter.h>
-#include <allsignals.h>
 #include <cli.h>
 #include <STM32LowPower.h>
 #include <STM32RTC.h>
-#include <main.h>
 #include <Pins.h>
 #include <Signals.h>
 #include <Mapping.h>
@@ -14,70 +12,71 @@
 #ifndef UNIT_TEST
 
 Cli cli;
-byte digits = DIGITS;
+int LedStep = 0;
+byte LedStrip[] = {
+  0b00000000,
+  0b00000001,
+  0b00000010,
+  0b00000100,
+  0b00001000,
+  0b00010000,
+  0b00010001,
+  0b00010010,
+  0b00010100,
+  0b00011000,
+  0b00011001,
+  0b00011010,
+  0b00011100,
+  0b00011101,
+  0b00011110,
+  0b00011111,
+  0b00001111,
+  0b00010111,
+  0b00000111,
+  0b00001011,
+  0b00010011,
+  0b00000011,
+  0b00000101,
+  0b00001001,
+  0b00010001,
+  0b00000001,
+  0b00000010,
+  0b00000100,
+  0b00001000,
+  0b00010000,
+};
 
-void printtoserial()
-{
-  /* Allsignals::print(MP_C1SignalID, RAW);
-  Allsignals::print(MP_C2SignalID, RAW);
-  Allsignals::print(MP_C3SignalID, RAW);
-  Allsignals::print(MP_C4SignalID, RAW); */
-
-  Allsignals::print(AD_ShuntSignalID, MEAN);
-
-  /*Allsignals::print(AD_LoadSignalID, RAW);
-  Allsignals::print(AD_Load_swSignalID, RAW);
-  Allsignals::print(MP_ChargeSignalID, RAW);
-  Allsignals::print(MP_Batt_USignalID, RAW);
-  Allsignals::print(MP_Load_USignalID, RAW);
-  Allsignals::print(MP_Load_sw_USignalID, RAW); */
+void NextStepLed() {
+  byte Led = LedStrip[LedStep++];
+  if (LedStep >= sizeof(LedStrip)) {
+    LedStep = 0;
+  }
+  Pins::WriteDigital(PinPB15,Led & 0b00000001);
+  Pins::WriteDigital(PinPB14,Led & 0b00000010);
+  Pins::WriteDigital(PinPB13,Led & 0b00000100);
+  Pins::WriteDigital(PinPB12,Led & 0b00001000);
+  Pins::WriteDigital(PinPB11,Led & 0b00010000);
+  Serial.println();
+  Serial.println(Signals::GetDigitalValue(DB01));
+  Serial.println(Signals::GetAnalogValue(CPU_TEMP));
+  Serial.println();
 }
 
-int n = 0;
 void setup()
 {
-
   Serial.begin(115200);
-  while (!Serial)
-    ;
-  Pins::Init();
-  Signals::Init();
-  Mapping::Init();
-
-//  Allsignals::setup(true);
-  cli.setup();
+  while (!Serial);
   delay(2000);
-  Serial.println(Signals::Name(AD_Charge));
-  Serial.println(Pins::Name(PinPA1));
+  cli.setup();
+  Signals::Init();
+  Serial.print("Actual Mapping List: ");
+  Serial.println(Mapping::ActualMap());
+  taskManager.scheduleFixedRate(500,NextStepLed);
 }
 
 void loop()
 {
-  Pins::WriteDigital(PinPB15,true);
-  Pins::WriteDigital(PinPB14,false);
-  Pins::WriteDigital(PinPB13,true);
-  Pins::WriteDigital(PinPB12,false);
-  Pins::WriteDigital(PinPB11,true);
-  delay(500);
-  Pins::WriteDigital(PinPB15,false);
-  Pins::WriteDigital(PinPB14,true);
-  Pins::WriteDigital(PinPB13,false);
-  Pins::WriteDigital(PinPB12,true);
-  Pins::WriteDigital(PinPB11,false);
-  delay(500);
   taskManager.runLoop();
-
-  Serial.print(n++);
-  Serial.print(": ");
-  for (int i = 0; i < NoPin; i++) {
-    if (Pins::Type((Pins::PinId)i) == AnalogInputPin) {
-      Serial.print(Pins::Name((Pins::PinId)i));
-      Serial.print("=");
-      Serial.print(Pins::ReadAnalog((Pins::PinId)i), 4);
-      Serial.print(" ");
-    }
-  }
-  Serial.println();
 }
 
 #endif

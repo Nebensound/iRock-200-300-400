@@ -213,7 +213,7 @@ const char *Pins::Name(PinId Id) {
     return PinTable[Id].Name;
   else
     return "NoPin";
-};
+}
 
 /**
  * @brief Get a description of the Pin
@@ -227,7 +227,7 @@ const char *Pins::Description(PinId Id) {
     return PinTable[Id].Description;
   else
     return "Not a Pin";
-};
+}
 
 /**
  * @brief Get the PinType of a Pin
@@ -240,7 +240,7 @@ PinType Pins::Type(PinId Id) {
     return PinTable[Id].Type;
   else
     return NotAPin;
-};
+}
 
 /**
  * @brief Get the PinType of a Pin as text
@@ -270,4 +270,4 @@ const char *Pins::TypeName(PinId Id) {
     }
   else
     return "NotAPin";
-};
+}

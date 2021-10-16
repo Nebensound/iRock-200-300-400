@@ -18,7 +18,45 @@
 * Please define here the list of all Mappings
 */
 #define MappingList \
-    MapPin(0, AD_Charge, PinPA0) \
-    MapPin(1, AD_Load, PinPA2) \
-    MapPin(0, AD_Load, PinPA1) \
-    MapPin(1, AD_Load, PinPA3)
+    MapPin(0, CPU_TEMP, PinATEMP) \
+    MapPin(0, VREF_INT, PinAVREF) \
+    MapPin(0, AD_Shunt, PinPA0) \
+    MapPin(0, MP_C1, PinPA1) \
+    MapPin(0, DB06, PinPA15) \
+    MapPin(0, MP_C2, PinPA2) \
+    MapPin(0, MP_C3, PinPA3) \
+    MapPin(0, MP_C4, PinPA4) \
+    MapPin(0, AD_Load_sw, PinPA5) \
+    MapPin(0, AD_Load, PinPA6) \
+    MapPin(0, AD_Charge, PinPA7) \
+    MapPin(0, VREF_3V, PinPB0) \
+    MapPin(0, DB04, PinPB1) \
+    MapPin(0, BU_C4, PinPB10) \
+    MapPin(0, LED5, PinPB11) \
+    MapPin(0, LED4, PinPB12) \
+    MapPin(0, LED3, PinPB13) \
+    MapPin(0, LED2, PinPB14) \
+    MapPin(0, LED1, PinPB15) \
+    MapPin(0, DB05, PinPB2) \
+    MapPin(0, GPO_Charge, PinPB3) \
+    MapPin(0, GPO_Load, PinPB4) \
+    MapPin(0, MR_On, PinPB5) \
+    MapPin(0, MR_Off, PinPB6) \
+    MapPin(0, BU_C1, PinPB7) \
+    MapPin(0, BU_C2, PinPB8) \
+    MapPin(0, BU_C3, PinPB9) \
+    MapPin(0, MP_Load_sw_U, PinPC0) \
+    MapPin(0, MP_Load_U, PinPC1) \
+    MapPin(0, GPO_Load_sw, PinPC10) \
+    MapPin(0, DB07, PinPC13) \
+    MapPin(0, MP_Batt_U, PinPC2) \
+    MapPin(0, MP_Charge, PinPC3) \
+    MapPin(0, AD_VGnd, PinPC4) \
+    MapPin(0, DB03, PinPC5) \
+    MapPin(0, Temp, PinPC6) \
+    MapPin(0, VE_LDiscon, PinPC7) \
+    MapPin(0, VE_CDiscon, PinPC8) \
+    MapPin(0, Main_Switch, PinPC9) \
+    MapPin(0, DB08, PinPD2) \
+    MapPin(0, DB01, PinPH0)
+//    MapPin(0, DB02, PinPH1)

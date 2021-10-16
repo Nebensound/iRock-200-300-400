@@ -25,6 +25,7 @@
         "AVREF",
         "Batt",
         "Decs",
+        "Extern",
         "iodata",
         "IOID",
         "IROCK",

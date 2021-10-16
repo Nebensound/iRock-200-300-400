@@ -24,6 +24,8 @@ A Signal consists of the following attributes:
 
 * ***InitValue***: This is the initial value an Output Signal will become at reset. For Digital Signals the value 0 represents false, and all other values are interpreted as true. For Input Signals the attribute is ignored and should be set to 0, Except for the *SignalType* *Button* where it allows to define the initial state of the "switch".
 
+* ***Interval***: Defining the interval in milliseconds the Input Pin of a Signal are polled for new values. An interval of 0 means no polling and negative numbers are interpreted as milliseconds polling but using interrupts if possible.
+
 * ***Calibration***: A boolean attribute defining if the Signal allows/needs calibration. Only Analog Input Signals allow calibration. For other Signals the attribute is ignored and should be set to false.
 
 * ***Generic***: This boolean attribute defines if a Signal is a Generic Signal and allows Pins to be added to it at run-time. Only Output Signals allow dynamic addition of Pins at run-time. For other Signals the attribute is ignored and should be set to false.

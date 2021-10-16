@@ -40,6 +40,7 @@ void test_function_InvalidIO(void) {
 
 void process() {
   UNITY_BEGIN();
+  Init();
   RUN_TEST(test_function_RetrievePinATEMP);
   RUN_TEST(test_function_RetrievePinPC10);
   RUN_TEST(test_function_InvalidPinId);

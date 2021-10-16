@@ -8,7 +8,7 @@
 
 #include <SignalTable.h>
 
-#define Signal(SignalId, Type, Unit, Gain, Offset, InitValue, Calibration, Generic, Description) \
-  {#SignalId, Type, Unit, Description, Gain, Offset, InitValue, Calibration, Generic},
+#define Signal(SignalId, Type, Unit, Gain, Offset, InitValue, Interval, Calibration, Generic, Description) \
+  {#SignalId, Type, Unit, Description, Gain, Offset, InitValue, Interval, Calibration, Generic},
 const SignalTableRecord SignalTable[] = {SignalList};
 #undef Signal
