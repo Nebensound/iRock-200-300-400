@@ -15,7 +15,8 @@
         "functional": "cpp",
         "tuple": "cpp",
         "type_traits": "cpp",
-        "utility": "cpp"
+        "utility": "cpp",
+        "algorithm": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true,
     "cSpell.words": [

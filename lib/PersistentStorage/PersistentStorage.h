@@ -1,0 +1,49 @@
+/**
+ * @file PersistentStorage.h
+ * @author Joscha Wagner (joscha@nebensound.com)
+ * @brief 
+ * 
+ * Copyright (c) Nebensound GmbH 2021
+ * 
+ */
+
+#include <Arduino.h>
+#include <HardwareVersion.h>
+#include <EEPROM.h>
+#include <vector>
+
+struct PersistentStorage
+{
+    char name[5];
+    unsigned int size;
+    bool trash;
+    unsigned int adress;
+    unsigned int next();
+};
+
+extern std::vector<PersistentStorage> objects;
+
+namespace Store
+{
+    /**
+     * @brief sets um the Objectlist in RAM
+     * 
+     */
+    void setup();
+
+    /**
+     * @brief writes new first storage object. CAUTION all objects will be removed!
+     * 
+     */
+    void reset();
+
+    /**
+     * @brief function to write data e.g. settings to EEPROM
+     * 
+     * @param file Name of the file stored to EEPROM. Name needs to be equal or shorter 4 chars.
+     * @param size the size of the sored content
+     * @param data pointer to the actual data
+     */
+    void write(char file[5], unsigned int size, byte *data);
+
+} // namespace Store
