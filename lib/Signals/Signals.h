@@ -22,6 +22,9 @@ namespace Signals {
   float GetAnalogMax(SignalId Id, bool Unscaled = false);
   float GetAnalogLast(SignalId Id, bool Unscaled = false);
   long GetAnalogRaw(SignalId Id);
+  void SetAnalogValue(SignalId Id, float Value, bool Unscaled = false);
+  void SetAnalogValueRaw(SignalId Id, long Value);
+  void SetDigitalValue(SignalId Id, bool Value);
   const char *Name(SignalId Id);
   const char *Unit(SignalId Id);
   SignalType Type(SignalId Id);
