@@ -5,7 +5,8 @@
  *
  * Copyright (c) Nebensound GmbH 2021
  */
-#include "Pins.h"
+#include <Pins.h>
+#include <Scale.h>
 using namespace Pins;
 
 /**
@@ -90,12 +91,12 @@ void Pins::WriteDigital(PinId Pin, bool Value)
 }
 
 /**
- * @brief Write an Analog Output
+ * @brief Write an Analog Output without scaling
  *
  * @param Pin     Id of the Pin to write
  * @param Value   The Value to write to the Pin
  */
-void Pins::WriteAnalog(PinId Pin, int Value)
+void Pins::WriteAnalogRaw(PinId Pin, long Value)
 {
   if (Pin >= NoPin) {
     return;
@@ -104,7 +105,24 @@ void Pins::WriteAnalog(PinId Pin, int Value)
     case AnalogOutputPin:
       analogWrite(PinTable[Pin].PinNo, Value);
       return;
-    default:
+  }
+}
+
+/**
+ * @brief Write an Analog Output with scaling
+ *
+ * @param Pin     Id of the Pin to write
+ * @param Value   The Value to write to the Pin
+ */
+void Pins::WriteAnalog(PinId Pin, float Value)
+{
+  if (Pin >= NoPin) {
+    return;
+  }
+  switch (PinTable[Pin].Type) {
+    case AnalogOutputPin:
+      long RawValue = Scale::ScaleBackLong(Value, PinTable[Pin].Gain, PinTable[Pin].Offset);
+      analogWrite(PinTable[Pin].PinNo, RawValue);
       return;
   }
 }
@@ -143,15 +161,36 @@ bool Pins::ReadDigital(PinId Pin)
 }
 
 /**
- * @brief Write an Analog Output
+ * @brief Read an Analog Input with scaling
  *
- * @param Pin     Id of the Pin to write
- * @param Value   The Value to write to the Pin
+ * @param Pin     Id of the Pin to read
+ * @param Value   The Value to read from the Pin or
+ *                NAN in case of a problem
  */
-int Pins::ReadAnalog(PinId Pin)
+float Pins::ReadAnalog(PinId Pin)
 {
   if (Pin >= NoPin) {
-    return false;
+    return NAN;
+  }
+  switch (PinTable[Pin].Type) {
+    case AnalogInputPin:
+      int RawValue = analogRead(PinTable[Pin].PinNo);
+      return Scale::ScaleLong(RawValue, PinTable[Pin].Gain, PinTable[Pin].Offset);
+  }
+  return NAN;
+}
+
+/**
+ * @brief Read an Analog Output without scaling
+ *
+ * @param Pin     Id of the Pin to read
+ * @param Value   The Value to read from the Pin or
+ *                the value 0 in case of a problem
+ */
+long Pins::ReadAnalogRaw(PinId Pin)
+{
+  if (Pin >= NoPin) {
+    return 0;
   }
   switch (PinTable[Pin].Type) {
     case AnalogInputPin:
@@ -159,6 +198,7 @@ int Pins::ReadAnalog(PinId Pin)
     default:
       return false;
   }
+  return 0;
 }
 
 /**
@@ -173,7 +213,7 @@ const char *Pins::Name(PinId Id) {
     return PinTable[Id].Name;
   else
     return "NoPin";
-};
+}
 
 /**
  * @brief Get a description of the Pin
@@ -187,7 +227,7 @@ const char *Pins::Description(PinId Id) {
     return PinTable[Id].Description;
   else
     return "Not a Pin";
-};
+}
 
 /**
  * @brief Get the PinType of a Pin
@@ -200,7 +240,7 @@ PinType Pins::Type(PinId Id) {
     return PinTable[Id].Type;
   else
     return NotAPin;
-};
+}
 
 /**
  * @brief Get the PinType of a Pin as text
@@ -230,4 +270,4 @@ const char *Pins::TypeName(PinId Id) {
     }
   else
     return "NotAPin";
-};
+}

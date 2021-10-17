@@ -14,9 +14,11 @@ namespace Pins {
 
   void Init();
   void WriteDigital(PinId Pin, bool Value);
-  void WriteAnalog(PinId Pin, int Value);
+  void WriteAnalog(PinId Pin, float Value);
+  void WriteAnalogRaw(PinId Pin, long Value);
   bool ReadDigital(PinId Pin);
-  int ReadAnalog(PinId Pin);
+  float ReadAnalog(PinId Pin);
+  long ReadAnalogRaw(PinId Pin);
   const char *Name(PinId Id);
   const char *Description(PinId Id);
   PinType Type(PinId Id);

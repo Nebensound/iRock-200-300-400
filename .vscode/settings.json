@@ -25,6 +25,8 @@
         "ATEMP",
         "AVREF",
         "Batt",
+        "Decs",
+        "Extern",
         "iodata",
         "IOID",
         "IROCK",
@@ -37,6 +39,7 @@
         "printtoserial",
         "Singnal",
         "Svenja",
+        "uinstd",
         "VREF",
         "VREFINT",
         "Vrev"

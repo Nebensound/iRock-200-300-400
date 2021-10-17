@@ -20,11 +20,10 @@
 *	                    * DigitalInputPullUpPin
 *	                    * DigitalInputPullDownPin
 *	                    * DigitalOutputPin
+*                       * DigitalOutputOpenDrainPin
 *	                    * VrefIntExternPin
-*   * Gain          Factor to multiply the Analog Value with
-*	* Offset        Offset to add to the Analog Value
-*	* Precision     Number of Digit to interpret as after the decimal point
-*                   for Gain and Offset
+*   * Gain          Factor (float) to multiply the Analog Value with
+*	* Offset        Offset (float) to add to the Analog Value
 *	* Inverted		Boolean defining if the Digital Value should be inverted
 *	* Generic  	    This boolean attribute defines if the Pin is a Generic
 *                   Pin and allows to be added to a Signal at run-time.
@@ -37,19 +36,19 @@
 * Please define here the list of all Pins
 */
 #define PinList \
-    Pin(PinAVREF,AVREF, AnalogInputPin, 0, 0, 0, false, false, "AVREF Vref-Int") \
-    Pin(PinPA0, PA0, AnalogInputPin, 0, 0, 0, false, false, "PA0") \
-    Pin(PinPA1, PA1, AnalogInputPin, 0, 0, 0, false, false, "PA1") \
-    Pin(PinPA2, PA2, AnalogInputPin, 0, 0, 0, false, false, "PA2") \
-    Pin(PinPA3, PA3, AnalogInputPin, 0, 0, 0, false, false, "PA3") \
-    Pin(PinPA4, PA4, AnalogInputPin, 0, 0, 0, false, false, "PA4") \
-    Pin(PinPA5, PA5, AnalogInputPin, 0, 0, 0, false, false, "PA5") \
-    Pin(PinPA6, PA6, AnalogInputPin, 0, 0, 0, false, false, "PA6") \
-    Pin(PinPA7, PA7, AnalogInputPin, 0, 0, 0, false, false, "PA7") \
-    Pin(PinPB0, PB0, VrefIntExternPin, 0, 0, 0, false, false, "PB0 Vref-Int Extern") \
-    Pin(PinPB11, PB11, DigitalOutputPin, 0, 0, 0, false, false, "PB11") \
-    Pin(PinPB12, PB12, DigitalOutputPin, 0, 0, 0, false, false, "PB12") \
-    Pin(PinPB13, PB13, DigitalOutputPin, 0, 0, 0, false, false, "PB13") \
-    Pin(PinPB14, PB14, DigitalOutputPin, 0, 0, 0, false, false, "PB14") \
-    Pin(PinPB15, PB15, DigitalOutputPin, 0, 0, 0, false, false, "PB15") \
-    Pin(PinPC4, PC4, AnalogInputPin, 0, 0, 0, false, false, "PC4")
+    Pin(PinAVREF,AVREF, AnalogInputPin, 0.0, 0.0, false, false, "AVREF Vref-Int") \
+    Pin(PinPA0, PA0, AnalogInputPin, 0.0, 0.0, false, false, "PA0") \
+    Pin(PinPA1, PA1, AnalogInputPin, 0.0, 0.0, false, false, "PA1") \
+    Pin(PinPA2, PA2, AnalogInputPin, 0.0, 0.0, false, false, "PA2") \
+    Pin(PinPA3, PA3, AnalogInputPin, 0.0, 0.0, false, false, "PA3") \
+    Pin(PinPA4, PA4, AnalogInputPin, 0.0, 0.0, false, false, "PA4") \
+    Pin(PinPA5, PA5, AnalogInputPin, 0.0, 0.0, false, false, "PA5") \
+    Pin(PinPA6, PA6, AnalogInputPin, 0.0, 0.0, false, false, "PA6") \
+    Pin(PinPA7, PA7, AnalogInputPin, 0.0, 0.0, false, false, "PA7") \
+    Pin(PinPB0, PB0, VrefIntExternPin, 0.0, 0.0, false, false, "PB0 Vref-Int Extern") \
+    Pin(PinPB11, PB11, DigitalOutputPin, 0.0, 0.0, false, false, "PB11") \
+    Pin(PinPB12, PB12, DigitalOutputPin, 0.0, 0.0, false, false, "PB12") \
+    Pin(PinPB13, PB13, DigitalOutputPin, 0.0, 0.0, false, false, "PB13") \
+    Pin(PinPB14, PB14, DigitalOutputPin, 0.0, 0.0, false, false, "PB14") \
+    Pin(PinPB15, PB15, DigitalOutputPin, 0.0, 0.0, false, false, "PB15") \
+    Pin(PinPC4, PC4, AnalogInputPin, 0.0, 0.0, false, false, "PC4")

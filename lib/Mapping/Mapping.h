@@ -26,6 +26,7 @@ namespace Mapping {
   } ErrorCode;
   void Init();
   ErrorCode SwitchMap(unsigned int Variant);
+  unsigned int ActualMap();
   Pins::PinId GetPin(Signals::SignalId Signal, unsigned int n);
   unsigned int NoOfPins(Signals::SignalId Signal);
   ErrorCode ClearSignal(Signals::SignalId Signal);

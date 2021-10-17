@@ -35,6 +35,7 @@ void test_function_InvalidSignalId(void) {
 
 void process() {
   UNITY_BEGIN();
+  Init();
   RUN_TEST(test_function_RetrieveAD_Charge);
   RUN_TEST(test_function_RetrieveLED1);
   RUN_TEST(test_function_InvalidSignalId);

@@ -1,7 +1,7 @@
 /**
- * @file MappingList.h
+ * @file MappingListTest.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Definition of Mappings of Pins to Signals
+ * @brief Definition of Mappings of Pins to Signals for unit tests
  *
  * Copyright (c) Nebensound GmbH 2021
  */
@@ -21,4 +21,7 @@
 MapPin(0, AD_Charge, PinPA0) \
 MapPin(1, AD_Load, PinPA2) \
 MapPin(0, AD_Load, PinPA1) \
-MapPin(1, AD_Load, PinPA3)
+MapPin(1, AD_Load, PinPA3) \
+MapPin(0, MapVar, PC6) \
+MapPin(0, MapVar, PC9) \
+MapPin(0, MapVar, PH0)

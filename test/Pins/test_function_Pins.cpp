@@ -16,11 +16,12 @@ void test_function_RetrievePinATEMP(void) {
   TEST_ASSERT_EQUAL(AnalogInputPin, Type(PinATEMP));
   TEST_ASSERT_EQUAL_STRING("AnalogInputPin", TypeName(PinATEMP));
 }
+
 void test_function_RetrievePinPC10(void) {
   TEST_ASSERT_EQUAL_STRING("PinPC10", Name(PinPC10));
   TEST_ASSERT_EQUAL_STRING("PC10", Description(PinPC10));
-  TEST_ASSERT_EQUAL(DigitalInputPin, Type(PinPC10));
-  TEST_ASSERT_EQUAL_STRING("DigitalInputPin", TypeName(PinPC10));
+  TEST_ASSERT_EQUAL(DigitalInputPullUpPin, Type(PinPC10));
+  TEST_ASSERT_EQUAL_STRING("DigitalInputPullUpPin", TypeName(PinPC10));
 }
 
 void test_function_InvalidPinId(void) {
@@ -30,11 +31,20 @@ void test_function_InvalidPinId(void) {
   TEST_ASSERT_EQUAL_STRING("NotAPin", TypeName((PinId)255));
 }
 
+void test_function_InvalidIO(void) {
+  TEST_ASSERT_FALSE(ReadDigital(PinPA0));
+  TEST_ASSERT_EQUAL_FLOAT(NAN, ReadAnalog(PinPA15));
+  TEST_ASSERT_EQUAL_FLOAT(NAN, ReadAnalog(PinPB1));
+  TEST_ASSERT_EQUAL_INT32(0l, ReadAnalogRaw(PinPA15));
+}
+
 void process() {
   UNITY_BEGIN();
+  Init();
   RUN_TEST(test_function_RetrievePinATEMP);
   RUN_TEST(test_function_RetrievePinPC10);
   RUN_TEST(test_function_InvalidPinId);
+  RUN_TEST(test_function_InvalidIO);
   UNITY_END();
 }
 #ifdef ARDUINO
