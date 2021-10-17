@@ -121,7 +121,7 @@ void Pins::WriteAnalog(PinId Pin, float Value)
   }
   switch (PinTable[Pin].Type) {
     case AnalogOutputPin:
-      long RawValue = Scale::ScaleBack(Value, PinTable[Pin].Gain, PinTable[Pin].Offset);
+      long RawValue = Scale::ScaleBackLong(Value, PinTable[Pin].Gain, PinTable[Pin].Offset);
       analogWrite(PinTable[Pin].PinNo, RawValue);
       return;
   }
@@ -175,7 +175,7 @@ float Pins::ReadAnalog(PinId Pin)
   switch (PinTable[Pin].Type) {
     case AnalogInputPin:
       int RawValue = analogRead(PinTable[Pin].PinNo);
-      return Scale::Scale(RawValue, PinTable[Pin].Gain, PinTable[Pin].Offset);
+      return Scale::ScaleLong(RawValue, PinTable[Pin].Gain, PinTable[Pin].Offset);
   }
   return NAN;
 }

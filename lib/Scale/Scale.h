@@ -8,6 +8,8 @@
 #pragma once
 
 namespace Scale {
-  float Scale(long Value, float Gain, float Offset);
-  long ScaleBack(float Value, float Gain, float Offset);
+  float ScaleLong(long Value, float Gain, float Offset);
+  float Scale(float Value, float Gain, float Offset);
+  float ScaleBack(float Value, float Gain, float Offset);
+  long ScaleBackLong(float Value, float Gain, float Offset);
 }

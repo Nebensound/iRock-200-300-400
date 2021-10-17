@@ -7,7 +7,7 @@
  */
 #include "Scale.h"
 
-float Scale::Scale(long Value, float Gain, float Offset) {
+float Scale::ScaleLong(long Value, float Gain, float Offset) {
   if ((Gain == 0.0) && (Offset == 0.0)) {
     return Value;
   }
@@ -15,7 +15,23 @@ float Scale::Scale(long Value, float Gain, float Offset) {
   return Result;
 };
 
-long Scale::ScaleBack(float Value, float Gain, float Offset) {
+float Scale::Scale(float Value, float Gain, float Offset) {
+  if ((Gain == 0.0) && (Offset == 0.0)) {
+    return Value;
+  }
+  float Result = (Value + Offset) * Gain;
+  return Result;
+};
+
+float Scale::ScaleBack(float Value, float Gain, float Offset) {
+  if ((Gain == 0.0) && (Offset == 0.0)) {
+    return Value;
+  }
+  float Result = (Value / Gain) - Offset;
+  return Result;
+};
+
+long Scale::ScaleBackLong(float Value, float Gain, float Offset) {
   if ((Gain == 0.0) && (Offset == 0.0)) {
     return Value;
   }

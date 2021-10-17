@@ -1,9 +1,6 @@
 #include <Arduino.h>
 #include <TaskManagerIO.h>
-#include <ExecWithParameter.h>
-#include <cli.h>
-#include <STM32LowPower.h>
-#include <STM32RTC.h>
+#include <MemoryFree.h>
 #include <Pins.h>
 #include <Signals.h>
 #include <Mapping.h>
@@ -11,7 +8,6 @@
 
 #ifndef UNIT_TEST
 
-Cli cli;
 int LedStep = 0;
 byte LedStrip[] = {
   0b00000000,
@@ -46,6 +42,25 @@ byte LedStrip[] = {
   0b00010000,
 };
 
+void PrintAnalogValue(Signals::SignalId Id) {
+  Serial.print("Signal ");
+  Serial.print(Signals::Name(Id));
+  Serial.print(": ");
+  Serial.print(Signals::GetAnalogLast(Id), 4);
+  Serial.print("  Avg: ");
+  Serial.print(Signals::GetAnalogValue(Id), 4);
+  Serial.print("  Min: ");
+  Serial.print(Signals::GetAnalogMin(Id), 4);
+  Serial.print("  Max: ");
+  Serial.println(Signals::GetAnalogMax(Id), 4);
+}
+
+void PrintDigitalValue(Signals::SignalId Id) {
+  Serial.print("Signal ");
+  Serial.print(Signals::Name(Id));
+  Serial.println(Signals::GetDigitalValue(Id));
+}
+
 void NextStepLed() {
   byte Led = LedStrip[LedStep++];
   if (LedStep >= sizeof(LedStrip)) {
@@ -57,9 +72,10 @@ void NextStepLed() {
   Pins::WriteDigital(PinPB12,Led & 0b00001000);
   Pins::WriteDigital(PinPB11,Led & 0b00010000);
   Serial.println();
-  Serial.println(Signals::GetDigitalValue(DB01));
-  Serial.println(Signals::GetAnalogValue(CPU_TEMP));
-  Serial.println();
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
+  PrintAnalogValue(CPU_TEMP);
+  PrintDigitalValue(DB01);
 }
 
 void setup()
@@ -67,7 +83,8 @@ void setup()
   Serial.begin(115200);
   while (!Serial);
   delay(2000);
-  cli.setup();
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
   Signals::Init();
   Serial.print("Actual Mapping List: ");
   Serial.println(Mapping::ActualMap());

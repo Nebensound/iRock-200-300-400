@@ -7,8 +7,10 @@
  */
 #include <Mapping.h>
 #include <Pins.h>
+#include <Scale.h>
 #include <Signals.h>
 #include <TaskManagerIO.h>
+#include <Smoothed.h>
 using namespace Signals;
 
 static SignalId MapVarSignal = NoSignal;
@@ -30,47 +32,60 @@ static SignalHandler *SignalHandlerTable[NoSignal];
 
 class AnalogSignalHandler : public SignalHandler {
   float ActValue = 0.0;
-public:
-  using SignalHandler::SignalHandler;
-  void exec() final {
+  float MinValue = 0.0;
+  float MaxValue = 0.0;
+  Smoothed<float> Smooth;
+  void ReadValue() {
     ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0));
-    Serial.print("Signal: ");
-    Serial.print(Name(IntSig));
-    Serial.print(": ");
-    for (unsigned int n = 0; n < Mapping::NoOfPins(IntSig); n++) {
-      float Value = Pins::ReadAnalog(Mapping::GetPin(IntSig, n));
-      long RawValue = Pins::ReadAnalogRaw(Mapping::GetPin(IntSig, n));
-      Serial.print(Pins::Name(Mapping::GetPin(IntSig, n)));
-      Serial.print("=");
-      Serial.print(Value, 4);
-      Serial.print("/");
-      Serial.print(RawValue);
-      Serial.print("    ");
-    }
-    Serial.println();
+    MinValue = (ActValue < MinValue) ? ActValue : MinValue;
+    MaxValue = (MaxValue < ActValue) ? ActValue : MaxValue;
+    Smooth.add(ActValue);
+  }
+public:
+  AnalogSignalHandler(SignalId Id) : SignalHandler(Id) {
+    Smooth.begin(SMOOTHED_EXPONENTIAL, 50);
+    Reset();
+  }
+  void exec() final {
+    ReadValue();
+  }
+  void Reset() {
+    ReadValue();
+    MinValue = ActValue;
+    MaxValue = ActValue;
+    Smooth.clear();
+    Smooth.add(ActValue);
   }
   float GetActValue() {
     return ActValue;
+  }
+  float GetMinValue() {
+    return MinValue;
+  }
+  float GetMaxValue() {
+    return MaxValue;
+  }
+  float GetAvgValue() {
+    return Smooth.get();
+  }
+  long GetRawValue() {
+    return Pins::ReadAnalogRaw(Mapping::GetPin(IntSig, 0));
   }
 };
 
 class DigitalSignalHandler : public SignalHandler {
   bool ActValue = false;
+  void ReadValue() {
+    ActValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+  }
 public:
   using SignalHandler::SignalHandler;
   void exec() final {
-    ActValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
-    Serial.print("Signal: ");
-    Serial.print(Name(IntSig));
-    Serial.print(": ");
-    for (unsigned int n = 0; n < Mapping::NoOfPins(IntSig); n++) {
-      bool Value = Pins::ReadDigital(Mapping::GetPin(IntSig, n));
-      Serial.print(Pins::Name(Mapping::GetPin(IntSig, n)));
-      Serial.print("=");
-      Serial.print(Value);
-      Serial.print("    ");
-    }
-    Serial.println();
+    ReadValue();
+  }
+  void Reset() {
+    ActValue = false;
+    ReadValue();
   }
   bool GetActValue() {
     return ActValue;
@@ -153,6 +168,26 @@ void Signals::Init() {
   }
 }
 
+void Signals::ResetSignal(SignalId Id) {
+  if (Id >= NoSignal) {
+    return;
+  }
+  switch (SignalTable[Id].Type) {
+    case AnalogInput: {
+      AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler *>(SignalHandlerTable[Id]);
+      SigHandler->Reset();
+      break;
+    }
+    case DigitalInput: {
+      DigitalSignalHandler *SigHandler = static_cast<DigitalSignalHandler *>(SignalHandlerTable[Id]);
+      SigHandler->Reset();
+      break;
+    }
+    default:
+      break;
+  }
+}
+
 bool Signals::GetDigitalValue(SignalId Id) {
   if ((Id >= NoSignal) || (SignalTable[Id].Type != DigitalInput)) {
     return NAN;
@@ -161,12 +196,60 @@ bool Signals::GetDigitalValue(SignalId Id) {
   return SigHandler->GetActValue();
 }
 
-float Signals::GetAnalogValue(SignalId Id) {
+float Signals::GetAnalogValue(SignalId Id, bool Unscaled) {
   if ((Id >= NoSignal) || (SignalTable[Id].Type != AnalogInput)) {
     return NAN;
   }
   AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
-  return SigHandler->GetActValue();
+  if (Unscaled) {
+    return SigHandler->GetAvgValue();
+  } else {
+    return Scale::Scale(SigHandler->GetAvgValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
+  }
+}
+
+float Signals::GetAnalogMin(SignalId Id, bool Unscaled) {
+  if ((Id >= NoSignal) || (SignalTable[Id].Type != AnalogInput)) {
+    return NAN;
+  }
+  AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
+  if (Unscaled) {
+    return SigHandler->GetMinValue();
+  } else {
+    return Scale::Scale(SigHandler->GetMinValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
+  }
+}
+
+float Signals::GetAnalogMax(SignalId Id, bool Unscaled) {
+  if ((Id >= NoSignal) || (SignalTable[Id].Type != AnalogInput)) {
+    return NAN;
+  }
+  AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
+  if (Unscaled) {
+    return SigHandler->GetMaxValue();
+  } else {
+    return Scale::Scale(SigHandler->GetMaxValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
+  }
+}
+
+float Signals::GetAnalogLast(SignalId Id, bool Unscaled) {
+  if ((Id >= NoSignal) || (SignalTable[Id].Type != AnalogInput)) {
+    return NAN;
+  }
+  AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
+  if (Unscaled) {
+    return SigHandler->GetActValue();
+  } else {
+    return Scale::Scale(SigHandler->GetActValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
+  }
+}
+
+long Signals::GetAnalogRaw(SignalId Id) {
+  if ((Id >= NoSignal) || (SignalTable[Id].Type != AnalogInput)) {
+    return 0;
+  }
+  AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
+  return SigHandler->GetRawValue();
 }
 
 /**
@@ -253,3 +336,10 @@ const char *Signals::TypeName(SignalId Id) {
   else
     return "NotASignal";
 };
+
+bool Signals::Active(SignalId Id) {
+  if ((Id < NoSignal) && (SignalHandlerTable[Id])) {
+    return true;
+  }
+  return false;
+}

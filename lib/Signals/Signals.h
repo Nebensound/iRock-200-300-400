@@ -12,17 +12,24 @@ namespace Signals {
   typedef SignalTable_Id SignalId;
   typedef SignalTable_Type SignalType;
   const SignalId FirstSignal = (SignalId)0;
+  const SignalId LastSignal = NoSignal;
 
   void Init();
+  void ResetSignal(SignalId Id);
   bool GetDigitalValue(SignalId Id);
-  float GetAnalogValue(SignalId Id);
+  float GetAnalogValue(SignalId Id, bool Unscaled = false);
+  float GetAnalogMin(SignalId Id, bool Unscaled = false);
+  float GetAnalogMax(SignalId Id, bool Unscaled = false);
+  float GetAnalogLast(SignalId Id, bool Unscaled = false);
+  long GetAnalogRaw(SignalId Id);
   const char *Name(SignalId Id);
   const char *Unit(SignalId Id);
   SignalType Type(SignalId Id);
   const char *TypeName(SignalId Id);
   const char *Description(SignalId Id);
+  bool Active(SignalId Id);
   inline SignalId NextSignal(SignalId Signal) {
-    if (Signal < NoSignal) {
+    if (Signal < LastSignal) {
       return (SignalId)(((int)Signal) + 1);
     }
     return NoSignal;
