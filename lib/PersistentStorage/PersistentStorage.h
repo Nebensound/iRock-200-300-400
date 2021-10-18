@@ -11,6 +11,7 @@
 #include <HardwareVersion.h>
 #include <EEPROM.h>
 #include <vector>
+#include <limits>
 
 struct PersistentStorage
 {
@@ -45,5 +46,14 @@ namespace Store
      * @param data pointer to the actual data
      */
     void write(char file[5], unsigned int size, byte *data);
+
+    /**
+     * @brief function to read data e.g. settings to EEPROM
+     * 
+     * @param file Name of the file stored to EEPROM. Name needs to be equal or shorter 4 chars.
+     * @param size the size of the sored content
+     * @param data pointer to the array that should be filled
+     */
+    void read(char file[5], unsigned int size, byte *data);
 
 } // namespace Store

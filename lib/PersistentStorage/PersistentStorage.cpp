@@ -67,3 +67,19 @@ void write(char file[5], unsigned int size, byte *data)
         }
     }
 }
+
+void read(char file[5], unsigned int size, byte *data)
+{
+    for (size_t i = 0; i < objects.size(); i++)
+    {
+        if (objects[i].name == file && !objects[i].trash)
+        {
+            PersistentStorage currentObject = objects[i];
+            byte output[size];
+            for (size_t i = 0; i < currentObject.size; i++)
+            {
+                EEPROM.get(currentObject.adress + sizeof(PersistentStorage) + i, output[i]);
+            }
+        }
+    }
+}
