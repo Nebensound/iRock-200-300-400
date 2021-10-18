@@ -19,6 +19,7 @@ struct PersistentStorage
     unsigned int size;
     bool trash;
     unsigned int adress;
+    unsigned int nextadress;
     unsigned int next();
 };
 
@@ -37,6 +38,12 @@ namespace Store
      * 
      */
     void reset();
+
+    /**
+     * @brief rewrites EEPROM and overrites entrys that are marked as to delete
+     * 
+     */
+    void clean();
 
     /**
      * @brief function to write data e.g. settings to EEPROM
