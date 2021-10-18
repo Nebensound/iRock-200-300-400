@@ -106,6 +106,7 @@ namespace Store
                 }
             }
         }
+        objects[objects.size()].nextadress = 0;
     }
 
     void write(char file[5], unsigned int size, byte *data)
