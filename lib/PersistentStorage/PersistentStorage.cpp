@@ -55,15 +55,10 @@ void write(char file[5], unsigned int size, byte *data)
         currentObject.size = size;
         currentObject.trash = false;
         currentObject.adress = objects.back().next();
-        byte input[size];
-        for (unsigned int i = 0; i < size; i++)
-        {
-            input[i] = data[i];
-        }
         EEPROM.put(currentObject.adress, currentObject);
         for (size_t i = 0; i < currentObject.size; i++)
         {
-            EEPROM.put(currentObject.adress + sizeof(PersistentStorage) + i, input[i]);
+            EEPROM.put(currentObject.adress + sizeof(PersistentStorage) + i, data[i]);
         }
     }
 }
@@ -75,10 +70,9 @@ void read(char file[5], unsigned int size, byte *data)
         if (objects[i].name == file && !objects[i].trash)
         {
             PersistentStorage currentObject = objects[i];
-            byte output[size];
             for (size_t i = 0; i < currentObject.size; i++)
             {
-                EEPROM.get(currentObject.adress + sizeof(PersistentStorage) + i, output[i]);
+                EEPROM.get(currentObject.adress + sizeof(PersistentStorage) + i, data[i]);
             }
         }
     }
