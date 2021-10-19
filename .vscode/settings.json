@@ -19,7 +19,9 @@
         "algorithm": "cpp",
         "deque": "cpp",
         "string": "cpp",
-        "vector": "cpp"
+        "vector": "cpp",
+        "memory": "cpp",
+        "random": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true,
     "cSpell.words": [

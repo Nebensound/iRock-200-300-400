@@ -117,6 +117,7 @@ namespace Store
         }
         if (objects.back().next() != 0)
         {
+            delete_file(file);
             PersistentStorage currentObject;
             for (size_t i = 0; i < FILENAMELENGTH; i++)
             {
@@ -144,6 +145,20 @@ namespace Store
                 {
                     EEPROM.get(currentObject.adress + sizeof(PersistentStorage) + i, data[i]);
                 }
+            }
+        }
+    }
+
+    void delete_file(char file[FILENAMELENGTH])
+    {
+        for (size_t i = 0; i < objects.size(); i++)
+        {
+            PersistentStorage currentObject = objects[i];
+            if (file == currentObject.name)
+            {
+                currentObject.trash = true;
+                objects[i] = currentObject;
+                EEPROM.put(currentObject.adress, currentObject);
             }
         }
     }

@@ -64,4 +64,9 @@ namespace Store
      */
     void read(char file[FILENAMELENGTH], unsigned int size, byte *data);
 
+    /**
+     * @brief function to delet a file
+     */
+    void delete_file(char file[FILENAMELENGTH]);
+
 } // namespace Store
