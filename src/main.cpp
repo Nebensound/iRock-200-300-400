@@ -5,6 +5,7 @@
 #include <Signals.h>
 #include <Mapping.h>
 #include <Scale.h>
+#include <PersistentStorage.h>
 
 #ifndef UNIT_TEST
 
@@ -89,6 +90,11 @@ void setup()
   Serial.print("Actual Mapping List: ");
   Serial.println(Mapping::ActualMap());
   taskManager.scheduleFixedRate(500,NextStepLed);
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
+  Store::setup();
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
 }
 
 void loop()

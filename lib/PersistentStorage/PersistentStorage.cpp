@@ -22,11 +22,12 @@ unsigned int PersistentStorage::next()
     }
 }
 
+std::vector<PersistentStorage> objects;
+
 namespace Store
 {
     void setup()
     {
-        std::vector<PersistentStorage> objects;
         unsigned int adress = 0;
         for (bool i = true; i == false;)
         {

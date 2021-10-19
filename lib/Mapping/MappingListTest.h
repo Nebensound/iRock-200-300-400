@@ -22,6 +22,6 @@ MapPin(0, AD_Charge, PinPA0) \
 MapPin(1, AD_Load, PinPA2) \
 MapPin(0, AD_Load, PinPA1) \
 MapPin(1, AD_Load, PinPA3) \
-MapPin(0, MapVar, PC6) \
-MapPin(0, MapVar, PC9) \
-MapPin(0, MapVar, PH0)
+MapPin(0, MapVar, PinPC6) \
+MapPin(0, MapVar, PinPC9) \
+MapPin(0, MapVar, PinPH0)
