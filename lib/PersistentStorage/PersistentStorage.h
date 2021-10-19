@@ -11,7 +11,6 @@
 #include <HardwareVersion.h>
 #include <EEPROM.h>
 #include <vector>
-#include <limits>
 
 #define FILENAMELENGTH 5
 
