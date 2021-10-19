@@ -13,9 +13,11 @@
 #include <vector>
 #include <limits>
 
+#define FILENAMELENGTH 5
+
 struct PersistentStorage
 {
-    char name[5];
+    char name[FILENAMELENGTH];
     unsigned int size;
     bool trash;
     unsigned int adress;
@@ -52,7 +54,7 @@ namespace Store
      * @param size the size of the sored content
      * @param data pointer to the actual data
      */
-    void write(char file[5], unsigned int size, byte *data);
+    void write(char file[FILENAMELENGTH], unsigned int size, byte *data);
 
     /**
      * @brief function to read data e.g. settings to EEPROM
@@ -61,6 +63,6 @@ namespace Store
      * @param size the size of the sored content
      * @param data pointer to the array that should be filled
      */
-    void read(char file[5], unsigned int size, byte *data);
+    void read(char file[FILENAMELENGTH], unsigned int size, byte *data);
 
 } // namespace Store

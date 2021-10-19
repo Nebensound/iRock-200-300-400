@@ -49,8 +49,8 @@ namespace Store
         char data[sizeof(xstr(HW_VERSION))] = xstr(HW_VERSION);
 #undef xstr
 #undef str
-        char name[5] = "HW_V";
-        for (size_t i = 0; i < 5; i++)
+        char name[FILENAMELENGTH] = "HW_V";
+        for (size_t i = 0; i < FILENAMELENGTH; i++)
         {
             resetObject.name[i] = name[i];
         }
@@ -109,7 +109,7 @@ namespace Store
         objects[objects.size()].nextadress = 0;
     }
 
-    void write(char file[5], unsigned int size, byte *data)
+    void write(char file[FILENAMELENGTH], unsigned int size, byte *data)
     {
         if (objects.back().next() == 0)
         {
@@ -118,7 +118,7 @@ namespace Store
         if (objects.back().next() != 0)
         {
             PersistentStorage currentObject;
-            for (size_t i = 0; i < 5; i++)
+            for (size_t i = 0; i < FILENAMELENGTH; i++)
             {
                 currentObject.name[i] = file[i];
             }
@@ -133,7 +133,7 @@ namespace Store
         }
     }
 
-    void read(char file[5], unsigned int size, byte *data)
+    void read(char file[FILENAMELENGTH], unsigned int size, byte *data)
     {
         for (size_t i = 0; i < objects.size(); i++)
         {
