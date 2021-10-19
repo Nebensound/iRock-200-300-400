@@ -9,21 +9,16 @@
 #include <unity.h>
 
 char name[] = "test";
-float data = 7.3;
+float input = 7.3;
+float output = 0;
 
-void test_function_write(void)
+void test_function_read_write(void)
 {
     Store::setup();
     Store::reset();
-    Store::write(name, sizeof(data), (byte *)&data);
-}
-
-void test_function_read(void)
-{
-    Store::setup();
-    Store::reset();
-    data = 0;
-    Store::read(name, sizeof(data), (byte *)&data);
+    Store::write(name, sizeof(input), (byte *)&input);
+    Store::read(name, sizeof(output), (byte *)&output);
+    TEST_ASSERT_EQUAL_FLOAT(input, output);
 }
 
 void test_function_delete(void)
@@ -37,18 +32,19 @@ void test_function_overflow(void)
 {
     Store::setup();
     Store::reset();
-    unsigned int count = EEPROM.length() / (sizeof(PersistentStorage) + sizeof(data)) + 1;
+    unsigned int count = EEPROM.length() / (sizeof(PersistentStorage) + sizeof(input)) + 1;
     for (size_t i = 0; i < count; i++)
     {
-        Store::write(name, sizeof(data), (byte *)&data);
+        Store::write(name, sizeof(input), (byte *)&input);
     }
+    Store::read(name, sizeof(output), (byte *)&output);
+    TEST_ASSERT_EQUAL_FLOAT(input, output);
 }
 
 void process()
 {
     UNITY_BEGIN();
-    RUN_TEST(test_function_read);
-    RUN_TEST(test_function_write);
+    RUN_TEST(test_function_read_write);
     RUN_TEST(test_function_delete);
     RUN_TEST(test_function_overflow);
     UNITY_END();
