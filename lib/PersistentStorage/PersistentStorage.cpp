@@ -1,10 +1,10 @@
 /**
  * @file PersistentStorage.cpp
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief 
- * 
+ * @brief
+ *
  * Copyright (c) Nebensound GmbH 2021
- * 
+ *
  */
 
 #include "PersistentStorage.h"
@@ -139,7 +139,7 @@ namespace Store
     {
         for (size_t i = 0; i < objects.size(); i++)
         {
-            if (objects[i].name == file && !objects[i].trash)
+            if (objects[i].name == file && !objects[i].trash && objects[i].size == size)
             {
                 PersistentStorage currentObject = objects[i];
                 for (size_t i = 0; i < currentObject.size; i++)
