@@ -22,24 +22,10 @@ unsigned int PersistentStorage::next()
     }
 }
 
-std::vector<PersistentStorage> objects;
-
 namespace Store
 {
     void setup()
     {
-        unsigned int adress = 0;
-        for (bool i = true; i == false;)
-        {
-            PersistentStorage currentObject;
-            EEPROM.get(adress, currentObject);
-            adress = currentObject.next();
-            objects.push_back(currentObject);
-            if (currentObject.nextadress == 0)
-            {
-                i = false;
-            }
-        }
     }
 
     void reset()
@@ -59,9 +45,6 @@ namespace Store
         resetObject.trash = false;
         resetObject.adress = 0;
         resetObject.nextadress = 0;
-        objects.clear();
-        objects.push_back(resetObject);
-        objects.shrink_to_fit();
         EEPROM.put(resetObject.adress, resetObject);
         for (size_t i = 0; i < resetObject.size; i++)
         {
@@ -69,97 +52,120 @@ namespace Store
         }
     }
 
-    void clean()
+    unsigned int clean()
     {
-        std::vector<PersistentStorage> newobjects;
-        for (size_t i = 0; i < objects.size(); i++)
+        unsigned int adress = 0;
+        PersistentStorage lastObject;
+        PersistentStorage currentObject;
+        EEPROM.get(adress, lastObject);
+        adress = lastObject.nextadress;
+        for (bool i = true; i == false;)
         {
-            PersistentStorage currentObject = objects[i];
+            EEPROM.get(adress, currentObject);
             if (!currentObject.trash)
-            {
-                newobjects.push_back(currentObject);
-            }
-        }
-        objects.clear();
-        objects.resize(newobjects.size());
-        for (size_t i = 0; i < newobjects.size(); i++)
-        {
-            objects[i] = newobjects[i];
-        }
-        for (size_t i = 1; i < objects.size(); i++)
-        {
-            PersistentStorage currentObject = objects[i];
-            PersistentStorage lastObject = objects[i - 1];
-            if (currentObject.adress != lastObject.next())
             {
                 byte data[currentObject.size];
                 for (size_t i = 0; i < currentObject.size; i++)
                 {
                     EEPROM.get(currentObject.adress + sizeof(PersistentStorage) + i, data[i]);
                 }
-                currentObject.adress = lastObject.next();
-                lastObject.nextadress = currentObject.adress;
-                EEPROM.put(lastObject.adress, lastObject);
+                currentObject.adress = lastObject.nextadress;
+                currentObject.nextadress = currentObject.next();
+                lastObject = currentObject;
                 EEPROM.put(currentObject.adress, currentObject);
                 for (size_t i = 0; i < currentObject.size; i++)
                 {
                     EEPROM.put(currentObject.adress + sizeof(PersistentStorage) + i, data[i]);
                 }
             }
+
+            adress = currentObject.nextadress;
+            if (adress == 0)
+            {
+                i = false;
+            }
         }
-        objects[objects.size()].nextadress = 0;
+        lastObject.nextadress = 0;
+        EEPROM.put(lastObject.adress, lastObject);
+        return lastObject.adress;
     }
 
     void write(char file[FILENAMELENGTH], unsigned int size, byte *data)
     {
-        if (objects.back().next() == 0)
+        delete_file(file);
+        unsigned int adress = 0;
+        PersistentStorage lastObject;
+        for (bool i = true; i == false;)
         {
-            clean();
-        }
-        if (objects.back().next() != 0)
-        {
-            delete_file(file);
-            PersistentStorage currentObject;
-            for (size_t i = 0; i < FILENAMELENGTH; i++)
+            EEPROM.get(adress, lastObject);
+            adress = lastObject.nextadress;
+            if (adress == 0)
             {
-                currentObject.name[i] = file[i];
+                i = false;
             }
-            currentObject.size = size;
-            currentObject.trash = false;
-            currentObject.adress = objects.back().next();
-            EEPROM.put(currentObject.adress, currentObject);
-            for (size_t i = 0; i < currentObject.size; i++)
+        }
+        PersistentStorage newObject;
+        for (size_t i = 0; i < FILENAMELENGTH; i++)
+        {
+            newObject.name[i] = file[i];
+        }
+        newObject.size = size;
+        newObject.trash = false;
+        newObject.adress = lastObject.next();
+        newObject.nextadress = 0;
+
+        if (newObject.next() == 0)
+        {
+            return;
+        }
+        else
+        {
+            EEPROM.put(newObject.adress, newObject);
+            for (size_t i = 0; i < newObject.size; i++)
             {
-                EEPROM.put(currentObject.adress + sizeof(PersistentStorage) + i, data[i]);
+                EEPROM.put(newObject.adress + sizeof(PersistentStorage) + i, data[i]);
             }
         }
     }
 
     void read(char file[FILENAMELENGTH], unsigned int size, byte *data)
     {
-        for (size_t i = 0; i < objects.size(); i++)
+        PersistentStorage readObject;
+        EEPROM.get(0, readObject);
+        for (bool i = true; i == false;)
         {
-            if (objects[i].name == file && !objects[i].trash && objects[i].size == size)
+            EEPROM.get(readObject.nextadress, readObject);
+            if (readObject.name == file && readObject.trash == false && readObject.size == size)
             {
-                PersistentStorage currentObject = objects[i];
-                for (size_t i = 0; i < currentObject.size; i++)
-                {
-                    EEPROM.get(currentObject.adress + sizeof(PersistentStorage) + i, data[i]);
-                }
+                i = false;
             }
+            if (readObject.nextadress == 0)
+            {
+                return;
+            }
+        }
+        for (size_t i = 0; i < readObject.size; i++)
+        {
+            EEPROM.get(readObject.adress + sizeof(PersistentStorage) + i, data[i]);
         }
     }
 
     void delete_file(char file[FILENAMELENGTH])
     {
-        for (size_t i = 0; i < objects.size(); i++)
+        unsigned int adress = 0;
+        PersistentStorage currentObject;
+        for (bool i = true; i == false;)
         {
-            PersistentStorage currentObject = objects[i];
-            if (file == currentObject.name)
+            EEPROM.get(adress, currentObject);
+            adress = currentObject.nextadress;
+            if (currentObject.name == file && currentObject.trash == false)
             {
                 currentObject.trash = true;
-                objects[i] = currentObject;
                 EEPROM.put(currentObject.adress, currentObject);
+            }
+            if (adress == 0)
+            {
+                i = false;
             }
         }
     }

@@ -12,7 +12,7 @@
 #include <EEPROM.h>
 #include <vector>
 
-#define FILENAMELENGTH 5
+#define FILENAMELENGTH 4 + 1
 
 struct PersistentStorage
 {
@@ -24,12 +24,10 @@ struct PersistentStorage
     unsigned int next();
 };
 
-extern std::vector<PersistentStorage> objects;
-
 namespace Store
 {
     /**
-     * @brief sets um the Objectlist in RAM
+     * @brief sets up Store (currently empty)
      *
      */
     void setup();
@@ -43,8 +41,9 @@ namespace Store
     /**
      * @brief rewrites EEPROM and overrites entrys that are marked as to delete
      *
+     * @return adress of last object
      */
-    void clean();
+    unsigned int clean();
 
     /**
      * @brief function to write data e.g. settings to EEPROM
