@@ -24,10 +24,6 @@ unsigned int PersistentStorage::next()
 
 namespace Store
 {
-    void setup()
-    {
-    }
-
     void reset()
     {
         PersistentStorage resetObject;

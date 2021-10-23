@@ -12,7 +12,7 @@
 #include <EEPROM.h>
 #include <vector>
 
-#define FILENAMELENGTH 4 + 1
+#define FILENAMELENGTH 5 + 1
 
 struct PersistentStorage
 {
@@ -26,12 +26,6 @@ struct PersistentStorage
 
 namespace Store
 {
-    /**
-     * @brief sets up Store (currently empty)
-     *
-     */
-    void setup();
-
     /**
      * @brief writes new first storage object. CAUTION all objects will be removed!
      *
