@@ -39,12 +39,13 @@ typedef struct
   float Gain;
   float Offset;
   int InitValue;
+  int Smooth;
   long Interval;
   bool Calibration;
   bool Generic;
 } SignalTableRecord;
 
-#define Signal(SignalId, Type, Unit, Gain, Offset, InitValue, Interval, Calibration, Generic, Description) \
+#define Signal(SignalId, Type, Unit, Gain, Offset, InitValue, Smooth, Interval, Calibration, Generic, Description) \
   SignalId,
 
 #include "SignalList.h"

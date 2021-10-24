@@ -22,6 +22,8 @@ A Pin consists of the following attributes:
 
 * ***Offset***: This is the scaling Offset for the Pin (please see section Scaling of Pin Values).
 
+* ***Smooth***: This factor defines the smoothing of the average values (lesser values stronger smoothing - higher values less smoothing).
+
 * ***Inverted***: Defining if a Digital Pin is inverted or not.
 
 * ***Generic***: This boolean attribute defines if a Pin is a Generic Pin and can be added to a Signal at run-time. Only Output Pins can be dynamically added to Signals at run-time. For other Pins the attribute is ignored and should be set to false.

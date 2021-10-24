@@ -85,6 +85,11 @@ void NextStepLed() {
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
   PrintAnalogValue(CPU_TEMP);
+  PrintAnalogValue(VREF_INT);
+  PrintAnalogValue(MP_C1);
+  PrintAnalogValue(MP_C2);
+  PrintAnalogValue(MP_C3);
+  PrintAnalogValue(MP_C4);
   PrintDigitalValue(DB01);
 }
 

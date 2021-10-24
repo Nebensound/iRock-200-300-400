@@ -24,8 +24,9 @@
 *	                    * VrefIntExternPin
 *   * Gain          Factor (float) to multiply the Analog Value with
 *	* Offset        Offset (float) to add to the Analog Value
-*   * Interval      Interval in milliseconds to poll the Pin - 0 means no Polling
-*                   and -1 means interrupt based polling
+*   * Smooth        This factor defines the smoothing of the average values:
+*                       * Lesser values = stronger smoothing
+*                       * Higher values less smoothing
 *	* Inverted		Boolean defining if the Digital Value should be inverted
 *	* Generic  	    This boolean attribute defines if the Pin is a Generic
 *                   Pin and allows to be added to a Signal at run-time.
