@@ -95,7 +95,7 @@
 
 // UART Definitions
 #ifndef SERIAL_UART_INSTANCE
-#define SERIAL_UART_INSTANCE 1 //Connected to ST-Link
+#define SERIAL_UART_INSTANCE 1 // Connected to ST-Link
 #endif
 
 // Default pin used for 'Serial' instance (ex: ST-Link)

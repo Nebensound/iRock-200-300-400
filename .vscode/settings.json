@@ -42,11 +42,13 @@
         "millis",
         "Nebensound",
         "newid",
+        "println",
         "printtoserial",
         "Singnal",
         "Svenja",
         "uinstd",
         "VREF",
+        "VREFANALOG",
         "VREFINT",
         "Vrev"
     ]
