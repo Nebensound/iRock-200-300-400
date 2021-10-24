@@ -72,7 +72,7 @@
 #define PA2_ALT1 (PA2 | ALT1)
 #define PA3_ALT1 (PA3 | ALT1)
 
-#define NUM_DIGITAL_PINS 50
+#define NUM_DIGITAL_PINS 51
 #define NUM_ANALOG_INPUTS 16
 
 // On-board LED pin number
@@ -96,7 +96,7 @@
 
 // UART Definitions
 #ifndef SERIAL_UART_INSTANCE
-#define SERIAL_UART_INSTANCE 1 //Connected to ST-Link
+#define SERIAL_UART_INSTANCE 1 // Connected to ST-Link
 #endif
 
 // Default pin used for 'Serial' instance (ex: ST-Link)

@@ -50,21 +50,22 @@ const PinName digitalPin[] = {
     PC_0,  // D33/A10
     PC_1,  // D34/A11
     PC_2,  // D35/A12
-    PC_4,  // D36/A13
-    PC_5,  // D37/A14
-    PC_6,  // D38
-    PC_7,  // D39
-    PC_8,  // D40
-    PC_9,  // D41
-    PC_10, // D42
-    PC_11, // D43
-    PC_12, // D44
-    PC_13, // D45
-    PC_14, // D46
-    PC_15, // D47
-    PD_2,  // D48
-    PH_0,  // D49
-    PH_1   // D50
+    PC_3,  // D36/A13
+    PC_4,  // D37/A14
+    PC_5,  // D38
+    PC_6,  // D39
+    PC_7,  // D40
+    PC_8,  // D41
+    PC_9,  // D42
+    PC_10, // D43
+    PC_11, // D44
+    PC_12, // D45
+    PC_13, // D46
+    PC_14, // D47
+    PC_15, // D48
+    PD_2,  // D49
+    PH_0,  // D50
+    PH_1   // D51
 };
 
 // Analog (Ax) pin number array
@@ -83,8 +84,8 @@ const uint32_t analogInputPin[] = {
     33, // A11, PC1
     34, // A12, PC2
     35, // A13, PC4
-    36  // A14, PC5
-};
+    36, // A14, PC5
+    37};
 
 // ----------------------------------------------------------------------------
 
@@ -94,10 +95,10 @@ extern "C"
 #endif
 
   /**
-  * @brief  System Clock Configuration
-  * @param  None
-  * @retval None
-  */
+   * @brief  System Clock Configuration
+   * @param  None
+   * @retval None
+   */
   void SystemClock_Config(void)
   {
     RCC_OscInitTypeDef RCC_OscInitStruct = {0};
@@ -105,11 +106,11 @@ extern "C"
     RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
 
     /** Configure the main internal regulator output voltage
-  */
+     */
     __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
     /** Initializes the RCC Oscillators according to the specified parameters
-  * in the RCC_OscInitTypeDef structure.
-  */
+     * in the RCC_OscInitTypeDef structure.
+     */
     RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_MSI;
     RCC_OscInitStruct.MSIState = RCC_MSI_ON;
     RCC_OscInitStruct.MSICalibrationValue = 0;
@@ -120,7 +121,7 @@ extern "C"
       Error_Handler();
     }
     /** Initializes the CPU, AHB and APB buses clocks
-  */
+     */
     RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
     RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_MSI;
     RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
