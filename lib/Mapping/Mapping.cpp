@@ -76,7 +76,6 @@ static void ClearDynMap() {
 static Mapping::ErrorCode LoadDynMap() {
   ClearDynMap();
   Store::read((char *)Mapping::DynMapName,sizeof(DynMap),(byte*)&DynMap);
-Serial.println("*** Get DynMap ***");
   return Mapping::ErrorCode::Ok;
 }
 
@@ -89,7 +88,6 @@ Serial.println("*** Get DynMap ***");
  */
 static Mapping::ErrorCode StoreDynMap() {
   Store::write((char *)Mapping::DynMapName,sizeof(DynMap),(byte*)&DynMap);
-Serial.println("*** Store DynMap ***");
   return Mapping::ErrorCode::Ok;
 }
 

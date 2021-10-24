@@ -136,10 +136,6 @@ static void ConfigSignal(SignalId Id) {
     u_int8_t Tsk = taskManager.scheduleFixedRate(AbsInt, SigHandler, TIME_MILLIS, true);
     SigHandler->SetTask(Tsk);
     SignalHandlerTable[Id] = SigHandler;
-Serial.print("Signal: ");
-Serial.print(Id);
-Serial.print("  Task: ");
-Serial.println(Tsk);
   } else {
     SignalHandlerTable[Id] = NULL;
   }
@@ -171,8 +167,8 @@ void Signals::Init() {
     byte Switches = Mapping::NoOfPins(MapVarSignal);
     if (Switches > 0) {
       Variant = 0;
-      for (unsigned int n = 0; n < Mapping::NoOfPins(MapVarSignal); n++) {
-        Variant << 1;
+      for (unsigned int n = 0; n < Switches; n++) {
+        Variant = Variant << 1;
         if (Pins::ReadDigital(Mapping::GetPin(MapVarSignal, n))) {
           Variant += 1;
         }

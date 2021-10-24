@@ -60,9 +60,6 @@
   Signal(DB06, DigitalInput, "", 0.0, 0.0, 0, 2000, false, true, "Debug input pin 6") \
   Signal(DB07, DigitalInput, "", 0.0, 0.0, 0, 2000, false, true, "Debug input pin 7") \
   Signal(DB08, DigitalInput, "", 0.0, 0.0, 0, 2000, false, true, "Debug input pin 8") \
-  Signal(DIP1, DigitalInput, "", 0.0, 0.0, 0, 1000, false, false, "Input of the dip switch 1 on the PCB") \
-  Signal(DIP2, DigitalInput, "", 0.0, 0.0, 0, 1000, false, false, "Input of the dip switch 2 on the PCB") \
-  Signal(DIP3, DigitalInput, "", 0.0, 0.0, 0, 1000, false, false, "Input of the dip switch 3 on the PCB") \
   Signal(GPO_Charge, DigitalOutput, "", 0.0, 0.0, 1, 1000, false, false, "Disconnects the charger on the PCB - True means charger is disconnected") \
   Signal(GPO_Load, DigitalOutput, "", 0.0, 0.0, 1, 1000, false, false, "Disconnects the load on the PCB - True means load is disconnected") \
   Signal(GPO_Load_sw, DigitalOutput, "", 0.0, 0.0, 1, 1000, false, false, "Disconnects the switched load on the PCB -  True means switched load is disconnected") \

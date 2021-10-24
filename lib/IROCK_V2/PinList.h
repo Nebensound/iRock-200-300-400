@@ -49,7 +49,7 @@
     Pin(PinPA6, PA6, AnalogInputPin, 1.0/7.0, 0.0, false, false, "PA6") \
     Pin(PinPA7, PA7, AnalogInputPin, 10.0, 0.0, false, false, "PA7") \
     Pin(PinPA8, PA8, DigitalOutputPin, 0.0, 0.0, false, false, "PA8") \
-    Pin(PinPA15, PA15, DigitalInputPullUpPin, 0.0, 0.0, false, false, "PA15") \
+    Pin(PinPA15, PA15, DigitalInputPullUpPin, 0.0, 0.0, true, false, "PA15") \
     Pin(PinPB0, PB0, VrefIntExternPin, 0.0, 0.0, false, false, "PB0 Vref-Int Extern") \
     Pin(PinPB1, PB1, DigitalOutputPin, 0.0, 0.0, false, false, "PB1") \
     Pin(PinPB2, PB2, DigitalOutputPin, 0.0, 0.0, false, false, "PB2") \
@@ -72,8 +72,8 @@
     Pin(PinPC7, PC7, DigitalOutputPin, 0.0, 0.0, false, false, "PC7") \
     Pin(PinPC8, PC8, DigitalOutputPin, 0.0, 0.0, false, false, "PC8") \
     Pin(PinPC9, PC9, DigitalOutputPin, 0.0, 0.0, false, false, "PC9") \
-    Pin(PinPC10, PC10, DigitalInputPullUpPin, 0.0, 0.0, false, false, "PC10") \
-    Pin(PinPC11, PC11, DigitalInputPullUpPin, 0.0, 0.0, false, false, "PC11") \
+    Pin(PinPC10, PC10, DigitalInputPullUpPin, 0.0, 0.0, true, false, "PC10") \
+    Pin(PinPC11, PC11, DigitalInputPullUpPin, 0.0, 0.0, true, false, "PC11") \
     Pin(PinPC12, PC12, DigitalOutputPin, 0.0, 0.0, false, false, "PC12") \
     Pin(PinPC13, PC13, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "PC13") \
     Pin(PinPC14, PC14, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "PC14") \

@@ -18,11 +18,13 @@
 * Please define here the list of all Mappings
 */
 #define MappingList \
+    MapPin(0, MapVar, PinPA15) \
+    MapPin(0, MapVar, PinPC10) \
+    MapPin(0, MapVar, PinPC11) \
     MapPin(0, CPU_TEMP, PinATEMP) \
     MapPin(0, VREF_INT, PinAVREF) \
     MapPin(0, BU_C4, PinPA0) \
     MapPin(0, AD_VGnd, PinPA1) \
-    MapPin(0, DIP1, PinPA15) \
     MapPin(0, AD_Shunt, PinPA2) \
     MapPin(0, MP_Charge, PinPA3) \
     MapPin(0, MP_Batt_U, PinPA4) \
@@ -39,8 +41,6 @@
     MapPin(0, MR_Off, PinPB5) \
     MapPin(0, MP_C1, PinPC0) \
     MapPin(0, MP_C2, PinPC1) \
-    MapPin(0, DIP2, PinPC10) \
-    MapPin(0, DIP3, PinPC11) \
     MapPin(0, LED4, PinPC12) \
     MapPin(0, MP_C3, PinPC2) \
     MapPin(0, MP_C4, PinPC3) \
@@ -52,4 +52,3 @@
     MapPin(0, GPO_Load, PinPC9) \
     MapPin(0, LED3, PinPD2) \
     MapPin(0, MR_On, PinPH1)
-    
