@@ -24,6 +24,12 @@ struct PersistentStorage
     unsigned int next();
 };
 
+typedef enum
+{
+    Ok,
+    NoFileExisting
+} ErrorCode;
+
 namespace Store
 {
     /**
@@ -55,7 +61,7 @@ namespace Store
      * @param size the size of the sored content
      * @param data pointer to the array that should be filled
      */
-    void read(char file[FILENAMELENGTH], unsigned int size, byte *data);
+    ErrorCode read(char file[FILENAMELENGTH], unsigned int size, byte *data);
 
     /**
      * @brief function to delet a file

@@ -124,7 +124,7 @@ namespace Store
         }
     }
 
-    void read(char file[FILENAMELENGTH], unsigned int size, byte *data)
+    ErrorCode read(char file[FILENAMELENGTH], unsigned int size, byte *data)
     {
         PersistentStorage readObject;
         EEPROM.get(0, readObject);
@@ -137,13 +137,14 @@ namespace Store
             }
             if (readObject.nextadress == 0)
             {
-                return;
+                return NoFileExisting;
             }
         }
         for (size_t i = 0; i < readObject.size; i++)
         {
             EEPROM.get(readObject.adress + sizeof(PersistentStorage) + i, data[i]);
         }
+        return Ok;
     }
 
     void delete_file(char file[FILENAMELENGTH])
