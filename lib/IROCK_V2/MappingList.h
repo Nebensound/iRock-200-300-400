@@ -21,8 +21,6 @@
     MapPin(0, MapVar, PinPA15) \
     MapPin(0, MapVar, PinPC10) \
     MapPin(0, MapVar, PinPC11) \
-    MapPin(0, CPU_TEMP, PinATEMP) \
-    MapPin(0, VREF_INT, PinAVREF) \
     MapPin(0, BU_C4, PinPA0) \
     MapPin(0, AD_VGnd, PinPA1) \
     MapPin(0, AD_Shunt, PinPA2) \

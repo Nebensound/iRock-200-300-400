@@ -11,7 +11,26 @@
 #include <Signals.h>
 #include <TaskManagerIO.h>
 #include <Smoothed.h>
+#include <stm32yyxx_ll_adc.h>
 using namespace Signals;
+
+static int32_t readVref()
+{
+#ifdef __LL_ADC_CALC_VREFANALOG_VOLTAGE
+  return (__LL_ADC_CALC_VREFANALOG_VOLTAGE(analogRead(AVREF), LL_ADC_RESOLUTION_12B));
+#else
+  return (VREFINT * 4096 / analogRead(AVREF)); // ADC sample to mV
+#endif
+}
+
+static int32_t readTempSensor() {
+#ifdef __LL_ADC_CALC_TEMPERATURE
+  return (__LL_ADC_CALC_TEMPERATURE(readVref(), analogRead(ATEMP), LL_ADC_RESOLUTION_12B));
+#elif defined(__LL_ADC_CALC_TEMPERATURE_TYP_PARAMS)
+  return (__LL_ADC_CALC_TEMPERATURE_TYP_PARAMS(4300, 1430, 25, readVRef(), analogRead(ATEMP), LL_ADC_RESOLUTION_12B));
+#endif
+  return 0;
+}
 
 static SignalId MapVarSignal = NoSignal;
 static unsigned int Variant = 0;
@@ -36,7 +55,13 @@ class AnalogSignalHandler : public SignalHandler {
   float MaxValue = 0.0;
   Smoothed<float> Smooth;
   void ReadValue() {
-    ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0));
+    switch (SignalTable[IntSig].Type) {
+      case CpuTemp:
+        ActValue = readTempSensor();
+        Serial.print(ActValue);
+      default:
+        ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0));
+    }
     MinValue = (ActValue < MinValue) ? ActValue : MinValue;
     MaxValue = (MaxValue < ActValue) ? ActValue : MaxValue;
     Smooth.add(ActValue);
@@ -50,10 +75,13 @@ public:
     ReadValue();
   }
   void Reset() {
-    if (SignalTable[IntSig].Type == AnalogInput) {
-      ReadValue();
-    } else {
-      ActValue = 0.0;
+    switch (SignalTable[IntSig].Type) {
+      case CpuTemp:
+      case AnalogIntInput:
+      case AnalogInput:
+        ReadValue();
+      default:
+        ActValue = 0.0;
     }
     MinValue = ActValue;
     MaxValue = ActValue;
@@ -73,7 +101,12 @@ public:
     return Smooth.get();
   }
   long GetRawValue() {
-    return Pins::ReadAnalogRaw(Mapping::GetPin(IntSig, 0));
+    switch (SignalTable[IntSig].Type) {
+      case CpuTemp:
+        return readTempSensor();
+      default:
+        return Pins::ReadAnalogRaw(Mapping::GetPin(IntSig, 0));
+    }
   }
   void SetValue(float Value) {
     if (SignalTable[IntSig].Type == AnalogOutput) {
@@ -116,7 +149,9 @@ static void ConfigSignal(SignalId Id) {
   if (Id >= NoSignal) {
     return;
   }
-  if (Mapping::NoOfPins(Id) <= 0) {
+  if ((Mapping::NoOfPins(Id) <= 0) &&
+      (SignalTable[Id].Type != CpuTemp) &&
+      (SignalTable[Id].Type != AnalogIntInput)) {
     return;
   }
   long Int = SignalTable[Id].Interval;
@@ -124,7 +159,10 @@ static void ConfigSignal(SignalId Id) {
   SignalHandler *SigHandler = NULL;
   if (Int) {
     switch (SignalTable[Id].Type) {
+      case AnalogIntInput:
       case AnalogInput:
+      case AnalogDiffInput:
+      case CpuTemp:
         SigHandler = new AnalogSignalHandler(Id);
         break;
       case DigitalInput:
@@ -194,7 +232,9 @@ void Signals::ResetSignal(SignalId Id) {
     return;
   }
   switch (SignalTable[Id].Type) {
-    case AnalogInput: {
+    case AnalogIntInput:
+    case AnalogInput:
+    case AnalogDiffInput: {
       AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler *>(SignalHandlerTable[Id]);
       SigHandler->Reset();
       break;
@@ -364,10 +404,16 @@ SignalType Signals::Type(SignalId Id) {
 const char *Signals::TypeName(SignalId Id) {
   if ((Id >= 0) && (Id < NoSignal))
     switch (SignalTable[Id].Type) {
+      case AnalogIntInput:
+        return "AnalogIntInput";
+      case AnalogDiffInput:
+        return "AnalogDiffInput";
       case AnalogInput:
         return "AnalogInput";
       case AnalogOutput:
         return "AnalogOutput";
+      case AnalogRefOutput:
+        return "AnalogRefOutput";
       case DigitalInput:
         return "DigitalInput";
       case DigitalOutput:
@@ -376,6 +422,10 @@ const char *Signals::TypeName(SignalId Id) {
         return "Switch";
       case Button:
         return "Button";
+      case CpuTemp:
+        return "CpuTemp";
+      case MappingVariant:
+        return "MappingVariant";
       default:
         return "NotASignal";
     }

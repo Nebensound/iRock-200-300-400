@@ -18,8 +18,6 @@
 * Please define here the list of all Mappings
 */
 #define MappingList \
-    MapPin(0, CPU_TEMP, PinATEMP) \
-    MapPin(0, VREF_INT, PinAVREF) \
     MapPin(0, AD_Shunt, PinPA0) \
     MapPin(0, MP_C1, PinPA1) \
     MapPin(0, DB06, PinPA15) \

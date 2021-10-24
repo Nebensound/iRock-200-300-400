@@ -38,8 +38,6 @@
 * Please define here the list of all Pins
 */
 #define PinList \
-    Pin(PinATEMP, ATEMP, AnalogInputPin, 0.0, 0.0, false, false, "ATEMP CPU-Temperature") \
-    Pin(PinAVREF,AVREF, AnalogInputPin, 0.0, 0.0, false, false, "AVREF Vref-Int") \
     Pin(PinPA0, PA0, AnalogInputPin, 0.0, 0.0, false, false, "PA0") \
     Pin(PinPA1, PA1, AnalogInputPin, 0.0, 0.0, false, false, "PA1") \
     Pin(PinPA2, PA2, AnalogInputPin, 0.0, 0.0, false, false, "PA2") \

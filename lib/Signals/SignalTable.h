@@ -17,12 +17,16 @@
 
 typedef enum {
   NotASignal,
+  AnalogIntInput,
   AnalogInput,
+  AnalogDiffInput,
   AnalogOutput,
+  AnalogRefOutput,
   DigitalInput,
   DigitalOutput,
   Switch,
   Button,
+  CpuTemp,
   MappingVariant
 } SignalTable_Type;
 

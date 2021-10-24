@@ -10,4 +10,3 @@
  */
 #pragma once
 
-#define DIGITS 3
