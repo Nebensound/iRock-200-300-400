@@ -11,7 +11,7 @@
 
 unsigned int PersistentStorage::next()
 {
-    unsigned int next = adress + size + sizeof(PersistentStorage);
+    unsigned int next = address + size + sizeof(PersistentStorage);
     if (next < EEPROM.length())
     {
         return next;
@@ -44,64 +44,64 @@ namespace Store
         }
         resetObject.size = sizeof(data);
         resetObject.trash = false;
-        resetObject.adress = 0;
-        resetObject.nextadress = 0;
-        EEPROM.put(resetObject.adress, resetObject);
+        resetObject.address = 0;
+        resetObject.nextaddress = 0;
+        EEPROM.put(resetObject.address, resetObject);
         for (size_t i = 0; i < resetObject.size; i++)
         {
-            EEPROM.put(resetObject.adress + sizeof(PersistentStorage) + i, data[i]);
+            EEPROM.put(resetObject.address + sizeof(PersistentStorage) + i, data[i]);
         }
         return Ok;
     }
 
     unsigned int clean()
     {
-        unsigned int adress = 0;
+        unsigned int address = 0;
         PersistentStorage lastObject;
         PersistentStorage currentObject;
-        EEPROM.get(adress, lastObject);
-        adress = lastObject.nextadress;
+        EEPROM.get(address, lastObject);
+        address = lastObject.nextaddress;
         for (bool i = true; i == false;)
         {
-            EEPROM.get(adress, currentObject);
+            EEPROM.get(address, currentObject);
             if (!currentObject.trash)
             {
                 byte data[currentObject.size];
                 for (size_t i = 0; i < currentObject.size; i++)
                 {
-                    EEPROM.get(currentObject.adress + sizeof(PersistentStorage) + i, data[i]);
+                    EEPROM.get(currentObject.address + sizeof(PersistentStorage) + i, data[i]);
                 }
-                currentObject.adress = lastObject.nextadress;
-                currentObject.nextadress = currentObject.next();
+                currentObject.address = lastObject.nextaddress;
+                currentObject.nextaddress = currentObject.next();
                 lastObject = currentObject;
-                EEPROM.put(currentObject.adress, currentObject);
+                EEPROM.put(currentObject.address, currentObject);
                 for (size_t i = 0; i < currentObject.size; i++)
                 {
-                    EEPROM.put(currentObject.adress + sizeof(PersistentStorage) + i, data[i]);
+                    EEPROM.put(currentObject.address + sizeof(PersistentStorage) + i, data[i]);
                 }
             }
 
-            adress = currentObject.nextadress;
-            if (adress == 0)
+            address = currentObject.nextaddress;
+            if (address == 0)
             {
                 i = false;
             }
         }
-        lastObject.nextadress = 0;
-        EEPROM.put(lastObject.adress, lastObject);
-        return lastObject.adress;
+        lastObject.nextaddress = 0;
+        EEPROM.put(lastObject.address, lastObject);
+        return lastObject.address;
     }
 
     ErrorCode write(char file[FILENAMELENGTH], unsigned int size, byte *data)
     {
         delete_file(file);
-        unsigned int adress = 0;
+        unsigned int address = 0;
         PersistentStorage lastObject;
         for (bool i = true; i == false;)
         {
-            EEPROM.get(adress, lastObject);
-            adress = lastObject.nextadress;
-            if (adress == 0)
+            EEPROM.get(address, lastObject);
+            address = lastObject.nextaddress;
+            if (address == 0)
             {
                 i = false;
             }
@@ -113,8 +113,8 @@ namespace Store
         }
         newObject.size = size;
         newObject.trash = false;
-        newObject.adress = lastObject.next();
-        newObject.nextadress = 0;
+        newObject.address = lastObject.next();
+        newObject.nextaddress = 0;
 
         if (newObject.next() == 0)
         {
@@ -122,10 +122,10 @@ namespace Store
         }
         else
         {
-            EEPROM.put(newObject.adress, newObject);
+            EEPROM.put(newObject.address, newObject);
             for (size_t i = 0; i < newObject.size; i++)
             {
-                EEPROM.put(newObject.adress + sizeof(PersistentStorage) + i, data[i]);
+                EEPROM.put(newObject.address + sizeof(PersistentStorage) + i, data[i]);
             }
             return Ok;
         }
@@ -137,7 +137,7 @@ namespace Store
         EEPROM.get(0, readObject);
         for (bool i = true; i == false;)
         {
-            EEPROM.get(readObject.nextadress, readObject);
+            EEPROM.get(readObject.nextaddress, readObject);
             if (readObject.name == file && readObject.trash == false)
             {
                 if (readObject.size != size)
@@ -146,32 +146,32 @@ namespace Store
                 }
                 i = false;
             }
-            if (readObject.nextadress == 0)
+            if (readObject.nextaddress == 0)
             {
                 return NoFileExisting;
             }
         }
         for (size_t i = 0; i < readObject.size; i++)
         {
-            EEPROM.get(readObject.adress + sizeof(PersistentStorage) + i, data[i]);
+            EEPROM.get(readObject.address + sizeof(PersistentStorage) + i, data[i]);
         }
         return Ok;
     }
 
     ErrorCode delete_file(char file[FILENAMELENGTH])
     {
-        unsigned int adress = 0;
+        unsigned int address = 0;
         PersistentStorage currentObject;
         for (bool i = true; i == false;)
         {
-            EEPROM.get(adress, currentObject);
-            adress = currentObject.nextadress;
+            EEPROM.get(address, currentObject);
+            address = currentObject.nextaddress;
             if (currentObject.name == file && currentObject.trash == false)
             {
                 currentObject.trash = true;
-                EEPROM.put(currentObject.adress, currentObject);
+                EEPROM.put(currentObject.address, currentObject);
             }
-            if (adress == 0)
+            if (address == 0)
             {
                 i = false;
             }

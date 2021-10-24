@@ -19,8 +19,8 @@ struct PersistentStorage
     char name[FILENAMELENGTH];
     unsigned int size;
     bool trash;
-    unsigned int adress;
-    unsigned int nextadress;
+    unsigned int address;
+    unsigned int nextaddress;
     unsigned int next();
 };
 
@@ -51,7 +51,7 @@ namespace Store
     /**
      * @brief rewrites EEPROM and overrites entrys that are marked as to delete
      *
-     * @return adress of last object
+     * @return address of last object
      */
     unsigned int clean();
 
