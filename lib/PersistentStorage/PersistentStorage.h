@@ -27,16 +27,26 @@ struct PersistentStorage
 typedef enum
 {
     Ok,
-    NoFileExisting
+    NoFileExisting,
+    NoStorageAvailable,
+    WrongSize
 } ErrorCode;
 
 namespace Store
 {
     /**
+     * @brief sets up Persistant storage
+     *
+     * @return ErrorCode
+     */
+    ErrorCode setup();
+
+    /**
      * @brief writes new first storage object. CAUTION all objects will be removed!
      *
+     * @return ErrorCode
      */
-    void reset();
+    ErrorCode reset();
 
     /**
      * @brief rewrites EEPROM and overrites entrys that are marked as to delete
@@ -51,8 +61,10 @@ namespace Store
      * @param file Name of the file stored to EEPROM. Name needs to be equal or shorter 4 chars.
      * @param size the size of the sored content
      * @param data pointer to the actual data
+     *
+     * @return ErrorCode
      */
-    void write(char file[FILENAMELENGTH], unsigned int size, byte *data);
+    ErrorCode write(char file[FILENAMELENGTH], unsigned int size, byte *data);
 
     /**
      * @brief function to read data e.g. settings to EEPROM
@@ -60,12 +72,16 @@ namespace Store
      * @param file Name of the file stored to EEPROM. Name needs to be equal or shorter 4 chars.
      * @param size the size of the sored content
      * @param data pointer to the array that should be filled
+     *
+     * @return ErrorCode
      */
     ErrorCode read(char file[FILENAMELENGTH], unsigned int size, byte *data);
 
     /**
      * @brief function to delet a file
+     *
+     * @return ErrorCode
      */
-    void delete_file(char file[FILENAMELENGTH]);
+    ErrorCode delete_file(char file[FILENAMELENGTH]);
 
 } // namespace Store

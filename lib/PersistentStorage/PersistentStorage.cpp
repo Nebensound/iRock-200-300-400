@@ -24,7 +24,12 @@ unsigned int PersistentStorage::next()
 
 namespace Store
 {
-    void reset()
+    ErrorCode setup()
+    {
+        return Ok;
+    }
+
+    ErrorCode reset()
     {
         PersistentStorage resetObject;
 #define xstr(s) str(s)
@@ -46,6 +51,7 @@ namespace Store
         {
             EEPROM.put(resetObject.adress + sizeof(PersistentStorage) + i, data[i]);
         }
+        return Ok;
     }
 
     unsigned int clean()
@@ -86,7 +92,7 @@ namespace Store
         return lastObject.adress;
     }
 
-    void write(char file[FILENAMELENGTH], unsigned int size, byte *data)
+    ErrorCode write(char file[FILENAMELENGTH], unsigned int size, byte *data)
     {
         delete_file(file);
         unsigned int adress = 0;
@@ -112,7 +118,7 @@ namespace Store
 
         if (newObject.next() == 0)
         {
-            return;
+            return NoStorageAvailable;
         }
         else
         {
@@ -121,6 +127,7 @@ namespace Store
             {
                 EEPROM.put(newObject.adress + sizeof(PersistentStorage) + i, data[i]);
             }
+            return Ok;
         }
     }
 
@@ -131,8 +138,12 @@ namespace Store
         for (bool i = true; i == false;)
         {
             EEPROM.get(readObject.nextadress, readObject);
-            if (readObject.name == file && readObject.trash == false && readObject.size == size)
+            if (readObject.name == file && readObject.trash == false)
             {
+                if (readObject.size != size)
+                {
+                    return WrongSize;
+                }
                 i = false;
             }
             if (readObject.nextadress == 0)
@@ -147,7 +158,7 @@ namespace Store
         return Ok;
     }
 
-    void delete_file(char file[FILENAMELENGTH])
+    ErrorCode delete_file(char file[FILENAMELENGTH])
     {
         unsigned int adress = 0;
         PersistentStorage currentObject;
@@ -165,5 +176,6 @@ namespace Store
                 i = false;
             }
         }
+        return Ok;
     }
 }
