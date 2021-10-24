@@ -19,8 +19,8 @@ struct PersistentStorage
     char name[FILENAMELENGTH];
     unsigned int size;
     bool trash;
-    unsigned int adress;
-    unsigned int nextadress;
+    unsigned int address;
+    unsigned int nextaddress;
     unsigned int next();
 };
 
