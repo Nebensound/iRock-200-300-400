@@ -49,9 +49,9 @@ namespace Store
     ErrorCode reset();
 
     /**
-     * @brief rewrites EEPROM and overrites entrys that are marked as to delete
+     * @brief rewrites EEPROM and overrites entries that are marked as to delete
      *
-     * @return adress of last object
+     * @return address of last object
      */
     unsigned int clean();
 
@@ -59,7 +59,7 @@ namespace Store
      * @brief function to write data e.g. settings to EEPROM
      *
      * @param file Name of the file stored to EEPROM. Name needs to be equal or shorter 4 chars.
-     * @param size the size of the sored content
+     * @param size the size of the stored content
      * @param data pointer to the actual data
      *
      * @return ErrorCode
@@ -70,7 +70,7 @@ namespace Store
      * @brief function to read data e.g. settings to EEPROM
      *
      * @param file Name of the file stored to EEPROM. Name needs to be equal or shorter 4 chars.
-     * @param size the size of the sored content
+     * @param size the size of the stored content
      * @param data pointer to the array that should be filled
      *
      * @return ErrorCode
@@ -78,7 +78,7 @@ namespace Store
     ErrorCode read(char file[FILENAMELENGTH], unsigned int size, byte *data);
 
     /**
-     * @brief function to delet a file
+     * @brief function to delete a file
      *
      * @return ErrorCode
      */
