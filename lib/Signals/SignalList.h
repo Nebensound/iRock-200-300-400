@@ -39,7 +39,7 @@
 * Please define here the list of all Signals
 */
 #define SignalList \
-  Signal(MapVar, MappingVariant, "", 0.0, 0.0, 1, 1000, false, false, "Variant of the Mapping Table to use") \
+  Signal(MapVar, MappingVariant, "", 0.0, 0.0, 0, 1000, false, false, "Variant of the Mapping Table to use") \
   Signal(AD_Charge, AnalogInput, "A", 0.0, 0.0, 0, 1000, true, false, "Current the battery is getting charged with") \
   Signal(AD_Load, AnalogInput, "A", 0.0, 0.0, 0, 1000, true, false, "Current the battery is getting discharged with") \
   Signal(AD_Load_sw, AnalogInput, "A", 0.0, 0.0, 0, 1000, true, false, "Current running to the switched load") \

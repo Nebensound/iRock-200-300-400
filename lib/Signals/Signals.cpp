@@ -14,7 +14,7 @@
 using namespace Signals;
 
 static SignalId MapVarSignal = NoSignal;
-static unsigned int Variant = 1;
+static unsigned int Variant = 0;
 
 class SignalHandler : public Executable {
 protected:
@@ -50,7 +50,7 @@ public:
     ReadValue();
   }
   void Reset() {
-    if (SignalTable[IntSig].Type == AnalogOutput) {
+    if (SignalTable[IntSig].Type == AnalogInput) {
       ReadValue();
     } else {
       ActValue = 0.0;
@@ -133,8 +133,13 @@ static void ConfigSignal(SignalId Id) {
     }
   }
   if (SigHandler) {
-    SigHandler->SetTask(taskManager.scheduleFixedRate(AbsInt, SigHandler, TIME_MILLIS, true));
+    u_int8_t Tsk = taskManager.scheduleFixedRate(AbsInt, SigHandler, TIME_MILLIS, true);
+    SigHandler->SetTask(Tsk);
     SignalHandlerTable[Id] = SigHandler;
+Serial.print("Signal: ");
+Serial.print(Id);
+Serial.print("  Task: ");
+Serial.println(Tsk);
   } else {
     SignalHandlerTable[Id] = NULL;
   }
@@ -145,12 +150,12 @@ static void ConfigSignal(SignalId Id) {
  *
  */
 void Signals::Init() {
-  for (byte n = 0; n < NoSignal; n++) {
+  for (SignalId n = FirstSignal; n < NoSignal; n = NextSignal(n)) {
     SignalHandlerTable[n] = NULL;
   }
   Pins::Init();
   Mapping::Init();
-  Mapping::SwitchMap(1);
+  Mapping::SwitchMap(0);
 
   // Search the MapVar Signal
   //
@@ -176,7 +181,7 @@ void Signals::Init() {
       Variant = SignalTable[MapVarSignal].InitValue;
     }
     if (Variant > Mapping::MaxVariants) {
-      Variant = 1;
+      Variant = 0;
     }
     Mapping::SwitchMap(Variant);
   }

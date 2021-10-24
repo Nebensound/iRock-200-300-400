@@ -59,6 +59,7 @@ void PrintAnalogValue(Signals::SignalId Id) {
 void PrintDigitalValue(Signals::SignalId Id) {
   Serial.print("Signal ");
   Serial.print(Signals::Name(Id));
+  Serial.print(": ");
   Serial.println(Signals::GetDigitalValue(Id));
 }
 
@@ -67,11 +68,19 @@ void NextStepLed() {
   if (LedStep >= sizeof(LedStrip)) {
     LedStep = 0;
   }
+  #ifdef IROCK_V1_1
   Pins::WriteDigital(PinPB15,Led & 0b00000001);
   Pins::WriteDigital(PinPB14,Led & 0b00000010);
   Pins::WriteDigital(PinPB13,Led & 0b00000100);
   Pins::WriteDigital(PinPB12,Led & 0b00001000);
   Pins::WriteDigital(PinPB11,Led & 0b00010000);
+  #endif
+  #ifdef IROCK_V2
+  Pins::WriteDigital(PinPB4,Led & 0b00000001);
+  Pins::WriteDigital(PinPB3,Led & 0b00000010);
+  Pins::WriteDigital(PinPD2,Led & 0b00000100);
+  Pins::WriteDigital(PinPC12,Led & 0b00001000);
+  #endif
   Serial.println();
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
@@ -84,7 +93,7 @@ void setup()
   Serial.begin(115200);
   while (!Serial);
   delay(2000);
-  Serial.print("Free Memory: ");
+  Serial.print("Free Memory (Start): ");
   Serial.println(freeMemory());
   Signals::Init();
   Serial.print("Actual Mapping List: ");
@@ -95,6 +104,32 @@ void setup()
   Store::setup();
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
+  Serial.println("");
+  Serial.println("**** Dyn-Map ****");
+  for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++) {
+    if (Mapping::MappedSignal(0,n) != NoSignal) {
+      Serial.print("Signal: ");
+      Serial.print(Signals::Name(Mapping::MappedSignal(0,n)));
+      Serial.print(" Pin: ");
+      Serial.println(Pins::Name(Mapping::MappedPin(0,n)));
+    }
+  }
+  Serial.println("********");
+  Mapping::ClearMap();
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
+  Serial.print("AddPin: ");
+  Serial.println(Mapping::AddPin(DB01, PinPH0));
+  Serial.println("**** Dyn-Map ****");
+  for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++) {
+    if (Mapping::MappedSignal(0,n) != NoSignal) {
+      Serial.print("Signal: ");
+      Serial.print(Signals::Name(Mapping::MappedSignal(0,n)));
+      Serial.print(" Pin: ");
+      Serial.println(Pins::Name(Mapping::MappedPin(0,n)));
+    }
+  }
+  Serial.println("********");
 }
 
 void loop()

@@ -12,6 +12,7 @@
 namespace Mapping {
   const unsigned int MaxVariants = 8;
   const unsigned int MaxDynamicMappings = 30;
+  const char DynMapName[] ="DynM";
 
   typedef enum {
     Ok,

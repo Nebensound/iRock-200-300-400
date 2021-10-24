@@ -7,6 +7,7 @@
  */
 #include <Mapping.h>
 #include <MappingTable.h>
+#include <PersistentStorage.h>
 
 static MappingTableRecord DynMap[Mapping::MaxDynamicMappings];
 static Pins::PinId ActMapping[NoSignal][MaxPinsPerSignal];
@@ -74,6 +75,8 @@ static void ClearDynMap() {
  */
 static Mapping::ErrorCode LoadDynMap() {
   ClearDynMap();
+  Store::read((char *)Mapping::DynMapName,sizeof(DynMap),(byte*)&DynMap);
+Serial.println("*** Get DynMap ***");
   return Mapping::ErrorCode::Ok;
 }
 
@@ -85,6 +88,8 @@ static Mapping::ErrorCode LoadDynMap() {
  *                      ErrorStoringDynamicMapping  Error - Could not store the Dynamic Mapping Table
  */
 static Mapping::ErrorCode StoreDynMap() {
+  Store::write((char *)Mapping::DynMapName,sizeof(DynMap),(byte*)&DynMap);
+Serial.println("*** Store DynMap ***");
   return Mapping::ErrorCode::Ok;
 }
 
