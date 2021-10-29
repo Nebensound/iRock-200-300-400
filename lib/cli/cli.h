@@ -1,21 +1,13 @@
-#include "TaskManagerIO.h"
-#include <climits>
-#include <ExecWithParameter.h>
-#include <vector>
+#pragma once
+#include <SimpleCLI.h>
 
-class Cli : public Executable
+namespace Cli
 {
-private:
-    std::vector<String> getValueNames(std::vector<String> &inputVector);
-    uint16_t getRequestedInterval(std::vector<String> &inputVector);
-    uint8_t checkFormatRequest(std::vector<String> &inputVector);
-    bool checkForHelpRequest(std::vector<String> &inputVector);
-    void processCommand();
-    void exec() override
-    {
-        processCommand();
-    }
-
-public:
-    void setup();
-};
+    /**
+     * @brief sets up the cli
+     *
+     * @param speed the speed of the terminal
+     * @param initial_wait if set true after the serial connets cpu will wait 2s
+     */
+    void setup(unsigned int speed, bool initial_wait = false);
+} // namespace Cli

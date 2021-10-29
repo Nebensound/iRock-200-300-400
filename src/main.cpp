@@ -6,6 +6,7 @@
 #include <Mapping.h>
 #include <Scale.h>
 #include <PersistentStorage.h>
+#include <Cli.h>
 
 #ifndef UNIT_TEST
 
@@ -95,15 +96,11 @@ void NextStepLed()
   PrintAnalogValue(MP_C3);
   PrintAnalogValue(MP_C4);
   PrintDigitalValue(DB01);
-
 }
 
 void setup()
 {
-  Serial.begin(115200);
-  while (!Serial)
-    ;
-  delay(2000);
+  Cli::setup(115200, true);
   Serial.println(F("You are running ###DEVELOPERVERSION### of iRock OS!"));
   Serial.print("Free Memory (Start): ");
   Serial.println(freeMemory());
