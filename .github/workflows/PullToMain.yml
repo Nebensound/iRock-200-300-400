@@ -12,11 +12,6 @@ jobs:
       - uses: actions/checkout@v2
         with:
           fetch-depth: 0
-      - name: Version
-        id: version
-        uses: paulhatch/semantic-version@v4.0.2
-      - name: Set Version
-        run: sed -i s/###DEVELOPERVERSION###/${{ steps.version.outputs.version_tag }}/g /src/*
       - name: Cache pip
         uses: actions/cache@v2
         with:
