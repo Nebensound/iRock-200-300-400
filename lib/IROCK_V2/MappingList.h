@@ -50,3 +50,4 @@
     MapPin(0, GPO_Load, PinPC9) \
     MapPin(0, LED3, PinPD2) \
     MapPin(0, MR_On, PinPH1)
+ 
