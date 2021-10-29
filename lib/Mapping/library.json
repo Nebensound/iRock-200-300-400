@@ -1,0 +1,14 @@
+{
+    "name": "Mapping",
+    "version": "1.0.0",
+    "description": "Mapping Library Maps Pins to Signals",
+    "authors": [
+        {
+            "name": "Joscha Wagner",
+            "email": "joscha@nebensound.com",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "*",
+    "platforms": "*"
+}

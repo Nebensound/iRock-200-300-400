@@ -1,0 +1,14 @@
+{
+    "name": "Pins",
+    "version": "1.0.0",
+    "description": "Pins Library defining all Pins of the iRock Hardware",
+    "authors": [
+        {
+            "name": "Joscha Wagner",
+            "email": "joscha@nebensound.com",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "*",
+    "platforms": "*"
+}
