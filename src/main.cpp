@@ -1,81 +1,156 @@
 #include <Arduino.h>
 #include <TaskManagerIO.h>
-#include <ExecWithParameter.h>
-#include <allsignals.h>
-#include <cli.h>
-#include <STM32LowPower.h>
-#include <STM32RTC.h>
-#include <definitions.h>
+#include <MemoryFree.h>
+#include <Pins.h>
+#include <Signals.h>
+#include <Mapping.h>
+#include <Scale.h>
+#include <PersistentStorage.h>
 
-Cli cli;
-byte digits = DIGITS;
+#ifndef UNIT_TEST
 
-void printtoserial()
+int LedStep = 0;
+byte LedStrip[] = {
+    0b00000000,
+    0b00000001,
+    0b00000010,
+    0b00000100,
+    0b00001000,
+    0b00010000,
+    0b00010001,
+    0b00010010,
+    0b00010100,
+    0b00011000,
+    0b00011001,
+    0b00011010,
+    0b00011100,
+    0b00011101,
+    0b00011110,
+    0b00011111,
+    0b00001111,
+    0b00010111,
+    0b00000111,
+    0b00001011,
+    0b00010011,
+    0b00000011,
+    0b00000101,
+    0b00001001,
+    0b00010001,
+    0b00000001,
+    0b00000010,
+    0b00000100,
+    0b00001000,
+    0b00010000,
+};
+
+void PrintAnalogValue(Signals::SignalId Id)
 {
-  Allsignals::print(MP_C1SignalID, MEAN);
-  Allsignals::print(MP_C2SignalID, MEAN);
-  Allsignals::print(MP_C3SignalID, MEAN);
-  Allsignals::print(MP_C4SignalID, MEAN);
+  Serial.print("Signal ");
+  Serial.print(Signals::Name(Id));
+  Serial.print(": ");
+  Serial.print(Signals::GetAnalogLast(Id), 4);
+  Serial.print("  Avg: ");
+  Serial.print(Signals::GetAnalogValue(Id), 4);
+  Serial.print("  Min: ");
+  Serial.print(Signals::GetAnalogMin(Id), 4);
+  Serial.print("  Max: ");
+  Serial.println(Signals::GetAnalogMax(Id), 4);
+}
 
-  //Allsignals::print(AD_ShuntSignalID, MEAN);
+void PrintDigitalValue(Signals::SignalId Id)
+{
+  Serial.print("Signal ");
+  Serial.print(Signals::Name(Id));
+  Serial.print(": ");
+  Serial.println(Signals::GetDigitalValue(Id));
+}
 
-  Allsignals::print(Main_SwitchSignalID, RAW);
-  Allsignals::print(Load_switched_SwitchSignalID, RAW);
-  /*Allsignals::print(AD_LoadSignalID, RAW);
-  Allsignals::print(AD_Load_swSignalID, RAW);  
-  Allsignals::print(MP_ChargeSignalID, RAW);
-  Allsignals::print(MP_Batt_USignalID, RAW);
-  Allsignals::print(MP_Load_USignalID, RAW);
-  Allsignals::print(MP_Load_sw_USignalID, RAW); */
+void NextStepLed()
+{
+  byte Led = LedStrip[LedStep++];
+  if (LedStep >= sizeof(LedStrip))
+  {
+    LedStep = 0;
+  }
+#ifdef IROCK_V1_1
+  Pins::WriteDigital(PinPB15, Led & 0b00000001);
+  Pins::WriteDigital(PinPB14, Led & 0b00000010);
+  Pins::WriteDigital(PinPB13, Led & 0b00000100);
+  Pins::WriteDigital(PinPB12, Led & 0b00001000);
+  Pins::WriteDigital(PinPB11, Led & 0b00010000);
+#endif
+#ifdef IROCK_V2
+  Pins::WriteDigital(PinPB4, Led & 0b00000001);
+  Pins::WriteDigital(PinPB3, Led & 0b00000010);
+  Pins::WriteDigital(PinPD2, Led & 0b00000100);
+  Pins::WriteDigital(PinPC12, Led & 0b00001000);
+#endif
+  Serial.println();
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
+  PrintAnalogValue(CPU_TEMP);
+  PrintAnalogValue(VREF_INT);
+  PrintAnalogValue(MP_C1);
+  PrintAnalogValue(MP_C2);
+  PrintAnalogValue(MP_C3);
+  PrintAnalogValue(MP_C4);
+  PrintDigitalValue(DB01);
+
 }
 
 void setup()
 {
-
-  Serial.begin(9600);
+  Serial.begin(115200);
   while (!Serial)
     ;
-  Allsignals::setup(true);
-  cli.setup();
-  LowPower.begin();
-  // LowPower.enableWakeupFrom(&Serial, loop);
-
-  Allsignals::blink(LED1SignalID, 1000, false);
-  Allsignals::blink(LED2SignalID, 1000, false);
-  Allsignals::blink(LED3SignalID, 1000, false);
-  Allsignals::blink(LED4SignalID, 1000, true);
-  Allsignals::blink(MR_OnSignalID, 500, false);
-  taskManager.scheduleFixedRate(500, printtoserial);
-
-  //Allsignals::write(BU_C2SignalID, true);
-  //Allsignals::write(GPO_LoadSignalID, true);
-  //Allsignals::write(GPO_Load_swSignalID, true);
-
-  //Allsignals::write(GPO_ChargeSignalID, true);
-  //Allsignals::write(GPO_LoadSignalID, true);
-  //Allsignals::write(GPO_Load_swSignalID, true);
+  delay(2000);
+  Serial.println(F("You are running ###DEVELOPERVERSION### of iRock OS!"));
+  Serial.print("Free Memory (Start): ");
+  Serial.println(freeMemory());
+  Signals::Init();
+  Serial.print("Actual Mapping List: ");
+  Serial.println(Mapping::ActualMap());
+  taskManager.scheduleFixedRate(500, NextStepLed);
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
+  Store::setup();
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
+  Serial.println("");
+  Serial.println("**** Dyn-Map ****");
+  for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++)
+  {
+    if (Mapping::MappedSignal(0, n) != NoSignal)
+    {
+      Serial.print("Signal: ");
+      Serial.print(Signals::Name(Mapping::MappedSignal(0, n)));
+      Serial.print(" Pin: ");
+      Serial.println(Pins::Name(Mapping::MappedPin(0, n)));
+    }
+  }
+  Serial.println("********");
+  Mapping::ClearMap();
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
+  Serial.print("AddPin: ");
+  Serial.println(Mapping::AddPin(DB01, PinPH0));
+  Serial.println("**** Dyn-Map ****");
+  for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++)
+  {
+    if (Mapping::MappedSignal(0, n) != NoSignal)
+    {
+      Serial.print("Signal: ");
+      Serial.print(Signals::Name(Mapping::MappedSignal(0, n)));
+      Serial.print(" Pin: ");
+      Serial.println(Pins::Name(Mapping::MappedPin(0, n)));
+    }
+  }
+  Serial.println("********");
 }
 
 void loop()
 {
-  Allsignals::write(GPO_ChargeSignalID, Allsignals::read(Main_SwitchSignalID, false));
-  Allsignals::write(GPO_LoadSignalID, Allsignals::read(Load_switched_SwitchSignalID, false));
-  //Allsignals::write(GPO_Load_swSignalID, Allsignals::read(GPI_3SignalID, false));
-
-  Allsignals::write(BU_C1SignalID, Allsignals::read(DIP1SignalID, false));
-  Allsignals::write(BU_C2SignalID, Allsignals::read(DIP2SignalID, false));
-  Allsignals::write(BU_C3SignalID, Allsignals::read(DIP3SignalID, false));
-  Allsignals::write(BU_C4SignalID, Allsignals::read(GPI_4SignalID, false));
-
   taskManager.runLoop();
-  /* int millisDelay = (taskManager.microsToNextTask() / 1000UL);
-  if (millisDelay > 100)
-  {
-    Serial.println(millisDelay);
-    delay(10);
-    // LowPower.idle(millisDelay - 20);
-    // LowPower.sleep(millisDelay - 10);
-    LowPower.deepSleep(millisDelay - 30);
-    // LowPower.shutdown(millisDelay - 10);
-  } */
 }
+
+#endif

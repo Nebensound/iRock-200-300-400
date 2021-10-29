@@ -1,0 +1,14 @@
+{
+    "name": "MemoryFree",
+    "version": "1.0.0",
+    "description": "Arduino library for Measuring and use less Free RAM",
+    "authors": [
+        {
+            "name": "Michael P. Flaga",
+            "email": "michael@flaga.net",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "*",
+    "platforms": "*"
+}
