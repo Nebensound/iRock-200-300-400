@@ -25,6 +25,7 @@ typedef enum
   AnalogRefOutput,
   DigitalInput,
   DigitalOutput,
+  DigitalRelay,
   Switch,
   Button,
   CpuTemp,

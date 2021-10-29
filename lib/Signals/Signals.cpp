@@ -35,6 +35,12 @@ static int32_t readTempSensor() {
 static SignalId MapVarSignal = NoSignal;
 static unsigned int Variant = 0;
 
+/////////////////////////////////////////////////////////////////////////////
+//
+// Base Signal Handler
+//
+class SignalHandler;
+static SignalHandler *SignalHandlerTable[NoSignal];
 class SignalHandler : public Executable {
 protected:
   SignalId IntSig;
@@ -42,13 +48,43 @@ protected:
 public:
   SignalHandler(SignalId Id) {
     IntSig = Id;
+    SignalHandlerTable[Id] = this;
+    IntTask = 0;
   }
-  void SetTask(u_int8_t Task) {
-    IntTask = Task;
-  }
+  virtual void Reset ();
+  virtual float GetActAnalogValue() {
+    return 0.0;
+  };
+  virtual float GetMinAnalogValue() {
+    return 0.0;
+  };
+  virtual float GetMaxAnalogValue() {
+    return 0.0;
+  };
+  virtual float GetAvgAnalogValue() {
+    return 0.0;
+  };
+  virtual long GetRawAnalogValue() {
+    return 0;
+  };
+  virtual void SetAnalogValue(float Value) {
+    return;
+  };
+  virtual void SetRawAnalogValue(long Value) {
+    return;
+  };
+  virtual bool GetDigitalValue() {
+    return false;
+  };
+  virtual void SetDigitalValue(bool Value) {
+    return;
+  };
 };
-static SignalHandler *SignalHandlerTable[NoSignal];
 
+/////////////////////////////////////////////////////////////////////////////
+//
+// Analog Signal Handler
+//
 class AnalogSignalHandler : public SignalHandler {
   float ActValue = 0.0;
   float MinValue = 0.0;
@@ -72,6 +108,11 @@ class AnalogSignalHandler : public SignalHandler {
   }
 public:
   AnalogSignalHandler(SignalId Id) : SignalHandler(Id) {
+    long Int = SignalTable[Id].Interval;
+    long AbsInt = (abs(Int) > 10) ? abs(Int) : 10;
+    if (Int) {
+      IntTask = taskManager.scheduleFixedRate(AbsInt, this, TIME_MILLIS, true);
+    }
     Smooth.begin(SMOOTHED_EXPONENTIAL, SignalTable[Id].Smooth);
     Reset();
   }
@@ -94,19 +135,19 @@ public:
     Smooth.clear();
     Smooth.add(ActValue);
   }
-  float GetActValue() {
+  float GetActAnalogValue() {
     return ActValue;
   }
-  float GetMinValue() {
+  float GetMinAnalogValue() {
     return MinValue;
   }
-  float GetMaxValue() {
+  float GetMaxAnalogValue() {
     return MaxValue;
   }
-  float GetAvgValue() {
+  float GetAvgAnalogValue() {
     return Smooth.get();
   }
-  long GetRawValue() {
+  long GetRawAnalogValue() {
     switch (SignalTable[IntSig].Type) {
       case CpuTemp:
         return readTempSensor();
@@ -128,13 +169,24 @@ public:
   }
 };
 
+/////////////////////////////////////////////////////////////////////////////
+//
+// DigitalSignal Handler
+//
 class DigitalSignalHandler : public SignalHandler {
   bool ActValue = false;
   void ReadValue() {
     ActValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
   }
 public:
-  using SignalHandler::SignalHandler;
+  DigitalSignalHandler(SignalId Id) : SignalHandler(Id) {
+    long Int = SignalTable[Id].Interval;
+    long AbsInt = (abs(Int) > 10) ? abs(Int) : 10;
+    IntTask = taskManager.scheduleFixedRate(AbsInt, this, TIME_MILLIS, true);
+    if (Int) {
+      IntTask = taskManager.scheduleFixedRate(AbsInt, this, TIME_MILLIS, true);
+    }
+  }
   void exec() final {
     ReadValue();
   }
@@ -142,15 +194,17 @@ public:
     ActValue = false;
     ReadValue();
   }
-  bool GetValue() {
+  bool GetDigitalValue() {
     return ActValue;
   }
-  void SetValue(bool Value) {
+  void SetDigitalValue(bool Value) {
     ActValue = Value;
     Pins::WriteDigital(Mapping::GetPin(IntSig, 0), ActValue);
   }
 };
 
+/////////////////////////////////////////////////////////////////////////////
+//
 static void ConfigSignal(SignalId Id) {
   if (Id >= NoSignal) {
     return;
@@ -160,28 +214,22 @@ static void ConfigSignal(SignalId Id) {
       (SignalTable[Id].Type != AnalogIntInput)) {
     return;
   }
-  long Int = SignalTable[Id].Interval;
-  long AbsInt = (abs(Int) > 10) ? abs(Int) : 10;
-  SignalHandler *SigHandler = NULL;
-  if (Int) {
-    switch (SignalTable[Id].Type) {
-      case AnalogIntInput:
-      case AnalogInput:
-      case AnalogDiffInput:
-      case CpuTemp:
-        SigHandler = new AnalogSignalHandler(Id);
-        break;
-      case DigitalInput:
-        SigHandler = new DigitalSignalHandler(Id);
-        break;
-    }
-  }
-  if (SigHandler) {
-    u_int8_t Tsk = taskManager.scheduleFixedRate(AbsInt, SigHandler, TIME_MILLIS, true);
-    SigHandler->SetTask(Tsk);
-    SignalHandlerTable[Id] = SigHandler;
-  } else {
-    SignalHandlerTable[Id] = NULL;
+  switch (SignalTable[Id].Type) {
+    case AnalogIntInput:
+    case AnalogInput:
+    case AnalogDiffInput:
+    case AnalogOutput:
+    case AnalogRefOutput:
+    case CpuTemp:
+        new AnalogSignalHandler(Id);
+      break;
+    case DigitalInput:
+    case DigitalOutput:
+    case DigitalRelay:
+    case Switch:
+    case Button:
+        new DigitalSignalHandler(Id);
+      break;
   }
 }
 
@@ -237,144 +285,86 @@ void Signals::ResetSignal(SignalId Id) {
   if (!Active(Id)) {
     return;
   }
-  switch (SignalTable[Id].Type) {
-    case AnalogIntInput:
-    case AnalogInput:
-    case AnalogDiffInput:
-    case CpuTemp: {
-      AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler *>(SignalHandlerTable[Id]);
-      SigHandler->Reset();
-      break;
-    }
-    case DigitalInput: {
-      DigitalSignalHandler *SigHandler = static_cast<DigitalSignalHandler *>(SignalHandlerTable[Id]);
-      SigHandler->Reset();
-      break;
-    }
-    default:
-      break;
-  }
+  SignalHandlerTable[Id]->Reset();
 }
 
 bool Signals::GetDigitalValue(SignalId Id) {
-  if ((!Active(Id)) || ((SignalTable[Id].Type != DigitalInput) && (SignalTable[Id].Type != DigitalOutput))) {
+  if (!Active(Id)) {
     return false;
   }
-  DigitalSignalHandler *SigHandler = static_cast<DigitalSignalHandler*>(SignalHandlerTable[Id]);
-  return SigHandler->GetValue();
+  return SignalHandlerTable[Id]->GetDigitalValue();
 }
 
 float Signals::GetAnalogValue(SignalId Id, bool Unscaled) {
   if (!Active(Id)) {
     return NAN;
   }
-  switch (SignalTable[Id].Type) {
-    case AnalogIntInput:
-    case AnalogInput:
-    case AnalogDiffInput:
-    case CpuTemp: {
-      AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
-      if (Unscaled) {
-        return SigHandler->GetAvgValue();
-      }
-      return Scale::Scale(SigHandler->GetAvgValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
-    }
-    default:
-      return NAN;
+  if (Unscaled) {
+    return SignalHandlerTable[Id]->GetAvgAnalogValue();
   }
+  return Scale::Scale(SignalHandlerTable[Id]->GetAvgAnalogValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
 }
 
 float Signals::GetAnalogMin(SignalId Id, bool Unscaled) {
   if (!Active(Id)) {
     return NAN;
   }
-  switch (SignalTable[Id].Type) {
-    case AnalogIntInput:
-    case AnalogInput:
-    case AnalogDiffInput:
-    case CpuTemp: {
-      AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
-      if (Unscaled) {
-        return SigHandler->GetMinValue();
-      }
-      return Scale::Scale(SigHandler->GetMinValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
-    }
-    default:
-      return NAN;
+  if (Unscaled) {
+    return SignalHandlerTable[Id]->GetMinAnalogValue();
   }
+  return Scale::Scale(SignalHandlerTable[Id]->GetMinAnalogValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
 }
 
 float Signals::GetAnalogMax(SignalId Id, bool Unscaled) {
   if (!Active(Id)) {
     return NAN;
   }
-  switch (SignalTable[Id].Type) {
-    case AnalogIntInput:
-    case AnalogInput:
-    case AnalogDiffInput:
-    case CpuTemp: {
-      AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
-      if (Unscaled) {
-        return SigHandler->GetMaxValue();
-      }
-      return Scale::Scale(SigHandler->GetMaxValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
-    }
-    default:
-      return NAN;
+  if (Unscaled) {
+    return SignalHandlerTable[Id]->GetMaxAnalogValue();
   }
+  return Scale::Scale(SignalHandlerTable[Id]->GetMaxAnalogValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
 }
 
 float Signals::GetAnalogLast(SignalId Id, bool Unscaled) {
   if (!Active(Id)) {
     return NAN;
   }
-  switch (SignalTable[Id].Type) {
-    case AnalogIntInput:
-    case AnalogInput:
-    case AnalogDiffInput:
-    case CpuTemp: {
-      AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
-      if (Unscaled) {
-        return SigHandler->GetActValue();
-      }
-      return Scale::Scale(SigHandler->GetActValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
-    }
-    default:
-      return NAN;
+  if (Unscaled) {
+    return SignalHandlerTable[Id]->GetActAnalogValue();
   }
+  return Scale::Scale(SignalHandlerTable[Id]->GetActAnalogValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
 }
 
 long Signals::GetAnalogRaw(SignalId Id) {
-  if ((!Active(Id)) || ((SignalTable[Id].Type != AnalogInput) && (SignalTable[Id].Type != AnalogOutput))) {
+  if (!Active(Id)) {
     return 0;
   }
-  AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
-  return SigHandler->GetRawValue();
+  return SignalHandlerTable[Id]->GetRawAnalogValue();
 }
 
 void SetAnalogValue(SignalId Id, float Value, bool Unscaled) {
-  if ((Active(Id)) && (SignalTable[Id].Type == AnalogOutput)) {
-    AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
-    if (Unscaled) {
-      SigHandler->SetValue(Value);
-    } else {
-      SigHandler->SetValue(Scale::ScaleBack(Value, SignalTable[Id].Gain, SignalTable[Id].Offset));
-    }
+  if (!Active(Id)) {
+    return;
+  }
+  if (Unscaled) {
+    SignalHandlerTable[Id]->SetAnalogValue(Value);
+  } else {
+    SignalHandlerTable[Id]->SetAnalogValue(Scale::ScaleBack(Value, SignalTable[Id].Gain, SignalTable[Id].Offset));
   }
 }
 
 void SetAnalogValueRaw(SignalId Id, long Value) {
-  if ((Active(Id)) && (SignalTable[Id].Type == AnalogOutput)) {
-    AnalogSignalHandler *SigHandler = static_cast<AnalogSignalHandler*>(SignalHandlerTable[Id]);
-    SigHandler->SetRawValue(Value);
+  if (!Active(Id)) {
+    return;
   }
+  SignalHandlerTable[Id]->SetRawAnalogValue(Value);
 }
 
 void SetDigitalValue(SignalId Id, bool Value) {
-  if ((!Active(Id)) || (SignalTable[Id].Type != DigitalOutput)) {
-    DigitalSignalHandler *SigHandler = static_cast<DigitalSignalHandler*>(SignalHandlerTable[Id]);
-    SigHandler->SetValue(Value);
+  if (!Active(Id)) {
+    return;
   }
+  SignalHandlerTable[Id]->SetDigitalValue(Value);
 }
 
 /**
@@ -457,6 +447,8 @@ const char *Signals::TypeName(SignalId Id) {
         return "DigitalInput";
       case DigitalOutput:
         return "DigitalOutput";
+      case DigitalRelay:
+        return "DigitalRelay";
       case Switch:
         return "Switch";
       case Button:
