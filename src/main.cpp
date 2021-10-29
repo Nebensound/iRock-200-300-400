@@ -11,39 +11,40 @@
 
 int LedStep = 0;
 byte LedStrip[] = {
-  0b00000000,
-  0b00000001,
-  0b00000010,
-  0b00000100,
-  0b00001000,
-  0b00010000,
-  0b00010001,
-  0b00010010,
-  0b00010100,
-  0b00011000,
-  0b00011001,
-  0b00011010,
-  0b00011100,
-  0b00011101,
-  0b00011110,
-  0b00011111,
-  0b00001111,
-  0b00010111,
-  0b00000111,
-  0b00001011,
-  0b00010011,
-  0b00000011,
-  0b00000101,
-  0b00001001,
-  0b00010001,
-  0b00000001,
-  0b00000010,
-  0b00000100,
-  0b00001000,
-  0b00010000,
+    0b00000000,
+    0b00000001,
+    0b00000010,
+    0b00000100,
+    0b00001000,
+    0b00010000,
+    0b00010001,
+    0b00010010,
+    0b00010100,
+    0b00011000,
+    0b00011001,
+    0b00011010,
+    0b00011100,
+    0b00011101,
+    0b00011110,
+    0b00011111,
+    0b00001111,
+    0b00010111,
+    0b00000111,
+    0b00001011,
+    0b00010011,
+    0b00000011,
+    0b00000101,
+    0b00001001,
+    0b00010001,
+    0b00000001,
+    0b00000010,
+    0b00000100,
+    0b00001000,
+    0b00010000,
 };
 
-void PrintAnalogValue(Signals::SignalId Id) {
+void PrintAnalogValue(Signals::SignalId Id)
+{
   Serial.print("Signal ");
   Serial.print(Signals::Name(Id));
   Serial.print(": ");
@@ -56,31 +57,34 @@ void PrintAnalogValue(Signals::SignalId Id) {
   Serial.println(Signals::GetAnalogMax(Id), 4);
 }
 
-void PrintDigitalValue(Signals::SignalId Id) {
+void PrintDigitalValue(Signals::SignalId Id)
+{
   Serial.print("Signal ");
   Serial.print(Signals::Name(Id));
   Serial.print(": ");
   Serial.println(Signals::GetDigitalValue(Id));
 }
 
-void NextStepLed() {
+void NextStepLed()
+{
   byte Led = LedStrip[LedStep++];
-  if (LedStep >= sizeof(LedStrip)) {
+  if (LedStep >= sizeof(LedStrip))
+  {
     LedStep = 0;
   }
-  #ifdef IROCK_V1_1
-  Pins::WriteDigital(PinPB15,Led & 0b00000001);
-  Pins::WriteDigital(PinPB14,Led & 0b00000010);
-  Pins::WriteDigital(PinPB13,Led & 0b00000100);
-  Pins::WriteDigital(PinPB12,Led & 0b00001000);
-  Pins::WriteDigital(PinPB11,Led & 0b00010000);
-  #endif
-  #ifdef IROCK_V2
-  Pins::WriteDigital(PinPB4,Led & 0b00000001);
-  Pins::WriteDigital(PinPB3,Led & 0b00000010);
-  Pins::WriteDigital(PinPD2,Led & 0b00000100);
-  Pins::WriteDigital(PinPC12,Led & 0b00001000);
-  #endif
+#ifdef IROCK_V1_1
+  Pins::WriteDigital(PinPB15, Led & 0b00000001);
+  Pins::WriteDigital(PinPB14, Led & 0b00000010);
+  Pins::WriteDigital(PinPB13, Led & 0b00000100);
+  Pins::WriteDigital(PinPB12, Led & 0b00001000);
+  Pins::WriteDigital(PinPB11, Led & 0b00010000);
+#endif
+#ifdef IROCK_V2
+  Pins::WriteDigital(PinPB4, Led & 0b00000001);
+  Pins::WriteDigital(PinPB3, Led & 0b00000010);
+  Pins::WriteDigital(PinPD2, Led & 0b00000100);
+  Pins::WriteDigital(PinPC12, Led & 0b00001000);
+#endif
   Serial.println();
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
@@ -96,14 +100,16 @@ void NextStepLed() {
 void setup()
 {
   Serial.begin(115200);
-  while (!Serial);
+  while (!Serial)
+    ;
   delay(2000);
+  Serial.println(F("You are running ###DEVELOPERVERSION### of iRock OS!"));
   Serial.print("Free Memory (Start): ");
   Serial.println(freeMemory());
   Signals::Init();
   Serial.print("Actual Mapping List: ");
   Serial.println(Mapping::ActualMap());
-  taskManager.scheduleFixedRate(500,NextStepLed);
+  taskManager.scheduleFixedRate(500, NextStepLed);
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
   Store::setup();
@@ -111,12 +117,14 @@ void setup()
   Serial.println(freeMemory());
   Serial.println("");
   Serial.println("**** Dyn-Map ****");
-  for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++) {
-    if (Mapping::MappedSignal(0,n) != NoSignal) {
+  for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++)
+  {
+    if (Mapping::MappedSignal(0, n) != NoSignal)
+    {
       Serial.print("Signal: ");
-      Serial.print(Signals::Name(Mapping::MappedSignal(0,n)));
+      Serial.print(Signals::Name(Mapping::MappedSignal(0, n)));
       Serial.print(" Pin: ");
-      Serial.println(Pins::Name(Mapping::MappedPin(0,n)));
+      Serial.println(Pins::Name(Mapping::MappedPin(0, n)));
     }
   }
   Serial.println("********");
@@ -126,12 +134,14 @@ void setup()
   Serial.print("AddPin: ");
   Serial.println(Mapping::AddPin(DB01, PinPH0));
   Serial.println("**** Dyn-Map ****");
-  for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++) {
-    if (Mapping::MappedSignal(0,n) != NoSignal) {
+  for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++)
+  {
+    if (Mapping::MappedSignal(0, n) != NoSignal)
+    {
       Serial.print("Signal: ");
-      Serial.print(Signals::Name(Mapping::MappedSignal(0,n)));
+      Serial.print(Signals::Name(Mapping::MappedSignal(0, n)));
       Serial.print(" Pin: ");
-      Serial.println(Pins::Name(Mapping::MappedPin(0,n)));
+      Serial.println(Pins::Name(Mapping::MappedPin(0, n)));
     }
   }
   Serial.println("********");
