@@ -38,8 +38,8 @@
     MapPin(0, DB05, PinPB2) \
     MapPin(0, GPO_Charge, PinPB3) \
     MapPin(0, GPO_Load, PinPB4) \
-    MapPin(0, MR_On, PinPB5) \
-    MapPin(0, MR_Off, PinPB6) \
+    MapPin(0, Main_Relay, PinPB5) \
+    MapPin(0, Main_Relay, PinPB6) \
     MapPin(0, BU_C1, PinPB7) \
     MapPin(0, BU_C2, PinPB8) \
     MapPin(0, BU_C3, PinPB9) \
