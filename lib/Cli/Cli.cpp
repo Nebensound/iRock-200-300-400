@@ -6,6 +6,7 @@ SimpleCLI cli;
 
 Command cmdHelp;
 Command cmdRead;
+Command cmdWrite;
 
 void errorCallback(cmd_error *errorPtr)
 {
@@ -39,7 +40,7 @@ void readCallback(cmd *cmdPtr)
         if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue() || cmd.getArg("s/ignal").getValue() == "all")
         {
             error = false;
-            if (cmd.getArg("f/ormat").getValue() == "h")
+            if (!cmd.getArg("j/son").isSet())
             {
                 Serial.print(Signals::Name(i));
                 Serial.print(": ");
@@ -77,7 +78,7 @@ void readCallback(cmd *cmdPtr)
                     break;
                 }
             }
-            else if (cmd.getArg("f/ormat").getValue() == "j")
+            else if (cmd.getArg("j/son").isSet())
             {
                 StaticJsonDocument<96> doc;
                 doc["name"] = Signals::Name(i);
@@ -117,24 +118,76 @@ void readCallback(cmd *cmdPtr)
     {
         Serial.println("HELP!!!");
     }
+}
 
-    /* Argument argN = cmd.getArgument("num");
-    String argVal = argN.getValue();
-    int n = argVal.toInt();
-
-    Argument argStr = cmd.getArgument("str");
-    String strVal = argStr.getValue();
-
-    Argument argC = cmd.getArgument("c");
-    bool c = argC.isSet();
-
-    if (c)
-        strVal.toUpperCase();
-
-    for (int i = 0; i < n; i++)
+void writeCallback(cmd *cmdPtr)
+{
+    Command cmd(cmdPtr);
+    bool error = true;
+    for (Signals::SignalId i = Signals::FirstSignal; i < Signals::LastSignal; i = Signals::NextSignal(i))
     {
-        Serial.println(strVal);
-    } */
+        if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue())
+        {
+            error = false;
+            if (!cmd.getArg("j/son").isSet())
+            {
+                switch (Signals::Type(i))
+                {
+                case AnalogIntInput:
+                case AnalogInput:
+                case AnalogDiffInput:
+                case AnalogOutput:
+                case AnalogRefOutput:
+                case MappingVariant:
+                case CpuTemp:
+                    Signals::SetAnalogValue(i, cmd.getArg("v/alue").getValue().toFloat());
+                    Serial.println((String)Signals::Name(i) + " set to " + cmd.getArg("v/alue").getValue().toFloat());
+                    break;
+                case DigitalInput:
+                case DigitalOutput:
+                case Switch:
+                case Button:
+                    bool value;
+                    if (cmd.getArg("v/alue").getValue() == "false" || cmd.getArg("v/alue").getValue() == "0")
+                    {
+                        value = false;
+                    }
+                    else if (cmd.getArg("v/alue").getValue() == "true" || cmd.getArg("v/alue").getValue() == "1")
+                    {
+                        value = true;
+                    }
+                    Signals::SetDigitalValue(i, value);
+                    Serial.print((String)Signals::Name(i) + " set to ");
+                    if (value)
+                    {
+                        Serial.println("true");
+                    }
+                    if (!value)
+                    {
+                        Serial.println("false");
+                    }
+
+                    break;
+
+                default:
+                    break;
+                }
+            }
+            else if (cmd.getArg("j/son").isSet())
+            {
+                Serial.println("setting variables is not possible with this ");
+            }
+        }
+    }
+    if (error)
+    {
+        Serial.println("ERROR: \"" + cmd.getArg("s/ignal").getValue() + "\" is not a valid signal!");
+    }
+
+    if (cmd.getArg("h/elp").isSet())
+    {
+        Serial.println("HELP!!!");
+    }
 }
 
 void pongCallback(cmd *cmdPtr)
@@ -163,8 +216,14 @@ void Cli::setup(unsigned int speed, bool initial_wait)
     cmdRead = cli.addCommand("read", readCallback);
     cmdRead.setDescription("Command to read from a signal.");
     cmdRead.addPositionalArgument("s/ignal", "all");
-    cmdRead.addArgument("f/ormat", "h");
+    cmdRead.addFlagArgument("j/son");
     cmdRead.addFlagArgument("h/elp");
+
+    cmdRead = cli.addCommand("write", writeCallback);
+    cmdRead.setDescription("Command to write to a signal.");
+    cmdRead.addPositionalArgument("s/ignal");
+    cmdRead.addPositionalArgument("v/alue");
+    cmdRead.addFlagArgument("j/son");
 
     cli.setOnError(errorCallback);
 }
