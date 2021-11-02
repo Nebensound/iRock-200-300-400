@@ -18,7 +18,7 @@
 * Please define here the list of all     MapPings
 */
 // clang-format off
-#define MapPingList \
+#define MappingList \
     MapPin(0, MapVar, PinPA15) \
     MapPin(0, MapVar, PinPC10) \
     MapPin(0, MapVar, PinPC11) \
