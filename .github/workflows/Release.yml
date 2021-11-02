@@ -61,7 +61,7 @@ jobs:
           asset_path: .pio/build/iRock_v1_1/firmware.elf
           asset_name: iRock_v1_1.elf
           asset_content_type: application/elf
-      - name: Upload Release Asset
+      - name: Upload Release Asset V2
         id: upload-release-asset-v2
         uses: actions/upload-release-asset@v1
         env:
