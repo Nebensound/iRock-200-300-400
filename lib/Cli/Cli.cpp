@@ -59,17 +59,13 @@ void readCallback(cmd *cmdPtr)
                 case DigitalOutput:
                 case Switch:
                 case Button:
-                    switch (Signals::GetDigitalValue(i))
+                    if (Signals::GetDigitalValue(i))
                     {
-                    case 0:
-                        Serial.println("false");
-                        break;
-                    case 1:
                         Serial.println("true");
-                        break;
-
-                    default:
-                        break;
+                    }
+                    if (!Signals::GetDigitalValue(i))
+                    {
+                        Serial.println("false");
                     }
                     break;
 

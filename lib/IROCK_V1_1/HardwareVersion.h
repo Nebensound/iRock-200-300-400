@@ -1,7 +1,7 @@
 /**
  * @file HardwareVersion.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Defindes the Hardwareversion of the borad.
+ * @brief Defines the Hardwareversion of the board.
  * 
  * Copyright (c) Nebensound GmbH 2021
  * 
