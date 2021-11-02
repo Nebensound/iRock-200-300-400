@@ -41,7 +41,7 @@
 #define PinList \
     Pin(PinPA0, PA0, DigitalOutputPin, 0.0, 0.0, false, false, "PA0") \
     Pin(PinPA1, PA1, AnalogInputPin, 0.0, 0.0, false, false, "PA1") \
-    Pin(PinPA2, PA2, AnalogInputPin, 200.0, -1.5, false, false, "PA2") \
+    Pin(PinPA2, PA2, AnalogInputPin, 180.0, -1.5, false, false, "PA2") \
     Pin(PinPA3, PA3, AnalogInputPin, 7.0, 0.0, false, false, "PA3") \
     Pin(PinPA4, PA4, AnalogInputPin, 7.0, 0.0, false, false, "PA4") \
     Pin(PinPA5, PA5, AnalogInputPin, 7.0, 0.0, false, false, "PA5") \
