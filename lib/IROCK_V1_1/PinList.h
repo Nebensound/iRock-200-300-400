@@ -38,6 +38,7 @@
 *
 * Please define here the list of all Pins
 */
+// clang-format off
 #define PinList \
     Pin(PinPA0, PA0, AnalogInputPin, 0.0, 0.0, false, false, "PA0") \
     Pin(PinPA1, PA1, AnalogInputPin, 0.0, 0.0, false, false, "PA1") \
@@ -84,3 +85,4 @@
     Pin(PinPD2, PD2, DigitalOutputPin, 0.0, 0.0, false, true, "PD2") \
     Pin(PinPH0, PH0, DigitalInputPin, 0.0, 0.0, false, true, "PH0") \
     Pin(PinPH1, PH1, DigitalInputPin, 0.0, 0.0, false, true, "PH1")
+// clang-format on
