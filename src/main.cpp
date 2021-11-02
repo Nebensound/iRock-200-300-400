@@ -86,7 +86,7 @@ void NextStepLed()
   Pins::WriteDigital(PinPD2, Led & 0b00000100);
   Pins::WriteDigital(PinPC12, Led & 0b00001000);
 #endif
-  Serial.println();
+  /* Serial.println();
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
   PrintAnalogValue(CPU_TEMP);
@@ -95,13 +95,14 @@ void NextStepLed()
   PrintAnalogValue(MP_C2);
   PrintAnalogValue(MP_C3);
   PrintAnalogValue(MP_C4);
-  PrintDigitalValue(DB01);
+  PrintDigitalValue(DB01); */
 }
 
 void setup()
 {
   Cli::setup(115200, true);
-  Serial.println(F("You are running ###DEVELOPERVERSION### of iRock OS!"));
+  Serial.println(F("You are running ###DEVELOPERVERSION### of iRock OS!\nYou may use any of the following commands:"));
+  Serial.println(cli.toString());
   Serial.print("Free Memory (Start): ");
   Serial.println(freeMemory());
   Signals::Init();

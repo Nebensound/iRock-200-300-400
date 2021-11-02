@@ -1,6 +1,11 @@
 #pragma once
 #include <SimpleCLI.h>
 
+extern SimpleCLI cli;
+
+extern Command cmdHelp;
+extern Command cmdRead;
+
 namespace Cli
 {
     /**
