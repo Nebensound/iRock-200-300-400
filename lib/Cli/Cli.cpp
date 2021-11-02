@@ -62,10 +62,10 @@ void readCallback(cmd *cmdPtr)
                     switch (Signals::GetDigitalValue(i))
                     {
                     case 0:
-                        Serial.print("false");
+                        Serial.println("false");
                         break;
                     case 1:
-                        Serial.print("true");
+                        Serial.println("true");
                         break;
 
                     default:
