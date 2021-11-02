@@ -17,6 +17,7 @@
 *
 * Please define here the list of all Mappings
 */
+// clang-format off
 #define MappingList \
     MapPin(0, AD_Shunt, PinPA0) \
     MapPin(0, MP_C1, PinPA1) \
@@ -58,3 +59,4 @@
     MapPin(0, DB08, PinPD2) \
     MapPin(0, DB01, PinPH0)
 //    MapPin(0, DB02, PinPH1)
+// clang-format on
