@@ -70,8 +70,8 @@ void PrintDigitalValue(Signals::SignalId Id)
 void NextSwtch() {
   Swtch = !Swtch;
   Signals::SetDigitalValue(Main_Relay,Swtch);
-  Serial.print("Main_Relay: ");
-  Serial.println(Swtch);
+//  Serial.print("Main_Relay: ");
+//  Serial.println(Swtch);
 }
 
 void NextStepLed() {
