@@ -36,7 +36,8 @@
     MapPin(0, BU_C2, PinPB2) \
     MapPin(0, LED2, PinPB3) \
     MapPin(0, LED1, PinPB4) \
-    MapPin(0, MR_Off, PinPB5) \
+    MapPin(0, Main_Relay, PinPB5) \
+    MapPin(0, Main_Relay, PinPH1) \
     MapPin(0, MP_C1, PinPC0) \
     MapPin(0, MP_C2, PinPC1) \
     MapPin(0, LED4, PinPC12) \
@@ -48,6 +49,5 @@
     MapPin(0, VE_CDiscon, PinPC7) \
     MapPin(0, GPO_Load_sw, PinPC8) \
     MapPin(0, GPO_Load, PinPC9) \
-    MapPin(0, LED3, PinPD2) \
-    MapPin(0, MR_On, PinPH1)
+    MapPin(0, LED3, PinPD2)
  

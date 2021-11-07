@@ -9,6 +9,7 @@
 
 #ifndef UNIT_TEST
 
+bool Swtch = false;
 int LedStep = 0;
 byte LedStrip[] = {
     0b00000000,
@@ -65,8 +66,14 @@ void PrintDigitalValue(Signals::SignalId Id)
   Serial.println(Signals::GetDigitalValue(Id));
 }
 
-void NextStepLed()
-{
+void NextSwtch() {
+  Swtch = !Swtch;
+  Signals::SetDigitalValue(Main_Relay,Swtch);
+  Serial.print("Main_Relay: ");
+  Serial.println(Swtch);
+}
+
+void NextStepLed() {
   byte Led = LedStrip[LedStep++];
   if (LedStep >= sizeof(LedStrip))
   {
@@ -111,6 +118,7 @@ void setup()
   Serial.print("Actual Mapping List: ");
   Serial.println(Mapping::ActualMap());
   taskManager.scheduleFixedRate(500, NextStepLed);
+  taskManager.scheduleFixedRate(5000, NextSwtch);
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
   Store::setup();
