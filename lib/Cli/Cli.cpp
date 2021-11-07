@@ -124,7 +124,6 @@ void readCallback(cmd *cmdPtr)
     {
         if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue())
         {
-            error = true;
             if (!cmd.getArg("j/son").isSet())
             {
                 switch (Signals::Type(i))
