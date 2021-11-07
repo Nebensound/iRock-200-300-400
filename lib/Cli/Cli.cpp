@@ -40,9 +40,9 @@ void readCallback(cmd *cmdPtr)
     {
         if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue() || cmd.getArg("s/ignal").getValue() == "all")
         {
+            error = false;
             if (!cmd.getArg("j/son").isSet())
             {
-                error = false;
                 Serial.print(Signals::Name(i));
                 Serial.print(": ");
                 switch (Signals::Type(i))
