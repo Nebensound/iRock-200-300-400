@@ -342,7 +342,7 @@ long Signals::GetAnalogRaw(SignalId Id) {
   return SignalHandlerTable[Id]->GetRawAnalogValue();
 }
 
-void SetAnalogValue(SignalId Id, float Value, bool Unscaled) {
+void Signals::SetAnalogValue(SignalId Id, float Value, bool Unscaled) {
   if (!Active(Id)) {
     return;
   }
@@ -353,14 +353,14 @@ void SetAnalogValue(SignalId Id, float Value, bool Unscaled) {
   }
 }
 
-void SetAnalogValueRaw(SignalId Id, long Value) {
+void Signals::SetAnalogValueRaw(SignalId Id, long Value) {
   if (!Active(Id)) {
     return;
   }
   SignalHandlerTable[Id]->SetRawAnalogValue(Value);
 }
 
-void SetDigitalValue(SignalId Id, bool Value) {
+void Signals::SetDigitalValue(SignalId Id, bool Value) {
   if (!Active(Id)) {
     return;
   }
