@@ -196,6 +196,7 @@ void Cli::setup(unsigned int speed, bool initial_wait)
     cmdRead.setDescription("Command to read from a signal.");
     cmdRead.addPositionalArgument("s/ignal", "all");
     cmdRead.addFlagArgument("j/son");
+    cmdRead.addFlagArgument("i/ntervall");
     cmdRead.addFlagArgument("h/elp");
 
     cmdWrite = cli.addCommand("write", writeCallback);
