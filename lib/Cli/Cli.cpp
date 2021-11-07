@@ -7,7 +7,7 @@ SimpleCLI cli;
 
 Command cmdHelp;
 Command cmdRead;
-// Command cmdWrite;
+Command cmdWrite;
 
 void errorCallback(cmd_error *errorPtr)
 {
@@ -117,12 +117,13 @@ void readCallback(cmd *cmdPtr)
     }
 }
 
-/* void writeCallback(cmd *cmdPtr)
+void writeCallback(cmd *cmdPtr)
 {
     Command cmd(cmdPtr);
     bool error = true;
     for (Signals::SignalId i = Signals::FirstSignal; i < Signals::LastSignal; i = Signals::NextSignal(i))
     {
+        error = false;
         if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue())
         {
             if (!cmd.getArg("j/son").isSet())
@@ -136,9 +137,8 @@ void readCallback(cmd *cmdPtr)
                 case AnalogRefOutput:
                 case MappingVariant:
                 case CpuTemp:
-                    Signals::SetAnalogValue(i, cmd.getArg("v/alue").getValue().toFloat());
-                    Serial.println((String)Signals::Name(i) + " set to " + cmd.getArg("v/alue").getValue().toFloat());
-                    error = false;
+                    // Signals::SetAnalogValue(i, cmd.getArg("v/alue").getValue().toFloat());
+                    // Serial.println((String)Signals::Name(i) + " set to " + cmd.getArg("v/alue").getValue().toFloat());
                     break;
                 case DigitalInput:
                 case DigitalOutput:
@@ -153,16 +153,13 @@ void readCallback(cmd *cmdPtr)
                     {
                         value = true;
                     }
-                    Signals::SetDigitalValue(i, value);
+                    /* Signals::SetDigitalValue(i, value);
                     Serial.print((String)Signals::Name(i) + " set to ");
                     if (value)
                         Serial.println("true");
                     if (!value)
-                        Serial.println("false");
-                    error = false;
-
+                        Serial.println("false"); */
                     break;
-
                 default:
                     break;
                 }
@@ -170,7 +167,6 @@ void readCallback(cmd *cmdPtr)
             else if (cmd.getArg("j/son").isSet())
             {
                 Serial.println("setting variables is not possible with this Software Version");
-                error = false;
             }
         }
     }
@@ -183,7 +179,7 @@ void readCallback(cmd *cmdPtr)
     {
         Serial.println("HELP!!!");
     }
-} */
+}
 
 void Cli::setup(unsigned int speed, bool initial_wait)
 {
@@ -202,11 +198,11 @@ void Cli::setup(unsigned int speed, bool initial_wait)
     cmdRead.addFlagArgument("j/son");
     cmdRead.addFlagArgument("h/elp");
 
-    /* cmdWrite = cli.addCommand("write", writeCallback);
+    cmdWrite = cli.addCommand("write", writeCallback);
     cmdWrite.setDescription("Command to write to a signal.");
     cmdWrite.addPositionalArgument("s/ignal");
     cmdWrite.addPositionalArgument("v/alue");
-    cmdWrite.addFlagArgument("j/son"); */
+    cmdWrite.addFlagArgument("j/son");
 
     cli.setOnError(errorCallback);
 }
