@@ -19,7 +19,7 @@ jobs:
         with:
           branch: origin/main
       - name: Set Version
-        run: sed -i s/DEVELOPERVERSION/${{ steps.version.outputs.version_tag }}/g src/main.h
+        run: sed -i s/DEVELOPERVERSION/${{ steps.version.outputs.version_tag }}/g include/main.h
       - name: Cache pip
         uses: actions/cache@v2
         with:
