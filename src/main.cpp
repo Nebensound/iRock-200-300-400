@@ -1,3 +1,4 @@
+#include "main.h"
 #include <Arduino.h>
 #include <TaskManagerIO.h>
 #include <MemoryFree.h>
@@ -101,7 +102,11 @@ void NextStepLed()
 void setup()
 {
   Cli::setup(115200, true);
-  Serial.println(F("You are running ###DEVELOPERVERSION### of iRock OS!\nYou may use any of the following commands:"));
+#define str(s) #s
+  Serial.print(F("You are running, "));
+  Serial.print(F(str(SW_VERSION)));
+  Serial.println(F(", of iRock OS !\nYou may use any of the following commands:"));
+#undef str
   Serial.println(cli.toString());
   Serial.print("Free Memory (Start): ");
   Serial.println(freeMemory());

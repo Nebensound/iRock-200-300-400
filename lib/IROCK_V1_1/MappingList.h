@@ -17,6 +17,7 @@
 *
 * Please define here the list of all Mappings
 */
+// clang-format off
 #define MappingList \
     MapPin(0, AD_Shunt, PinPA0) \
     MapPin(0, MP_C1, PinPA1) \
@@ -38,8 +39,8 @@
     MapPin(0, DB05, PinPB2) \
     MapPin(0, GPO_Charge, PinPB3) \
     MapPin(0, GPO_Load, PinPB4) \
-    MapPin(0, MR_On, PinPB5) \
-    MapPin(0, MR_Off, PinPB6) \
+    MapPin(0, Main_Relay, PinPB5) \
+    MapPin(0, Main_Relay, PinPB6) \
     MapPin(0, BU_C1, PinPB7) \
     MapPin(0, BU_C2, PinPB8) \
     MapPin(0, BU_C3, PinPB9) \
@@ -58,3 +59,4 @@
     MapPin(0, DB08, PinPD2) \
     MapPin(0, DB01, PinPH0)
 //    MapPin(0, DB02, PinPH1)
+// clang-format on

@@ -24,6 +24,8 @@ A Signal consists of the following attributes:
 
 * ***InitValue***: This is the initial value an Output Signal will become at reset. For Digital Signals the value 0 represents false, and all other values are interpreted as true. For Input Signals the attribute is ignored and should be set to 0, Except for the *SignalType* *Button* where it allows to define the initial state of the "switch".
 
+* ***Smooth***: The level of smoothing of Analog Input Signals. Higher values reduce the smoothing, lower values increase it. A typical value is 5 or 10.
+
 * ***Interval***: Defining the interval in milliseconds the Input Pin of a Signal are polled for new values. An interval of 0 means no polling and negative numbers are interpreted as milliseconds polling but using interrupts if possible.
 
 * ***Calibration***: A boolean attribute defining if the Signal allows/needs calibration. Only Analog Input Signals allow calibration. For other Signals the attribute is ignored and should be set to false.
@@ -61,6 +63,8 @@ Signals support multiple types of Signals. Depending on the *SignalType* which i
 * ***DigitalInput***: This is a Digital Input Signal which allows to read digital values.
 
 * ***DigitalOutput***: This is a Digital Output Signal which allows to set digital values.
+
+* ***DigitalRelays***: This is an Digital Output Signal supporting stateful Relays, The Signal needs two DigitalOutputPin's which are driving the relays "On" (first Pin) and "Off" (second Pin). The InitValue defines the initial state of the relays. The Interval defines the duration the Pins are active when the state is switched.
 
 * ***Switch***: This is a Switch Input Signal which allows to read the value of a switch.
 

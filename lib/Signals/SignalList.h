@@ -24,6 +24,9 @@
 * * Gain          Factor to multiply the Analog Value with
 *	* Offset        Offset to add to the Analog Value
 *	* InitValue     Value at boot time (for digital Pins only 0 and 1 is allowed)
++ * Smooth        The level of smoothing of Analog Input Signals. Higher values
+*                 reduce the smoothing, lower values increase it.
+*                 A typical value is 5 or 10.
 * * Interval      Defining the interval in milliseconds the Input Pin of a Signal
 *                 are polled for new values. An interval of 0 means no polling
 *                 and negative interval is interpreted as milliseconds polling
@@ -83,8 +86,7 @@
   Signal(MP_Charge, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the charger") \
   Signal(MP_Load_sw_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the switched load") \
   Signal(MP_Load_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the load") \
-  Signal(MR_Off, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Turns the main relay off") \
-  Signal(MR_On, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Turns the main relay on") \
+  Signal(Main_Relay, DigitalRelay, "", 0.0, 0.0, 1, 0, 500, false, false, "Controling the main relay") \
   Signal(Sub_On, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Status of load switched") \
   Signal(Temp, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Temperature switch within the battery pack - True means temperature is ok") \
   Signal(VE_CDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Disconnects the charger externally - True means charger is disconnected") \

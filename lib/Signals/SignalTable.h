@@ -10,12 +10,13 @@
 #include <Arduino.h>
 
 /* Some Global Parameters for Signals
-*/
+ */
 #define SignalTableIdLength 15
 #define SignalTableUnitLength 4
 #define SignalTableDescriptionLength 90
 
-typedef enum {
+typedef enum
+{
   NotASignal,
   AnalogIntInput,
   AnalogInput,
@@ -24,6 +25,7 @@ typedef enum {
   AnalogRefOutput,
   DigitalInput,
   DigitalOutput,
+  DigitalRelay,
   Switch,
   Button,
   CpuTemp,
@@ -50,7 +52,10 @@ typedef struct
 
 #include "SignalList.h"
 
-typedef enum { SignalList NoSignal } SignalTable_Id;
+typedef enum
+{
+  SignalList NoSignal
+} SignalTable_Id;
 #undef Signal
 
 extern const SignalTableRecord SignalTable[];

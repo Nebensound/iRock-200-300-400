@@ -1,13 +1,13 @@
 /**
- * @file MappingList.h
+ * @file     MapPingList.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Definition of Mappings of Pins to Signals (iROCK V2)
+ * @brief Definition of     MapPings of Pins to Signals (iROCK V2)
  *
  * Copyright (c) Nebensound GmbH 2021
  */
 
 /*
-* A Mapping of a Pin to a Signal is defined:
+* A     MapPing of a Pin to a Signal is defined:
 *
 *   * List          Number of the list ot add the entry to:
 *                       * 0: Base List
@@ -15,8 +15,9 @@
 *   * Signal        The Signal the Pin will be assigned to
 *   * Pin           The Pin to assign to the Signal
 *
-* Please define here the list of all Mappings
+* Please define here the list of all     MapPings
 */
+// clang-format off
 #define MappingList \
     MapPin(0, MapVar, PinPA15) \
     MapPin(0, MapVar, PinPC10) \
@@ -36,7 +37,6 @@
     MapPin(0, BU_C2, PinPB2) \
     MapPin(0, LED2, PinPB3) \
     MapPin(0, LED1, PinPB4) \
-    MapPin(0, MR_Off, PinPB5) \
     MapPin(0, MP_C1, PinPC0) \
     MapPin(0, MP_C2, PinPC1) \
     MapPin(0, LED4, PinPC12) \
@@ -49,4 +49,6 @@
     MapPin(0, GPO_Load_sw, PinPC8) \
     MapPin(0, GPO_Load, PinPC9) \
     MapPin(0, LED3, PinPD2) \
-    MapPin(0, MR_On, PinPH1)
+    MapPin(0, Main_Relay, PinPH1) \
+    MapPin(0, Main_Relay, PinPB5)
+// clang-format on
