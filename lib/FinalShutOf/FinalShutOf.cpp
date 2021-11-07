@@ -2,7 +2,16 @@
 #include <TaskManagerIO.h>
 #include <Signals.h>
 
+#define FinalShutOfSignal(SignalId, Min, Max) \
+    SignalId,
+
 #include "FinalShutOfSignals.h"
+
+typedef enum
+{
+    FinalShutOfSignalList NoSignal
+} FinalShutOfSignalTable;
+#undef FinalShutOfSignal
 
 struct FinalShutOfSignal
 {
@@ -19,7 +28,7 @@ class FinalShutOfHandler : public Executable
 {
     void exec()
     {
-        Serial.println("TEST");
+        evaluate();
     };
 
     /**
@@ -27,23 +36,26 @@ class FinalShutOfHandler : public Executable
      *
      * @return ErrorCode
      */
-    FinalShutOf::ErrorCode evaluate()
+    ErrorCode evaluate()
     {
-        FinalShutOf::ErrorCode error = FinalShutOf::Ok;
+        ErrorCode error = Ok;
         bool finalshutof = false;
-        for (FinalShutOfSignal i : FinalShutOfSignals)
+        for (size_t i = 0; i < NoSignal; i++)
         {
-            if (!Signals::Active(i.id))
+            if (!Signals::Active(FinalShutOfSignals[i].id))
             {
                 finalshutof = true;
-                error = FinalShutOf::SignalNotDefined;
+                error = SignalNotDefined;
             }
-            if (Signals::GetAnalogValue(i.id) < i.min || Signals::GetAnalogValue(i.id) > i.max || finalshutof)
+            if (Signals::GetAnalogValue(FinalShutOfSignals[i].id) < FinalShutOfSignals[i].min || Signals::GetAnalogValue(FinalShutOfSignals[i].id) > FinalShutOfSignals[i].max)
             {
-                Signals::SetDigitalValue(Main_Relay, false);
-                Signals::SetDigitalValue(GPO_Load, false);
-                Signals::SetDigitalValue(GPO_Load_sw, false);
-                Signals::SetDigitalValue(GPO_Charge, false);
+                finalshutof = true;
+            }
+            if (finalshutof)
+            {
+                Signals::SetDigitalValue(MR_On, false);
+                Signals::SetDigitalValue(MR_Off, true);
+                Signals::SetDigitalValue(Main_On, false);
             }
         }
         return error;
