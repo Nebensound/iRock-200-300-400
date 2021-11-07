@@ -1,4 +1,5 @@
 #include "Cli.h"
+#include <Arduino.h>
 #include <Signals.h>
 #include <ArduinoJson.h>
 
@@ -39,9 +40,9 @@ void readCallback(cmd *cmdPtr)
     {
         if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue() || cmd.getArg("s/ignal").getValue() == "all")
         {
-            error = false;
-            if (cmd.getArg("f/ormat").getValue() == "h")
+            if (!cmd.getArg("j/son").isSet())
             {
+                error = false;
                 Serial.print(Signals::Name(i));
                 Serial.print(": ");
                 switch (Signals::Type(i))
@@ -74,7 +75,7 @@ void readCallback(cmd *cmdPtr)
                     break;
                 }
             }
-            else if (cmd.getArg("f/ormat").getValue() == "j")
+            else if (cmd.getArg("j/son").isSet())
             {
                 StaticJsonDocument<96> doc;
                 doc["name"] = Signals::Name(i);
