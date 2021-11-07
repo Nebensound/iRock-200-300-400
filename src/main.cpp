@@ -6,6 +6,7 @@
 #include <Mapping.h>
 #include <Scale.h>
 #include <PersistentStorage.h>
+#include <Cli.h>
 
 #ifndef UNIT_TEST
 
@@ -92,7 +93,7 @@ void NextStepLed() {
   Pins::WriteDigital(PinPD2, Led & 0b00000100);
   Pins::WriteDigital(PinPC12, Led & 0b00001000);
 #endif
-  Serial.println();
+  /* Serial.println();
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
   PrintAnalogValue(CPU_TEMP);
@@ -101,17 +102,14 @@ void NextStepLed() {
   PrintAnalogValue(MP_C2);
   PrintAnalogValue(MP_C3);
   PrintAnalogValue(MP_C4);
-  PrintDigitalValue(DB01);
-
+  PrintDigitalValue(DB01); */
 }
 
 void setup()
 {
-  Serial.begin(115200);
-  while (!Serial)
-    ;
-  delay(2000);
-  Serial.println(F("You are running ###DEVELOPERVERSION### of iRock OS!"));
+  Cli::setup(115200, true);
+  Serial.println(F("You are running ###DEVELOPERVERSION### of iRock OS!\nYou may use any of the following commands:"));
+  Serial.println(cli.toString());
   Serial.print("Free Memory (Start): ");
   Serial.println(freeMemory());
   Signals::Init();
