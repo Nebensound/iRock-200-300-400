@@ -49,9 +49,9 @@ class FinalShutOfHandler : public Executable
         return error;
     }
 };
-static FinalShutOfHandler *FinalShutOfTask;
+static FinalShutOfHandler *FSOH = new FinalShutOfHandler();
 
 void FinalShutOf::setup(unsigned int intervall)
 {
-    taskManager.scheduleFixedRate(intervall, FinalShutOfTask, TIME_MILLIS, true);
+    taskManager.scheduleFixedRate(intervall, FSOH, TIME_MILLIS, true);
 }
