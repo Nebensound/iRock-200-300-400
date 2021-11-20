@@ -86,7 +86,7 @@
   Signal(MP_Charge, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the charger") \
   Signal(MP_Load_sw_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the switched load") \
   Signal(MP_Load_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the load") \
-  Signal(Main_Relay, DigitalRelay, "", 0.0, 0.0, 1, 0, 500, false, false, "Controling the main relay") \
+  Signal(Main_Relay, DigitalRelay, "", 0.0, 0.0, 1, 0, 50, false, false, "Controling the main relay") \
   Signal(Sub_On, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Status of load switched") \
   Signal(Temp, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Temperature switch within the battery pack - True means temperature is ok") \
   Signal(VE_CDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Disconnects the charger externally - True means charger is disconnected") \
