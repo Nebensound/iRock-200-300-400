@@ -9,12 +9,6 @@
 
 namespace FinalShutOf
 {
-    typedef enum
-    {
-        Ok,
-        SignalNotDefined
-    } ErrorCode;
-
     /**
      * @brief sets up the final shutoff
      *
@@ -22,3 +16,9 @@ namespace FinalShutOf
      */
     void setup(unsigned int intervall);
 } // namespace FinalShutOf
+
+typedef enum
+{
+    Ok,
+    SignalNotDefined
+} ErrorCode;

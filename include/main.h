@@ -8,4 +8,6 @@
  */
 #pragma once
 
+// clang-format off
 #define SW_VERSION DEVELOPERVERSION
+// clang-format on
