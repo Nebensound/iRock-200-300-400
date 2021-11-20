@@ -58,13 +58,13 @@ Signals support multiple types of Signals. Depending on the *SignalType* which i
 
 * ***AnalogOutput***: This is an Analog Output Signal which allows to set analog values. Values are scaled automatically with the defined scale if defined.
 
-* ***DifferentialInput***: This is a variant of the *AnalogInput*. It consists of two Analog Input Pins where the Signal is the difference of both values.
+* ***DifferentialInput***: This is a variant of the *AnalogInput*. It consists of two Analog Input Pins where the Signal is the difference of both values. The second Pin is subtracted from the first Pin.
 
 * ***DigitalInput***: This is a Digital Input Signal which allows to read digital values.
 
 * ***DigitalOutput***: This is a Digital Output Signal which allows to set digital values.
 
-* ***DigitalRelays***: This is an Digital Output Signal supporting stateful Relays, The Signal needs two DigitalOutputPin's which are driving the relays "On" (first Pin) and "Off" (second Pin). The InitValue defines the initial state of the relays. The Interval defines the duration the Pins are active when the state is switched.
+* ***DigitalRelays***: This is an Digital Output Signal supporting stateful relays, The Signal needs two DigitalOutputPin's which are driving the relays "On" (first Pin) and "Off" (second Pin). The InitValue defines the initial state of the relays. The Interval defines the duration the Pins are active when the state is switched.
 
 * ***Switch***: This is a Switch Input Signal which allows to read the value of a switch.
 
