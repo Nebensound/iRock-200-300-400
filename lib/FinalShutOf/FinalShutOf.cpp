@@ -28,7 +28,8 @@ class FinalShutOfHandler : public Executable
 {
     void exec()
     {
-        evaluate();
+        if (Signals::GetDigitalValue(Main_Relay))
+            evaluate();
     };
 
     /**
@@ -53,15 +54,19 @@ class FinalShutOfHandler : public Executable
             }
             if (finalshutof)
             {
-                Signals::SetDigitalValue(MR_On, false);
-                Signals::SetDigitalValue(MR_Off, true);
-                Signals::SetDigitalValue(Main_On, false);
+                Signals::SetDigitalValue(Main_Relay, false);
+                Signals::SetDigitalValue(GPO_Load, false);
+                Signals::SetDigitalValue(GPO_Load_sw, false);
+                Signals::SetDigitalValue(GPO_Charge, false);
+                Serial.println(F("FINAL SHUT OF"));
+                Serial.print(Signals::Name(i.id));
+                Serial.print(F(" triggered"));
             }
         }
         return error;
     }
 };
-static FinalShutOfHandler *FinalShutOfTask;
+static FinalShutOfHandler *FinalShutOfTask = new FinalShutOfHandler();
 
 void FinalShutOf::setup(unsigned int intervall)
 {
