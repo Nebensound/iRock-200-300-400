@@ -90,4 +90,5 @@
   Signal(Sub_On, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Status of load switched") \
   Signal(Temp, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Temperature switch within the battery pack - True means temperature is ok") \
   Signal(VE_CDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Disconnects the charger externally - True means charger is disconnected") \
-  Signal(VE_LDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Disconnects the load externally - True means load is disconnected")
+  Signal(VE_LDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Disconnects the load externally - True means load is disconnected") \
+  Signal(AWG_Test, AnalogDiffInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Test Analog Diff Input")
