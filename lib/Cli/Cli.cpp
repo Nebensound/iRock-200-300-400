@@ -59,6 +59,7 @@ void readCallback(cmd *cmdPtr)
           break;
         case DigitalInput:
         case DigitalOutput:
+        case DigitalRelay:
         case Switch:
         case Button:
           if (Signals::GetDigitalValue(i))
@@ -70,6 +71,8 @@ void readCallback(cmd *cmdPtr)
             Serial.println("false");
           }
           break;
+        case NotASignal:
+          Serial.println("Error: Not a Signal!");
 
         default:
           break;
@@ -93,6 +96,7 @@ void readCallback(cmd *cmdPtr)
           break;
         case DigitalInput:
         case DigitalOutput:
+        case DigitalRelay:
         case Switch:
         case Button:
           doc["data"] = Signals::GetDigitalValue(i);
@@ -191,6 +195,7 @@ void writeCallback(cmd *cmdPtr)
         }
         case DigitalInput:
         case DigitalOutput:
+        case DigitalRelay:
         case Switch:
         case Button:
         {
