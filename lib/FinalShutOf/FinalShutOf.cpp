@@ -2,16 +2,7 @@
 #include <TaskManagerIO.h>
 #include <Signals.h>
 
-#define FinalShutOfSignal(SignalId, Min, Max) \
-    SignalId,
-
 #include "FinalShutOfSignals.h"
-
-typedef enum
-{
-    FinalShutOfSignalList NoSignal
-} FinalShutOfSignalTable;
-#undef FinalShutOfSignal
 
 struct FinalShutOfSignal
 {
@@ -37,22 +28,18 @@ class FinalShutOfHandler : public Executable
      *
      * @return ErrorCode
      */
-    ErrorCode evaluate()
+    FinalShutOf::ErrorCode evaluate()
     {
-        ErrorCode error = Ok;
+        FinalShutOf::ErrorCode error = FinalShutOf::Ok;
         bool finalshutof = false;
-        for (size_t i = 0; i < NoSignal; i++)
+        for (FinalShutOfSignal i : FinalShutOfSignals)
         {
-            if (!Signals::Active(FinalShutOfSignals[i].id))
+            if (!Signals::Active(i.id))
             {
                 finalshutof = true;
-                error = SignalNotDefined;
+                error = FinalShutOf::SignalNotDefined;
             }
-            if (Signals::GetAnalogValue(FinalShutOfSignals[i].id) < FinalShutOfSignals[i].min || Signals::GetAnalogValue(FinalShutOfSignals[i].id) > FinalShutOfSignals[i].max)
-            {
-                finalshutof = true;
-            }
-            if (finalshutof)
+            if (Signals::GetAnalogValue(i.id) < i.min || Signals::GetAnalogValue(i.id) > i.max || finalshutof)
             {
                 Signals::SetDigitalValue(Main_Relay, false);
                 Signals::SetDigitalValue(GPO_Load, false);

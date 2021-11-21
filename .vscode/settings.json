@@ -20,7 +20,8 @@
         "string": "cpp",
         "vector": "cpp",
         "memory": "cpp",
-        "random": "cpp"
+        "random": "cpp",
+        "cstdlib": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true,
     "cSpell.words": [

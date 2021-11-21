@@ -104,6 +104,7 @@ void readCallback(cmd *cmdPtr)
 
         default:
           break;
+
         }
         serializeJson(doc, Serial);
         Serial.println();
@@ -121,12 +122,14 @@ void readCallback(cmd *cmdPtr)
   }
 }
 
+
 static float ToFloat(String Val)
 {
   bool ValNeg = false;
   long ValInt = 0;
   long ValDec = 0;
   int ValDecs = 0;
+
   if (Val[0] == '+')
   {
     ValNeg = false;
@@ -221,6 +224,7 @@ void writeCallback(cmd *cmdPtr)
       }
     }
   }
+
   if (error)
   {
     Serial.println("ERROR: \"" + cmd.getArg("s/ignal").getValue() + "\" is not a valid signal!");
