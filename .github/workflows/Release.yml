@@ -2,12 +2,12 @@ name: Release
 
 on:
   pull_request:
-    branches:
-      - main
+    branches: [main]
     types: [closed]
 
 jobs:
   release:
+    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0
       - name: Version
         id: version
-        uses: paulhatch/semantic-version@v4.0.2
+        uses: paulhatch/semantic-version@v4.0.3
         with:
           branch: origin/main
       - name: Set Version
@@ -42,13 +42,12 @@ jobs:
         run: pio run
       - name: Create Release
         id: create_release
-        uses: actions/create-release@v1
+        uses: Arvernus/create-release@v1.1.7
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
         with:
           tag_name: ${{ steps.version.outputs.version_tag }}
-          release_name: ${{ steps.version.outputs.version }}
-          body: ${{ github.event.head_commit.message }}
+          generate_release_notes: true
           draft: false
           prerelease: true
       - name: Upload Release Asset V1_1

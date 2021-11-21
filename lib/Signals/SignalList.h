@@ -41,6 +41,7 @@
 *
 * Please define here the list of all Signals
 */
+// clang-format off
 #define SignalList \
   Signal(MapVar, MappingVariant, "", 0.0, 0.0, 0, 10, 0, false, false, "Variant of the Mapping Table to use") \
   Signal(CPU_TEMP, CpuTemp, "C", 0.0, 0.0, 0, 10, 1000, true, false, "Temperature within the CPU") \
@@ -86,8 +87,10 @@
   Signal(MP_Charge, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the charger") \
   Signal(MP_Load_sw_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the switched load") \
   Signal(MP_Load_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the load") \
-  Signal(Main_Relay, DigitalRelay, "", 0.0, 0.0, 1, 0, 500, false, false, "Controling the main relay") \
+  Signal(Main_Relay, DigitalRelay, "", 0.0, 0.0, 1, 0, 50, false, false, "Controling the main relay") \
   Signal(Sub_On, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Status of load switched") \
   Signal(Temp, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Temperature switch within the battery pack - True means temperature is ok") \
   Signal(VE_CDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Disconnects the charger externally - True means charger is disconnected") \
-  Signal(VE_LDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Disconnects the load externally - True means load is disconnected")
+  Signal(VE_LDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Disconnects the load externally - True means load is disconnected") \
+  Signal(AWG_Test, AnalogDiffInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Test Analog Diff Input")
+// clang-format on
