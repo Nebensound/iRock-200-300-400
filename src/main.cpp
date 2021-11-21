@@ -113,7 +113,7 @@ void setup()
   Signals::Init();
   Serial.print("Actual Mapping List: ");
   Serial.println(Mapping::ActualMap());
-  taskManager.scheduleFixedRate(500, NextStepLed);
+  //taskManager.scheduleFixedRate(500, NextStepLed);
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
   Store::setup();

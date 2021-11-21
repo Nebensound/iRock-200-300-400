@@ -1,7 +1,7 @@
 #include "Cli.h"
 #include <Arduino.h>
-#include <Signals.h>
 #include <ArduinoJson.h>
+#include <Signals.h>
 
 SimpleCLI cli;
 
@@ -11,209 +11,283 @@ Command cmdWrite;
 
 void errorCallback(cmd_error *errorPtr)
 {
-    CommandError e(errorPtr);
+  CommandError e(errorPtr);
 
-    Serial.println("ERROR: " + e.toString());
+  Serial.println("ERROR: " + e.toString());
 
-    if (e.hasCommand())
-    {
-        Serial.println("Did you mean the following?\n" + e.getCommand().toString());
-    }
-    else
-    {
-        Serial.println(F("You may use the following commans:"));
-        Serial.println(cli.toString());
-    }
+  if (e.hasCommand())
+  {
+    Serial.println("Did you mean the following?\n" + e.getCommand().toString());
+  }
+  else
+  {
+    Serial.println(F("You may use the following commans:"));
+    Serial.println(cli.toString());
+  }
 }
 
 void helpCallback(cmd *cmdPtr)
 {
-    Serial.println(F("You may use the following commans:"));
-    Serial.println(cli.toString());
+  Serial.println(F("You may use the following commans:"));
+  Serial.println(cli.toString());
 }
 
 void readCallback(cmd *cmdPtr)
 {
-    Command cmd(cmdPtr);
-    bool error = true;
-    for (Signals::SignalId i = Signals::FirstSignal; i < Signals::LastSignal; i = Signals::NextSignal(i))
+  Command cmd(cmdPtr);
+  bool error = true;
+  for (Signals::SignalId i = Signals::FirstSignal; i < Signals::LastSignal; i = Signals::NextSignal(i))
+  {
+    if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue() || cmd.getArg("s/ignal").getValue() == "all")
     {
-        if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue() || cmd.getArg("s/ignal").getValue() == "all")
+      error = false;
+      if (!cmd.getArg("j/son").isSet())
+      {
+        Serial.print(Signals::Name(i));
+        Serial.print(": ");
+        switch (Signals::Type(i))
         {
-            error = false;
-            if (!cmd.getArg("j/son").isSet())
-            {
-                Serial.print(Signals::Name(i));
-                Serial.print(": ");
-                switch (Signals::Type(i))
-                {
-                case AnalogIntInput:
-                case AnalogInput:
-                case AnalogDiffInput:
-                case AnalogOutput:
-                case AnalogRefOutput:
-                case MappingVariant:
-                case CpuTemp:
-                    Serial.print(Signals::GetAnalogValue(i), 3);
-                    Serial.println(Signals::Unit(i));
-                    break;
-                case DigitalInput:
-                case DigitalOutput:
-                case Switch:
-                case Button:
-                    if (Signals::GetDigitalValue(i))
-                    {
-                        Serial.println("true");
-                    }
-                    if (!Signals::GetDigitalValue(i))
-                    {
-                        Serial.println("false");
-                    }
-                    break;
+        case AnalogIntInput:
+        case AnalogInput:
+        case AnalogDiffInput:
+        case AnalogOutput:
+        case AnalogRefOutput:
+        case MappingVariant:
+        case CpuTemp:
+          Serial.print(Signals::GetAnalogValue(i), 3);
+          Serial.println(Signals::Unit(i));
+          break;
+        case DigitalInput:
+        case DigitalOutput:
+        case DigitalRelay:
+        case Switch:
+        case Button:
+          if (Signals::GetDigitalValue(i))
+          {
+            Serial.println("true");
+          }
+          if (!Signals::GetDigitalValue(i))
+          {
+            Serial.println("false");
+          }
+          break;
+        case NotASignal:
+          Serial.println("Error: Not a Signal!");
 
-                default:
-                    break;
-                }
-            }
-            else if (cmd.getArg("j/son").isSet())
-            {
-                StaticJsonDocument<96> doc;
-                doc["name"] = Signals::Name(i);
-                switch (Signals::Type(i))
-                {
-                case AnalogIntInput:
-                case AnalogInput:
-                case AnalogDiffInput:
-                case AnalogOutput:
-                case AnalogRefOutput:
-                case MappingVariant:
-                case CpuTemp:
-                    doc["data"] = Signals::GetAnalogValue(i);
-                    doc["unit"] = Signals::Unit(i);
-                    break;
-                case DigitalInput:
-                case DigitalOutput:
-                case Switch:
-                case Button:
-                    doc["data"] = Signals::GetDigitalValue(i);
-                    break;
-
-                default:
-                    break;
-                }
-                serializeJson(doc, Serial);
-                Serial.println();
-            }
+        default:
+          break;
         }
-    }
-    if (error)
-    {
-        Serial.println("ERROR: \"" + cmd.getArg("s/ignal").getValue() + "\" is not a valid signal!");
-    }
+      }
+      else if (cmd.getArg("j/son").isSet())
+      {
+        StaticJsonDocument<96> doc;
+        doc["name"] = Signals::Name(i);
+        switch (Signals::Type(i))
+        {
+        case AnalogIntInput:
+        case AnalogInput:
+        case AnalogDiffInput:
+        case AnalogOutput:
+        case AnalogRefOutput:
+        case MappingVariant:
+        case CpuTemp:
+          doc["data"] = Signals::GetAnalogValue(i);
+          doc["unit"] = Signals::Unit(i);
+          break;
+        case DigitalInput:
+        case DigitalOutput:
+        case DigitalRelay:
+        case Switch:
+        case Button:
+          doc["data"] = Signals::GetDigitalValue(i);
+          break;
 
-    if (cmd.getArg("h/elp").isSet())
-    {
-        Serial.println("HELP!!!");
+        default:
+          break;
+        }
+        serializeJson(doc, Serial);
+        Serial.println();
+      }
     }
+  }
+  if (error)
+  {
+    Serial.println("ERROR: \"" + cmd.getArg("s/ignal").getValue() + "\" is not a valid signal!");
+  }
+
+  if (cmd.getArg("h/elp").isSet())
+  {
+    Serial.println("HELP!!!");
+  }
+}
+
+static float ToFloat(String Val)
+{
+  bool ValNeg = false;
+  long ValInt = 0;
+  long ValDec = 0;
+  int ValDecs = 0;
+  if (Val[0] == '+')
+  {
+    ValNeg = false;
+    Val.remove(0, 1);
+  }
+  else if (Val[0] == '-')
+  {
+    ValNeg = true;
+    Val.remove(0, 1);
+  }
+  int DP = Val.indexOf(".");
+  if (DP < 0)
+  {
+    ValInt = atol(Val.c_str());
+    ValDec = 0;
+    ValDecs = 0;
+  }
+  else
+  {
+    if (DP > 6)
+    {
+      return 0.0;
+    }
+    ValInt = atol(Val.c_str());
+    Val.remove(0, DP + 1);
+    ValDec = atol(Val.c_str());
+    ValDecs = Val.length();
+  }
+  if (ValDecs > 6)
+  {
+    return 0.0;
+  }
+  const float Pow10[]{1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0};
+  if (ValNeg)
+  {
+    return -(((float)ValInt) + (((float)ValDec) / Pow10[ValDecs]));
+  }
+  return ((float)ValInt) + (((float)ValDec) / Pow10[ValDecs]);
 }
 
 void writeCallback(cmd *cmdPtr)
 {
-    Command cmd(cmdPtr);
-    bool error = true;
-    for (Signals::SignalId i = Signals::FirstSignal; i < Signals::LastSignal; i = Signals::NextSignal(i))
+  Command cmd(cmdPtr);
+  bool error = true;
+  for (Signals::SignalId i = Signals::FirstSignal; i < Signals::LastSignal; i = Signals::NextSignal(i))
+  {
+    if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue())
     {
-        error = false;
-        if ((String)Signals::Name(i) == cmd.getArg("s/ignal").getValue())
+      if (!cmd.getArg("j/son").isSet())
+      {
+        switch (Signals::Type(i))
         {
-            if (!cmd.getArg("j/son").isSet())
-            {
-                switch (Signals::Type(i))
-                {
-                case AnalogIntInput:
-                case AnalogInput:
-                case AnalogDiffInput:
-                case AnalogOutput:
-                case AnalogRefOutput:
-                case MappingVariant:
-                case CpuTemp:
-                    // Signals::SetAnalogValue(i, cmd.getArg("v/alue").getValue().toFloat());
-                    // Serial.println((String)Signals::Name(i) + " set to " + cmd.getArg("v/alue").getValue().toFloat());
-                    break;
-                case DigitalInput:
-                case DigitalOutput:
-                case Switch:
-                case Button:
-                    bool value;
-                    if (cmd.getArg("v/alue").getValue() == "false" || cmd.getArg("v/alue").getValue() == "0")
-                    {
-                        value = false;
-                    }
-                    else if (cmd.getArg("v/alue").getValue() == "true" || cmd.getArg("v/alue").getValue() == "1")
-                    {
-                        value = true;
-                    }
-                    /* Signals::SetDigitalValue(i, value);
-                    Serial.print((String)Signals::Name(i) + " set to ");
-                    if (value)
-                        Serial.println("true");
-                    if (!value)
-                        Serial.println("false"); */
-                    break;
-                default:
-                    break;
-                }
-            }
-            else if (cmd.getArg("j/son").isSet())
-            {
-                Serial.println("setting variables is not possible with this Software Version");
-            }
+        case AnalogIntInput:
+        case AnalogInput:
+        case AnalogDiffInput:
+        case AnalogOutput:
+        case AnalogRefOutput:
+        case MappingVariant:
+        case CpuTemp:
+        {
+          const float Val = ToFloat(cmd.getArg("v/alue").getValue());
+          Signals::SetAnalogValue(i, Val);
+          Serial.println((String)Signals::Name(i) + " set to " + Val);
+          error = false;
+          break;
         }
+        case DigitalInput:
+        case DigitalOutput:
+        case DigitalRelay:
+        case Switch:
+        case Button:
+        {
+          bool value = false;
+          const String Val = cmd.getArg("v/alue").getValue();
+          if ((Val == "true") || (Val == "1"))
+          {
+            value = true;
+          }
+          Signals::SetDigitalValue(i, value);
+          Serial.println((String)Signals::Name(i) + " set to " + (value ? "true" : "false"));
+          error = false;
+          break;
+        }
+        default:
+          break;
+        }
+      }
+      else if (cmd.getArg("j/son").isSet())
+      {
+        Serial.println("setting variables is not possible with this Software Version");
+        error = false;
+      }
     }
-    if (error)
-    {
-        Serial.println("ERROR: \"" + cmd.getArg("s/ignal").getValue() + "\" is not a valid signal!");
-    }
+  }
+  if (error)
+  {
+    Serial.println("ERROR: \"" + cmd.getArg("s/ignal").getValue() + "\" is not a valid signal!");
+  }
 
-    if (cmd.getArg("h/elp").isSet())
-    {
-        Serial.println("HELP!!!");
-    }
+  if (cmd.getArg("h/elp").isSet())
+  {
+    Serial.println("HELP!!!");
+  }
 }
 
 void Cli::setup(unsigned int speed, bool initial_wait)
 {
-    Serial.begin(speed);
-    while (!Serial)
-        ;
-    if (initial_wait)
-        delay(2000);
+  Serial.begin(speed);
+  while (!Serial)
+    ;
+  if (initial_wait)
+    delay(2000);
 
-    cmdHelp = cli.addCommand("help", helpCallback);
-    cmdHelp.setDescription("Prints list of all Commands.");
+  cmdHelp = cli.addCommand("help", helpCallback);
+  cmdHelp.setDescription("Prints list of all Commands.");
 
-    cmdRead = cli.addCommand("read", readCallback);
-    cmdRead.setDescription("Command to read from a signal.");
-    cmdRead.addPositionalArgument("s/ignal", "all");
-    cmdRead.addFlagArgument("j/son");
-    cmdRead.addFlagArgument("i/ntervall");
-    cmdRead.addFlagArgument("h/elp");
+  cmdRead = cli.addCommand("read", readCallback);
+  cmdRead.setDescription("Command to read from a signal.");
+  cmdRead.addPositionalArgument("s/ignal", "all");
+  cmdRead.addFlagArgument("j/son");
+  cmdRead.addFlagArgument("h/elp");
 
-    cmdWrite = cli.addCommand("write", writeCallback);
-    cmdWrite.setDescription("Command to write to a signal.");
-    cmdWrite.addPositionalArgument("s/ignal");
-    cmdWrite.addPositionalArgument("v/alue");
-    cmdWrite.addFlagArgument("j/son");
+  cmdWrite = cli.addCommand("write", writeCallback);
+  cmdWrite.setDescription("Command to write to a signal.");
+  cmdWrite.addPositionalArgument("s/ignal");
+  cmdWrite.addPositionalArgument("v/alue");
+  cmdWrite.addFlagArgument("j/son");
 
-    cli.setOnError(errorCallback);
+  cli.setOnError(errorCallback);
+  Serial.print("Cmd: ");
 }
+
+static String Cmd = "";
 
 void serialEvent()
 {
-    if (Serial.available())
+  while (Serial.available())
+  {
+    int Key = Serial.read();
+    switch (Key)
     {
-        String input = Serial.readStringUntil('\n');
-        Serial.println("##: " + input);
-        cli.parse(input);
+    case '\n':
+      Serial.println();
+      cli.parse(Cmd);
+      Cmd = "";
+      Serial.print("Cmd: ");
+      break;
+    case '\b':
+      if (Cmd.length() > 0)
+      {
+        Serial.print("\b \b");
+        Cmd.remove(Cmd.length() - 1);
+      }
+      break;
+    default:
+      if (Key > 0)
+      {
+        Cmd.concat((char)Key);
+        Serial.print((char)Key);
+      }
+      break;
     }
+  }
 }
