@@ -42,7 +42,7 @@ jobs:
         run: pio run
       - name: Create Release
         id: create_release
-        uses: Arvernus/create-release@v1.1.6
+        uses: Arvernus/create-release@v1.1.7
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
         with:
