@@ -1,13 +1,12 @@
 name: Release
 
 on:
-  pull_request:
-    branches:
-      - main
-    types: [closed]
+  push:
+    branches: [origin/main]
 
 jobs:
   release:
+    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
@@ -15,7 +14,7 @@ jobs:
           fetch-depth: 0
       - name: Version
         id: version
-        uses: paulhatch/semantic-version@v4.0.2
+        uses: paulhatch/semantic-version@v4.0.3
         with:
           branch: origin/main
       - name: Set Version
