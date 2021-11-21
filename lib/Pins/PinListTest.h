@@ -38,6 +38,7 @@
 *
 * Please define here the list of all Pins
 */
+// clang-format off
 #define PinList \
     Pin(PinATEMP, ATEMP, AnalogInputPin, 0.0, 0.0, false, false, "ATEMP CPU-Temperature") \
     Pin(PinAVREF, AVREF, AnalogInputPin, 0.0, 0.0, false, false, "AVREF Vref-Int") \
@@ -82,3 +83,4 @@
     Pin(PinPD2, PD2, DigitalOutputPin, 0.0, 0.0, false, false, "PD2") \
     Pin(PinPH0, PH0, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "PH0") \
     Pin(PinPH1, PH1, DigitalOutputPin, 0.0, 0.0, false, false, "PH1")
+// clang-format on

@@ -57,6 +57,8 @@
     MapPin(0, VE_CDiscon, PinPC8) \
     MapPin(0, Main_Switch, PinPC9) \
     MapPin(0, DB08, PinPD2) \
-    MapPin(0, DB01, PinPH0)
+    MapPin(0, DB01, PinPH0) \
+    MapPin(0, AWG_Test, PinPA1) \
+    MapPin(0, AWG_Test, PinPA2)
 //    MapPin(0, DB02, PinPH1)
 // clang-format on
