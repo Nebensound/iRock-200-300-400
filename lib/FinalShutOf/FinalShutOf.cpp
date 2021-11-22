@@ -45,9 +45,9 @@ class FinalShutOfHandler : public Executable
                 Signals::SetDigitalValue(GPO_Load, false);
                 Signals::SetDigitalValue(GPO_Load_sw, false);
                 Signals::SetDigitalValue(GPO_Charge, false);
-                Serial.println(F("FINAL SHUT OF"));
+                Serial.print(F("Error: Signal "));
                 Serial.print(Signals::Name(i.id));
-                Serial.print(F(" triggered"));
+                Serial.println(F(" triggered FINAL SHUT OF"));
             }
         }
         return error;
