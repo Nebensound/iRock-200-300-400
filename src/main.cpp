@@ -8,6 +8,7 @@
 #include <Scale.h>
 #include <PersistentStorage.h>
 #include <Cli.h>
+#include <FinalShutOf.h>
 
 #ifndef UNIT_TEST
 

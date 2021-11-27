@@ -105,6 +105,7 @@ void readCallback(cmd *cmdPtr)
 
         default:
           break;
+
         }
         serializeJson(doc, Serial);
         Serial.println();
@@ -176,6 +177,7 @@ void writeCallback(cmd *cmdPtr)
       }
     }
   }
+
   if (error)
   {
     Serial.println("ERROR: \"" + cmd.getArg("s/ignal").getValue() + "\" is not a valid signal!");

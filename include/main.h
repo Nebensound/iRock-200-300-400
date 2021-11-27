@@ -11,6 +11,4 @@
 
 typedef SQ31x32 Decimal;
 
-// clang-format off
 #define SW_VERSION DEVELOPERVERSION
-// clang-format on
