@@ -16,8 +16,8 @@ typedef enum
 struct FinalShutOfSignal
 {
     Signals::SignalId id;
-    float min;
-    float max;
+    SQ15x16 min;
+    SQ15x16 max;
 };
 
 #define FinalShutOfSignal(SignalID, Min, Max) {(Signals::SignalId)SignalID, Min, Max},

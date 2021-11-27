@@ -7,6 +7,9 @@
  *
  */
 #pragma once
+#include <FixedPointsCommon.h>
+
+typedef SQ31x32 Decimal;
 
 // clang-format off
 #define SW_VERSION DEVELOPERVERSION

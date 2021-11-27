@@ -6,10 +6,11 @@
  * Copyright (c) Nebensound GmbH 2021
  */
 #pragma once
+#include <FixedPointsCommon.h>
 
 namespace Scale {
-  float ScaleLong(long Value, float Gain, float Offset);
-  float Scale(float Value, float Gain, float Offset);
-  float ScaleBack(float Value, float Gain, float Offset);
-  long ScaleBackLong(float Value, float Gain, float Offset);
+  SQ15x16 ScaleLong(int Value, SQ15x16 Gain, SQ15x16 Offset);
+  SQ15x16 Scale(SQ15x16 Value, SQ15x16 Gain, SQ15x16 Offset);
+  SQ15x16 ScaleBack(SQ15x16 Value, SQ15x16 Gain, SQ15x16 Offset);
+  int ScaleBackLong(SQ15x16 Value, SQ15x16 Gain, SQ15x16 Offset);
 }

@@ -8,6 +8,7 @@
 
 #pragma once
 #include <Arduino.h>
+#include <FixedPointsCommon.h>
 
 /* Some Global Parameters for Pins
 */
@@ -32,8 +33,8 @@ typedef struct
   int PinNo;
   PinTable_Type Type;
   char Description[PinTableDescriptionLength + 1];
-  float Gain;
-  float Offset;
+  SQ15x16 Gain;
+  SQ15x16 Offset;
   bool Inverted;
   bool Generic;
 } PinTableRecord;

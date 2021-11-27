@@ -6,6 +6,7 @@
  * Copyright (c) Nebensound GmbH 2021
  */
 #pragma once
+#include <FixedPointsCommon.h>
 #include <SignalTable.h>
 
 namespace Signals {
@@ -17,13 +18,13 @@ namespace Signals {
   void Init();
   void ResetSignal(SignalId Id);
   bool GetDigitalValue(SignalId Id);
-  float GetAnalogValue(SignalId Id, bool Unscaled = false);
-  float GetAnalogMin(SignalId Id, bool Unscaled = false);
-  float GetAnalogMax(SignalId Id, bool Unscaled = false);
-  float GetAnalogLast(SignalId Id, bool Unscaled = false);
-  long GetAnalogRaw(SignalId Id);
-  void SetAnalogValue(SignalId Id, float Value, bool Unscaled = false);
-  void SetAnalogValueRaw(SignalId Id, long Value);
+  SQ15x16 GetAnalogValue(SignalId Id, bool Unscaled = false);
+  SQ15x16 GetAnalogMin(SignalId Id, bool Unscaled = false);
+  SQ15x16 GetAnalogMax(SignalId Id, bool Unscaled = false);
+  SQ15x16 GetAnalogLast(SignalId Id, bool Unscaled = false);
+  int GetAnalogRaw(SignalId Id);
+  void SetAnalogValue(SignalId Id, SQ15x16 Value, bool Unscaled = false);
+  void SetAnalogValueRaw(SignalId Id, int Value);
   void SetDigitalValue(SignalId Id, bool Value);
   const char *Name(SignalId Id);
   const char *Unit(SignalId Id);

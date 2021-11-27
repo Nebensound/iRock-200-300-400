@@ -1,0 +1,14 @@
+{
+    "name": "Utility",
+    "version": "1.0.0",
+    "description": "Utility Functions",
+    "authors": [
+        {
+            "name": "Joscha Wagner",
+            "email": "joscha@nebensound.com",
+            "maintainer": true
+        }
+    ],
+    "frameworks": "*",
+    "platforms": "*"
+}

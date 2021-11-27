@@ -6,6 +6,7 @@
  * Copyright (c) Nebensound GmbH 2021
  */
 #pragma once
+#include <FixedPointsCommon.h>
 #include "PinTable.h"
 
 namespace Pins {
@@ -14,10 +15,10 @@ namespace Pins {
 
   void Init();
   void WriteDigital(PinId Pin, bool Value);
-  void WriteAnalog(PinId Pin, float Value);
+  void WriteAnalog(PinId Pin, SQ15x16 Value);
   void WriteAnalogRaw(PinId Pin, long Value);
   bool ReadDigital(PinId Pin);
-  float ReadAnalog(PinId Pin);
+  SQ15x16 ReadAnalog(PinId Pin);
   long ReadAnalogRaw(PinId Pin);
   const char *Name(PinId Id);
   const char *Description(PinId Id);

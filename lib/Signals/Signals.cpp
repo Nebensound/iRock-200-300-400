@@ -55,25 +55,25 @@ public:
   virtual void Reset () {
     return;
   };
-  virtual float GetActAnalogValue() {
+  virtual SQ15x16 GetActAnalogValue() {
     return 0.0;
   };
-  virtual float GetMinAnalogValue() {
+  virtual SQ15x16 GetMinAnalogValue() {
     return 0.0;
   };
-  virtual float GetMaxAnalogValue() {
+  virtual SQ15x16 GetMaxAnalogValue() {
     return 0.0;
   };
-  virtual float GetAvgAnalogValue() {
+  virtual SQ15x16 GetAvgAnalogValue() {
     return 0.0;
   };
-  virtual long GetRawAnalogValue() {
+  virtual int GetRawAnalogValue() {
     return 0;
   };
-  virtual void SetAnalogValue(float Value) {
+  virtual void SetAnalogValue(SQ15x16 Value) {
     return;
   };
-  virtual void SetRawAnalogValue(long Value) {
+  virtual void SetRawAnalogValue(int Value) {
     return;
   };
   virtual bool GetDigitalValue() {
@@ -93,7 +93,7 @@ public:
   using SignalHandler::SignalHandler;
     void exec() final {
   }
-  long GetRawAnalogValue() {
+  int GetRawAnalogValue() {
     return Variant;
   };
 };
@@ -104,17 +104,17 @@ public:
 //
 class AnalogInSignalHandler : public SignalHandler {
 protected:
-  float ActValue = 0.0;
-  float MinValue = 0.0;
-  float MaxValue = 0.0;
-  Smoothed<float> Smooth;
+  SQ15x16 ActValue = 0.0;
+  SQ15x16 MinValue = 0.0;
+  SQ15x16 MaxValue = 0.0;
+  Smoothed<SQ15x16> Smooth;
   virtual void ReadValue() {
     switch (SignalTable[IntSig].Type) {
       case CpuTemp:
         ActValue = readTempSensor();
         break;
       case AnalogIntInput:
-        ActValue = ((float)(readVref()) / 1000.0);
+        ActValue = ((SQ15x16)(readVref()) / 1000.0);
         break;
       default:
         ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0));
@@ -142,31 +142,31 @@ public:
     Smooth.clear();
     Smooth.add(ActValue);
   }
-  float GetActAnalogValue() {
+  SQ15x16 GetActAnalogValue() {
     if (SignalTable[IntSig].Interval == 0) {
       ReadValue();
     }
     return ActValue;
   }
-  float GetMinAnalogValue() {
+  SQ15x16 GetMinAnalogValue() {
     if (SignalTable[IntSig].Interval == 0) {
       ReadValue();
     }
     return MinValue;
   }
-  float GetMaxAnalogValue() {
+  SQ15x16 GetMaxAnalogValue() {
     if (SignalTable[IntSig].Interval == 0) {
       ReadValue();
     }
     return MaxValue;
   }
-  float GetAvgAnalogValue() {
+  SQ15x16 GetAvgAnalogValue() {
     if (SignalTable[IntSig].Interval == 0) {
       ReadValue();
     }
     return Smooth.get();
   }
-  long GetRawAnalogValue() {
+  int GetRawAnalogValue() {
     switch (SignalTable[IntSig].Type) {
       case CpuTemp:
         return readTempSensor();
@@ -174,7 +174,7 @@ public:
         return Pins::ReadAnalogRaw(Mapping::GetPin(IntSig, 0));
     }
   }
-  void SetValue(float Value) {
+  void SetValue(SQ15x16 Value) {
     if (SignalTable[IntSig].Type == AnalogOutput) {
       ActValue = Value;
       Pins::WriteAnalog(Mapping::GetPin(IntSig, 0), Value);
@@ -389,7 +389,7 @@ bool Signals::GetDigitalValue(SignalId Id) {
   return SignalHandlerTable[Id]->GetDigitalValue();
 }
 
-float Signals::GetAnalogValue(SignalId Id, bool Unscaled) {
+SQ15x16 Signals::GetAnalogValue(SignalId Id, bool Unscaled) {
   if (!Active(Id)) {
     return NAN;
   }
@@ -399,7 +399,7 @@ float Signals::GetAnalogValue(SignalId Id, bool Unscaled) {
   return Scale::Scale(SignalHandlerTable[Id]->GetAvgAnalogValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
 }
 
-float Signals::GetAnalogMin(SignalId Id, bool Unscaled) {
+SQ15x16 Signals::GetAnalogMin(SignalId Id, bool Unscaled) {
   if (!Active(Id)) {
     return NAN;
   }
@@ -409,7 +409,7 @@ float Signals::GetAnalogMin(SignalId Id, bool Unscaled) {
   return Scale::Scale(SignalHandlerTable[Id]->GetMinAnalogValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
 }
 
-float Signals::GetAnalogMax(SignalId Id, bool Unscaled) {
+SQ15x16 Signals::GetAnalogMax(SignalId Id, bool Unscaled) {
   if (!Active(Id)) {
     return NAN;
   }
@@ -419,7 +419,7 @@ float Signals::GetAnalogMax(SignalId Id, bool Unscaled) {
   return Scale::Scale(SignalHandlerTable[Id]->GetMaxAnalogValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
 }
 
-float Signals::GetAnalogLast(SignalId Id, bool Unscaled) {
+SQ15x16 Signals::GetAnalogLast(SignalId Id, bool Unscaled) {
   if (!Active(Id)) {
     return NAN;
   }
@@ -429,14 +429,14 @@ float Signals::GetAnalogLast(SignalId Id, bool Unscaled) {
   return Scale::Scale(SignalHandlerTable[Id]->GetActAnalogValue(), SignalTable[Id].Gain, SignalTable[Id].Offset);
 }
 
-long Signals::GetAnalogRaw(SignalId Id) {
+int Signals::GetAnalogRaw(SignalId Id) {
   if (!Active(Id)) {
     return 0;
   }
   return SignalHandlerTable[Id]->GetRawAnalogValue();
 }
 
-void Signals::SetAnalogValue(SignalId Id, float Value, bool Unscaled) {
+void Signals::SetAnalogValue(SignalId Id, SQ15x16 Value, bool Unscaled) {
   if (!Active(Id)) {
     return;
   }
@@ -447,7 +447,7 @@ void Signals::SetAnalogValue(SignalId Id, float Value, bool Unscaled) {
   }
 }
 
-void Signals::SetAnalogValueRaw(SignalId Id, long Value) {
+void Signals::SetAnalogValueRaw(SignalId Id, int Value) {
   if (!Active(Id)) {
     return;
   }
