@@ -458,6 +458,7 @@ void Signals::SetDigitalValue(SignalId Id, bool Value) {
   if (!Active(Id)) {
     return;
   }
+  Serial.println("Ok");
   SignalHandlerTable[Id]->SetDigitalValue(Value);
 }
 

@@ -41,7 +41,7 @@ class FinalShutOfHandler : public Executable
     {
         ErrorCode error = Ok;
         bool finalshutof = false;
-        for (size_t i = 0; i < NoSignal; i++)
+        for (Signals::SignalId i = Signals::FirstSignal; i < Signals::LastSignal; i = Signals::NextSignal(i))
         {
             if (!Signals::Active(FinalShutOfSignals[i].id))
             {
@@ -59,7 +59,7 @@ class FinalShutOfHandler : public Executable
                 Signals::SetDigitalValue(GPO_Load_sw, false);
                 Signals::SetDigitalValue(GPO_Charge, false);
                 Serial.println(F("FINAL SHUT OF"));
-                Serial.print(Signals::Name(i.id));
+                Serial.print(Signals::Name(i));
                 Serial.print(F(" triggered"));
             }
         }

@@ -50,9 +50,13 @@ static String ToStr(int32_t Value) {
   char *p = Buf + 14;
   *p = 0;
   int Val = abs(Value);
-  while (Val) {
-    *--p = (Val % 10) + '0';
-    Val /= 10;
+  if (Val) {
+    while (Val) {
+      *--p = (Val % 10) + '0';
+      Val /= 10;
+    }
+  } else {
+    *--p = '0';
   }
   if (Value < 0) {
     *--p = '-';
