@@ -9,6 +9,7 @@
 #include <PersistentStorage.h>
 #include <Cli.h>
 #include <FinalShutOf.h>
+#include <LoadShutOf.h>
 
 #ifndef UNIT_TEST
 
@@ -35,6 +36,9 @@ void setup()
   Mapping::ClearMap();
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
+  Serial.println("********");
+  FinalShutOf::setup(1000);
+  LoadShutOf::setup(1000);
 }
 
 void loop()
