@@ -10,6 +10,7 @@
 #include <Cli.h>
 #include <FinalShutOf.h>
 #include <LoadShutOf.h>
+#include <ChargeShutOf.h>
 
 #ifndef UNIT_TEST
 
@@ -153,6 +154,7 @@ void setup()
   Serial.println("********");
   FinalShutOf::setup(1000);
   LoadShutOf::setup(1000);
+  ChargeShutOf::setup(1000);
 }
 
 void loop()
