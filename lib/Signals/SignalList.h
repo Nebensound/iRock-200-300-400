@@ -85,7 +85,7 @@
   Signal(L_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the load on the PCB - True means load is disconnected") \
   Signal(L_sw_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the switched load on the PCB -  True means switched load is disconnected") \
   Signal(L_On, DigitalOutput, "", 0.0, 0.0, 1, 10, 0, false, false, "Status of the main switch") \
-  Signal(L_sw_On, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status of the main switch") \
+  Signal(L_sw_On, DigitalOutput, "", 0.0, 0.0, 1, 10, 0, false, false, "Status of the main switch") \
   Signal(C_On, DigitalOutput, "", 0.0, 0.0, 1, 10, 0, false, false, "Status of the main switch") \
   Signal(Main_Relay, DigitalRelay, "", 0.0, 0.0, 1, 0, 50, false, false, "Controling the main relay") \
   Signal(Temp, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Temperature switch within the battery pack - True means temperature is ok") \
