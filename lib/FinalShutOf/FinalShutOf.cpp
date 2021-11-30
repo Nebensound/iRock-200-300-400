@@ -92,7 +92,7 @@ class FinalShutOfHandler : public Executable
 };
 static FinalShutOfHandler *FinalShutOfTask = new FinalShutOfHandler();
 
-void FinalShutOf::setup(unsigned int intervall)
+void FinalShutOf::setup(unsigned int interval)
 {
-    taskManager.scheduleFixedRate(intervall, FinalShutOfTask, TIME_MILLIS, true);
+    taskManager.scheduleFixedRate(interval, FinalShutOfTask, TIME_MILLIS, true);
 }
