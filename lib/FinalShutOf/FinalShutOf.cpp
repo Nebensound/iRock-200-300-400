@@ -45,6 +45,8 @@ class FinalShutOfHandler : public Executable
                 Signals::SetDigitalValue(L_discon, true);
                 Signals::SetDigitalValue(L_sw_discon, true);
                 Signals::SetDigitalValue(C_discon, true);
+                Signals::SetDigitalValue(Alarm, true);
+
                 Serial.print(F("Error: Signal "));
                 Serial.print(Signals::Name(i.id));
                 Serial.println(F(" triggered FINAL SHUT OF"));
