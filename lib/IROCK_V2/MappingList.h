@@ -7,16 +7,16 @@
  */
 
 /*
-* A     MapPing of a Pin to a Signal is defined:
-*
-*   * List          Number of the list ot add the entry to:
-*                       * 0: Base List
-*                       * 1-<MaxVariants> Variant x
-*   * Signal        The Signal the Pin will be assigned to
-*   * Pin           The Pin to assign to the Signal
-*
-* Please define here the list of all     MapPings
-*/
+ * A     MapPing of a Pin to a Signal is defined:
+ *
+ *   * List          Number of the list ot add the entry to:
+ *                       * 0: Base List
+ *                       * 1-<MaxVariants> Variant x
+ *   * Signal        The Signal the Pin will be assigned to
+ *   * Pin           The Pin to assign to the Signal
+ *
+ * Please define here the list of all     MapPings
+ */
 // clang-format off
 #define MappingList \
     MapPin(0, MapVar, PinPA15) \
@@ -50,5 +50,44 @@
     MapPin(0, GPO_Load, PinPC9) \
     MapPin(0, LED3, PinPD2) \
     MapPin(0, Main_Relay, PinPH1) \
-    MapPin(0, Main_Relay, PinPB5)
+    MapPin(0, Main_Relay, PinPB5) \
+    MapPin(1, Main_On, PinPC13) \
+    MapPin(1, Load_On, PinPC14) \
+    MapPin(1, Alarm, PinPC15) \
+    MapPin(1, L_discon, PinPH0) \
+    MapPin(1, VE_LDiscon, PinPC6) \
+    MapPin(1, VE_CDiscon, PinPC7) \
+    MapPin(1, Main_Button, PinPB6) \
+    MapPin(1, L_Button, PinPB7) \
+    MapPin(2, Main_On, PinPC13) \
+    MapPin(2, Load_On, PinPC14) \
+    MapPin(2, Alarm, PinPC15) \
+    MapPin(2, C_discon, PinPH0) \
+    MapPin(2, VE_LDiscon, PinPC6) \
+    MapPin(2, VE_CDiscon, PinPC7) \
+    MapPin(2, Main_Button, PinPB6) \
+    MapPin(2, L_Button, PinPB7) \
+    MapPin(3, Main_On, PinPC13) \
+    MapPin(3, Load_On, PinPC14) \
+    MapPin(3, L_discon, PinPC15) \
+    MapPin(3, C_discon, PinPH0) \
+    MapPin(3, VE_LDiscon, PinPC6) \
+    MapPin(3, VE_CDiscon, PinPC7) \
+    MapPin(3, Main_Button, PinPB6) \
+    MapPin(3, L_Button, PinPB7) \
+    MapPin(4, Main_On, PinPC13) \
+    MapPin(4, Alarm, PinPC14) \
+    MapPin(4, L_discon, PinPC15) \
+    MapPin(4, C_discon, PinPH0) \
+    MapPin(4, VE_LDiscon, PinPC6) \
+    MapPin(4, VE_CDiscon, PinPC7) \
+    MapPin(4, Main_Button, PinPB6) \
+    MapPin(5, Load_On, PinPC13) \
+    MapPin(5, Alarm, PinPC14) \
+    MapPin(5, L_discon, PinPC15) \
+    MapPin(5, C_discon, PinPH0) \
+    MapPin(5, VE_LDiscon, PinPC6) \
+    MapPin(5, VE_CDiscon, PinPC7) \
+    MapPin(5, L_Button, PinPB6)
+
 // clang-format on

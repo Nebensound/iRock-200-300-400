@@ -57,7 +57,6 @@
   Signal(BU_C3, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 3 - True means unit is working") \
   Signal(BU_C4, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 4 - True means unit is working") \
   Signal(C_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the charger externally - True means charger is disconnected") \
-  Signal(C_discon_A, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status of the charge disconnect alarm") \
   Signal(DB01, DigitalInput, "", 0.0, 0.0, 0, 10, 100, false, true, "Debug input pin 1") \
   Signal(DB02, DigitalInput, "", 0.0, 0.0, 0, 10, 100, false, true, "Debug input pin 2") \
   Signal(DB03, DigitalInput, "", 0.0, 0.0, 0, 10, 100, false, true, "Debug input pin 3") \
@@ -75,8 +74,7 @@
   Signal(LED4, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status LED 4 on PCB") \
   Signal(LED5, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status LED 5 on PCB") \
   Signal(L_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the load externally - True means load is disconnected") \
-  Signal(L_discon_A, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status of the load disconnect alarm") \
-  Signal(L_switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the switched load") \
+  Signal(L_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the switched load") \
   Signal(Main_On, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status of the main switch") \
   Signal(Main_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the load") \
   Signal(MP_Batt_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery pack") \
@@ -88,9 +86,12 @@
   Signal(MP_Load_sw_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the switched load") \
   Signal(MP_Load_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the load") \
   Signal(Main_Relay, DigitalRelay, "", 0.0, 0.0, 1, 0, 50, false, false, "Controling the main relay") \
-  Signal(Sub_On, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Status of load switched") \
+  Signal(Load_On, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Status of load switched") \
   Signal(Temp, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Temperature switch within the battery pack - True means temperature is ok") \
   Signal(VE_CDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the charger externally - True means charger is disconnected") \
   Signal(VE_LDiscon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the load externally - True means load is disconnected") \
-  Signal(AWG_Test, AnalogDiffInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Test Analog Diff Input")
+  Signal(AWG_Test, AnalogDiffInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Test Analog Diff Input") \
+  Signal(Main_Button, Button, "", 0.0, 0.0, 0, 10, 0, false, true, "Button that changes status of Main") \
+  Signal(L_Button, Button, "", 0.0, 0.0, 0, 10, 0, false, true, "Button that changes status of Sub") \
+  Signal(Alarm, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, true, "Output true is for any alarm situation")
 // clang-format on
