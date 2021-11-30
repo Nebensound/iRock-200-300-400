@@ -22,14 +22,11 @@ class FinalShutOfHandler : public Executable
 {
     void exec()
     {
-        if (Signals::GetDigitalValue(Main_Relay))
+        bool currentStatus = FinalShutOf::triggered;
+        evaluate();
+        if (!(currentStatus == FinalShutOf::triggered))
         {
-            bool currentStatus = FinalShutOf::triggered;
-            evaluate();
-            if (!(currentStatus == FinalShutOf::triggered))
-            {
-                finalshutof(FinalShutOf::triggered);
-            }
+            finalshutof(FinalShutOf::triggered);
         }
     };
 
@@ -42,6 +39,20 @@ class FinalShutOfHandler : public Executable
             Signals::SetDigitalValue(L_sw_discon, true);
             Signals::SetDigitalValue(C_discon, true);
             Signals::SetDigitalValue(Alarm, true);
+            Serial.println(F("Error: FINAL SHUT OF has been triggered!"));
+            for (FinalShutOfSignal i : FinalShutOfSignals)
+            {
+                if (i.triggered)
+                {
+                    Serial.print(Signals::Name(i.id));
+                    Serial.print(F(" is lower than "));
+                    Serial.print(i.min);
+                    Serial.print(Signals::Unit(i.id));
+                    Serial.print(F(" or higher than "));
+                    Serial.print(i.max);
+                    Serial.println(Signals::Unit(i.id));
+                }
+            }
         }
     };
 
@@ -59,30 +70,18 @@ class FinalShutOfHandler : public Executable
             if (!Signals::Active(i.id))
             {
                 i.triggered = true;
-                error = FinalShutOf::SignalNotDefined;
-                Serial.print(F("Error: Signal "));
-                Serial.print(Signals::Name(i.id));
-                Serial.println(F(" is not defined -> FINAL SHUT OF will be triggered"));
+                error = FinalShutOf::SignalNotDefined; /*
+                 Serial.print(F("Error: Signal "));
+                 Serial.print(Signals::Name(i.id));
+                 Serial.println(F(" is not defined -> FINAL SHUT OF will be triggered")); */
             }
             if (Signals::GetAnalogValue(i.id) < i.min)
             {
                 i.triggered = true;
-                Serial.print(F("Error: Signal "));
-                Serial.print(Signals::Name(i.id));
-                Serial.print(F(" is lower than "));
-                Serial.print(i.min);
-                Serial.print(Signals::Unit(i.id));
-                Serial.println(F(" -> FINAL SHUT OF will be triggered"));
             }
             if (Signals::GetAnalogValue(i.id) > i.max)
             {
                 i.triggered = true;
-                Serial.print(F("Error: Signal "));
-                Serial.print(Signals::Name(i.id));
-                Serial.print(F(" is lower than "));
-                Serial.print(i.max);
-                Serial.print(Signals::Unit(i.id));
-                Serial.println(F(" -> FINAL SHUT OF will be triggered"));
             }
             triggered = (triggered || i.triggered);
         }
