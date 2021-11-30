@@ -7,16 +7,16 @@
  */
 
 /*
-* A Mapping of a Pin to a Signal is defined:
-*
-*   * List          Number of the list ot add the entry to:
-*                       * 0: Base List
-*                       * 1-<MaxVariants> Variant x
-*   * Signal        The Signal the Pin will be assigned to
-*   * Pin           The Pin to assign to the Signal
-*
-* Please define here the list of all Mappings
-*/
+ * A Mapping of a Pin to a Signal is defined:
+ *
+ *   * List          Number of the list ot add the entry to:
+ *                       * 0: Base List
+ *                       * 1-<MaxVariants> Variant x
+ *   * Signal        The Signal the Pin will be assigned to
+ *   * Pin           The Pin to assign to the Signal
+ *
+ * Please define here the list of all Mappings
+ */
 // clang-format off
 #define MappingList \
     MapPin(0, AD_Shunt, PinPA0) \
@@ -37,8 +37,8 @@
     MapPin(0, LED2, PinPB14) \
     MapPin(0, LED1, PinPB15) \
     MapPin(0, DB05, PinPB2) \
-    MapPin(0, GPO_Charge, PinPB3) \
-    MapPin(0, GPO_Load, PinPB4) \
+    MapPin(0, C_discon, PinPB3) \
+    MapPin(0, L_discon, PinPB4) \
     MapPin(0, Main_Relay, PinPB5) \
     MapPin(0, Main_Relay, PinPB6) \
     MapPin(0, BU_C1, PinPB7) \
@@ -46,16 +46,16 @@
     MapPin(0, BU_C3, PinPB9) \
     MapPin(0, MP_Load_sw_U, PinPC0) \
     MapPin(0, MP_Load_U, PinPC1) \
-    MapPin(0, GPO_Load_sw, PinPC10) \
+    MapPin(0, L_sw_discon, PinPC10) \
     MapPin(0, DB07, PinPC13) \
     MapPin(0, MP_Batt_U, PinPC2) \
-    MapPin(0, MP_Charge, PinPC3) \
+    MapPin(0, MP_Charge_U, PinPC3) \
     MapPin(0, AD_VGnd, PinPC4) \
     MapPin(0, DB03, PinPC5) \
     MapPin(0, Temp, PinPC6) \
-    MapPin(0, VE_LDiscon, PinPC7) \
-    MapPin(0, VE_CDiscon, PinPC8) \
-    MapPin(0, Main_Switch, PinPC9) \
+    MapPin(0, L_discon, PinPC7) \
+    MapPin(0, C_discon, PinPC8) \
+    MapPin(0, L_Switch, PinPC9) \
     MapPin(0, DB08, PinPD2) \
     MapPin(0, DB01, PinPH0) \
     MapPin(0, AWG_Test, PinPA1) \
