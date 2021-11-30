@@ -9,6 +9,7 @@
 #include <PersistentStorage.h>
 #include <Cli.h>
 #include <FinalShutOf.h>
+#include <LoadShutOf.h>
 
 #ifndef UNIT_TEST
 
@@ -114,7 +115,7 @@ void setup()
   Signals::Init();
   Serial.print("Actual Mapping List: ");
   Serial.println(Mapping::ActualMap());
-  //taskManager.scheduleFixedRate(500, NextStepLed);
+  // taskManager.scheduleFixedRate(500, NextStepLed);
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
   Store::setup();
@@ -150,7 +151,8 @@ void setup()
     }
   }
   Serial.println("********");
-  FinalShutOf::setup(2000);
+  FinalShutOf::setup(1000);
+  LoadShutOf::setup(1000);
 }
 
 void loop()

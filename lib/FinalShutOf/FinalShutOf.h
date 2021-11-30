@@ -6,6 +6,7 @@
  * Copyright (c) Nebensound GmbH 2021
  *
  */
+#pragma once
 
 namespace FinalShutOf
 {
@@ -18,7 +19,8 @@ namespace FinalShutOf
     /**
      * @brief sets up the final shutoff
      *
-     * @param intervall the intervall the libary will check if the status has changed and take action in ms
+     * @param interval the interval the libary will check if the status has changed and take action in ms
      */
-    void setup(unsigned int intervall);
+    void setup(unsigned int interval);
+    extern bool triggered;
 } // namespace FinalShutOf

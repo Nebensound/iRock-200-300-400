@@ -9,18 +9,51 @@ struct FinalShutOfSignal
     Signals::SignalId id;
     float min;
     float max;
+    bool triggered;
 };
 
-#define FinalShutOfSignal(SignalID, Min, Max) {(Signals::SignalId)SignalID, Min, Max},
-const FinalShutOfSignal FinalShutOfSignals[] = {FinalShutOfSignalList};
+bool FinalShutOf::triggered = false;
+
+#define FinalShutOfSignal(SignalID, Min, Max) {(Signals::SignalId)SignalID, Min, Max, false},
+FinalShutOfSignal FinalShutOfSignals[] = {FinalShutOfSignalList};
 #undef FinalShutOfSignal
 
 class FinalShutOfHandler : public Executable
 {
     void exec()
     {
-        if (Signals::GetDigitalValue(Main_Relay))
-            evaluate();
+        bool currentStatus = FinalShutOf::triggered;
+        evaluate();
+        if (!(currentStatus == FinalShutOf::triggered))
+        {
+            finalshutof(FinalShutOf::triggered);
+        }
+    };
+
+    void finalshutof(bool triggered)
+    {
+        if (triggered)
+        {
+            Signals::SetDigitalValue(Main_Relay, false);
+            Signals::SetDigitalValue(L_discon, true);
+            Signals::SetDigitalValue(L_sw_discon, true);
+            Signals::SetDigitalValue(C_discon, true);
+            Signals::SetDigitalValue(Alarm, true);
+            Serial.println(F("Error: FINAL SHUT OF has been triggered!"));
+            for (size_t i = 0; i < (sizeof(FinalShutOfSignals) / sizeof(FinalShutOfSignal)); i++)
+            {
+                if (FinalShutOfSignals[i].triggered)
+                {
+                    Serial.print(Signals::Name(FinalShutOfSignals[i].id));
+                    Serial.print(F(" is lower than "));
+                    Serial.print(FinalShutOfSignals[i].min);
+                    Serial.print(Signals::Unit(FinalShutOfSignals[i].id));
+                    Serial.print(F(" or higher than "));
+                    Serial.print(FinalShutOfSignals[i].max);
+                    Serial.println(Signals::Unit(FinalShutOfSignals[i].id));
+                }
+            }
+        }
     };
 
     /**
@@ -31,31 +64,34 @@ class FinalShutOfHandler : public Executable
     FinalShutOf::ErrorCode evaluate()
     {
         FinalShutOf::ErrorCode error = FinalShutOf::Ok;
-        bool finalshutof = false;
-        for (FinalShutOfSignal i : FinalShutOfSignals)
+        bool triggered = false;
+        for (size_t i = 0; i < (sizeof(FinalShutOfSignals) / sizeof(FinalShutOfSignal)); i++)
         {
-            if (!Signals::Active(i.id))
+            if (!Signals::Active(FinalShutOfSignals[i].id))
             {
-                finalshutof = true;
-                error = FinalShutOf::SignalNotDefined;
+                FinalShutOfSignals[i].triggered = true;
+                error = FinalShutOf::SignalNotDefined; /*
+                 Serial.print(F("Error: Signal "));
+                 Serial.print(Signals::Name(i.id));
+                 Serial.println(F(" is not defined -> FINAL SHUT OF will be triggered")); */
             }
-            if (Signals::GetAnalogValue(i.id) < i.min || Signals::GetAnalogValue(i.id) > i.max || finalshutof)
+            if (Signals::GetAnalogValue(FinalShutOfSignals[i].id) < FinalShutOfSignals[i].min)
             {
-                Signals::SetDigitalValue(Main_Relay, false);
-                Signals::SetDigitalValue(GPO_Load, false);
-                Signals::SetDigitalValue(GPO_Load_sw, false);
-                Signals::SetDigitalValue(GPO_Charge, false);
-                Serial.println(F("FINAL SHUT OF"));
-                Serial.print(Signals::Name(i.id));
-                Serial.print(F(" triggered"));
+                FinalShutOfSignals[i].triggered = true;
             }
+            if (Signals::GetAnalogValue(FinalShutOfSignals[i].id) > FinalShutOfSignals[i].max)
+            {
+                FinalShutOfSignals[i].triggered = true;
+            }
+            triggered = (triggered || FinalShutOfSignals[i].triggered);
         }
+        FinalShutOf::triggered = triggered;
         return error;
     }
 };
 static FinalShutOfHandler *FinalShutOfTask = new FinalShutOfHandler();
 
-void FinalShutOf::setup(unsigned int intervall)
+void FinalShutOf::setup(unsigned int interval)
 {
-    taskManager.scheduleFixedRate(intervall, FinalShutOfTask, TIME_MILLIS, true);
+    taskManager.scheduleFixedRate(interval, FinalShutOfTask, TIME_MILLIS, true);
 }
