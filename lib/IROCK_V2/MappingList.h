@@ -44,8 +44,8 @@
     MapPin(0, MP_C4, PinPC3) \
     MapPin(0, AD_Load, PinPC4) \
     MapPin(0, AD_Load_sw, PinPC5) \
-    MapPin(0, L_discon, PinPC6) \
-    MapPin(0, C_discon, PinPC7) \
+    MapPin(0, L_On, PinPC6) \
+    MapPin(0, C_On, PinPC7) \
     MapPin(0, L_sw_discon, PinPC8) \
     MapPin(0, L_discon, PinPC9) \
     MapPin(0, LED3, PinPD2) \
