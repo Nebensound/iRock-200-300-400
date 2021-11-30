@@ -35,6 +35,7 @@ class ChargeShutOfHandler : public Executable
         Signals::SetDigitalValue(C_discon, triggered);
         Signals::SetDigitalValue(C_On, !triggered);
         Signals::SetDigitalValue(Alarm, triggered);
+        Signals::SetDigitalValue(LED1, triggered);
         if (triggered)
         {
             Serial.println(F("Error: LOAD SHUT OF has been triggered!"));
