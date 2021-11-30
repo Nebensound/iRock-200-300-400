@@ -44,6 +44,7 @@ class LoadShutOfHandler : public Executable
         Signals::SetDigitalValue(L_discon, triggered);
         Signals::SetDigitalValue(L_On, !triggered);
         Signals::SetDigitalValue(Alarm, triggered);
+        Signals::SetDigitalValue(LED2, !triggered);
         if (triggered)
         {
             Serial.println(F("Error: LOAD SHUT OF has been triggered!"));
