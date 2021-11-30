@@ -1,5 +1,6 @@
 #include "FinalShutOf.h"
 #include <TaskManagerIO.h>
+#include <Utility.h>
 #include <Signals.h>
 
 #include "FinalShutOfSignals.h"
@@ -7,9 +8,9 @@
 struct FinalShutOfSignal
 {
     Signals::SignalId id;
-    bool triggered;
     SQ15x16 max;
     SQ15x16 min;
+    bool triggered;
 };
 
 bool FinalShutOf::triggered = false;
@@ -70,7 +71,7 @@ class FinalShutOfHandler : public Executable
                 Serial.print(F("Error: Signal "));
                 Serial.print(Signals::Name(i.id));
                 Serial.print(F(" is lower than "));
-                Serial.print(i.min);
+                Serial.print(Utility::FormatSQ15x16(i.min,2));
                 Serial.print(Signals::Unit(i.id));
                 Serial.println(F(" -> FINAL SHUT OF will be triggered"));
             }
@@ -80,7 +81,7 @@ class FinalShutOfHandler : public Executable
                 Serial.print(F("Error: Signal "));
                 Serial.print(Signals::Name(i.id));
                 Serial.print(F(" is lower than "));
-                Serial.print(i.max);
+                Serial.print(Utility::FormatSQ15x16(i.max, 2));
                 Serial.print(Signals::Unit(i.id));
                 Serial.println(F(" -> FINAL SHUT OF will be triggered"));
             }
