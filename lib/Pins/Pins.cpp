@@ -130,14 +130,14 @@ void Pins::WriteAnalogRaw(PinId Pin, long Value)
  * @param Pin     Id of the Pin to write
  * @param Value   The Value to write to the Pin
  */
-void Pins::WriteAnalog(PinId Pin, float Value)
+void Pins::WriteAnalog(PinId Pin, SQ15x16 Value)
 {
   if (Pin >= NoPin) {
     return;
   }
   switch (PinTable[Pin].Type) {
     case AnalogOutputPin:
-      long RawValue = Scale::ScaleBackLong(Value, PinTable[Pin].Gain, PinTable[Pin].Offset);
+      int RawValue = Scale::ScaleBackLong(Value, PinTable[Pin].Gain, PinTable[Pin].Offset);
       analogWrite(PinTable[Pin].PinNo, RawValue);
       return;
   }
@@ -183,7 +183,7 @@ bool Pins::ReadDigital(PinId Pin)
  * @param Value   The Value to read from the Pin or
  *                NAN in case of a problem
  */
-float Pins::ReadAnalog(PinId Pin)
+SQ15x16 Pins::ReadAnalog(PinId Pin)
 {
   if (Pin >= NoPin) {
     return NAN;
@@ -191,7 +191,7 @@ float Pins::ReadAnalog(PinId Pin)
   switch (PinTable[Pin].Type) {
     case AnalogInputPin:
       int RawValue = readVoltage(PinTable[Pin].PinNo);
-      return Scale::Scale(((float)RawValue)/1000.0, PinTable[Pin].Gain, PinTable[Pin].Offset);
+      return Scale::Scale(((SQ15x16)RawValue)/1000.0, PinTable[Pin].Gain, PinTable[Pin].Offset);
   }
   return NAN;
 }

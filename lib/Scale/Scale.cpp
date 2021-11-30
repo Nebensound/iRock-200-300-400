@@ -7,34 +7,34 @@
  */
 #include "Scale.h"
 
-float Scale::ScaleLong(long Value, float Gain, float Offset) {
+SQ15x16 Scale::ScaleLong(int Value, SQ15x16 Gain, SQ15x16 Offset) {
   if ((Gain == 0.0) && (Offset == 0.0)) {
     return Value;
   }
-  float Result = (((float)Value) + Offset) * Gain;
+  SQ15x16 Result = (((SQ15x16)Value) + Offset) * Gain;
   return Result;
 };
 
-float Scale::Scale(float Value, float Gain, float Offset) {
+SQ15x16 Scale::Scale(SQ15x16 Value, SQ15x16 Gain, SQ15x16 Offset) {
   if ((Gain == 0.0) && (Offset == 0.0)) {
     return Value;
   }
-  float Result = (Value + Offset) * Gain;
+  SQ15x16 Result = (Value + Offset) * Gain;
   return Result;
 };
 
-float Scale::ScaleBack(float Value, float Gain, float Offset) {
+SQ15x16 Scale::ScaleBack(SQ15x16 Value, SQ15x16 Gain, SQ15x16 Offset) {
   if ((Gain == 0.0) && (Offset == 0.0)) {
     return Value;
   }
-  float Result = (Value / Gain) - Offset;
+  SQ15x16 Result = (Value / Gain) - Offset;
   return Result;
 };
 
-long Scale::ScaleBackLong(float Value, float Gain, float Offset) {
+int Scale::ScaleBackLong(SQ15x16 Value, SQ15x16 Gain, SQ15x16 Offset) {
   if ((Gain == 0.0) && (Offset == 0.0)) {
-    return Value;
+    return Value.getInteger();
   }
-  long Result = (long)((Value / Gain) - Offset);
+  int Result = (int)((Value / Gain) - Offset);
   return Result;
 };

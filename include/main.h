@@ -7,5 +7,6 @@
  *
  */
 #pragma once
+#include <FixedPointsCommon.h>
 
 #define SW_VERSION DEVELOPERVERSION
