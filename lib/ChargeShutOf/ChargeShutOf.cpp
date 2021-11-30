@@ -76,7 +76,9 @@ class ChargeShutOfHandler : public Executable
             }
             if (Signals::GetAnalogValue(ChargeShutOfSignals[i].id) > ChargeShutOfSignals[i].max)
                 ChargeShutOfSignals[i].triggered = true;
-            if (Signals::GetAnalogValue(ChargeShutOfSignals[i].id) < ChargeShutOfSignals[i].release)
+            if (Signals::GetAnalogValue(ChargeShutOfSignals[i].id) < ChargeShutOfSignals[i].release && ChargeShutOfSignals[i].id != MP_Charge_U)
+                ChargeShutOfSignals[i].triggered = false;
+            if (Signals::GetAnalogValue(ChargeShutOfSignals[i].id) > Signals::GetAnalogValue(MP_Batt_U) && ChargeShutOfSignals[i].id == MP_Charge_U)
                 ChargeShutOfSignals[i].triggered = false;
             triggered = (triggered || ChargeShutOfSignals[i].triggered);
         }

@@ -16,7 +16,7 @@
  */
 // clang-format off
 #define ChargeShutOfSignalList \
-    ChargeShutOfSignal(MP_Charge_U, 11, 99) \
+    ChargeShutOfSignal(MP_Charge_U, 11, 16) \
     ChargeShutOfSignal(AD_Shunt, 200, 160) \
     ChargeShutOfSignal(AD_Charge, 200, 160) \
     ChargeShutOfSignal(MP_C1, 3.9, 3.5) \
