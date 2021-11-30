@@ -9,6 +9,4 @@
 #pragma once
 #include <FixedPointsCommon.h>
 
-typedef SQ31x32 Decimal;
-
 #define SW_VERSION DEVELOPERVERSION
