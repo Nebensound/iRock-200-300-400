@@ -52,10 +52,10 @@
   Signal(AD_Load_sw, AnalogInput, "A", 0.0, 0.0, 0, 10, 200, true, false, "Current running to the switched load") \
   Signal(AD_Shunt, AnalogInput, "A", 0.0, 0.0, 0, 10, 200, true, false, "Sum of the current running in or out of the battery") \
   Signal(AD_VGnd, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of virtual ground") \
-  Signal(BU_C1, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 1 - True means unit is working") \
-  Signal(BU_C2, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 2 - True means unit is working") \
-  Signal(BU_C3, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 3 - True means unit is working") \
-  Signal(BU_C4, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 4 - True means unit is working") \
+  Signal(BU_C1, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 1 - True means unit is working") \
+  Signal(BU_C2, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 2 - True means unit is working") \
+  Signal(BU_C3, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 3 - True means unit is working") \
+  Signal(BU_C4, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 4 - True means unit is working") \
   Signal(MP_C1, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery cell 1") \
   Signal(MP_C2, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery cell 2") \
   Signal(MP_C3, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery cell 3") \
