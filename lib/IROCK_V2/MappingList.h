@@ -25,7 +25,7 @@
     MapPin(0, BU_C4, PinPA0) \
     MapPin(0, AD_VGnd, PinPA1) \
     MapPin(0, AD_Shunt, PinPA2) \
-    MapPin(0, MP_Charge, PinPA3) \
+    MapPin(0, MP_Charge_U, PinPA3) \
     MapPin(0, MP_Batt_U, PinPA4) \
     MapPin(0, MP_Load_U, PinPA5) \
     MapPin(0, MP_Load_sw_U, PinPA6) \
@@ -44,50 +44,40 @@
     MapPin(0, MP_C4, PinPC3) \
     MapPin(0, AD_Load, PinPC4) \
     MapPin(0, AD_Load_sw, PinPC5) \
-    MapPin(0, VE_LDiscon, PinPC6) \
-    MapPin(0, VE_CDiscon, PinPC7) \
-    MapPin(0, GPO_Load_sw, PinPC8) \
-    MapPin(0, GPO_Load, PinPC9) \
+    MapPin(0, L_discon, PinPC6) \
+    MapPin(0, C_discon, PinPC7) \
+    MapPin(0, L_sw_discon, PinPC8) \
+    MapPin(0, L_discon, PinPC9) \
     MapPin(0, LED3, PinPD2) \
     MapPin(0, Main_Relay, PinPH1) \
     MapPin(0, Main_Relay, PinPB5) \
-    MapPin(1, Main_On, PinPC13) \
-    MapPin(1, Load_On, PinPC14) \
+    MapPin(1, L_On, PinPC13) \
+    MapPin(1, L_sw_On, PinPC14) \
     MapPin(1, Alarm, PinPC15) \
     MapPin(1, L_discon, PinPH0) \
-    MapPin(1, VE_LDiscon, PinPC6) \
-    MapPin(1, VE_CDiscon, PinPC7) \
-    MapPin(1, Main_Button, PinPB6) \
+    MapPin(1, L_Button, PinPB6) \
     MapPin(1, L_Button, PinPB7) \
-    MapPin(2, Main_On, PinPC13) \
-    MapPin(2, Load_On, PinPC14) \
+    MapPin(2, L_On, PinPC13) \
+    MapPin(2, L_sw_On, PinPC14) \
     MapPin(2, Alarm, PinPC15) \
     MapPin(2, C_discon, PinPH0) \
-    MapPin(2, VE_LDiscon, PinPC6) \
-    MapPin(2, VE_CDiscon, PinPC7) \
-    MapPin(2, Main_Button, PinPB6) \
+    MapPin(2, L_Button, PinPB6) \
     MapPin(2, L_Button, PinPB7) \
-    MapPin(3, Main_On, PinPC13) \
-    MapPin(3, Load_On, PinPC14) \
+    MapPin(3, L_On, PinPC13) \
+    MapPin(3, L_sw_On, PinPC14) \
     MapPin(3, L_discon, PinPC15) \
     MapPin(3, C_discon, PinPH0) \
-    MapPin(3, VE_LDiscon, PinPC6) \
-    MapPin(3, VE_CDiscon, PinPC7) \
-    MapPin(3, Main_Button, PinPB6) \
+    MapPin(3, L_Button, PinPB6) \
     MapPin(3, L_Button, PinPB7) \
-    MapPin(4, Main_On, PinPC13) \
+    MapPin(4, L_On, PinPC13) \
     MapPin(4, Alarm, PinPC14) \
     MapPin(4, L_discon, PinPC15) \
     MapPin(4, C_discon, PinPH0) \
-    MapPin(4, VE_LDiscon, PinPC6) \
-    MapPin(4, VE_CDiscon, PinPC7) \
-    MapPin(4, Main_Button, PinPB6) \
-    MapPin(5, Load_On, PinPC13) \
+    MapPin(4, L_Button, PinPB6) \
+    MapPin(5, L_sw_On, PinPC13) \
     MapPin(5, Alarm, PinPC14) \
     MapPin(5, L_discon, PinPC15) \
     MapPin(5, C_discon, PinPH0) \
-    MapPin(5, VE_LDiscon, PinPC6) \
-    MapPin(5, VE_CDiscon, PinPC7) \
     MapPin(5, L_Button, PinPB6)
 
 // clang-format on

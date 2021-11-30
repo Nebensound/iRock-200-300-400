@@ -42,9 +42,9 @@ class FinalShutOfHandler : public Executable
             if (Signals::GetAnalogValue(i.id) < i.min || Signals::GetAnalogValue(i.id) > i.max || finalshutof)
             {
                 Signals::SetDigitalValue(Main_Relay, false);
-                Signals::SetDigitalValue(GPO_Load, false);
-                Signals::SetDigitalValue(GPO_Load_sw, false);
-                Signals::SetDigitalValue(GPO_Charge, false);
+                Signals::SetDigitalValue(L_discon, true);
+                Signals::SetDigitalValue(L_sw_discon, true);
+                Signals::SetDigitalValue(C_discon, true);
                 Serial.print(F("Error: Signal "));
                 Serial.print(Signals::Name(i.id));
                 Serial.println(F(" triggered FINAL SHUT OF"));
