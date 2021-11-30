@@ -6,6 +6,7 @@
  * Copyright (c) Nebensound GmbH 2021
  *
  */
+#pragma once
 
 namespace FinalShutOf
 {
@@ -21,4 +22,5 @@ namespace FinalShutOf
      * @param intervall the intervall the libary will check if the status has changed and take action in ms
      */
     void setup(unsigned int intervall);
+    bool triggered = false;
 } // namespace FinalShutOf

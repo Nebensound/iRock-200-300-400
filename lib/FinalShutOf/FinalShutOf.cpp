@@ -9,9 +9,10 @@ struct FinalShutOfSignal
     Signals::SignalId id;
     float min;
     float max;
+    bool triggered;
 };
 
-#define FinalShutOfSignal(SignalID, Min, Max) {(Signals::SignalId)SignalID, Min, Max},
+#define FinalShutOfSignal(SignalID, Min, Max) {(Signals::SignalId)SignalID, Min, Max, false},
 const FinalShutOfSignal FinalShutOfSignals[] = {FinalShutOfSignalList};
 #undef FinalShutOfSignal
 
@@ -20,7 +21,26 @@ class FinalShutOfHandler : public Executable
     void exec()
     {
         if (Signals::GetDigitalValue(Main_Relay))
+        {
+            bool currentStatus = FinalShutOf::triggered;
             evaluate();
+            if (!(currentStatus == FinalShutOf::triggered))
+            {
+                finalshutof(FinalShutOf::triggered);
+            }
+        }
+    };
+
+    void finalshutof(bool triggered)
+    {
+        if (triggered)
+        {
+            Signals::SetDigitalValue(Main_Relay, false);
+            Signals::SetDigitalValue(L_discon, true);
+            Signals::SetDigitalValue(L_sw_discon, true);
+            Signals::SetDigitalValue(C_discon, true);
+            Signals::SetDigitalValue(Alarm, true);
+        }
     };
 
     /**
@@ -31,27 +51,40 @@ class FinalShutOfHandler : public Executable
     FinalShutOf::ErrorCode evaluate()
     {
         FinalShutOf::ErrorCode error = FinalShutOf::Ok;
-        bool finalshutof = false;
+        bool triggered = false;
         for (FinalShutOfSignal i : FinalShutOfSignals)
         {
             if (!Signals::Active(i.id))
             {
-                finalshutof = true;
+                i.triggered = true;
                 error = FinalShutOf::SignalNotDefined;
-            }
-            if (Signals::GetAnalogValue(i.id) < i.min || Signals::GetAnalogValue(i.id) > i.max || finalshutof)
-            {
-                Signals::SetDigitalValue(Main_Relay, false);
-                Signals::SetDigitalValue(L_discon, true);
-                Signals::SetDigitalValue(L_sw_discon, true);
-                Signals::SetDigitalValue(C_discon, true);
-                Signals::SetDigitalValue(Alarm, true);
-
                 Serial.print(F("Error: Signal "));
                 Serial.print(Signals::Name(i.id));
-                Serial.println(F(" triggered FINAL SHUT OF"));
+                Serial.println(F(" is not defined -> FINAL SHUT OF will be triggered"));
             }
+            if (Signals::GetAnalogValue(i.id) < i.min)
+            {
+                i.triggered = true;
+                Serial.print(F("Error: Signal "));
+                Serial.print(Signals::Name(i.id));
+                Serial.print(F(" is lower than "));
+                Serial.print(i.min);
+                Serial.print(Signals::Unit(i.id));
+                Serial.println(F(" -> FINAL SHUT OF will be triggered"));
+            }
+            if (Signals::GetAnalogValue(i.id) > i.max)
+            {
+                i.triggered = true;
+                Serial.print(F("Error: Signal "));
+                Serial.print(Signals::Name(i.id));
+                Serial.print(F(" is lower than "));
+                Serial.print(i.max);
+                Serial.print(Signals::Unit(i.id));
+                Serial.println(F(" -> FINAL SHUT OF will be triggered"));
+            }
+            triggered = (triggered || i.triggered);
         }
+        FinalShutOf::triggered = triggered;
         return error;
     }
 };
