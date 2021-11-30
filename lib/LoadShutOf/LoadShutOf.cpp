@@ -15,6 +15,9 @@ struct LoadShutOfSignal
     bool loadswtriggered;
 };
 
+bool LoadShutOf::loadtriggered = false;
+bool LoadShutOf::loadswtriggered = false;
+
 #define LoadShutOfSignal(SignalID, Min, Release, Min_sw, Release_sw) {(Signals::SignalId)SignalID, Min, Release, Min_sw, Release_sw, false, false},
 const LoadShutOfSignal LoadShutOfSignals[] = {LoadShutOfSignalList};
 #undef LoadShutOfSignal

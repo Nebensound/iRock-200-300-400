@@ -22,5 +22,5 @@ namespace FinalShutOf
      * @param intervall the intervall the libary will check if the status has changed and take action in ms
      */
     void setup(unsigned int intervall);
-    bool triggered = false;
+    extern bool triggered;
 } // namespace FinalShutOf

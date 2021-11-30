@@ -22,6 +22,6 @@ namespace LoadShutOf
      * @param intervall the intervall the libary will check if the status has changed and take action in ms
      */
     void setup(unsigned int intervall);
-    bool loadtriggered = false;
-    bool loadswtriggered = false;
+    extern bool loadtriggered;
+    extern bool loadswtriggered;
 } // namespace LoadShutOf

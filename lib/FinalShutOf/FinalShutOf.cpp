@@ -12,6 +12,8 @@ struct FinalShutOfSignal
     bool triggered;
 };
 
+bool FinalShutOf::triggered = false;
+
 #define FinalShutOfSignal(SignalID, Min, Max) {(Signals::SignalId)SignalID, Min, Max, false},
 const FinalShutOfSignal FinalShutOfSignals[] = {FinalShutOfSignalList};
 #undef FinalShutOfSignal
