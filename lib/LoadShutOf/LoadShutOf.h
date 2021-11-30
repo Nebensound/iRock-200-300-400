@@ -19,9 +19,9 @@ namespace LoadShutOf
     /**
      * @brief sets up the load shut off
      *
-     * @param intervall the intervall the libary will check if the status has changed and take action in ms
+     * @param interval the interval the libary will check if the status has changed and take action in ms
      */
-    void setup(unsigned int intervall);
+    void setup(unsigned int interval);
     extern bool loadtriggered;
     extern bool loadswtriggered;
 } // namespace LoadShutOf

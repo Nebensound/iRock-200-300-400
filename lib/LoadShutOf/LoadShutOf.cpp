@@ -127,7 +127,7 @@ class LoadShutOfHandler : public Executable
 };
 static LoadShutOfHandler *LoadShutOfTask = new LoadShutOfHandler();
 
-void LoadShutOf::setup(unsigned int intervall)
+void LoadShutOf::setup(unsigned int interval)
 {
-    taskManager.scheduleFixedRate(intervall, LoadShutOfTask, TIME_MILLIS, true);
+    taskManager.scheduleFixedRate(interval, LoadShutOfTask, TIME_MILLIS, true);
 }
