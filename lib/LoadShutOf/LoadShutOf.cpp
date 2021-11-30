@@ -19,26 +19,23 @@ bool LoadShutOf::loadtriggered = false;
 bool LoadShutOf::loadswtriggered = false;
 
 #define LoadShutOfSignal(SignalID, Min, Release, Min_sw, Release_sw) {(Signals::SignalId)SignalID, Min, Release, Min_sw, Release_sw, false, false},
-const LoadShutOfSignal LoadShutOfSignals[] = {LoadShutOfSignalList};
+LoadShutOfSignal LoadShutOfSignals[] = {LoadShutOfSignalList};
 #undef LoadShutOfSignal
 
 class LoadShutOfHandler : public Executable
 {
     void exec()
     {
-        if (Signals::GetDigitalValue(Main_Relay))
+        bool currentLoadStatus = LoadShutOf::loadtriggered;
+        bool currentLoadswStatus = LoadShutOf::loadswtriggered;
+        evaluate();
+        if (!(currentLoadStatus == LoadShutOf::loadtriggered))
         {
-            bool currentLoadStatus = LoadShutOf::loadtriggered;
-            bool currentLoadswStatus = LoadShutOf::loadswtriggered;
-            evaluate();
-            if (!(currentLoadStatus == LoadShutOf::loadtriggered))
-            {
-                loadshutof(LoadShutOf::loadtriggered);
-            }
-            if (!(currentLoadswStatus == LoadShutOf::loadswtriggered))
-            {
-                loadswshutof(LoadShutOf::loadswtriggered);
-            }
+            loadshutof(LoadShutOf::loadtriggered);
+        }
+        if (!(currentLoadswStatus == LoadShutOf::loadswtriggered))
+        {
+            loadswshutof(LoadShutOf::loadswtriggered);
         }
     };
 
@@ -47,13 +44,49 @@ class LoadShutOfHandler : public Executable
         Signals::SetDigitalValue(L_discon, triggered);
         Signals::SetDigitalValue(L_On, !triggered);
         Signals::SetDigitalValue(Alarm, triggered);
-    };
+        if (triggered)
+        {
+            Serial.println(F("Error: LOAD SHUT OF has been triggered!"));
+            for (size_t i = 0; i < (sizeof(LoadShutOfSignals) / sizeof(LoadShutOfSignal)); i++)
+            {
+                if (LoadShutOfSignals[i].loadtriggered)
+                {
+                    Serial.print(Signals::Name(LoadShutOfSignals[i].id));
+                    Serial.print(F(" is lower than "));
+                    Serial.print(LoadShutOfSignals[i].min);
+                    Serial.println(Signals::Unit(LoadShutOfSignals[i].id));
+                }
+            }
+        }
+        else
+        {
+            Serial.println(F("LOAD SHUT OF has been released"));
+        }
+    }
 
     void loadswshutof(bool triggered)
     {
         Signals::SetDigitalValue(L_sw_discon, triggered);
         Signals::SetDigitalValue(L_sw_On, !triggered);
         Signals::SetDigitalValue(Alarm, triggered);
+        if (triggered)
+        {
+            Serial.println(F("Error: LOAD SWITCHED SHUT OF has been triggered!"));
+            for (size_t i = 0; i < (sizeof(LoadShutOfSignals) / sizeof(LoadShutOfSignal)); i++)
+            {
+                if (LoadShutOfSignals[i].loadswtriggered)
+                {
+                    Serial.print(Signals::Name(LoadShutOfSignals[i].id));
+                    Serial.print(F(" is lower than "));
+                    Serial.print(LoadShutOfSignals[i].min_sw);
+                    Serial.println(Signals::Unit(LoadShutOfSignals[i].id));
+                }
+            }
+        }
+        else
+        {
+            Serial.println(F("LOAD SWITCHED SHUT OF has been released"));
+        }
     };
 
     /**
@@ -66,59 +99,29 @@ class LoadShutOfHandler : public Executable
         LoadShutOf::ErrorCode error = LoadShutOf::Ok;
         bool loadtriggered = false;
         bool loadswtriggered = false;
-        for (LoadShutOfSignal i : LoadShutOfSignals)
+        for (size_t i = 0; i < (sizeof(LoadShutOfSignals) / sizeof(LoadShutOfSignal)); i++)
         {
-            if (!Signals::Active(i.id))
+            if (!Signals::Active(LoadShutOfSignals[i].id))
             {
-                i.loadtriggered = true;
-                i.loadswtriggered = true;
-                error = LoadShutOf::SignalNotDefined;
-                Serial.print(F("Error: Signal "));
-                Serial.print(Signals::Name(i.id));
-                Serial.println(F(" is not defined -> LOAD SHUT OF and LOAD SWITCHED SHUT OF will be triggered"));
+                LoadShutOfSignals[i].loadtriggered = true;
+                LoadShutOfSignals[i].loadswtriggered = true;
+                error = LoadShutOf::SignalNotDefined; /*
+                 Serial.print(F("Error: Signal "));
+                 Serial.print(Signals::Name(i.id));
+                 Serial.println(F(" is not defined -> LOAD SHUT OF and LOAD SWITCHED SHUT OF will be triggered")); */
             }
-            if (Signals::GetAnalogValue(i.id) < i.min)
-            {
-                i.loadtriggered = true;
-                Serial.print(F("Error: Signal "));
-                Serial.print(Signals::Name(i.id));
-                Serial.print(F(" is lower than "));
-                Serial.print(i.min);
-                Serial.print(Signals::Unit(i.id));
-                Serial.println(F(" -> LOAD SHUT OF will be triggered"));
-            }
-            if (Signals::GetAnalogValue(i.id) > i.release)
-            {
-                i.loadtriggered = false;
-                Serial.print(F("Signal "));
-                Serial.print(Signals::Name(i.id));
-                Serial.print(F(" is hieger than "));
-                Serial.print(i.release);
-                Serial.print(Signals::Unit(i.id));
-                Serial.println(F(" -> LOAD SHUT OF will be released"));
-            }
-            if (Signals::GetAnalogValue(i.id) < i.min_sw)
-            {
-                i.loadtriggered = true;
-                Serial.print(F("Error: Signal "));
-                Serial.print(Signals::Name(i.id));
-                Serial.print(F(" is lower than "));
-                Serial.print(i.min_sw);
-                Serial.print(Signals::Unit(i.id));
-                Serial.println(F(" -> LOAD SWITCHED SHUT OF will be triggered"));
-            }
-            if (Signals::GetAnalogValue(i.id) > i.release_sw)
-            {
-                i.loadtriggered = false;
-                Serial.print(F("Signal "));
-                Serial.print(Signals::Name(i.id));
-                Serial.print(F(" is hieger than "));
-                Serial.print(i.release_sw);
-                Serial.print(Signals::Unit(i.id));
-                Serial.println(F(" -> LOAD SWITCHED SHUT OF will be released"));
-            }
-            loadtriggered = (loadtriggered || i.loadtriggered);
-            loadswtriggered = (loadswtriggered || i.loadswtriggered);
+            if (Signals::GetAnalogValue(LoadShutOfSignals[i].id) < LoadShutOfSignals[i].min)
+                LoadShutOfSignals[i].loadtriggered = true;
+            if (Signals::GetAnalogValue(LoadShutOfSignals[i].id) > LoadShutOfSignals[i].release)
+                LoadShutOfSignals[i].loadtriggered = false;
+
+            if (Signals::GetAnalogValue(LoadShutOfSignals[i].id) < LoadShutOfSignals[i].min_sw)
+                LoadShutOfSignals[i].loadtriggered = true;
+
+            if (Signals::GetAnalogValue(LoadShutOfSignals[i].id) > LoadShutOfSignals[i].release_sw)
+                LoadShutOfSignals[i].loadtriggered = false;
+            loadtriggered = (loadtriggered || LoadShutOfSignals[i].loadtriggered);
+            loadswtriggered = (loadswtriggered || LoadShutOfSignals[i].loadswtriggered);
         }
         LoadShutOf::loadtriggered = loadtriggered;
         LoadShutOf::loadswtriggered = loadswtriggered;
