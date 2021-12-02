@@ -8,9 +8,12 @@
 #pragma once
 #include "PinTable.h"
 
-namespace Pins {
+namespace Pins
+{
   typedef PinTable_Id PinId;
   typedef PinTable_Type PinType;
+  const PinId FirstPin = (PinId)0;
+  const PinId LastPin = NoPin;
 
   void Init();
   void WriteDigital(PinId Pin, bool Value);
@@ -23,4 +26,12 @@ namespace Pins {
   const char *Description(PinId Id);
   PinType Type(PinId Id);
   const char *TypeName(PinId Id);
+  inline PinId NextPin(PinId Pin)
+  {
+    if (Pin < NoPin)
+    {
+      return (PinId)(((int)Pin) + 1);
+    }
+    return NoPin;
+  }
 }

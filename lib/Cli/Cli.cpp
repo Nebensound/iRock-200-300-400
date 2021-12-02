@@ -2,12 +2,62 @@
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include <Signals.h>
+#include <Pins.h>
 
 SimpleCLI cli;
 
 Command cmdHelp;
 Command cmdRead;
 Command cmdWrite;
+Command cmdConfig;
+Command cmdInfo;
+
+static float ToFloat(String Val)
+{
+  bool ValNeg = false;
+  long ValInt = 0;
+  long ValDec = 0;
+  int ValDecs = 0;
+
+  if (Val[0] == '+')
+  {
+    ValNeg = false;
+    Val.remove(0, 1);
+  }
+  else if (Val[0] == '-')
+  {
+    ValNeg = true;
+    Val.remove(0, 1);
+  }
+  int DP = Val.indexOf(".");
+  if (DP < 0)
+  {
+    ValInt = atol(Val.c_str());
+    ValDec = 0;
+    ValDecs = 0;
+  }
+  else
+  {
+    if (DP > 6)
+    {
+      return 0.0;
+    }
+    ValInt = atol(Val.c_str());
+    Val.remove(0, DP + 1);
+    ValDec = atol(Val.c_str());
+    ValDecs = Val.length();
+  }
+  if (ValDecs > 6)
+  {
+    return 0.0;
+  }
+  const float Pow10[]{1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0};
+  if (ValNeg)
+  {
+    return -(((float)ValInt) + (((float)ValDec) / Pow10[ValDecs]));
+  }
+  return ((float)ValInt) + (((float)ValDec) / Pow10[ValDecs]);
+}
 
 void errorCallback(cmd_error *errorPtr)
 {
@@ -104,7 +154,6 @@ void readCallback(cmd *cmdPtr)
 
         default:
           break;
-
         }
         serializeJson(doc, Serial);
         Serial.println();
@@ -120,54 +169,6 @@ void readCallback(cmd *cmdPtr)
   {
     Serial.println("HELP!!!");
   }
-}
-
-
-static float ToFloat(String Val)
-{
-  bool ValNeg = false;
-  long ValInt = 0;
-  long ValDec = 0;
-  int ValDecs = 0;
-
-  if (Val[0] == '+')
-  {
-    ValNeg = false;
-    Val.remove(0, 1);
-  }
-  else if (Val[0] == '-')
-  {
-    ValNeg = true;
-    Val.remove(0, 1);
-  }
-  int DP = Val.indexOf(".");
-  if (DP < 0)
-  {
-    ValInt = atol(Val.c_str());
-    ValDec = 0;
-    ValDecs = 0;
-  }
-  else
-  {
-    if (DP > 6)
-    {
-      return 0.0;
-    }
-    ValInt = atol(Val.c_str());
-    Val.remove(0, DP + 1);
-    ValDec = atol(Val.c_str());
-    ValDecs = Val.length();
-  }
-  if (ValDecs > 6)
-  {
-    return 0.0;
-  }
-  const float Pow10[]{1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0};
-  if (ValNeg)
-  {
-    return -(((float)ValInt) + (((float)ValDec) / Pow10[ValDecs]));
-  }
-  return ((float)ValInt) + (((float)ValDec) / Pow10[ValDecs]);
 }
 
 void writeCallback(cmd *cmdPtr)
@@ -236,6 +237,73 @@ void writeCallback(cmd *cmdPtr)
   }
 }
 
+void configCallback(cmd *cmdPtr)
+{
+  Serial.println(F("CONFIG"));
+}
+
+void infoCallback(cmd *cmdPtr)
+{
+  Command cmd(cmdPtr);
+  bool error = true;
+  if ((String)cmd.getArg("command").getValue() == "list")
+  {
+    if (cmd.getArg("s/ignal").getValue() != "none")
+    {
+      Serial.println("*** Signals ***");
+      for (Signals::SignalId i = Signals::FirstSignal; i < Signals::LastSignal; i = Signals::NextSignal(i))
+      {
+        if (cmd.getArg("s/ignal").getValue() == (String)Signals::Name(i) || cmd.getArg("s/ignal").getValue() == "all")
+        {
+          error = false;
+          if (!cmd.getArg("j/son").isSet())
+          {
+            Serial.println(Signals::Name(i));
+          }
+          else if (cmd.getArg("j/son").isSet())
+          {
+            StaticJsonDocument<96> doc;
+            doc["name"] = Signals::Name(i);
+            serializeJson(doc, Serial);
+            Serial.println();
+          }
+        }
+      }
+    }
+    if (cmd.getArg("p/in").getValue() != "none")
+    {
+      Serial.println("*** Pins ***");
+      for (Pins::PinId i = Pins::FirstPin; i < Pins::LastPin; i = Pins::NextPin(i))
+      {
+        if (cmd.getArg("p/in").getValue() == (String)Pins::Name(i) || cmd.getArg("p/in").getValue() == (String) "all")
+        {
+          error = false;
+          if (!cmd.getArg("j/son").isSet())
+          {
+            Serial.println(Pins::Name(i));
+          }
+          else if (cmd.getArg("j/son").isSet())
+          {
+            StaticJsonDocument<96> doc;
+            doc["name"] = Pins::Name(i);
+            serializeJson(doc, Serial);
+            Serial.println();
+          }
+        }
+      }
+    }
+  }
+  if (error)
+  {
+    Serial.println("ERROR: \"" + cmd.getArg("s/ignal").getValue() + "\" is not a valid signal!");
+  }
+
+  if (cmd.getArg("command").getValue() == "help" || cmd.getArg("h/elp").isSet())
+  {
+    Serial.println("HELP!!!");
+  }
+}
+
 void Cli::setup(unsigned int speed, bool initial_wait)
 {
   Serial.begin(speed);
@@ -258,6 +326,17 @@ void Cli::setup(unsigned int speed, bool initial_wait)
   cmdWrite.addPositionalArgument("s/ignal");
   cmdWrite.addPositionalArgument("v/alue");
   cmdWrite.addFlagArgument("j/son");
+
+  cmdConfig = cli.addCommand("config", configCallback);
+  cmdConfig.setDescription("Command to configure iRock.");
+
+  cmdInfo = cli.addCommand("info", infoCallback);
+  cmdInfo.setDescription("Command to get informations on pins, signals and more.");
+  cmdInfo.addPositionalArgument("command", "help");
+  cmdInfo.addArgument("p/in", "none");
+  cmdInfo.addArgument("s/ignal", "none");
+  cmdInfo.addFlagArgument("j/son");
+  cmdInfo.addFlagArgument("h/elp");
 
   cli.setOnError(errorCallback);
   Serial.print("Cmd: ");
