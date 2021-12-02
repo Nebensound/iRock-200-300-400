@@ -62,8 +62,8 @@
   Signal(MP_C4, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery cell 4") \
   Signal(MP_Batt_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery pack") \
   Signal(MP_Charge_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the charger") \
-  Signal(MP_Load_sw_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the switched load") \
   Signal(MP_Load_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the load") \
+  Signal(MP_Load_sw_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the switched load") \
   Signal(DB01, DigitalInput, "", 0.0, 0.0, 0, 10, 100, false, true, "Debug input pin 1") \
   Signal(DB02, DigitalInput, "", 0.0, 0.0, 0, 10, 100, false, true, "Debug input pin 2") \
   Signal(DB03, DigitalInput, "", 0.0, 0.0, 0, 10, 100, false, true, "Debug input pin 3") \
