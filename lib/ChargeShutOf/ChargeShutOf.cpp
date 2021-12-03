@@ -28,17 +28,24 @@ class ChargeShutOfHandler : public Executable
         {
             chargeshutof(ChargeShutOf::triggered);
         }
+        linkSignals();
     };
+
+    void linkSignals()
+    {
+        bool status = Signals::GetDigitalValue(C_discon);
+        Signals::SetDigitalValue(C_On, !status);
+        if (status)
+            Signals::SetDigitalValue(Alarm, status);
+        Signals::SetDigitalValue(LED1, status);
+    }
 
     void chargeshutof(bool triggered)
     {
         Signals::SetDigitalValue(C_discon, triggered);
-        Signals::SetDigitalValue(C_On, !triggered);
-        Signals::SetDigitalValue(Alarm, triggered);
-        Signals::SetDigitalValue(LED1, triggered);
         if (triggered)
         {
-            Serial.println(F("Error: LOAD SHUT OF has been triggered!"));
+            Serial.println(F("Error: CHARGE SHUT OF has been triggered!"));
             for (size_t i = 0; i < (sizeof(ChargeShutOfSignals) / sizeof(ChargeShutOfSignal)); i++)
             {
                 if (ChargeShutOfSignals[i].triggered)
@@ -52,7 +59,7 @@ class ChargeShutOfHandler : public Executable
         }
         else
         {
-            Serial.println(F("LOAD SHUT OF has been released"));
+            Serial.println(F("CHARGE SHUT OF has been released"));
         }
     }
 
