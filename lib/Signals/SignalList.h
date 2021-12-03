@@ -56,10 +56,10 @@
   Signal(BU_C2, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 2 - True means unit is working") \
   Signal(BU_C3, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 3 - True means unit is working") \
   Signal(BU_C4, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 4 - True means unit is working") \
-  Signal(MP_C1, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery cell 1") \
-  Signal(MP_C2, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery cell 2") \
-  Signal(MP_C3, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery cell 3") \
-  Signal(MP_C4, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery cell 4") \
+  Signal(MP_C1, AnalogInput, "V", 0.0, 0.0, 0, 1, 200, true, false, "Electric potential of the battery cell 1") \
+  Signal(MP_C2, AnalogInput, "V", 0.0, 0.0, 0, 1, 200, true, false, "Electric potential of the battery cell 2") \
+  Signal(MP_C3, AnalogInput, "V", 0.0, 0.0, 0, 1, 200, true, false, "Electric potential of the battery cell 3") \
+  Signal(MP_C4, AnalogInput, "V", 0.0, 0.0, 0, 1, 200, true, false, "Electric potential of the battery cell 4") \
   Signal(MP_Batt_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery pack") \
   Signal(MP_Charge_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the charger") \
   Signal(MP_Load_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the load") \
@@ -81,6 +81,7 @@
   Signal(L_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the load") \
   Signal(L_Button, Button, "", 0.0, 0.0, 0, 10, 0, false, true, "Button that changes status of Main") \
   Signal(L_sw_Button, Button, "", 0.0, 0.0, 0, 10, 0, false, true, "Button that changes status of Sub") \
+  Signal(Main_Button, Button, "", 0.0, 0.0, 0, 10, 0, false, true, "Button that changes status of Main Relay") \
   Signal(C_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the charger on the PCB - True means charger is disconnected") \
   Signal(L_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the load on the PCB - True means load is disconnected") \
   Signal(L_sw_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the switched load on the PCB -  True means switched load is disconnected") \
@@ -88,6 +89,7 @@
   Signal(L_sw_On, DigitalOutput, "", 0.0, 0.0, 1, 10, 0, false, false, "Status of the main switch") \
   Signal(C_On, DigitalOutput, "", 0.0, 0.0, 1, 10, 0, false, false, "Status of the main switch") \
   Signal(Main_Relay, DigitalRelay, "", 0.0, 0.0, 1, 0, 50, false, false, "Controling the main relay") \
+  Signal(Main_On, DigitalOutput, "", 0.0, 0.0, 1, 10, 0, false, false, "Status of the main relay") \
   Signal(Temp, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Temperature switch within the battery pack - True means temperature is ok") \
   Signal(AWG_Test, AnalogDiffInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Test Analog Diff Input") \
   Signal(Alarm, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, true, "Output true is for any alarm situation")
