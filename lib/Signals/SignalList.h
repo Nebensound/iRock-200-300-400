@@ -79,9 +79,9 @@
   Signal(LED5, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status LED 5 on PCB") \
   Signal(L_sw_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the switched load") \
   Signal(L_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the load") \
-  Signal(L_Button, Button, "", 0.0, 0.0, 0, 10, 0, false, true, "Button that changes status of Main") \
-  Signal(L_sw_Button, Button, "", 0.0, 0.0, 0, 10, 0, false, true, "Button that changes status of Sub") \
-  Signal(Main_Button, Button, "", 0.0, 0.0, 0, 10, 0, false, true, "Button that changes status of Main Relay") \
+  Signal(L_Button, Button, "", 0.0, 0.0, 0, 10, 10, false, true, "Button that changes status of Main") \
+  Signal(L_sw_Button, Button, "", 0.0, 0.0, 0, 10, 10, false, true, "Button that changes status of Sub") \
+  Signal(Main_Button, Button, "", 0.0, 0.0, 0, 10, 10, false, true, "Button that changes status of Main Relay") \
   Signal(C_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the charger on the PCB - True means charger is disconnected") \
   Signal(L_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the load on the PCB - True means load is disconnected") \
   Signal(L_sw_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the switched load on the PCB -  True means switched load is disconnected") \
