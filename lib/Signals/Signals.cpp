@@ -294,7 +294,10 @@ public:
       return;
     }
     ActValue = Value;
-    Pins::WriteDigital(Mapping::GetPin(IntSig, 0), ActValue);
+    for (size_t i = 0; i < Mapping::NoOfPins(IntSig); i++)
+    {
+      Pins::WriteDigital(Mapping::GetPin(IntSig, i), ActValue);
+    }
   }
 };
 
