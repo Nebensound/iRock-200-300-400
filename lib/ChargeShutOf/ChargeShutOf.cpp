@@ -50,6 +50,7 @@ class ChargeShutOfHandler : public Executable
             {
                 if (ChargeShutOfSignals[i].triggered)
                 {
+                    Serial.print(F("   "));
                     Serial.print(Signals::Name(ChargeShutOfSignals[i].id));
                     Serial.print(F(" is higher than "));
                     Serial.print(ChargeShutOfSignals[i].max);

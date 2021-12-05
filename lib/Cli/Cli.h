@@ -14,6 +14,7 @@ extern SimpleCLI cli;
 extern Command cmdHelp;
 extern Command cmdRead;
 extern Command cmdWrite;
+extern Command cmdConfig;
 
 namespace Cli
 {
