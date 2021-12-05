@@ -55,8 +55,8 @@
     Pin(PinPB5, PB5, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay Off") \
     Pin(PinPB6, PB6, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 1") \
     Pin(PinPB7, PB7, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 2") \
-    Pin(PinPB8, PB8, DigitalInputPin, 0.0, 0.0, false, false, "GPI 3") \
-    Pin(PinPB9, PB9, DigitalInputPin, 0.0, 0.0, false, false, "GPI 4") \
+    Pin(PinPB8, PB8, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 3") \
+    Pin(PinPB9, PB9, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 4") \
     Pin(PinPB12, PB12, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 1") \
     Pin(PinPB15, PB15, DigitalInputPullDownPin, 0.0, 0.0, false, false, "Temperature switch") \
     Pin(PinPC0, PC0, AnalogInputPin, 2.0, 0.0, false, false, "Cell 1 voltage") \

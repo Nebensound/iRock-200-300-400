@@ -37,14 +37,26 @@ class LoadShutOfHandler : public Executable
         {
             loadswshutof(LoadShutOf::loadswtriggered);
         }
+        linkSignals();
     };
+
+    void linkSignals()
+    {
+        bool statusLoad = Signals::GetDigitalValue(L_discon);
+        Signals::SetDigitalValue(L_On, !statusLoad);
+        if (statusLoad)
+            Signals::SetDigitalValue(Alarm, statusLoad);
+        Signals::SetDigitalValue(LED2, !statusLoad);
+
+        bool statusLoadSw = Signals::GetDigitalValue(L_sw_discon);
+        Signals::SetDigitalValue(L_sw_On, !statusLoadSw);
+        if (statusLoadSw)
+            Signals::SetDigitalValue(Alarm, statusLoadSw);
+    }
 
     void loadshutof(bool triggered)
     {
         Signals::SetDigitalValue(L_discon, triggered);
-        Signals::SetDigitalValue(L_On, !triggered);
-        Signals::SetDigitalValue(Alarm, triggered);
-        Signals::SetDigitalValue(LED2, !triggered);
         if (triggered)
         {
             Serial.println(F("Error: LOAD SHUT OF has been triggered!"));
@@ -68,8 +80,6 @@ class LoadShutOfHandler : public Executable
     void loadswshutof(bool triggered)
     {
         Signals::SetDigitalValue(L_sw_discon, triggered);
-        Signals::SetDigitalValue(L_sw_On, !triggered);
-        Signals::SetDigitalValue(Alarm, triggered);
         if (triggered)
         {
             Serial.println(F("Error: LOAD SWITCHED SHUT OF has been triggered!"));
@@ -117,10 +127,10 @@ class LoadShutOfHandler : public Executable
                 LoadShutOfSignals[i].loadtriggered = false;
 
             if (Signals::GetAnalogValue(LoadShutOfSignals[i].id) < LoadShutOfSignals[i].min_sw)
-                LoadShutOfSignals[i].loadtriggered = true;
+                LoadShutOfSignals[i].loadswtriggered = true;
 
             if (Signals::GetAnalogValue(LoadShutOfSignals[i].id) > LoadShutOfSignals[i].release_sw)
-                LoadShutOfSignals[i].loadtriggered = false;
+                LoadShutOfSignals[i].loadswtriggered = false;
             loadtriggered = (loadtriggered || LoadShutOfSignals[i].loadtriggered);
             loadswtriggered = (loadswtriggered || LoadShutOfSignals[i].loadswtriggered);
         }

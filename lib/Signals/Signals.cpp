@@ -263,8 +263,8 @@ public:
     if (SignalTable[Id].Interval)
     {
       IntTask = taskManager.scheduleFixedRate(max(abs((int)SignalTable[Id].Interval), 10), this, TIME_MILLIS, true);
-      Reset();
     }
+    Reset();
   }
   void exec() final
   {
@@ -273,7 +273,15 @@ public:
   void Reset()
   {
     ActValue = false;
-    ReadValue();
+    if (SignalTable[IntSig].Type == DigitalInput)
+    {
+      ReadValue();
+    }
+    if (SignalTable[IntSig].Type == DigitalOutput)
+    {
+      ActValue = (bool)SignalTable[IntSig].InitValue;
+      Pins::WriteDigital(Mapping::GetPin(IntSig, 0), ActValue);
+    }
   }
   bool GetDigitalValue()
   {
@@ -287,6 +295,59 @@ public:
     }
     ActValue = Value;
     Pins::WriteDigital(Mapping::GetPin(IntSig, 0), ActValue);
+  }
+};
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Digital Button Signal Handler
+//
+class DigitalButtonSignalHandler : public SignalHandler
+{
+  bool ActValue = false;
+  bool LastValue = false;
+  bool CurrentValue = false;
+  void ReadValue()
+  {
+    if (SignalTable[IntSig].Type == Button)
+    {
+      LastValue = CurrentValue;
+      CurrentValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+      if (LastValue == true && LastValue != CurrentValue)
+      {
+        ActValue = !ActValue;
+      }
+    }
+    if (SignalTable[IntSig].Type == Switch)
+    {
+      ActValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+    }
+  }
+
+public:
+  DigitalButtonSignalHandler(SignalId Id) : SignalHandler(Id)
+  {
+    if (SignalTable[Id].Interval)
+    {
+      IntTask = taskManager.scheduleFixedRate(max(abs((int)SignalTable[Id].Interval), 10), this, TIME_MILLIS, true);
+    }
+    Reset();
+  }
+  void exec() final
+  {
+    ReadValue();
+  }
+  void Reset()
+  {
+    ReadValue();
+  }
+  bool GetDigitalValue()
+  {
+    return ActValue;
+  }
+  void SetDigitalValue(bool Value)
+  {
+    return;
   }
 };
 
@@ -389,7 +450,7 @@ static void ConfigSignal(SignalId Id)
     break;
   case Switch:
   case Button:
-    ////////
+    new DigitalButtonSignalHandler(Id);
     break;
   case MappingVariant:
     new MappingVariantSignalHandler(Id);
