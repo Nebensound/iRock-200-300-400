@@ -57,9 +57,9 @@
     MapPin(0, LED2, PinPB3) \
     MapPin(0, LED3, PinPD2) \
     MapPin(0, LED4, PinPC12) \
-    MapPin(0, C_discon, PinPA8) \
-    MapPin(0, L_discon, PinPC9) \
-    MapPin(0, L_sw_discon, PinPC8) \
+    MapPin(0, C_On, PinPA8) \
+    MapPin(0, L_On, PinPC9) \
+    MapPin(0, L_sw_On, PinPC8) \
     MapPin(0, Main_Relay, PinPH1) \
     MapPin(0, Main_Relay, PinPB5) \
     MapPin(0, Temp, PinPB15) \

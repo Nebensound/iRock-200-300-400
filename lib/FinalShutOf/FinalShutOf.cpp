@@ -44,6 +44,7 @@ class FinalShutOfHandler : public Executable
             {
                 if (FinalShutOfSignals[i].triggered)
                 {
+                    Serial.print(F("   "));
                     Serial.print(Signals::Name(FinalShutOfSignals[i].id));
                     Serial.print(F(" is lower than "));
                     Serial.print(FinalShutOfSignals[i].min);

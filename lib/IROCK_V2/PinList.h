@@ -45,7 +45,7 @@
     Pin(PinPA5, PA5, AnalogInputPin, 7.0, 0.0, false, false, "Load voltage") \
     Pin(PinPA6, PA6, AnalogInputPin, 7.0, 0.0, false, false, "Load switched voltage") \
     Pin(PinPA7, PA7, AnalogInputPin, 0.1, 0.0, false, false, "Charge Shunt") \
-    Pin(PinPA8, PA8, DigitalOutputPin, 0.0, 0.0, true, false, "GPO Charge") \
+    Pin(PinPA8, PA8, DigitalOutputPin, 0.0, 0.0, false, false, "GPO Charge") \
     Pin(PinPA15, PA15, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 1") \
     Pin(PinPB0, PB0, VrefIntExternPin, 0.0, 0.0, false, false, "Vref-Int Extern") \
     Pin(PinPB1, PB1, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 3") \
@@ -67,8 +67,8 @@
     Pin(PinPC5, PC5, AnalogInputPin, 0.1, 0.0, false, false, "Load switched Shunt") \
     Pin(PinPC6, PC6, DigitalOutputPin, 0.0, 0.0, false, false, "GPO 5") \
     Pin(PinPC7, PC7, DigitalOutputPin, 0.0, 0.0, false, false, "GPO 6") \
-    Pin(PinPC8, PC8, DigitalOutputPin, 0.0, 0.0, true, false, "GPO Load switched") \
-    Pin(PinPC9, PC9, DigitalOutputPin, 0.0, 0.0, true, false, "GPO Load") \
+    Pin(PinPC8, PC8, DigitalOutputPin, 0.0, 0.0, false, false, "GPO Load switched") \
+    Pin(PinPC9, PC9, DigitalOutputPin, 0.0, 0.0, false, false, "GPO Load") \
     Pin(PinPC10, PC10, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 2") \
     Pin(PinPC11, PC11, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 3") \
     Pin(PinPC12, PC12, DigitalOutputPin, 0.0, 0.0, false, false, "LED 4") \

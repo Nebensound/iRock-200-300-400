@@ -52,6 +52,7 @@ class LoadShutOfHandler : public Executable
             {
                 if (LoadShutOfSignals[i].loadtriggered)
                 {
+                    Serial.print(F("   "));
                     Serial.print(Signals::Name(LoadShutOfSignals[i].id));
                     Serial.print(F(" is lower than "));
                     Serial.print(LoadShutOfSignals[i].min);
@@ -77,6 +78,7 @@ class LoadShutOfHandler : public Executable
             {
                 if (LoadShutOfSignals[i].loadswtriggered)
                 {
+                    Serial.print(F("   "));
                     Serial.print(Signals::Name(LoadShutOfSignals[i].id));
                     Serial.print(F(" is lower than "));
                     Serial.print(LoadShutOfSignals[i].min_sw);

@@ -108,25 +108,31 @@ void setup()
 #define str(s) #s
   Serial.print(F("You are running, "));
   Serial.print(F(str(SW_VERSION)));
-  Serial.println(F(", of iRock OS !\nYou may use any of the following commands:"));
+  Serial.println(F(", of iRock OS! \nYou may use any of the following commands:"));
 #undef str
   Serial.println(cli.toString());
   Serial.print("Free Memory (Start): ");
   Serial.println(freeMemory());
+
+  Store::setup();
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
+  Serial.println("");
   Signals::Init();
   Serial.print("Actual Mapping List: ");
   Serial.println(Mapping::ActualMap());
   // taskManager.scheduleFixedRate(500, NextStepLed);
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
-  Store::setup();
-  Serial.print("Free Memory: ");
-  Serial.println(freeMemory());
-  Serial.println("");
+  Serial.println(Pins::Name(Mapping::GetPin(C_On, 0)));
+  Serial.println(Pins::Name(Mapping::GetPin(C_On, 1)));
+  Serial.println(Pins::Name(Mapping::GetPin(C_On, 2)));
+  Serial.println(Pins::Name(Mapping::GetPin(C_On, 3)));
+  /*
   Serial.println("**** Dyn-Map ****");
   for (unsigned int n = 0; n < Mapping::MaxDynamicMappings; n++)
   {
-    if (Mapping::MappedSignal(0, n) != NoSignal)
+    if (Mapping::MappedSignal(1, n) != NoSignal)
     {
       Serial.print("Signal: ");
       Serial.print(Signals::Name(Mapping::MappedSignal(0, n)));
@@ -135,6 +141,7 @@ void setup()
     }
   }
   Serial.println("********");
+
   Mapping::ClearMap();
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
@@ -150,11 +157,17 @@ void setup()
       Serial.print(" Pin: ");
       Serial.println(Pins::Name(Mapping::MappedPin(0, n)));
     }
-  }
+  } */
   Serial.println("********");
   FinalShutOf::setup(1000);
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
   LoadShutOf::setup(1000);
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
   ChargeShutOf::setup(1000);
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
 }
 
 void loop()
