@@ -171,53 +171,6 @@ void readCallback(cmd *cmdPtr)
   }
 }
 
-static float ToFloat(String Val)
-{
-  bool ValNeg = false;
-  long ValInt = 0;
-  long ValDec = 0;
-  int ValDecs = 0;
-
-  if (Val[0] == '+')
-  {
-    ValNeg = false;
-    Val.remove(0, 1);
-  }
-  else if (Val[0] == '-')
-  {
-    ValNeg = true;
-    Val.remove(0, 1);
-  }
-  int DP = Val.indexOf(".");
-  if (DP < 0)
-  {
-    ValInt = atol(Val.c_str());
-    ValDec = 0;
-    ValDecs = 0;
-  }
-  else
-  {
-    if (DP > 6)
-    {
-      return 0.0;
-    }
-    ValInt = atol(Val.c_str());
-    Val.remove(0, DP + 1);
-    ValDec = atol(Val.c_str());
-    ValDecs = Val.length();
-  }
-  if (ValDecs > 6)
-  {
-    return 0.0;
-  }
-  const float Pow10[]{1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0};
-  if (ValNeg)
-  {
-    return -(((float)ValInt) + (((float)ValDec) / Pow10[ValDecs]));
-  }
-  return ((float)ValInt) + (((float)ValDec) / Pow10[ValDecs]);
-}
-
 void writeCallback(cmd *cmdPtr)
 {
   Command cmd(cmdPtr);
