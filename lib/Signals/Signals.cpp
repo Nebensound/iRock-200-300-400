@@ -280,7 +280,10 @@ public:
     if (SignalTable[IntSig].Type == DigitalOutput)
     {
       ActValue = (bool)SignalTable[IntSig].InitValue;
-      Pins::WriteDigital(Mapping::GetPin(IntSig, 0), ActValue);
+      for (size_t i = 0; i < Mapping::NoOfPins(IntSig); i++)
+      {
+        Pins::WriteDigital(Mapping::GetPin(IntSig, i), ActValue);
+      }
     }
   }
   bool GetDigitalValue()
@@ -308,22 +311,33 @@ public:
 class DigitalButtonSignalHandler : public SignalHandler
 {
   bool ActValue = false;
-  bool LastValue = false;
-  bool CurrentValue = false;
+  bool LastValue[MaxPinsPerSignal];
+  bool CurrentValue[MaxPinsPerSignal];
   void ReadValue()
   {
     if (SignalTable[IntSig].Type == Button)
     {
-      LastValue = CurrentValue;
-      CurrentValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
-      if (LastValue == true && LastValue != CurrentValue)
+      for (size_t i = 0; i < MaxPinsPerSignal; i++)
       {
-        ActValue = !ActValue;
+        LastValue[i] = CurrentValue[i];
+        CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+        if (LastValue[i] == true && LastValue[i] != CurrentValue[i])
+        {
+          ActValue = !ActValue;
+        }
       }
     }
     if (SignalTable[IntSig].Type == Switch)
     {
-      ActValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+      for (size_t i = 0; i < MaxPinsPerSignal; i++)
+      {
+        LastValue[i] = CurrentValue[i];
+        CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+        if (LastValue[i] != CurrentValue[i])
+        {
+          ActValue = !ActValue;
+        }
+      }
     }
   }
 
@@ -343,6 +357,7 @@ public:
   void Reset()
   {
     ReadValue();
+    ActValue = (bool)SignalTable[IntSig].InitValue;
   }
   bool GetDigitalValue()
   {

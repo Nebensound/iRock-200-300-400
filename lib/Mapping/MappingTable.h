@@ -12,10 +12,6 @@
 #include <Pins.h>
 #include <Signals.h>
 
-/* Some Global Parameters for Pins
-*/
-#define MaxPinsPerSignal 5
-
 typedef struct
 {
   byte List;
