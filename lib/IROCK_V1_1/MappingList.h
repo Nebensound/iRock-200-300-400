@@ -55,7 +55,7 @@
     MapPin(0, Temp, PinPC6) \
     MapPin(0, L_discon, PinPC7) \
     MapPin(0, C_discon, PinPC8) \
-    MapPin(0, L_Switch, PinPC9) \
+    MapPin(0, L_sw_Button, PinPC9) \
     MapPin(0, DB08, PinPD2) \
     MapPin(0, DB01, PinPH0) \
     MapPin(0, AWG_Test, PinPA1) \
