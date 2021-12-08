@@ -28,7 +28,7 @@
     MapPin(0, AD_Load, PinPC4) \
     MapPin(0, AD_Load_sw, PinPC5) \
     MapPin(0, AD_Shunt, PinPA2) \
-    MapPin(0, AD_VGnd, PinPA1) \
+    MapPin(0, AD_Shunt, PinPA1) \
     MapPin(0, BU_C1, PinPB12) \
     MapPin(0, BU_C2, PinPB2) \
     MapPin(0, BU_C3, PinPB1) \
