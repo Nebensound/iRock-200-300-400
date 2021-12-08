@@ -52,7 +52,7 @@ void setup()
   Serial.println(Mapping::ActualMap());
   swloadStatus = Signals::GetDigitalValue(L_sw_Button);
   mainStatus = Signals::GetDigitalValue(Main_Button);
-  taskManager.scheduleFixedRate(100, linkButtons);
+  taskManager.scheduleFixedRate(200, linkButtons);
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
   Serial.println("********");
@@ -65,7 +65,7 @@ void setup()
   ChargeShutOf::setup(1000);
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
-  Charging::setup(10000, 1);
+  // Charging::setup(10000, 1);
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
 }

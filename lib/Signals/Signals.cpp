@@ -13,6 +13,9 @@
 #include <TaskManagerIO.h>
 #include <Smoothed.h>
 #include <stm32yyxx_ll_adc.h>
+
+#define SimulateAD_Shunt 50
+
 using namespace Signals;
 
 static int32_t readVref()
@@ -137,7 +140,18 @@ protected:
       ActValue = ((float)(readVref()) / 1000.0);
       break;
     default:
+#ifdef SimulateAD_Shunt
+      if (IntSig == AD_Shunt)
+      {
+        ActValue = SimulateAD_Shunt;
+      }
+      else
+      {
+        ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0));
+      }
+#else
       ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0));
+#endif
       break;
     }
     MinValue = (ActValue < MinValue) ? ActValue : MinValue;
@@ -254,7 +268,15 @@ class DigitalSignalHandler : public SignalHandler
   bool ActValue = false;
   void ReadValue()
   {
-    ActValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+    switch (SignalTable[IntSig].Type)
+    {
+    case DigitalInput:
+      ActValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+      break;
+
+    default:
+      break;
+    }
   }
 
 public:
@@ -272,19 +294,9 @@ public:
   }
   void Reset()
   {
-    ActValue = false;
-    if (SignalTable[IntSig].Type == DigitalInput)
-    {
-      ReadValue();
-    }
-    if (SignalTable[IntSig].Type == DigitalOutput)
-    {
-      ActValue = (bool)SignalTable[IntSig].InitValue;
-      for (size_t i = 0; i < Mapping::NoOfPins(IntSig); i++)
-      {
-        Pins::WriteDigital(Mapping::GetPin(IntSig, i), ActValue);
-      }
-    }
+    ActValue = SignalTable[IntSig].InitValue;
+    SetDigitalValue(ActValue);
+    ReadValue();
   }
   bool GetDigitalValue()
   {

@@ -20,9 +20,9 @@
 
 // clang-format off
 #define MappingList \
-    MapPin(0, MapVar, PinPA15) \
-    MapPin(0, MapVar, PinPC10) \
     MapPin(0, MapVar, PinPC11) \
+    MapPin(0, MapVar, PinPC10) \
+    MapPin(0, MapVar, PinPA15) \
     MapPin(0, VREF_3V, PinPB0) \
     MapPin(0, AD_Charge, PinPA7) \
     MapPin(0, AD_Load, PinPC4) \

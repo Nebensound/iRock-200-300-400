@@ -7,6 +7,7 @@
 struct ChargingSignal
 {
     Signals::SignalId id;
+    Signals::SignalId bu;
     float min;
     float max;
     bool active;
@@ -16,7 +17,7 @@ struct ChargingSignal
 unsigned int Charging::parallelBalace = 1;
 bool Charging::active = false;
 
-#define ChargingSignal(SignalID, Min, Max) {(Signals::SignalId)SignalID, Min, Max, false, 0.0},
+#define ChargingSignal(SignalID, SignalIDBU, Min, Max) {(Signals::SignalId)SignalID, SignalIDBU, Min, Max, false, 0.0},
 ChargingSignal ChargingSignals[] = {ChargingSignalList};
 #undef ChargingSignal
 
@@ -26,10 +27,16 @@ class ChargingHandler : public Executable
     {
         bool lastActive = Charging::active;
         Charging::active = Signals::GetAnalogValue(AD_Shunt) > 0.0;
+
+        Serial.println("**done1**");
         if (Charging::active)
         {
             evaluate();
+
+            Serial.println("**done2**");
             balace();
+
+            Serial.println("**done3**");
         }
         if (!Charging::active && lastActive != Charging::active)
         {
@@ -38,14 +45,21 @@ class ChargingHandler : public Executable
                 ChargingSignals[i].active = false;
             }
             balace();
+
+            Serial.println("**done4**");
         }
+        Serial.println("**done**");
     };
 
+    /**
+     * @brief triggers the set balancers
+     *
+     */
     void balace()
     {
         for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
         {
-            Signals::SetDigitalValue(ChargingSignals[i].id, ChargingSignals[i].active);
+            Signals::SetDigitalValue(ChargingSignals[i].bu, ChargingSignals[i].active);
         }
     }
 
