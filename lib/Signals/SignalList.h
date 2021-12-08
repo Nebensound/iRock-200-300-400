@@ -92,8 +92,6 @@
   Signal(Alarm, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, true, "Output true is for any alarm situation")
 // clang-format on
 
-/*
-Signal(L_sw_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the switched load") \
-  Signal(L_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the load") \
-  Signal(L_Button, Button, "", 0.0, 0.0, 0, 10, 10, false, true, "Button that changes status of Main") \
-  */
+// Signal(L_sw_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the switched load")
+// Signal(L_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the load")
+// Signal(L_Button, Button, "", 0.0, 0.0, 0, 10, 10, false, true, "Button that changes status of Main")
