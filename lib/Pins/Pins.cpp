@@ -160,7 +160,7 @@ void Pins::WriteAnalog(PinId Pin, float Value)
 }
 
 /**
- * @brief Write a Digital Output
+ * @brief Read a Digital Output
  *
  * @param Pin     Id of the Pin to write
  * @param Value   The Value to write to the Pin

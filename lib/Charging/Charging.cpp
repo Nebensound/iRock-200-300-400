@@ -7,6 +7,7 @@
 struct ChargingSignal
 {
     Signals::SignalId id;
+    Signals::SignalId bu;
     float min;
     float max;
     bool active;
@@ -16,7 +17,7 @@ struct ChargingSignal
 unsigned int Charging::parallelBalace = 1;
 bool Charging::active = false;
 
-#define ChargingSignal(SignalID, Min, Max) {(Signals::SignalId)SignalID, Min, Max, false, 0.0},
+#define ChargingSignal(SignalID, SignalID_BU, Min, Max) {(Signals::SignalId)SignalID, SignalID_BU, Min, Max, false, 0.0},
 ChargingSignal ChargingSignals[] = {ChargingSignalList};
 #undef ChargingSignal
 
@@ -29,7 +30,7 @@ class ChargingHandler : public Executable
         if (Charging::active)
         {
             evaluate();
-            balace();
+            balance();
         }
         if (!Charging::active && lastActive != Charging::active)
         {
@@ -37,15 +38,19 @@ class ChargingHandler : public Executable
             {
                 ChargingSignals[i].active = false;
             }
-            balace();
+            balance();
         }
     };
 
-    void balace()
+    /**
+     * @brief triggers the set balancers
+     *
+     */
+    void balance()
     {
         for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
         {
-            Signals::SetDigitalValue(ChargingSignals[i].id, ChargingSignals[i].active);
+            Signals::SetDigitalValue(ChargingSignals[i].bu, ChargingSignals[i].active);
         }
     }
 
@@ -68,25 +73,25 @@ class ChargingHandler : public Executable
             ChargingSignals[i].error = ChargingSignals[i].error - (batvoltage / (sizeof(ChargingSignals) / sizeof(ChargingSignal)));
             ChargingSignals[i].active = false;
         }
-        int balance[Charging::parallelBalace];
-        for (size_t i = 0; i < (sizeof(balance) / sizeof(int)); i++)
+        size_t activeBalancer[Charging::parallelBalace];
+        for (size_t i = 0; i < (sizeof(activeBalancer) / sizeof(size_t)); i++)
         {
-            balance[i] = 0;
+            activeBalancer[i] = 0;
             for (size_t j = 0; j < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); j++)
             {
-                if (i = 0)
+                if (i == 0)
                 {
-                    if (ChargingSignals[j].error > ChargingSignals[balance[i]].error)
-                        balance[i] = j;
+                    if (ChargingSignals[j].error > ChargingSignals[activeBalancer[i]].error)
+                        activeBalancer[i] = j;
                 }
                 else
                 {
-                    if (ChargingSignals[j].error > ChargingSignals[balance[i]].error && ChargingSignals[j].error < ChargingSignals[balance[i - 1]].error)
-                        balance[i] = j;
+                    if (ChargingSignals[j].error > ChargingSignals[activeBalancer[i]].error && ChargingSignals[j].error < ChargingSignals[activeBalancer[i - 1]].error)
+                        activeBalancer[i] = j;
                 }
                 ChargingSignals[j].active = false;
             }
-            ChargingSignals[balance[i]].active = true;
+            ChargingSignals[activeBalancer[i]].active = true;
         }
         return error;
     }
