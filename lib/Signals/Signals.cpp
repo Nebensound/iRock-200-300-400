@@ -249,7 +249,7 @@ class AnalogDiffSignalHandler : public AnalogInSignalHandler
 protected:
   void ReadValue()
   {
-    ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0)) - Pins::ReadAnalog(Mapping::GetPin(VREF_INT, 0));
+    ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0)) - Pins::ReadAnalog(Mapping::GetPin(IntSig, 1));
     MinValue = (ActValue < MinValue) ? ActValue : MinValue;
     MaxValue = (MaxValue < ActValue) ? ActValue : MaxValue;
     Smooth.add(ActValue);

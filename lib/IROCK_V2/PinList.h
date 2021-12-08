@@ -38,7 +38,7 @@
 // clang-format off
 #define PinList \
     Pin(PinPA0, PA0, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 4") \
-    Pin(PinPA1, PA1, AnalogInputPin, 0.0, 0.0, false, false, "Virtual Ground") \
+    Pin(PinPA1, PA1, AnalogInputPin, 180.0, -1.5, false, false, "Virtual Ground") \
     Pin(PinPA2, PA2, AnalogInputPin, 180.0, -1.5, false, false, "Shunt") \
     Pin(PinPA3, PA3, AnalogInputPin, 7.0, 0.0, false, false, "Charge voltage") \
     Pin(PinPA4, PA4, AnalogInputPin, 7.0, 0.0, false, false, "Battery voltage") \
