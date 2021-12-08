@@ -35,9 +35,9 @@ void setup()
 {
   Cli::setup(115200, true);
 #define str(s) #s
-  Serial.print(F("You are running, "));
+  Serial.print(F("You are running, iRock OS "));
   Serial.print(F(str(SW_VERSION)));
-  Serial.println(F(", of iRock OS!"));
+  Serial.println(F("!"));
 #undef str
   Signals::Init();
   // Serial.print("Actual Mapping List: ");
