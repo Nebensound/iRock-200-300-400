@@ -10,5 +10,5 @@
 
 namespace Utility {
   SQ15x16 ToSQ15x16(String Value);
-  String FormatSQ15x16(SQ15x16 Value, int Digits);
+  String FormatSQ15x16(SQ15x16 Value, unsigned int Digits);
 }

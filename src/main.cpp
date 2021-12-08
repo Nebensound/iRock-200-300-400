@@ -10,6 +10,7 @@
 #include <Cli.h>
 #include <FinalShutOf.h>
 #include <LoadShutOf.h>
+#include <Utility.h>
 
 #ifndef UNIT_TEST
 
@@ -39,6 +40,14 @@ void setup()
   Serial.println("********");
   FinalShutOf::setup(1000);
   LoadShutOf::setup(1000);
+  SQ15x16 X = 12345.6789012;
+  Serial.println(Utility::FormatSQ15x16(X, 3));
+  X = -12349.99012;
+  Serial.println(Utility::FormatSQ15x16(X, 4));
+  Serial.println(Utility::FormatSQ15x16(X, 3));
+  Serial.println(Utility::FormatSQ15x16(X, 2));
+  Serial.println(Utility::FormatSQ15x16(X, 1));
+  Serial.println(Utility::FormatSQ15x16(X, 0));
 }
 
 void loop()
