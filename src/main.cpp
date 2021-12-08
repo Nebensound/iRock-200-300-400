@@ -11,6 +11,7 @@
 #include <FinalShutOf.h>
 #include <LoadShutOf.h>
 #include <ChargeShutOf.h>
+#include <Charging.h>
 
 #ifndef UNIT_TEST
 
@@ -166,6 +167,9 @@ void setup()
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
   ChargeShutOf::setup(1000);
+  Serial.print("Free Memory: ");
+  Serial.println(freeMemory());
+  Charging::setup(10000, 1);
   Serial.print("Free Memory: ");
   Serial.println(freeMemory());
 }
