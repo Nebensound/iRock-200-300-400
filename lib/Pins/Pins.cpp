@@ -29,46 +29,50 @@ static int32_t readVoltage(uint32_t pin)
  *
  * @param Pin The pin to configure
  */
-static void ConfigurePin(PinId Pin) {
-  if (Pin >= NoPin) {
+static void ConfigurePin(PinId Pin)
+{
+  if (Pin >= NoPin)
+  {
     return;
   }
-  switch (PinTable[Pin].Type) {
-    case DigitalInputPin:
-      pinMode(PinTable[Pin].PinNo, INPUT);
+  switch (PinTable[Pin].Type)
+  {
+  case DigitalInputPin:
+    pinMode(PinTable[Pin].PinNo, INPUT);
+    return;
+  case DigitalInputPullUpPin:
+    pinMode(PinTable[Pin].PinNo, INPUT_PULLUP);
+    return;
+  case DigitalInputPullDownPin:
+    pinMode(PinTable[Pin].PinNo, INPUT_PULLDOWN);
+    return;
+  case DigitalOutputPin:
+    pinMode(PinTable[Pin].PinNo, OUTPUT);
+    return;
+  case DigitalOutputOpenDrainPin:
+    pinMode(PinTable[Pin].PinNo, OUTPUT_OPEN_DRAIN);
+    return;
+  case AnalogInputPin:
+    pinMode(PinTable[Pin].PinNo, INPUT_ANALOG);
+    return;
+  case AnalogOutputPin:
+    return;
+  case VrefIntExternPin:
+    switch (PinTable[Pin].PinNo)
+    {
+    case PB0:
+      HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB0);
       return;
-    case DigitalInputPullUpPin:
-      pinMode(PinTable[Pin].PinNo, INPUT_PULLUP);
+    case PB1:
+      HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB1);
       return;
-    case DigitalInputPullDownPin:
-      pinMode(PinTable[Pin].PinNo, INPUT_PULLDOWN);
-      return;
-    case DigitalOutputPin:
-      pinMode(PinTable[Pin].PinNo, OUTPUT);
-      return;
-    case DigitalOutputOpenDrainPin:
-      pinMode(PinTable[Pin].PinNo, OUTPUT_OPEN_DRAIN);
-      return;
-    case AnalogInputPin:
-      pinMode(PinTable[Pin].PinNo, INPUT_ANALOG);
-      return;
-    case AnalogOutputPin:
-      return;
-    case VrefIntExternPin:
-      switch (PinTable[Pin].PinNo) {
-        case PB0:
-          HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB0);
-          return;
-        case PB1:
-          HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_PB1);
-          return;
-        default:
-          HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_NONE);
-          return;
-      }
-    case NotAPin:
     default:
+      HAL_SYSCFG_VREFINT_OutputSelect(SYSCFG_VREFINT_OUT_NONE);
       return;
+    }
+  case NotAPin:
+  default:
+    return;
   }
 }
 
@@ -78,9 +82,11 @@ static void ConfigurePin(PinId Pin) {
  * @details During the initialisation also the Pins will be configured
  *
  */
-void Pins::Init(void) {
+void Pins::Init(void)
+{
   analogReadResolution(12);
-  for (unsigned int n = 0; n < NoPin; n++) {
+  for (unsigned int n = 0; n < NoPin; n++)
+  {
     ConfigurePin((PinId)n);
   }
 }
@@ -93,16 +99,22 @@ void Pins::Init(void) {
  */
 void Pins::WriteDigital(PinId Pin, bool Value)
 {
-  if (Pin >= NoPin) {
+  if (Pin >= NoPin)
+  {
     return;
   }
-  switch (PinTable[Pin].Type) {
-    case DigitalOutputPin:
-    case DigitalOutputOpenDrainPin:
-      digitalWrite(PinTable[Pin].PinNo, Value);
-      return;
-    default:
-      return;
+  if (PinTable[Pin].Inverted)
+  {
+    Value = !Value;
+  }
+  switch (PinTable[Pin].Type)
+  {
+  case DigitalOutputPin:
+  case DigitalOutputOpenDrainPin:
+    digitalWrite(PinTable[Pin].PinNo, Value);
+    return;
+  default:
+    return;
   }
 }
 
@@ -114,13 +126,15 @@ void Pins::WriteDigital(PinId Pin, bool Value)
  */
 void Pins::WriteAnalogRaw(PinId Pin, long Value)
 {
-  if (Pin >= NoPin) {
+  if (Pin >= NoPin)
+  {
     return;
   }
-  switch (PinTable[Pin].Type) {
-    case AnalogOutputPin:
-      analogWrite(PinTable[Pin].PinNo, Value);
-      return;
+  switch (PinTable[Pin].Type)
+  {
+  case AnalogOutputPin:
+    analogWrite(PinTable[Pin].PinNo, Value);
+    return;
   }
 }
 
@@ -132,47 +146,60 @@ void Pins::WriteAnalogRaw(PinId Pin, long Value)
  */
 void Pins::WriteAnalog(PinId Pin, float Value)
 {
-  if (Pin >= NoPin) {
+  if (Pin >= NoPin)
+  {
     return;
   }
-  switch (PinTable[Pin].Type) {
-    case AnalogOutputPin:
-      long RawValue = Scale::ScaleBackLong(Value, PinTable[Pin].Gain, PinTable[Pin].Offset);
-      analogWrite(PinTable[Pin].PinNo, RawValue);
-      return;
+  switch (PinTable[Pin].Type)
+  {
+  case AnalogOutputPin:
+    long RawValue = Scale::ScaleBackLong(Value, PinTable[Pin].Gain, PinTable[Pin].Offset);
+    analogWrite(PinTable[Pin].PinNo, RawValue);
+    return;
   }
 }
 
 /**
- * @brief Write a Digital Output
+ * @brief Read a Digital Output
  *
  * @param Pin     Id of the Pin to write
  * @param Value   The Value to write to the Pin
  */
 bool Pins::ReadDigital(PinId Pin)
 {
-  if (Pin >= NoPin) {
+  if (Pin >= NoPin)
+  {
     return false;
   }
-  switch (PinTable[Pin].Type) {
-    case DigitalInputPin:
-    case DigitalInputPullUpPin:
-    case DigitalInputPullDownPin:
-      if (digitalRead(PinTable[Pin].PinNo) == HIGH) {
-        if (PinTable[Pin].Inverted) {
-          return false;
-        } else {
-          return true;
-        }
-      } else {
-        if (PinTable[Pin].Inverted) {
-          return true;
-        } else {
-          return false;
-        }
+  switch (PinTable[Pin].Type)
+  {
+  case DigitalInputPin:
+  case DigitalInputPullUpPin:
+  case DigitalInputPullDownPin:
+    if (digitalRead(PinTable[Pin].PinNo) == HIGH)
+    {
+      if (PinTable[Pin].Inverted)
+      {
+        return false;
       }
-    default:
-      return false;
+      else
+      {
+        return true;
+      }
+    }
+    else
+    {
+      if (PinTable[Pin].Inverted)
+      {
+        return true;
+      }
+      else
+      {
+        return false;
+      }
+    }
+  default:
+    return false;
   }
 }
 
@@ -185,13 +212,15 @@ bool Pins::ReadDigital(PinId Pin)
  */
 float Pins::ReadAnalog(PinId Pin)
 {
-  if (Pin >= NoPin) {
+  if (Pin >= NoPin)
+  {
     return NAN;
   }
-  switch (PinTable[Pin].Type) {
-    case AnalogInputPin:
-      int RawValue = readVoltage(PinTable[Pin].PinNo);
-      return Scale::Scale(((float)RawValue)/1000.0, PinTable[Pin].Gain, PinTable[Pin].Offset);
+  switch (PinTable[Pin].Type)
+  {
+  case AnalogInputPin:
+    int RawValue = readVoltage(PinTable[Pin].PinNo);
+    return Scale::Scale(((float)RawValue) / 1000.0, PinTable[Pin].Gain, PinTable[Pin].Offset);
   }
   return NAN;
 }
@@ -205,14 +234,16 @@ float Pins::ReadAnalog(PinId Pin)
  */
 long Pins::ReadAnalogRaw(PinId Pin)
 {
-  if (Pin >= NoPin) {
+  if (Pin >= NoPin)
+  {
     return 0;
   }
-  switch (PinTable[Pin].Type) {
-    case AnalogInputPin:
-      return readVoltage(PinTable[Pin].PinNo);
-    default:
-      return false;
+  switch (PinTable[Pin].Type)
+  {
+  case AnalogInputPin:
+    return readVoltage(PinTable[Pin].PinNo);
+  default:
+    return false;
   }
   return 0;
 }
@@ -224,7 +255,8 @@ long Pins::ReadAnalogRaw(PinId Pin)
  * @return const char*  A pointer to the name of the Pin, or the text "NoPin"
  *                      in Case of a problem.
  */
-const char *Pins::Name(PinId Id) {
+const char *Pins::Name(PinId Id)
+{
   if ((Id >= 0) && (Id < NoPin))
     return PinTable[Id].Name;
   else
@@ -238,7 +270,8 @@ const char *Pins::Name(PinId Id) {
  * @return const char*  A pointer to the description of the Pin, or the text "Not a Pin"
  *                      in Case of a problem.
  */
-const char *Pins::Description(PinId Id) {
+const char *Pins::Description(PinId Id)
+{
   if ((Id >= 0) && (Id < NoPin))
     return PinTable[Id].Description;
   else
@@ -251,7 +284,8 @@ const char *Pins::Description(PinId Id) {
  * @param Id        The Pin to get the PinType for
  * @return PinType  The PinType of the Pin
  */
-PinType Pins::Type(PinId Id) {
+PinType Pins::Type(PinId Id)
+{
   if ((Id >= 0) && (Id < NoPin))
     return PinTable[Id].Type;
   else
@@ -264,25 +298,27 @@ PinType Pins::Type(PinId Id) {
  * @param Id            The Pin to get the PinType as text for
  * @return const char*  The PinType of the Pin as a text
  */
-const char *Pins::TypeName(PinId Id) {
+const char *Pins::TypeName(PinId Id)
+{
   if ((Id >= 0) && (Id < NoPin))
-    switch (PinTable[Id].Type) {
-      case AnalogInputPin:
-        return "AnalogInputPin";
-      case AnalogOutputPin:
-        return "AnalogOutputPin";
-      case DigitalInputPin:
-        return "DigitalInputPin";
-      case DigitalInputPullUpPin:
-        return "DigitalInputPullUpPin";
-      case DigitalInputPullDownPin:
-        return "DigitalInputPullDownPin";
-      case DigitalOutputPin:
-        return "DigitalOutputPin";
-      case VrefIntExternPin:
-        return "VrefIntExternPin";
-      default:
-        return "NotAPin";
+    switch (PinTable[Id].Type)
+    {
+    case AnalogInputPin:
+      return "AnalogInputPin";
+    case AnalogOutputPin:
+      return "AnalogOutputPin";
+    case DigitalInputPin:
+      return "DigitalInputPin";
+    case DigitalInputPullUpPin:
+      return "DigitalInputPullUpPin";
+    case DigitalInputPullDownPin:
+      return "DigitalInputPullDownPin";
+    case DigitalOutputPin:
+      return "DigitalOutputPin";
+    case VrefIntExternPin:
+      return "VrefIntExternPin";
+    default:
+      return "NotAPin";
     }
   else
     return "NotAPin";

@@ -13,6 +13,9 @@
 #include <TaskManagerIO.h>
 #include <Smoothed.h>
 #include <stm32yyxx_ll_adc.h>
+
+// #define SimulateAD_Shunt 50.0
+
 using namespace Signals;
 
 static int32_t readVref()
@@ -137,7 +140,18 @@ protected:
       ActValue = ((float)(readVref()) / 1000.0);
       break;
     default:
+#ifdef SimulateAD_Shunt
+      if (IntSig == AD_Shunt)
+      {
+        ActValue = SimulateAD_Shunt;
+      }
+      else
+      {
+        ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0));
+      }
+#else
       ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0));
+#endif
       break;
     }
     MinValue = (ActValue < MinValue) ? ActValue : MinValue;
@@ -235,7 +249,7 @@ class AnalogDiffSignalHandler : public AnalogInSignalHandler
 protected:
   void ReadValue()
   {
-    ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0)) - Pins::ReadAnalog(Mapping::GetPin(IntSig, 1));
+    ActValue = Pins::ReadAnalog(Mapping::GetPin(IntSig, 0)) - Pins::ReadAnalog(Mapping::GetPin(VREF_INT, 0));
     MinValue = (ActValue < MinValue) ? ActValue : MinValue;
     MaxValue = (MaxValue < ActValue) ? ActValue : MaxValue;
     Smooth.add(ActValue);
@@ -254,7 +268,15 @@ class DigitalSignalHandler : public SignalHandler
   bool ActValue = false;
   void ReadValue()
   {
-    ActValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+    switch (SignalTable[IntSig].Type)
+    {
+    case DigitalInput:
+      ActValue = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+      break;
+
+    default:
+      break;
+    }
   }
 
 public:
@@ -263,8 +285,8 @@ public:
     if (SignalTable[Id].Interval)
     {
       IntTask = taskManager.scheduleFixedRate(max(abs((int)SignalTable[Id].Interval), 10), this, TIME_MILLIS, true);
-      Reset();
     }
+    Reset();
   }
   void exec() final
   {
@@ -272,7 +294,8 @@ public:
   }
   void Reset()
   {
-    ActValue = false;
+    ActValue = SignalTable[IntSig].InitValue;
+    SetDigitalValue(ActValue);
     ReadValue();
   }
   bool GetDigitalValue()
@@ -286,7 +309,75 @@ public:
       return;
     }
     ActValue = Value;
-    Pins::WriteDigital(Mapping::GetPin(IntSig, 0), ActValue);
+    for (size_t i = 0; i < Mapping::NoOfPins(IntSig); i++)
+    {
+      Pins::WriteDigital(Mapping::GetPin(IntSig, i), ActValue);
+    }
+  }
+};
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Digital Button Signal Handler
+//
+class DigitalButtonSignalHandler : public SignalHandler
+{
+  bool ActValue = false;
+  bool LastValue[MaxPinsPerSignal];
+  bool CurrentValue[MaxPinsPerSignal];
+  void ReadValue()
+  {
+    if (SignalTable[IntSig].Type == Button)
+    {
+      for (size_t i = 0; i < MaxPinsPerSignal; i++)
+      {
+        LastValue[i] = CurrentValue[i];
+        CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+        if (LastValue[i] == true && LastValue[i] != CurrentValue[i])
+        {
+          ActValue = !ActValue;
+        }
+      }
+    }
+    if (SignalTable[IntSig].Type == Switch)
+    {
+      for (size_t i = 0; i < MaxPinsPerSignal; i++)
+      {
+        LastValue[i] = CurrentValue[i];
+        CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+        if (LastValue[i] != CurrentValue[i])
+        {
+          ActValue = !ActValue;
+        }
+      }
+    }
+  }
+
+public:
+  DigitalButtonSignalHandler(SignalId Id) : SignalHandler(Id)
+  {
+    if (SignalTable[Id].Interval)
+    {
+      IntTask = taskManager.scheduleFixedRate(max(abs((int)SignalTable[Id].Interval), 10), this, TIME_MILLIS, true);
+    }
+    Reset();
+  }
+  void exec() final
+  {
+    ReadValue();
+  }
+  void Reset()
+  {
+    ReadValue();
+    ActValue = (bool)SignalTable[IntSig].InitValue;
+  }
+  bool GetDigitalValue()
+  {
+    return ActValue;
+  }
+  void SetDigitalValue(bool Value)
+  {
+    return;
   }
 };
 
@@ -389,7 +480,7 @@ static void ConfigSignal(SignalId Id)
     break;
   case Switch:
   case Button:
-    ////////
+    new DigitalButtonSignalHandler(Id);
     break;
   case MappingVariant:
     new MappingVariantSignalHandler(Id);

@@ -6,15 +6,22 @@
  * Copyright (c) Nebensound GmbH 2021
  */
 #pragma once
+
+/* Some Global Parameters for Pins
+ */
+#define MaxPinsPerSignal 5
+
 #include "Pins.h"
 #include "Signals.h"
 
-namespace Mapping {
+namespace Mapping
+{
   const unsigned int MaxVariants = 8;
   const unsigned int MaxDynamicMappings = 30;
-  const char DynMapName[] ="DynM";
+  const char DynMapName[] = "DynM";
 
-  typedef enum {
+  typedef enum
+  {
     Ok,
     InvalidVariant,
     InvalidSignal,
