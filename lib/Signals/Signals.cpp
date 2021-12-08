@@ -14,7 +14,7 @@
 #include <Smoothed.h>
 #include <stm32yyxx_ll_adc.h>
 
-#define SimulateAD_Shunt 50
+// #define SimulateAD_Shunt 50.0
 
 using namespace Signals;
 

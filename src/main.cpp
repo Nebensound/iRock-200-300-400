@@ -14,7 +14,7 @@
 #include <Charging.h>
 
 bool mainStatus;
-bool swloadStatus;
+bool swLoadStatus;
 
 void linkButtons()
 {
@@ -24,7 +24,7 @@ void linkButtons()
     Signals::SetDigitalValue(Main_Relay, mainStatus);
     Signals::SetDigitalValue(Main_On, mainStatus);
   }
-  if (swloadStatus != Signals::GetDigitalValue(L_sw_Button))
+  if (swLoadStatus != Signals::GetDigitalValue(L_sw_Button))
   {
     mainStatus = Signals::GetDigitalValue(L_sw_Button);
     Signals::SetDigitalValue(L_sw_discon, !mainStatus);
@@ -37,37 +37,20 @@ void setup()
 #define str(s) #s
   Serial.print(F("You are running, "));
   Serial.print(F(str(SW_VERSION)));
-  Serial.println(F(", of iRock OS! \nYou may use any of the following commands:"));
+  Serial.println(F(", of iRock OS!"));
 #undef str
-  Serial.println(cli.toString());
-  Serial.print("Free Memory (Start): ");
-  Serial.println(freeMemory());
-
-  Store::setup();
-  Serial.print("Free Memory: ");
-  Serial.println(freeMemory());
-  Serial.println("");
   Signals::Init();
-  Serial.print("Actual Mapping List: ");
-  Serial.println(Mapping::ActualMap());
-  swloadStatus = Signals::GetDigitalValue(L_sw_Button);
+  // Serial.print("Actual Mapping List: ");
+  // Serial.println(Mapping::ActualMap());
+  swLoadStatus = Signals::GetDigitalValue(L_sw_Button);
   mainStatus = Signals::GetDigitalValue(Main_Button);
-  taskManager.scheduleFixedRate(200, linkButtons);
-  Serial.print("Free Memory: ");
-  Serial.println(freeMemory());
-  Serial.println("********");
+  taskManager.scheduleFixedRate(100, linkButtons);
   FinalShutOf::setup(1000);
-  Serial.print("Free Memory: ");
-  Serial.println(freeMemory());
   LoadShutOf::setup(1000);
-  Serial.print("Free Memory: ");
-  Serial.println(freeMemory());
   ChargeShutOf::setup(1000);
-  Serial.print("Free Memory: ");
-  Serial.println(freeMemory());
-  // Charging::setup(10000, 1);
-  Serial.print("Free Memory: ");
-  Serial.println(freeMemory());
+  Charging::setup(4000);
+  Serial.println("You may use any of the following commands:");
+  Serial.println(cli.toString());
 }
 
 void loop()
