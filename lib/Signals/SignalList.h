@@ -77,9 +77,6 @@
   Signal(LED3, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status LED 3 on PCB") \
   Signal(LED4, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status LED 4 on PCB") \
   Signal(LED5, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Status LED 5 on PCB") \
-  Signal(L_sw_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the switched load") \
-  Signal(L_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the load") \
-  Signal(L_Button, Button, "", 0.0, 0.0, 0, 10, 10, false, true, "Button that changes status of Main") \
   Signal(L_sw_Button, Button, "", 0.0, 0.0, 0, 10, 10, false, true, "Button that changes status of Sub") \
   Signal(Main_Button, Button, "", 0.0, 0.0, 0, 10, 10, false, true, "Button that changes status of Main Relay") \
   Signal(C_discon, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, false, "Disconnects the charger on the PCB - True means charger is disconnected") \
@@ -94,3 +91,9 @@
   Signal(AWG_Test, AnalogDiffInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Test Analog Diff Input") \
   Signal(Alarm, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, true, "Output true is for any alarm situation")
 // clang-format on
+
+/*
+Signal(L_sw_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the switched load") \
+  Signal(L_Switch, Switch, "", 0.0, 0.0, 0, 10, 200, false, false, "Button or switch that switches the load") \
+  Signal(L_Button, Button, "", 0.0, 0.0, 0, 10, 10, false, true, "Button that changes status of Main") \
+  */
