@@ -70,3 +70,13 @@ jobs:
           asset_path: .pio/build/iRock_v2/firmware.elf
           asset_name: iRock_v2.elf
           asset_content_type: application/elf
+      - name: Upload Release Asset V2_2
+        id: upload-release-asset-v2_2
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps
+          asset_path: .pio/build/iRock_v2_2/firmware.elf
+          asset_name: iRock_v2_2.elf
+          asset_content_type: application/elf
