@@ -1,27 +1,6 @@
 {
     "files.associations": {
-        "bit": "cpp",
-        "*.tcc": "cpp",
-        "limits": "cpp",
-        "exception": "cpp",
-        "memory_resource": "cpp",
-        "new": "cpp",
-        "optional": "cpp",
-        "istream": "cpp",
-        "ostream": "cpp",
-        "system_error": "cpp",
-        "array": "cpp",
-        "functional": "cpp",
-        "tuple": "cpp",
-        "type_traits": "cpp",
-        "utility": "cpp",
-        "algorithm": "cpp",
-        "deque": "cpp",
-        "string": "cpp",
-        "vector": "cpp",
-        "memory": "cpp",
-        "random": "cpp",
-        "cstdlib": "cpp"
+        "*.yaml": "home-assistant"
     },
     "C_Cpp.dimInactiveRegions": true,
     "cSpell.words": [
