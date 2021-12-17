@@ -88,7 +88,7 @@ class ChargingHandler : public Executable
         int activeBalancers = 0;
         for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
         {
-            if (ChargingSignals[i].error > ChargingSignals[i].absolutmax && activeBalancers < 3)
+            if (Signals::GetAnalogValue(ChargingSignals[i].id) > ChargingSignals[i].absolutmax && activeBalancers < 3)
             {
                 activeBalancers++;
                 ChargingSignals[i].active = true;
@@ -98,7 +98,7 @@ class ChargingHandler : public Executable
         {
             for (size_t j = 0; j < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); j++)
             {
-                if (errors[i] > ChargingSignals[i].min && errors[i] == ChargingSignals[j].error && activeBalancers < Charging::parallelBalace)
+                if (errors[i] > ChargingSignals[j].min && errors[i] == ChargingSignals[j].error && activeBalancers < Charging::parallelBalace)
                 {
                     activeBalancers++;
                     ChargingSignals[j].active = true;
