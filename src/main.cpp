@@ -48,8 +48,8 @@ void setup()
   FinalShutOf::setup(1000);
   LoadShutOf::setup(1000);
   ChargeShutOf::setup(1000);
-  Charging::setup(4000)
-      Serial.println("You may use any of the following commands:");
+  Charging::setup(4000);
+  Serial.println("You may use any of the following commands:");
   Serial.println(cli.toString());
 }
 
