@@ -5,6 +5,7 @@ on:
 
 jobs:
   setup:
+    name: Setup CI
     runs-on: ubuntu-latest
 
     steps:
@@ -33,7 +34,7 @@ jobs:
         id: envs
         run: |
           echo "::set-output name=environments::$(pio project config --json-output | jq -cr '.[0][1][0][1]')"
-      - name: Version
+      - name: Get version
         id: version
         uses: paulhatch/semantic-version@v4.0.3
         with:
@@ -43,6 +44,7 @@ jobs:
       version: ${{ steps.version.outputs.version_tag }}
 
   build:
+    name: Build iRock
     runs-on: ubuntu-latest
     needs: setup
     strategy:
@@ -79,11 +81,16 @@ jobs:
           path: |
             .pio/build/${{ matrix.environment }}/firmware.elf
             .pio/build/${{ matrix.environment }}/firmware.bin
+  test:
+    name: Test Builds
+    runs-on: ubuntu-latest
+    needs: [setup, build]
+
   release:
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && github.event.pull_request.branch =='main'
     name: Create Release
     runs-on: ubuntu-latest
-    needs: [setup, build]
+    needs: [setup, build, test]
     steps:
       - name: Create draft release
         uses: softprops/action-gh-release@v1
