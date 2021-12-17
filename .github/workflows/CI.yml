@@ -81,11 +81,16 @@ jobs:
           path: |
             .pio/build/${{ matrix.environment }}/firmware.elf
             .pio/build/${{ matrix.environment }}/firmware.bin
+  test:
+    name: Create Release
+    runs-on: ubuntu-latest
+    needs: [setup, build]
+
   release:
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && github.event.pull_request.branch =='main'
     name: Create Release
     runs-on: ubuntu-latest
-    needs: [setup, build]
+    needs: [setup, build, test]
     steps:
       - name: Create draft release
         uses: softprops/action-gh-release@v1
