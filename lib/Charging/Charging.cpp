@@ -88,7 +88,7 @@ class ChargingHandler : public Executable
         int activeBalancers = 0;
         for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
         {
-            if (ChargingSignals[i].error > ChargingSignals[i].absolutmax)
+            if (ChargingSignals[i].error > ChargingSignals[i].absolutmax && activeBalancers < 3)
             {
                 activeBalancers++;
                 ChargingSignals[i].active = true;
