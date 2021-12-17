@@ -5,6 +5,7 @@ on:
 
 jobs:
   setup:
+    name: Setup CI
     runs-on: ubuntu-latest
 
     steps:
@@ -33,7 +34,7 @@ jobs:
         id: envs
         run: |
           echo "::set-output name=environments::$(pio project config --json-output | jq -cr '.[0][1][0][1]')"
-      - name: Version
+      - name: Get version
         id: version
         uses: paulhatch/semantic-version@v4.0.3
         with:
@@ -43,6 +44,7 @@ jobs:
       version: ${{ steps.version.outputs.version_tag }}
 
   build:
+    name: Build iRock
     runs-on: ubuntu-latest
     needs: setup
     strategy:
