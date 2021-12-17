@@ -1,9 +1,11 @@
 {
     "files.associations": {
-        "*.yaml": "home-assistant"
+        "*.yaml": "home-assistant",
+        "algorithm": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true,
     "cSpell.words": [
+        "absolutmax",
         "allsignals",
         "alue",
         "ARDUINO",
