@@ -81,6 +81,7 @@ jobs:
           path: |
             .pio/build/${{ matrix.environment }}/firmware.elf
             .pio/build/${{ matrix.environment }}/firmware.bin
+          if-no-files-found: error
   test:
     name: Test Builds
     runs-on: ubuntu-latest
