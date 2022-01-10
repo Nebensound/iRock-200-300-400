@@ -1,7 +1,7 @@
 /**
  * @file     MapPingList.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Definition of     MapPings of Pins to Signals (iROCK V2)
+ * @brief Definition of Mapping of Pins to Signals (iRock v2)
  *
  * Copyright (c) Nebensound GmbH 2021
  */
