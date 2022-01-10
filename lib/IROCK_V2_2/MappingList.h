@@ -9,7 +9,7 @@
 /*
  * A     MapPing of a Pin to a Signal is defined:
  *
- *   * List          Number of the list ot add the entry to:
+ *   * List          Number of the list to add the entry to:
  *                       * 0: Base List
  *                       * 1-<MaxVariants> Variant x
  *   * Signal        The Signal the Pin will be assigned to
