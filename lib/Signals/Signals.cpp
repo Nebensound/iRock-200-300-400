@@ -329,10 +329,10 @@ class DigitalButtonSignalHandler : public SignalHandler
   {
     if (SignalTable[IntSig].Type == Button)
     {
-      for (size_t i = 0; i < MaxPinsPerSignal; i++)
+      for (size_t i = 0; i < Mapping::NoOfPins(IntSig); i++)
       {
         LastValue[i] = CurrentValue[i];
-        CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+        CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, i));
         if (LastValue[i] == true && LastValue[i] != CurrentValue[i])
         {
           ActValue = !ActValue;
@@ -341,10 +341,10 @@ class DigitalButtonSignalHandler : public SignalHandler
     }
     if (SignalTable[IntSig].Type == Switch)
     {
-      for (size_t i = 0; i < MaxPinsPerSignal; i++)
+      for (size_t i = 0; i < Mapping::NoOfPins(IntSig); i++)
       {
         LastValue[i] = CurrentValue[i];
-        CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, 0));
+        CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, i));
         if (LastValue[i] != CurrentValue[i])
         {
           ActValue = !ActValue;
@@ -356,11 +356,11 @@ class DigitalButtonSignalHandler : public SignalHandler
 public:
   DigitalButtonSignalHandler(SignalId Id) : SignalHandler(Id)
   {
+    Reset();
     if (SignalTable[Id].Interval)
     {
       IntTask = taskManager.scheduleFixedRate(max(abs((int)SignalTable[Id].Interval), 10), this, TIME_MILLIS, true);
     }
-    Reset();
   }
   void exec() final
   {
@@ -368,13 +368,24 @@ public:
   }
   void Reset()
   {
-    ReadValue();
+    for (size_t i = 0; i < MaxPinsPerSignal; i++)
+    {
+      LastValue[i] = false;
+      CurrentValue[i] = false;
+    }
+    for (size_t i = 0; i < Mapping::NoOfPins(IntSig); i++)
+    {
+      LastValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, i));
+      CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, i));
+    }
     ActValue = (bool)SignalTable[IntSig].InitValue;
   }
+
   bool GetDigitalValue()
   {
     return ActValue;
   }
+
   void SetDigitalValue(bool Value)
   {
     return;

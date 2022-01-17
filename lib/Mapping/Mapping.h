@@ -9,7 +9,7 @@
 
 /* Some Global Parameters for Pins
  */
-#define MaxPinsPerSignal 5
+#define MaxPinsPerSignal 6
 
 #include "Pins.h"
 #include "Signals.h"

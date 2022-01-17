@@ -72,10 +72,10 @@
     Pin(PinDip2, PC10, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 2") \
     Pin(PinDip3, PC11, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 3") \
     Pin(PinGPI_3, PC12, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 3") \
-    Pin(PinGPO_1, PC13, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 1") \
-    Pin(PinGPO_2, PC14, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 2") \
-    Pin(PinGPO_3, PC15, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 3") \
+    Pin(PinGPO_1, PC13, DigitalOutputOpenDrainPin, 0.0, 0.0, true, true, "GPO 1") \
+    Pin(PinGPO_2, PC14, DigitalOutputOpenDrainPin, 0.0, 0.0, true, true, "GPO 2") \
+    Pin(PinGPO_3, PC15, DigitalOutputOpenDrainPin, 0.0, 0.0, true, true, "GPO 3") \
     Pin(PinLED3, PD2, DigitalOutputPin, 0.0, 0.0, false, false, "LED 3") \
-    Pin(PinGPO_4, PH0, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 4") \
+    Pin(PinGPO_4, PH0, DigitalOutputOpenDrainPin, 0.0, 0.0, true, true, "GPO 4") \
     Pin(PinMain_Relay_On, PH1, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay On")
 // clang-format on

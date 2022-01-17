@@ -339,7 +339,6 @@ void Cli::setup(unsigned int speed, bool initial_wait)
   cmdInfo.addFlagArgument("h/elp");
 
   cli.setOnError(errorCallback);
-  Serial.print("Cmd: ");
 }
 
 static String Cmd = "";

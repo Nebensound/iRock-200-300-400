@@ -91,5 +91,17 @@
     MapPin(5, C_On, PinGPO_4) \
     MapPin(5, L_On, PinGPO_5) \
     MapPin(5, C_On, PinGPO_6) \
-    MapPin(5, L_sw_Button, PinGPI_1)
+    MapPin(5, L_sw_Button, PinGPI_1) \
+    \
+    MapPin(7, Main_On, PinGPO_1) \
+    MapPin(7, Main_On, PinGPO_2) \
+    MapPin(7, Main_On, PinGPO_3) \
+    MapPin(7, Main_On, PinGPO_4) \
+    MapPin(7, Main_On, PinGPO_5) \
+    MapPin(7, Main_On, PinGPO_6) \
+    MapPin(7, Main_Button, PinGPI_1) \
+    MapPin(7, Main_Button, PinGPI_2) \
+    MapPin(7, Main_Button, PinGPI_3) \
+    MapPin(7, Main_Button, PinGPI_4)
+
 // clang-format on
