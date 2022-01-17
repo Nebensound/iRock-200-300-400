@@ -50,16 +50,16 @@
   Signal(AD_Charge, AnalogInput, "A", 0.0, 0.0, 0, 10, 200, true, false, "Current the battery is getting charged with") \
   Signal(AD_Load, AnalogInput, "A", 0.0, 0.0, 0, 10, 200, true, false, "Current the battery is getting discharged with") \
   Signal(AD_Load_sw, AnalogInput, "A", 0.0, 0.0, 0, 10, 200, true, false, "Current running to the switched load") \
-  Signal(AD_Shunt, AnalogDiffInput, "A", 0.0, 0.0, 0, 10, 200, true, false, "Sum of the current running in or out of the battery") \
+  Signal(AD_Shunt, AnalogDiffInput, "A", 180.0, 0.0, 0, 2, 200, true, false, "Sum of the current running in or out of the battery") \
   Signal(AD_VGnd, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of virtual ground") \
   Signal(BU_C1, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 1 - True means unit is working") \
   Signal(BU_C2, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 2 - True means unit is working") \
   Signal(BU_C3, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 3 - True means unit is working") \
   Signal(BU_C4, DigitalOutput, "", 0.0, 0.0, 0, 10, 200, false, false, "Output for balancing unit 4 - True means unit is working") \
-  Signal(MP_C1, AnalogInput, "V", 0.0, 0.0, 0, 1, 200, true, false, "Electric potential of the battery cell 1") \
-  Signal(MP_C2, AnalogInput, "V", 0.0, 0.0, 0, 1, 200, true, false, "Electric potential of the battery cell 2") \
-  Signal(MP_C3, AnalogInput, "V", 0.0, 0.0, 0, 1, 200, true, false, "Electric potential of the battery cell 3") \
-  Signal(MP_C4, AnalogInput, "V", 0.0, 0.0, 0, 1, 200, true, false, "Electric potential of the battery cell 4") \
+  Signal(MP_C1, AnalogInput, "V", 0.0, 0.0, 0, 2, 200, true, false, "Electric potential of the battery cell 1") \
+  Signal(MP_C2, AnalogInput, "V", 0.0, 0.0, 0, 2, 200, true, false, "Electric potential of the battery cell 2") \
+  Signal(MP_C3, AnalogInput, "V", 0.0, 0.0, 0, 2, 200, true, false, "Electric potential of the battery cell 3") \
+  Signal(MP_C4, AnalogInput, "V", 0.0, 0.0, 0, 2, 200, true, false, "Electric potential of the battery cell 4") \
   Signal(MP_Batt_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the battery pack") \
   Signal(MP_Charge_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential of the charger") \
   Signal(MP_Load_U, AnalogInput, "V", 0.0, 0.0, 0, 10, 200, true, false, "Electric potential at the load") \
