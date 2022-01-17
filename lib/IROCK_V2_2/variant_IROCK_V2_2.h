@@ -85,7 +85,7 @@
 
 // On-board LED pin number
 #ifndef LED_BUILTIN
-#define LED_BUILTIN LED1
+#define LED_BUILTIN PB4
 #endif
 
 // On-board user button
