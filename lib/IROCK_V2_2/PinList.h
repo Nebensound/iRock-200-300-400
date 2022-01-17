@@ -11,18 +11,18 @@
  *
  *	* PinId	        Id of the Pin an enum (e.g. PinPA1) which is the index
  *					into the Pin table
- *   * PinNo         The number of the Pin on the Processor a symbolic constant
+ *  * PinNo         The number of the Pin on the Processor a symbolic constant
  *                   of the used hardware board (e.g. PA1)
  *	* Type			Type of the Pin. One of the following values:
  *						* AnalogInputPin
- *                       * AnalogOutputPin
+ *                      * AnalogOutputPin
  *	                    * DigitalInputPin
  *	                    * DigitalInputPullUpPin
  *	                    * DigitalInputPullDownPin
  *	                    * DigitalOutputPin
- *                       * DigitalOutputOpenDrainPin
+ *                      * DigitalOutputOpenDrainPin
  *	                    * VrefIntExternPin
- *   * Gain          Factor (float) to multiply the Analog Value with
+ *  * Gain          Factor (float) to multiply the Analog Value with
  *	* Offset        Offset (float) to add to the Analog Value
  *	* Inverted		Boolean defining if the Digital Value should be inverted
  *	* Generic  	    This boolean attribute defines if the Pin is a Generic
@@ -38,8 +38,8 @@
 // clang-format off
 #define PinList \
     Pin(PinBU_C4, PA0, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 4") \
-    Pin(PinV_GND, PA1, AnalogInputPin, 180.0, -1.5, false, false, "Virtual Ground") \
-    Pin(PinShunt, PA2, AnalogInputPin, 180.0, -1.5, false, false, "Shunt") \
+    Pin(PinV_GND, PA1, AnalogInputPin, 1, 0, false, false, "Virtual Ground") \
+    Pin(PinShunt, PA2, AnalogInputPin, 1, 0, false, false, "Shunt") \
     Pin(PinMP_Charge_U, PA3, AnalogInputPin, 7.0, 0.0, false, false, "Charge voltage") \
     Pin(PinMP_Batt_U, PA4, AnalogInputPin, 7.0, 0.0, false, false, "Battery voltage") \
     Pin(PinMP_Load_U, PA5, AnalogInputPin, 7.0, 0.0, false, false, "Load voltage") \
