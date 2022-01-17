@@ -1,7 +1,7 @@
 /**
  * @file     MapPingList.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Definition of     MapPings of Pins to Signals (iROCK V2)
+ * @brief Definition of Mappings of Pins to Signals (iROCK V2)
  *
  * Copyright (c) Nebensound GmbH 2021
  */
@@ -9,7 +9,7 @@
 /*
  * A     MapPing of a Pin to a Signal is defined:
  *
- *   * List          Number of the list ot add the entry to:
+ *   * List          Number of the list to add the entry to:
  *                       * 0: Base List
  *                       * 1-<MaxVariants> Variant x
  *   * Signal        The Signal the Pin will be assigned to

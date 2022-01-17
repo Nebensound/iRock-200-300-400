@@ -1,7 +1,7 @@
 /**
  * @file PinList.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Definition of all Pins for iRock V2 hardware
+ * @brief Definition of all Pins for iRock V2_2 hardware
  *
  * Copyright (c) Nebensound GmbH 2021
  */
@@ -37,45 +37,45 @@
  */
 // clang-format off
 #define PinList \
-    Pin(PinPA0, PA0, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 4") \
-    Pin(PinPA1, PA1, AnalogInputPin, 180.0, -1.5, false, false, "Virtual Ground") \
-    Pin(PinPA2, PA2, AnalogInputPin, 180.0, -1.5, false, false, "Shunt") \
-    Pin(PinPA3, PA3, AnalogInputPin, 7.0, 0.0, false, false, "Charge voltage") \
-    Pin(PinPA4, PA4, AnalogInputPin, 7.0, 0.0, false, false, "Battery voltage") \
-    Pin(PinPA5, PA5, AnalogInputPin, 7.0, 0.0, false, false, "Load voltage") \
-    Pin(PinPA6, PA6, AnalogInputPin, 7.0, 0.0, false, false, "Load switched voltage") \
-    Pin(PinPA7, PA7, AnalogInputPin, 0.1, 0.0, false, false, "Charge Shunt") \
-    Pin(PinPA8, PA8, DigitalOutputPin, 0.0, 0.0, true, false, "GPO Charge") \
-    Pin(PinPA15, PA15, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 1") \
-    Pin(PinPB0, PB0, DigitalInputPullUpPin, 0.0, 0.0, false, false, "GPI 4") \
-    Pin(PinPB1, PB1, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 3") \
-    Pin(PinPB2, PB2, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 2") \
-    Pin(PinPB3, PB3, DigitalOutputPin, 0.0, 0.0, false, false, "LED 2") \
-    Pin(PinPB4, PB4, DigitalOutputPin, 0.0, 0.0, false, false, "LED 1") \
-    Pin(PinPB5, PB5, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay Off") \
-    Pin(PinPB6, PB6, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 1") \
-    Pin(PinPB7, PB7, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 2") \
-    Pin(PinPB8, PB8, DigitalOutputPin, 0.0, 0.0, true, false, "SCL") \
-    Pin(PinPB9, PB9, DigitalOutputPin, 0.0, 0.0, true, false, "SDA") \
-    Pin(PinPB12, PB12, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 1") \
-    Pin(PinPB15, PB15, DigitalInputPullDownPin, 0.0, 0.0, false, false, "Temperature switch") \
-    Pin(PinPC0, PC0, AnalogInputPin, 2.0, 0.0, false, false, "Cell 1 voltage") \
-    Pin(PinPC1, PC1, AnalogInputPin, 2.0, 0.0, false, false, "Cell 2 voltage") \
-    Pin(PinPC2, PC2, AnalogInputPin, 2.0, 0.0, false, false, "Cell 3 voltage") \
-    Pin(PinPC3, PC3, AnalogInputPin, 2.0, 0.0, false, false, "Cell 4 voltage") \
-    Pin(PinPC4, PC4, AnalogInputPin, 0.1, 0.0, false, false, "Load Shunt") \
-    Pin(PinPC5, PC5, AnalogInputPin, 0.1, 0.0, false, false, "Load switched Shunt") \
-    Pin(PinPC6, PC6, DigitalOutputPin, 0.0, 0.0, false, false, "GPO 5") \
-    Pin(PinPC7, PC7, DigitalOutputPin, 0.0, 0.0, false, false, "GPO 6") \
-    Pin(PinPC8, PC8, DigitalOutputPin, 0.0, 0.0, true, false, "GPO Load switched") \
-    Pin(PinPC9, PC9, DigitalOutputPin, 0.0, 0.0, true, false, "GPO Load") \
-    Pin(PinPC10, PC10, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 2") \
-    Pin(PinPC11, PC11, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 3") \
-    Pin(PinPC12, PC12, DigitalInputPullUpPin, 0.0, 0.0, false, false, "GPI 3") \
-    Pin(PinPC13, PC13, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 1") \
-    Pin(PinPC14, PC14, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 2") \
-    Pin(PinPC15, PC15, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 3") \
-    Pin(PinPD2, PD2, DigitalOutputPin, 0.0, 0.0, false, false, "LED 3") \
-    Pin(PinPH0, PH0, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 4") \
-    Pin(PinPH1, PH1, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay On")
+    Pin(PinBU_C4, PA0, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 4") \
+    Pin(PinV_GND, PA1, AnalogInputPin, 180.0, -1.5, false, false, "Virtual Ground") \
+    Pin(PinShunt, PA2, AnalogInputPin, 180.0, -1.5, false, false, "Shunt") \
+    Pin(PinMP_Charge_U, PA3, AnalogInputPin, 7.0, 0.0, false, false, "Charge voltage") \
+    Pin(PinMP_Batt_U, PA4, AnalogInputPin, 7.0, 0.0, false, false, "Battery voltage") \
+    Pin(PinMP_Load_U, PA5, AnalogInputPin, 7.0, 0.0, false, false, "Load voltage") \
+    Pin(PinMP_Load_sw_U, PA6, AnalogInputPin, 7.0, 0.0, false, false, "Load switched voltage") \
+    Pin(PinAD_Charge, PA7, AnalogInputPin, 0.1, 0.0, false, false, "Charge Shunt") \
+    Pin(PinC_discon, PA8, DigitalOutputPin, 0.0, 0.0, true, false, "GPO Charge") \
+    Pin(PinDip1, PA15, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 1") \
+    Pin(PinGPI_4, PB0, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 4") \
+    Pin(PinBU_C3, PB1, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 3") \
+    Pin(PinBU_C2, PB2, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 2") \
+    Pin(PinLED2, PB3, DigitalOutputPin, 0.0, 0.0, false, false, "LED 2") \
+    Pin(PinLED1, PB4, DigitalOutputPin, 0.0, 0.0, false, false, "LED 1") \
+    Pin(PinMain_Relay_Off, PB5, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay Off") \
+    Pin(PinGPI_1, PB6, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 1") \
+    Pin(PinGPI_2, PB7, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 2") \
+    Pin(PinSCL, PB8, DigitalOutputPin, 0.0, 0.0, true, false, "SCL") \
+    Pin(PinSDA, PB9, DigitalOutputPin, 0.0, 0.0, true, false, "SDA") \
+    Pin(PinBU_C1, PB12, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 1") \
+    Pin(PinTemp, PB15, DigitalInputPullDownPin, 0.0, 0.0, false, false, "Temperature switch") \
+    Pin(PinMP_C1, PC0, AnalogInputPin, 2.0, 0.0, false, false, "Cell 1 voltage") \
+    Pin(PinMP_C2, PC1, AnalogInputPin, 2.0, 0.0, false, false, "Cell 2 voltage") \
+    Pin(PinMP_C3, PC2, AnalogInputPin, 2.0, 0.0, false, false, "Cell 3 voltage") \
+    Pin(PinMP_C4, PC3, AnalogInputPin, 2.0, 0.0, false, false, "Cell 4 voltage") \
+    Pin(PinAD_Load, PC4, AnalogInputPin, 0.1, 0.0, false, false, "Load Shunt") \
+    Pin(PinAD_Load_sw, PC5, AnalogInputPin, 0.1, 0.0, false, false, "Load switched Shunt") \
+    Pin(PinGPO_5, PC6, DigitalOutputPin, 0.0, 0.0, false, false, "GPO 5") \
+    Pin(PinGPO_6, PC7, DigitalOutputPin, 0.0, 0.0, false, false, "GPO 6") \
+    Pin(PinL_sw_discon, PC8, DigitalOutputPin, 0.0, 0.0, true, false, "GPO Load switched") \
+    Pin(PinL_discon, PC9, DigitalOutputPin, 0.0, 0.0, true, false, "GPO Load") \
+    Pin(PinDip2, PC10, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 2") \
+    Pin(PinDip3, PC11, DigitalInputPullUpPin, 0.0, 0.0, true, false, "Dip switch 3") \
+    Pin(PinGPI_3, PC12, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 3") \
+    Pin(PinGPO_1, PC13, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 1") \
+    Pin(PinGPO_2, PC14, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 2") \
+    Pin(PinGPO_3, PC15, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 3") \
+    Pin(PinLED3, PD2, DigitalOutputPin, 0.0, 0.0, false, false, "LED 3") \
+    Pin(PinGPO_4, PH0, DigitalOutputOpenDrainPin, 0.0, 0.0, false, true, "GPO 4") \
+    Pin(PinMain_Relay_On, PH1, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay On")
 // clang-format on

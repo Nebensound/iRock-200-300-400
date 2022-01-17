@@ -1,7 +1,7 @@
 /**
- * @file     MapPingList.h
+ * @file MappingList.h
  * @author Joscha Wagner (joscha@nebensound.com)
- * @brief Definition of Mapping of Pins to Signals (iRock v2)
+ * @brief Definition of Mapping of Pins to Signals (iRock v2_2)
  *
  * Copyright (c) Nebensound GmbH 2021
  */
@@ -20,89 +20,76 @@
 
 // clang-format off
 #define MappingList \
-    MapPin(0, MapVar, PinPC11) \
-    MapPin(0, MapVar, PinPC10) \
-    MapPin(0, MapVar, PinPA15) \
-    MapPin(0, AD_Charge, PinPA7) \
-    MapPin(0, AD_Load, PinPC4) \
-    MapPin(0, AD_Load_sw, PinPC5) \
-    MapPin(0, AD_Shunt, PinPA2) \
-    MapPin(0, AD_Shunt, PinPA1) \
-    MapPin(0, BU_C1, PinPB12) \
-    MapPin(0, BU_C2, PinPB2) \
-    MapPin(0, BU_C3, PinPB1) \
-    MapPin(0, BU_C4, PinPA0) \
-    MapPin(0, MP_C1, PinPC0) \
-    MapPin(0, MP_C2, PinPC1) \
-    MapPin(0, MP_C3, PinPC2) \
-    MapPin(0, MP_C4, PinPC3) \
-    MapPin(0, MP_Batt_U, PinPA4) \
-    MapPin(0, MP_Charge_U, PinPA3) \
-    MapPin(0, MP_Load_U, PinPA5) \
-    MapPin(0, MP_Load_sw_U, PinPA6) \
-    MapPin(0, LED1, PinPB4) \
-    MapPin(0, LED2, PinPB3) \
-    MapPin(0, LED3, PinPD2) \
-    MapPin(0, C_discon, PinPA8) \
-    MapPin(0, L_discon, PinPC9) \
-    MapPin(0, L_sw_discon, PinPC8) \
-    MapPin(0, Main_Relay, PinPH1) \
-    MapPin(0, Main_Relay, PinPB5) \
-    MapPin(0, Temp, PinPB15) \
+    MapPin(0, MapVar, PinDip3) \
+    MapPin(0, MapVar, PinDip2) \
+    MapPin(0, MapVar, PinDip1) \
+    MapPin(0, AD_Charge, PinAD_Charge) \
+    MapPin(0, AD_Load, PinAD_Load) \
+    MapPin(0, AD_Load_sw, PinAD_Load_sw) \
+    MapPin(0, AD_Shunt, PinShunt) \
+    MapPin(0, AD_Shunt, PinV_GND) \
+    MapPin(0, BU_C1, PinBU_C1) \
+    MapPin(0, BU_C2, PinBU_C2) \
+    MapPin(0, BU_C3, PinBU_C3) \
+    MapPin(0, BU_C4, PinBU_C4) \
+    MapPin(0, MP_C1, PinMP_C1) \
+    MapPin(0, MP_C2, PinMP_C2) \
+    MapPin(0, MP_C3, PinMP_C3) \
+    MapPin(0, MP_C4, PinMP_C4) \
+    MapPin(0, MP_Batt_U, PinMP_Batt_U) \
+    MapPin(0, MP_Charge_U, PinMP_Charge_U) \
+    MapPin(0, MP_Load_U, PinMP_Load_U) \
+    MapPin(0, MP_Load_sw_U, PinMP_Load_sw_U) \
+    MapPin(0, LED1, PinLED1) \
+    MapPin(0, LED2, PinLED2) \
+    MapPin(0, LED3, PinLED3) \
+    MapPin(0, C_discon, PinC_discon) \
+    MapPin(0, L_discon, PinL_discon) \
+    MapPin(0, L_sw_discon, PinL_sw_discon) \
+    MapPin(0, Main_Relay, PinMain_Relay_On) \
+    MapPin(0, Main_Relay, PinMain_Relay_Off) \
+    MapPin(0, Temp, PinTemp) \
     \
-    MapPin(1, Main_On, PinPC13) \
-    MapPin(1, L_sw_On, PinPC14) \
-    MapPin(1, Alarm, PinPC15) \
-    MapPin(1, L_On, PinPH0) \
-    MapPin(1, L_On, PinPC6) \
-    MapPin(1, C_On, PinPC7) \
-    MapPin(1, Main_Button, PinPB6) \
-    MapPin(1, L_sw_Button, PinPB7) \
+    MapPin(1, Main_On, PinGPO_1) \
+    MapPin(1, L_sw_On, PinGPO_2) \
+    MapPin(1, Alarm, PinGPO_3) \
+    MapPin(1, L_On, PinGPO_4) \
+    MapPin(1, L_On, PinGPO_5) \
+    MapPin(1, C_On, PinGPO_6) \
+    MapPin(1, Main_Button, PinGPI_1) \
+    MapPin(1, L_sw_Button, PinGPI_2) \
     \
-    MapPin(2, Main_On, PinPC13) \
-    MapPin(2, L_sw_On, PinPC14) \
-    MapPin(2, Alarm, PinPC15) \
-    MapPin(2, C_On, PinPH0) \
-    MapPin(2, L_On, PinPC6) \
-    MapPin(2, C_On, PinPC7) \
-    MapPin(2, Main_Button, PinPB6) \
-    MapPin(2, L_sw_Button, PinPB7) \
+    MapPin(2, Main_On, PinGPO_1) \
+    MapPin(2, L_sw_On, PinGPO_2) \
+    MapPin(2, Alarm, PinGPO_3) \
+    MapPin(2, C_On, PinGPO_4) \
+    MapPin(2, L_On, PinGPO_5) \
+    MapPin(2, C_On, PinGPO_6) \
+    MapPin(2, Main_Button, PinGPI_1) \
+    MapPin(2, L_sw_Button, PinGPI_2) \
     \
-    MapPin(3, Main_On, PinPC13) \
-    MapPin(3, L_sw_On, PinPC14) \
-    MapPin(3, L_On, PinPC15) \
-    MapPin(3, C_On, PinPH0) \
-    MapPin(3, L_On, PinPC6) \
-    MapPin(3, C_On, PinPC7) \
-    MapPin(3, Main_Button, PinPB6) \
-    MapPin(3, L_sw_Button, PinPB7) \
+    MapPin(3, Main_On, PinGPO_1) \
+    MapPin(3, L_sw_On, PinGPO_2) \
+    MapPin(3, L_On, PinGPO_3) \
+    MapPin(3, C_On, PinGPO_4) \
+    MapPin(3, L_On, PinGPO_5) \
+    MapPin(3, C_On, PinGPO_6) \
+    MapPin(3, Main_Button, PinGPI_1) \
+    MapPin(3, L_sw_Button, PinGPI_2) \
     \
-    MapPin(4, Main_On, PinPC13) \
-    MapPin(4, Alarm, PinPC14) \
-    MapPin(4, L_On, PinPC15) \
-    MapPin(4, C_On, PinPH0) \
-    MapPin(4, L_On, PinPC6) \
-    MapPin(4, C_On, PinPC7) \
-    MapPin(4, Main_Button, PinPB6) \
+    MapPin(4, Main_On, PinGPO_1) \
+    MapPin(4, Alarm, PinGPO_2) \
+    MapPin(4, L_On, PinGPO_3) \
+    MapPin(4, C_On, PinGPO_4) \
+    MapPin(4, L_On, PinGPO_5) \
+    MapPin(4, C_On, PinGPO_6) \
+    MapPin(4, Main_Button, PinGPI_1) \
     \
-    MapPin(5, L_sw_On, PinPC13) \
-    MapPin(5, Alarm, PinPC14) \
-    MapPin(5, L_On, PinPC15) \
-    MapPin(5, C_On, PinPH0) \
-    MapPin(5, L_On, PinPC6) \
-    MapPin(5, C_On, PinPC7) \
-    MapPin(5, L_sw_Button, PinPB6)
+    MapPin(5, L_sw_On, PinGPO_1) \
+    MapPin(5, Alarm, PinGPO_2) \
+    MapPin(5, L_On, PinGPO_3) \
+    MapPin(5, C_On, PinGPO_4) \
+    MapPin(5, L_On, PinGPO_5) \
+    MapPin(5, C_On, PinGPO_6) \
+    MapPin(5, L_sw_Button, PinGPI_1)
 // clang-format on
-/*
- * GPO_1:   PinPC13
- * GPO_2:   PinPC14
- * GPO_3:   PinPC15
- * GPO_4:   PinPH0
- * GPO_5:   PinPC6
- * GPO_6:   PinPC7
- *
- * GPI_1:   PinPB6
- * GPI_2:   PinPB7
- * GPI_3:   PinPC12
- * GPI_4:   PinPB0
- */
