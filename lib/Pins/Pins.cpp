@@ -153,7 +153,7 @@ void Pins::WriteAnalog(PinId Pin, float Value)
   switch (PinTable[Pin].Type)
   {
   case AnalogOutputPin:
-    long RawValue = Scale::ScaleBackLong(Value, PinTable[Pin].Gain, PinTable[Pin].Offset);
+    uint32_t RawValue = Scale::ScaleBack<uint32_t>(Value, PinTable[Pin].Gain, PinTable[Pin].Offset);
     analogWrite(PinTable[Pin].PinNo, RawValue);
     return;
   }
