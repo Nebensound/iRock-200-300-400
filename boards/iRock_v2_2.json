@@ -22,7 +22,7 @@
     "onboard_tools": [
       "stlink"
     ],
-    "openocd_target": "stm32l0",
+    "openocd_target": "stm32l0_dual_bank",
     "svd_path": "STM32L073.svd"
   },
   "frameworks": [
