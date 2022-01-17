@@ -160,6 +160,70 @@ void readCallback(cmd *cmdPtr)
       }
     }
   }
+  for (Pins::PinId i = Pins::FirstPin; i < Pins::LastPin; i = Pins::NextPin(i))
+  {
+    if ((String)Pins::Name(i) == cmd.getArg("s/ignal").getValue() || (cmd.getArg("s/ignal").getValue() == "pin" && (String)Pins::Name(i) == cmd.getArg("p/in").getValue()))
+    {
+      error = false;
+      if (!cmd.getArg("j/son").isSet())
+      {
+        Serial.print(Pins::Name(i));
+        Serial.print(": ");
+        switch (Pins::Type(i))
+        {
+        case AnalogInputPin:
+        case AnalogOutputPin:
+          Serial.print(Pins::ReadAnalog(i), 3);
+          Serial.println("V");
+          break;
+        case DigitalInputPin:
+        case DigitalInputPullUpPin:
+        case DigitalInputPullDownPin:
+        case DigitalOutputPin:
+        case DigitalOutputOpenDrainPin:
+          if (Pins::ReadDigital(i))
+          {
+            Serial.println("true");
+          }
+          if (!Pins::ReadDigital(i))
+          {
+            Serial.println("false");
+          }
+          break;
+        case NotAPin:
+          Serial.println("Error: Not a Pin!");
+
+        default:
+          break;
+        }
+      }
+      else if (cmd.getArg("j/son").isSet())
+      {
+        StaticJsonDocument<96> doc;
+        doc["name"] = Pins::Name(i);
+        switch (Pins::Type(i))
+        {
+        case AnalogInputPin:
+        case AnalogOutputPin:
+          doc["data"] = Pins::ReadAnalog(i);
+          doc["unit"] = "V";
+          break;
+        case DigitalInputPin:
+        case DigitalInputPullUpPin:
+        case DigitalInputPullDownPin:
+        case DigitalOutputPin:
+        case DigitalOutputOpenDrainPin:
+          doc["data"] = Pins::ReadDigital(i);
+          break;
+
+        default:
+          break;
+        }
+        serializeJson(doc, Serial);
+        Serial.println();
+      }
+    }
+  }
   if (error)
   {
     Serial.println("ERROR: \"" + cmd.getArg("s/ignal").getValue() + "\" is not a valid signal!");
@@ -316,8 +380,9 @@ void Cli::setup(unsigned int speed, bool initial_wait)
   cmdHelp.setDescription("Prints list of all Commands.");
 
   cmdRead = cli.addCommand("read", readCallback);
-  cmdRead.setDescription("Command to read from a signal.");
+  cmdRead.setDescription("Command to read from a signal or pin.");
   cmdRead.addPositionalArgument("s/ignal", "all");
+  cmdRead.addArgument("p/in", "none");
   cmdRead.addFlagArgument("j/son");
   cmdRead.addFlagArgument("h/elp");
 
