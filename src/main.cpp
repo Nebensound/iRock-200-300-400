@@ -49,7 +49,7 @@ void setup()
   // Serial.println(Mapping::ActualMap());
   swLoadStatus = Signals::GetDigitalValue(L_sw_Button);
   mainStatus = Signals::GetDigitalValue(Main_Button);
-  taskManager.scheduleFixedRate(10, linkButtons);
+  taskManager.scheduleFixedRate(100, linkButtons);
   FinalShutOf::setup(1000);
   LoadShutOf::setup(1000);
   ChargeShutOf::setup(1000);
