@@ -13,8 +13,8 @@
 #include <ChargeShutOf.h>
 #include <Charging.h>
 
-bool mainStatus;
-bool swLoadStatus;
+bool mainStatus = true;
+bool swLoadStatus = true;
 
 void linkButtons()
 {
@@ -33,24 +33,29 @@ void linkButtons()
 }
 void setup()
 {
+
   Cli::setup(115200, true);
+  String greet;
+  greet = F("You are running, iRock OS ");
 #define str(s) #s
-  Serial.print(F("You are running, iRock OS "));
-  Serial.print(F(str(SW_VERSION)));
-  Serial.println(F("!"));
+  greet = greet + F(str(SW_VERSION));
 #undef str
+  greet = greet + F(" in Mapping-Mode ");
+  greet = greet + Mapping::ActualMap();
+  greet = greet + F("\nCmd: ");
+  Serial.print(greet);
   Signals::Init();
   // Serial.print("Actual Mapping List: ");
   // Serial.println(Mapping::ActualMap());
   swLoadStatus = Signals::GetDigitalValue(L_sw_Button);
   mainStatus = Signals::GetDigitalValue(Main_Button);
-  taskManager.scheduleFixedRate(100, linkButtons);
+  taskManager.scheduleFixedRate(10, linkButtons);
   FinalShutOf::setup(1000);
   LoadShutOf::setup(1000);
   ChargeShutOf::setup(1000);
-  Charging::setup(4000);
-  Serial.println("You may use any of the following commands:");
-  Serial.println(cli.toString());
+  Charging::setup(4000); /*
+   Serial.println("You may use any of the following commands:");
+   Serial.println(cli.toString()); */
 }
 
 void loop()
