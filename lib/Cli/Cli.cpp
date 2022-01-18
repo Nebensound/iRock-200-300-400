@@ -162,7 +162,7 @@ void readCallback(cmd *cmdPtr)
   }
   for (Pins::PinId i = Pins::FirstPin; i < Pins::LastPin; i = Pins::NextPin(i))
   {
-    if ((String)Pins::Name(i) == cmd.getArg("s/ignal").getValue() || (cmd.getArg("s/ignal").getValue() == "pin" && (String)Pins::Name(i) == cmd.getArg("p/in").getValue()))
+    if ((String)Pins::Name(i) == cmd.getArg("p/in").getValue() || (cmd.getArg("s/ignal").getValue() == "pin" && ((String)Pins::Name(i) == cmd.getArg("p/in").getValue() || cmd.getArg("p/in").getValue() == "all")))
     {
       error = false;
       if (!cmd.getArg("j/son").isSet())
@@ -382,7 +382,7 @@ void Cli::setup(unsigned int speed, bool initial_wait)
   cmdRead = cli.addCommand("read", readCallback);
   cmdRead.setDescription("Command to read from a signal or pin.");
   cmdRead.addPositionalArgument("s/ignal", "all");
-  cmdRead.addArgument("p/in", "none");
+  cmdRead.addArgument("p/in", "all");
   cmdRead.addFlagArgument("j/son");
   cmdRead.addFlagArgument("h/elp");
 

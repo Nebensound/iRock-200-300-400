@@ -55,8 +55,6 @@
     Pin(PinMain_Relay_Off, PB5, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay Off") \
     Pin(PinGPI_1, PB6, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 1") \
     Pin(PinGPI_2, PB7, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 2") \
-    Pin(PinSCL, PB8, DigitalOutputPin, 0.0, 0.0, true, false, "SCL") \
-    Pin(PinSDA, PB9, DigitalOutputPin, 0.0, 0.0, true, false, "SDA") \
     Pin(PinBU_C1, PB12, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 1") \
     Pin(PinTemp, PB15, DigitalInputPullDownPin, 0.0, 0.0, false, false, "Temperature switch") \
     Pin(PinMP_C1, PC0, AnalogInputPin, 2.0, 0.0, false, false, "Cell 1 voltage") \
@@ -77,5 +75,8 @@
     Pin(PinGPO_3, PC15, DigitalOutputOpenDrainPin, 0.0, 0.0, true, true, "GPO 3") \
     Pin(PinLED3, PD2, DigitalOutputPin, 0.0, 0.0, false, false, "LED 3") \
     Pin(PinGPO_4, PH0, DigitalOutputOpenDrainPin, 0.0, 0.0, true, true, "GPO 4") \
-    Pin(PinMain_Relay_On, PH1, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay On")
+    Pin(PinMain_Relay_On, PH1, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay On") \
+    Pin(PinTemp_C, 0b1001000, I2CTempPin, 1.0, 0.0, false, false, "Temperature sensor Charge") \
+    Pin(PinTemp_L, 0b1001001, I2CTempPin, 1.0, 0.0, false, false, "Temperature sensor Load") \
+    Pin(PinTemp_L_sw, 0b1001010, I2CTempPin, 1.0, 0.0, false, false, "Temperature sensor sw Load")
 // clang-format on

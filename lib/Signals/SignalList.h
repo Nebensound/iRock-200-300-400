@@ -26,7 +26,7 @@
 *	* InitValue     Value at boot time (for digital Pins only 0 and 1 is allowed)
 + * Smooth        The level of smoothing of Analog Input Signals. Higher values
 *                 reduce the smoothing, lower values increase it.
-*                 A typical value is 5 or 10.
+*                 A typical value is 5 or 10. 100 means no smoothing.
 * * Interval      Defining the interval in milliseconds the Input Pin of a Signal
 *                 are polled for new values. An interval of 0 means no polling
 *                 and negative interval is interpreted as milliseconds polling
@@ -88,6 +88,9 @@
   Signal(Main_Relay, DigitalRelay, "", 0.0, 0.0, 1, 0, 50, false, false, "Controling the main relay") \
   Signal(Main_On, DigitalOutput, "", 0.0, 0.0, 1, 10, 0, false, false, "Status of the main relay") \
   Signal(Temp, DigitalInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Temperature switch within the battery pack - True means temperature is ok") \
+  Signal(Temp_L, I2CTemp, "C", 0.0, 0.0, 0, 10, 1000, false, false, "Temperature sensor on PCB close to Load Terminals") \
+  Signal(Temp_L_sw, I2CTemp, "C", 0.0, 0.0, 0, 10, 1000, false, false, "Temperature sensor on PCB close to switched Load Terminals") \
+  Signal(Temp_C, I2CTemp, "C", 0.0, 0.0, 0, 10, 1000, false, false, "Temperature sensor on PCB close to Charging Terminals") \
   Signal(AWG_Test, AnalogDiffInput, "", 0.0, 0.0, 0, 10, 200, false, false, "Test Analog Diff Input") \
   Signal(Alarm, DigitalOutput, "", 0.0, 0.0, 0, 10, 0, false, true, "Output true is for any alarm situation")
 // clang-format on

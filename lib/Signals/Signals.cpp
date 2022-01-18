@@ -472,6 +472,7 @@ static void ConfigSignal(SignalId Id)
   {
   case AnalogIntInput:
   case AnalogInput:
+  case I2CTemp:
   case CpuTemp:
     new AnalogInSignalHandler(Id);
     break;
@@ -747,6 +748,8 @@ const char *Signals::TypeName(SignalId Id)
       return "AnalogIntInput";
     case AnalogDiffInput:
       return "AnalogDiffInput";
+    case I2CTemp:
+      return "I2CTemp";
     case AnalogInput:
       return "AnalogInput";
     case AnalogOutput:

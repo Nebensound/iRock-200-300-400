@@ -33,8 +33,8 @@ void linkButtons()
 }
 void setup()
 {
-
   Cli::setup(115200, true);
+  
   String greet;
   greet = F("You are running, iRock OS ");
 #define str(s) #s

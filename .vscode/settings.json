@@ -2,7 +2,9 @@
     "files.associations": {
         "*.yaml": "home-assistant",
         "istream": "cpp",
-        "ostream": "cpp"
+        "ostream": "cpp",
+        "cstddef": "cpp",
+        "functional": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true,
     "cSpell.words": [
