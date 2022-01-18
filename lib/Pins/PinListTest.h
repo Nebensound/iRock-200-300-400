@@ -7,37 +7,38 @@
  */
 
 /*
-* A Pin is defined by the following parameters:
-*
-*	* PinId	        Id of the Pin an enum (e.g. PinPA1) which is the index
-*					into the Pin table
-*   * PinNo         The number of the Pin on the Processor a symbolic constant
-*                   of the used hardware board (e.g. PA1)
-*	* Type			Type of the Pin. One of the following values:
-*						* AnalogInputPin
-*                       * AnalogOutputPin
-*	                    * DigitalInputPin
-*	                    * DigitalInputPullUpPin
-*	                    * DigitalInputPullDownPin
-*	                    * DigitalOutputPin
-*                       * DigitalOutputOpenDrainPin
-*	                    * VrefIntExternPin
-*   * Gain          Factor (float) to multiply the Analog Value with
-*	* Offset        Offset (float) to add to the Analog Value
-*   * Smooth        This factor defines the smoothing of the average values:
-*                       * Lesser values = stronger smoothing
-*                       * Higher values less smoothing
-*	* Inverted		Boolean defining if the Digital Value should be inverted
-*	* Generic  	    This boolean attribute defines if the Pin is a Generic
-*                   Pin and allows to be added to a Signal at run-time
-*                   Only Output Pins allow dynamic addition at run-time
-*                   For other Pins the attribute is ignored and should
-*                   be set to false
-*	* Description 	Description of the Pin
-*
-*
-* Please define here the list of all Pins
-*/
+ * A Pin is defined by the following parameters:
+ *
+ *	* PinId	        Id of the Pin an enum (e.g. PinPA1) which is the index
+ *					into the Pin table
+ *   * PinNo         The number of the Pin on the Processor a symbolic constant
+ *                   of the used hardware board (e.g. PA1). In case of I2CTempPin the address.
+ *	* Type			Type of the Pin. One of the following values:
+ *						* AnalogInputPin
+ *                      * AnalogOutputPin
+ *	                    * DigitalInputPin
+ *	                    * DigitalInputPullUpPin
+ *	                    * DigitalInputPullDownPin
+ *	                    * DigitalOutputPin
+ *                      * DigitalOutputOpenDrainPin
+ *	                    * VrefIntExternPin
+ *                      * I2CTempPin
+ *   * Gain          Factor (float) to multiply the Analog Value with
+ *	* Offset        Offset (float) to add to the Analog Value
+ *   * Smooth        This factor defines the smoothing of the average values:
+ *                       * Lesser values = stronger smoothing
+ *                       * Higher values less smoothing
+ *	* Inverted		Boolean defining if the Digital Value should be inverted
+ *	* Generic  	    This boolean attribute defines if the Pin is a Generic
+ *                   Pin and allows to be added to a Signal at run-time
+ *                   Only Output Pins allow dynamic addition at run-time
+ *                   For other Pins the attribute is ignored and should
+ *                   be set to false
+ *	* Description 	Description of the Pin
+ *
+ *
+ * Please define here the list of all Pins
+ */
 // clang-format off
 #define PinList \
     Pin(PinATEMP, ATEMP, AnalogInputPin, 0.0, 0.0, false, false, "ATEMP CPU-Temperature") \
