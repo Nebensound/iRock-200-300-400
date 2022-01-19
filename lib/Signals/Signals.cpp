@@ -175,11 +175,10 @@ public:
   }
   void Reset()
   {
+    Smooth.clear();
     ReadValue();
     MinValue = ActValue;
     MaxValue = ActValue;
-    Smooth.clear();
-    Smooth.add(ActValue);
   }
   float GetActAnalogValue()
   {

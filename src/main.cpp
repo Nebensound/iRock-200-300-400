@@ -34,7 +34,6 @@ void linkButtons()
 void setup()
 {
   Cli::setup(115200, true);
-  
   String greet;
   greet = F("You are running, iRock OS ");
 #define str(s) #s
@@ -45,17 +44,12 @@ void setup()
   greet = greet + F("\nCmd: ");
   Serial.print(greet);
   Signals::Init();
-  // Serial.print("Actual Mapping List: ");
-  // Serial.println(Mapping::ActualMap());
-  swLoadStatus = Signals::GetDigitalValue(L_sw_Button);
-  mainStatus = Signals::GetDigitalValue(Main_Button);
   taskManager.scheduleFixedRate(100, linkButtons);
+  taskManager.yieldForMicros(5 * 1000 * 1000);
   FinalShutOf::setup(1000);
   LoadShutOf::setup(1000);
   ChargeShutOf::setup(1000);
-  Charging::setup(4000); /*
-   Serial.println("You may use any of the following commands:");
-   Serial.println(cli.toString()); */
+  Charging::setup(4000, 3);
 }
 
 void loop()

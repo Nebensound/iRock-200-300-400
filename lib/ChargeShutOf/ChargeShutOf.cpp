@@ -83,11 +83,12 @@ class ChargeShutOfHandler : public Executable
                  Serial.print(Signals::Name(i.id));
                  Serial.println(F(" is not defined -> LOAD SHUT OF and LOAD SWITCHED SHUT OF will be triggered")); */
             }
-            if (Signals::GetAnalogValue(ChargeShutOfSignals[i].id) >= ChargeShutOfSignals[i].max)
+            float current_value = Signals::GetAnalogValue(ChargeShutOfSignals[i].id);
+            if (current_value >= ChargeShutOfSignals[i].max)
                 ChargeShutOfSignals[i].triggered = true;
-            if (Signals::GetAnalogValue(ChargeShutOfSignals[i].id) <= ChargeShutOfSignals[i].release && ChargeShutOfSignals[i].id != MP_Charge_U)
+            if (current_value <= ChargeShutOfSignals[i].release && ChargeShutOfSignals[i].id != MP_Charge_U)
                 ChargeShutOfSignals[i].triggered = false;
-            if (Signals::GetAnalogValue(ChargeShutOfSignals[i].id) > Signals::GetAnalogValue(MP_Batt_U) && ChargeShutOfSignals[i].id == MP_Charge_U)
+            if (current_value > Signals::GetAnalogValue(MP_Batt_U) && ChargeShutOfSignals[i].id == MP_Charge_U)
                 ChargeShutOfSignals[i].triggered = false;
             triggered = (triggered || ChargeShutOfSignals[i].triggered);
         }
