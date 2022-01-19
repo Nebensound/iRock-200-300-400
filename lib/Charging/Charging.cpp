@@ -1,8 +1,11 @@
 #include "Charging.h"
 #include <TaskManagerIO.h>
 #include <Signals.h>
+#include <AceSorting.h>
 
 #include "ChargingSignals.h"
+
+using ace_sorting::shellSortKnuth;
 
 struct ChargingSignal
 {
@@ -14,8 +17,9 @@ struct ChargingSignal
     float error;
 };
 
-unsigned int Charging::parallelBalace = 1;
+unsigned int Charging::parallelBalance = 1;
 bool Charging::active = false;
+unsigned int Charging::recovertime = 0;
 
 #define ChargingSignal(SignalID, SignalID_BU, Min, Max) {(Signals::SignalId)SignalID, SignalID_BU, Min, Max, false, 0.0},
 ChargingSignal ChargingSignals[] = {ChargingSignalList};
@@ -25,8 +29,11 @@ class ChargingHandler : public Executable
 {
     void exec()
     {
+        balance(false);
+        taskManager.yieldForMicros(Charging::recovertime * 1000);
         bool lastActive = Charging::active;
-        Charging::active = Signals::GetAnalogValue(AD_Shunt) > 0.0;
+        // Charging::active = Signals::GetAnalogValue(AD_Shunt) > 0.0;
+        Charging::active = true;
         if (Charging::active)
         {
             evaluate();
@@ -34,23 +41,30 @@ class ChargingHandler : public Executable
         }
         if (!Charging::active && lastActive != Charging::active)
         {
-            for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
-            {
-                ChargingSignals[i].active = false;
-            }
-            balance();
+            balance(false);
         }
-    };
+    }
 
     /**
      * @brief triggers the set balancers
      *
      */
-    void balance()
+    void balance(bool automatic = true)
     {
+        if (automatic)
+        {
+            for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
+            {
+                ChargingSignals[i].active = false;
+            }
+        }
         for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
         {
             Signals::SetDigitalValue(ChargingSignals[i].bu, ChargingSignals[i].active);
+            /* Serial.print("BU");
+            Serial.print(ChargingSignals[i].bu);
+            Serial.print(" to ");
+            Serial.println(ChargingSignals[i].active); */
         }
     }
 
@@ -63,44 +77,40 @@ class ChargingHandler : public Executable
     {
         Charging::ErrorCode error = Charging::Ok;
         float batvoltage = 0.0;
+        // calc bat voltage
         for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
         {
-            ChargingSignals[i].error = Signals::GetAnalogValue(ChargingSignals[i].id);
+            ChargingSignals[i].error = Signals::GetAnalogValue(ChargingSignals[i].id); // temporary set error to cell voltage for further calculations
             batvoltage = batvoltage + ChargingSignals[i].error;
         }
+        // calc and set error
         for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
         {
             ChargingSignals[i].error = ChargingSignals[i].error - (batvoltage / (sizeof(ChargingSignals) / sizeof(ChargingSignal)));
-            ChargingSignals[i].active = false;
+            ChargingSignals[i].active = false; // reset all actives
         }
-        size_t activeBalancer[Charging::parallelBalace];
-        for (size_t i = 0; i < (sizeof(activeBalancer) / sizeof(size_t)); i++)
+        shellSortKnuth(ChargingSignals, (sizeof(ChargingSignals) / sizeof(ChargingSignal)), [](ChargingSignal a, ChargingSignal b)
+                       { return a.error > b.error; });
+        for (size_t i = 0; i < Charging::parallelBalance; i++)
         {
-            activeBalancer[i] = 0;
-            for (size_t j = 0; j < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); j++)
-            {
-                if (i == 0)
-                {
-                    if (ChargingSignals[j].error > ChargingSignals[activeBalancer[i]].error)
-                        activeBalancer[i] = j;
-                }
-                else
-                {
-                    if (ChargingSignals[j].error > ChargingSignals[activeBalancer[i]].error && ChargingSignals[j].error < ChargingSignals[activeBalancer[i - 1]].error)
-                        activeBalancer[i] = j;
-                }
-                ChargingSignals[j].active = false;
-            }
-            ChargingSignals[activeBalancer[i]].active = true;
+            ChargingSignals[i].active = ChargingSignals[i].error > ChargingSignals[i].min;
+            /*  Serial.print(i);
+             Serial.print(" ");
+             Serial.print(ChargingSignals[i].error);
+             Serial.print(" ");
+             Serial.print(ChargingSignals[i].min);
+             Serial.print(" ");
+             Serial.println(ChargingSignals[i].active); */
         }
         return error;
     }
 };
 static ChargingHandler *ChargingTask = new ChargingHandler();
 
-void Charging::setup(unsigned int interval, unsigned int parallel)
+void Charging::setup(unsigned int interval, unsigned int parallel, unsigned int recover)
 {
     if (parallel > 0 && parallel < 4)
-        Charging::parallelBalace = parallel;
-    taskManager.scheduleFixedRate(interval, ChargingTask, TIME_MILLIS, true);
+        Charging::parallelBalance = parallel;
+    Charging::recovertime = recover;
+    taskManager.scheduleFixedRate(interval + recover, ChargingTask, TIME_MILLIS, true);
 }

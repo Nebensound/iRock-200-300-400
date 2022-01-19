@@ -4,7 +4,9 @@
         "istream": "cpp",
         "ostream": "cpp",
         "cstddef": "cpp",
-        "functional": "cpp"
+        "functional": "cpp",
+        "algorithm": "cpp",
+        "*.tcc": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true,
     "cSpell.words": [
