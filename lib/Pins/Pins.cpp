@@ -29,13 +29,12 @@ static int32_t readVoltage(uint32_t pin)
  * @brief reads the Temperature from the internal sensores
  *
  * @param address
- * @return float
+ * @return int32_t
  */
-static float readI2CTemp(uint32_t address)
+static int32_t readI2CTemp(uint32_t address)
 {
-  int number;
   bool first = true;
-  float result;
+  int32_t result;
   Wire.requestFrom((int)address, (int)2, (int)true);
   while (Wire.available())
   {
@@ -44,14 +43,13 @@ static float readI2CTemp(uint32_t address)
     {
       bool positive = bitRead(n, 7);
       bitWrite(n, 7, 0);
-      number = (n << 1);
-      number = (positive) ? -number : number;
+      result = (n << 1);
+      result = (positive) ? -result : result;
       first = false;
     }
     else
     {
-      bitWrite(number, 0, bitRead(n, 7));
-      result = (float)number / 2;
+      bitWrite(result, 0, bitRead(n, 7));
     }
   }
   return result;
@@ -70,6 +68,11 @@ static void ConfigurePin(PinId Pin)
   }
   switch (PinTable[Pin].Type)
   {
+  case I2CTempPin:
+    Wire.beginTransmission(PinTable[Pin].PinNo); // start transmission via i2c to the devise
+    Wire.write(0b00);                            // set read register to temperature register (1 config, 2 hysteresis, 3 overtemperature shutdown)
+    Wire.endTransmission(true);                  // end transmission
+    return;
   case DigitalInputPin:
     pinMode(PinTable[Pin].PinNo, INPUT);
     return;
@@ -117,19 +120,12 @@ static void ConfigurePin(PinId Pin)
  */
 void Pins::Init(void)
 {
+  Wire.begin();
   analogReadResolution(12);
-  bool I2CinUse;
   for (unsigned int n = 0; n < NoPin; n++)
   {
     ConfigurePin((PinId)n);
-    switch (PinTable[n].Type)
-    {
-    case I2CTempPin:
-      I2CinUse = true;
-    }
   }
-  if (I2CinUse)
-    Wire.begin();
 }
 
 /**
@@ -266,8 +262,8 @@ float Pins::ReadAnalog(PinId Pin)
   }
   case I2CTempPin:
   {
-    float RawValue = readI2CTemp(PinTable[Pin].PinNo);
-    return Scale::Scale<float>(RawValue / 1000.0, PinTable[Pin].Gain, PinTable[Pin].Offset);
+    int RawValue = readI2CTemp(PinTable[Pin].PinNo);
+    return Scale::Scale(RawValue, PinTable[Pin].Gain, PinTable[Pin].Offset);
   }
   }
   return NAN;
@@ -291,7 +287,7 @@ long Pins::ReadAnalogRaw(PinId Pin)
   case AnalogInputPin:
     return readVoltage(PinTable[Pin].PinNo);
   case I2CTempPin:
-    return (long)readI2CTemp(PinTable[Pin].PinNo);
+    return readI2CTemp(PinTable[Pin].PinNo);
   default:
     return false;
   }

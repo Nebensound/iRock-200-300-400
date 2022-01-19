@@ -11,6 +11,7 @@
  * @brief list of all signals and there max and mins that will trigger final shut of
  *
  * @param SignalID signal id of the Signal
+ * @param SignalID_BU BU attached to current
  * @param min minimal offset to other cells to trigger
  * @param max maximal offset to other cells to trigger final shut of
  */

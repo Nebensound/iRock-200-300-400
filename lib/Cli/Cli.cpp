@@ -141,6 +141,7 @@ void readCallback(cmd *cmdPtr)
         case AnalogRefOutput:
         case MappingVariant:
         case CpuTemp:
+        case I2CTemp:
           doc["data"] = Signals::GetAnalogValue(i);
           doc["unit"] = Signals::Unit(i);
           break;
@@ -175,6 +176,11 @@ void readCallback(cmd *cmdPtr)
         case AnalogOutputPin:
           Serial.print(Pins::ReadAnalog(i), 3);
           Serial.println("V");
+          break;
+
+        case I2CTempPin:
+          Serial.print(Pins::ReadAnalog(i), 1);
+          Serial.println("C");
           break;
         case DigitalInputPin:
         case DigitalInputPullUpPin:
