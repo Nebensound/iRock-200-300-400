@@ -68,6 +68,11 @@ class FinalShutOfHandler : public Executable
         bool triggered = false;
         for (size_t i = 0; i < (sizeof(FinalShutOfSignals) / sizeof(FinalShutOfSignal)); i++)
         {
+            /* Serial.print(Signals::Name(FinalShutOfSignals[i].id));
+            Serial.print(": ");
+            Serial.print(Signals::GetAnalogValue(FinalShutOfSignals[i].id));
+            Serial.print("//");
+            Serial.println(Signals::GetAnalogRaw(FinalShutOfSignals[i].id)); */
             if (!Signals::Active(FinalShutOfSignals[i].id))
             {
                 FinalShutOfSignals[i].triggered = true;
@@ -76,14 +81,13 @@ class FinalShutOfHandler : public Executable
                  Serial.print(Signals::Name(i.id));
                  Serial.println(F(" is not defined -> FINAL SHUT OF will be triggered")); */
             }
-            if (Signals::GetAnalogValue(FinalShutOfSignals[i].id) < FinalShutOfSignals[i].min)
-            {
+            float current_value = Signals::GetAnalogValue(FinalShutOfSignals[i].id);
+            if (current_value <= FinalShutOfSignals[i].min)
                 FinalShutOfSignals[i].triggered = true;
-            }
-            if (Signals::GetAnalogValue(FinalShutOfSignals[i].id) > FinalShutOfSignals[i].max)
-            {
+
+            if (current_value >= FinalShutOfSignals[i].max)
                 FinalShutOfSignals[i].triggered = true;
-            }
+
             triggered = (triggered || FinalShutOfSignals[i].triggered);
         }
         FinalShutOf::triggered = triggered;
