@@ -34,6 +34,7 @@ void linkButtons()
 void setup()
 {
   Cli::setup(115200, true);
+  Signals::Init();
   String greet;
   greet = F("You are running, iRock OS ");
 #define str(s) #s
@@ -43,7 +44,6 @@ void setup()
   greet = greet + Mapping::ActualMap();
   greet = greet + F("\nCmd: ");
   Serial.print(greet);
-  Signals::Init();
   taskManager.scheduleFixedRate(100, linkButtons);
   taskManager.yieldForMicros(5 * 1000 * 1000);
   FinalShutOf::setup(1000);
