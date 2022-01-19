@@ -7,7 +7,7 @@
  */
 
 /*
- * A     MapPing of a Pin to a Signal is defined:
+ * A Mapping of a Pin to a Signal is defined:
  *
  *   * List          Number of the list to add the entry to:
  *                       * 0: Base List
@@ -15,7 +15,7 @@
  *   * Signal        The Signal the Pin will be assigned to
  *   * Pin           The Pin to assign to the Signal
  *
- * Please define here the list of all     MapPings
+ * Please define here the list of all Mappings
  */
 
 // clang-format off

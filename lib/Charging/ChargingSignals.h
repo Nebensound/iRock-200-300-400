@@ -8,7 +8,7 @@
  */
 
 /**
- * @brief list of all signals and there max and mins that will trigger final shut off
+ * @brief list of all signals and their max and mins that will trigger final shut off
  *
  * @param SignalID signal id of the Signal
  * @param SignalID_BU BU attached to current
