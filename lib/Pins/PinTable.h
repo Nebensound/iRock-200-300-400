@@ -24,7 +24,8 @@ typedef enum
   DigitalInputPullDownPin,
   DigitalOutputPin,
   DigitalOutputOpenDrainPin,
-  VrefIntExternPin
+  VrefIntExternPin,
+  I2CTempPin
 } PinTable_Type;
 
 typedef struct

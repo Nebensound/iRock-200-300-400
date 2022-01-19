@@ -11,18 +11,18 @@
  *
  *	* PinId	        Id of the Pin an enum (e.g. PinPA1) which is the index
  *					into the Pin table
- *   * PinNo         The number of the Pin on the Processor a symbolic constant
+ *  * PinNo         The number of the Pin on the Processor a symbolic constant
  *                   of the used hardware board (e.g. PA1)
  *	* Type			Type of the Pin. One of the following values:
  *						* AnalogInputPin
- *                       * AnalogOutputPin
+ *                      * AnalogOutputPin
  *	                    * DigitalInputPin
  *	                    * DigitalInputPullUpPin
  *	                    * DigitalInputPullDownPin
  *	                    * DigitalOutputPin
- *                       * DigitalOutputOpenDrainPin
+ *                      * DigitalOutputOpenDrainPin
  *	                    * VrefIntExternPin
- *   * Gain          Factor (float) to multiply the Analog Value with
+ *  * Gain          Factor (float) to multiply the Analog Value with
  *	* Offset        Offset (float) to add to the Analog Value
  *	* Inverted		Boolean defining if the Digital Value should be inverted
  *	* Generic  	    This boolean attribute defines if the Pin is a Generic
@@ -38,8 +38,8 @@
 // clang-format off
 #define PinList \
     Pin(PinBU_C4, PA0, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 4") \
-    Pin(PinV_GND, PA1, AnalogInputPin, 180.0, -1.5, false, false, "Virtual Ground") \
-    Pin(PinShunt, PA2, AnalogInputPin, 180.0, -1.5, false, false, "Shunt") \
+    Pin(PinV_GND, PA1, AnalogInputPin, 1, 0, false, false, "Virtual Ground") \
+    Pin(PinShunt, PA2, AnalogInputPin, 1, 0, false, false, "Shunt") \
     Pin(PinMP_Charge_U, PA3, AnalogInputPin, 7.0, 0.0, false, false, "Charge voltage") \
     Pin(PinMP_Batt_U, PA4, AnalogInputPin, 7.0, 0.0, false, false, "Battery voltage") \
     Pin(PinMP_Load_U, PA5, AnalogInputPin, 7.0, 0.0, false, false, "Load voltage") \
@@ -55,8 +55,6 @@
     Pin(PinMain_Relay_Off, PB5, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay Off") \
     Pin(PinGPI_1, PB6, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 1") \
     Pin(PinGPI_2, PB7, DigitalInputPullUpPin, 0.0, 0.0, true, false, "GPI 2") \
-    Pin(PinSCL, PB8, DigitalOutputPin, 0.0, 0.0, true, false, "SCL") \
-    Pin(PinSDA, PB9, DigitalOutputPin, 0.0, 0.0, true, false, "SDA") \
     Pin(PinBU_C1, PB12, DigitalOutputPin, 0.0, 0.0, false, false, "BU Cell 1") \
     Pin(PinTemp, PB15, DigitalInputPullDownPin, 0.0, 0.0, false, false, "Temperature switch") \
     Pin(PinMP_C1, PC0, AnalogInputPin, 2.0, 0.0, false, false, "Cell 1 voltage") \
@@ -77,5 +75,8 @@
     Pin(PinGPO_3, PC15, DigitalOutputOpenDrainPin, 0.0, 0.0, true, true, "GPO 3") \
     Pin(PinLED3, PD2, DigitalOutputPin, 0.0, 0.0, false, false, "LED 3") \
     Pin(PinGPO_4, PH0, DigitalOutputOpenDrainPin, 0.0, 0.0, true, true, "GPO 4") \
-    Pin(PinMain_Relay_On, PH1, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay On")
+    Pin(PinMain_Relay_On, PH1, DigitalOutputPin, 0.0, 0.0, false, false, "Main Relay On") \
+    Pin(PinTemp_C, 0b1001000, I2CTempPin, 1.0, 0.0, false, false, "Temperature sensor Charge") \
+    Pin(PinTemp_L, 0b1001001, I2CTempPin, 1.0, 0.0, false, false, "Temperature sensor Load") \
+    Pin(PinTemp_L_sw, 0b1001010, I2CTempPin, 1.0, 0.0, false, false, "Temperature sensor sw Load")
 // clang-format on

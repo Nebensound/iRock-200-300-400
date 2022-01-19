@@ -192,17 +192,17 @@ void process() {
 #ifdef ARDUINO
 #include <Arduino.h>
 void setup() {
-#ifdef LED1_EXISTS
-  pinMode(LED1_PIN, LED1_TYPE);
+#ifdef LED_BUILTIN
+  pinMode(LED_BUILTIN, OUTPUT);
 #endif // LED1_EXISTS
   delay(2000);
   process();
 }
 void loop() {
-#ifdef LED1_EXISTS
-  digitalWrite(LED1_PIN, HIGH);
+#ifdef LED_BUILTIN
+  digitalWrite(LED_BUILTIN, HIGH);
   delay(100);
-  digitalWrite(LED1_PIN, LOW);
+  digitalWrite(LED_BUILTIN, LOW);
   delay(500);
 #endif // LED1_EXISTS
 }

@@ -85,7 +85,7 @@
 
 // On-board LED pin number
 #ifndef LED_BUILTIN
-#define LED_BUILTIN LED1
+#define LED_BUILTIN PB4
 #endif
 
 // On-board user button
@@ -118,10 +118,10 @@
 
 // I2C definitions
 #ifndef PIN_WIRE_SDA
-#define PIN_WIRE_SDA PA10
+#define PIN_WIRE_SDA PB9
 #endif
 #ifndef PIN_WIRE_SCL
-#define PIN_WIRE_SCL PA9
+#define PIN_WIRE_SCL PB8
 #endif
 
 // Timer Definitions

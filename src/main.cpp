@@ -33,7 +33,6 @@ void linkButtons()
 }
 void setup()
 {
-
   Cli::setup(115200, true);
   Signals::Init();
   String greet;
