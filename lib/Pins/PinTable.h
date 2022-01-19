@@ -10,11 +10,12 @@
 #include <Arduino.h>
 
 /* Some Global Parameters for Pins
-*/
-#define PinTableIdLength 10
+ */
+#define PinTableIdLength 17
 #define PinTableDescriptionLength 30
 
-typedef enum {
+typedef enum
+{
   NotAPin,
   AnalogInputPin,
   AnalogOutputPin,
@@ -23,7 +24,8 @@ typedef enum {
   DigitalInputPullDownPin,
   DigitalOutputPin,
   DigitalOutputOpenDrainPin,
-  VrefIntExternPin
+  VrefIntExternPin,
+  I2CTempPin
 } PinTable_Type;
 
 typedef struct
@@ -47,7 +49,10 @@ typedef struct
 #include <PinList.h>
 #endif
 
-typedef enum { PinList NoPin } PinTable_Id;
+typedef enum
+{
+  PinList NoPin
+} PinTable_Id;
 #undef Pin
 
 extern const PinTableRecord PinTable[];

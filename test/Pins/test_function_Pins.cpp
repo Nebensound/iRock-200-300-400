@@ -10,35 +10,40 @@
 
 using namespace Pins;
 
-void test_function_RetrievePinATEMP(void) {
+void test_function_RetrievePinATEMP(void)
+{
   TEST_ASSERT_EQUAL_STRING("PinATEMP", Name(PinATEMP));
   TEST_ASSERT_EQUAL_STRING("ATEMP CPU-Temperature", Description(PinATEMP));
   TEST_ASSERT_EQUAL(AnalogInputPin, Type(PinATEMP));
   TEST_ASSERT_EQUAL_STRING("AnalogInputPin", TypeName(PinATEMP));
 }
 
-void test_function_RetrievePinPC10(void) {
+void test_function_RetrievePinPC10(void)
+{
   TEST_ASSERT_EQUAL_STRING("PinPC10", Name(PinPC10));
   TEST_ASSERT_EQUAL_STRING("PC10", Description(PinPC10));
   TEST_ASSERT_EQUAL(DigitalInputPullUpPin, Type(PinPC10));
   TEST_ASSERT_EQUAL_STRING("DigitalInputPullUpPin", TypeName(PinPC10));
 }
 
-void test_function_InvalidPinId(void) {
+void test_function_InvalidPinId(void)
+{
   TEST_ASSERT_EQUAL_STRING("NoPin", Name((PinId)255));
   TEST_ASSERT_EQUAL_STRING("Not a Pin", Description((PinId)255));
   TEST_ASSERT_EQUAL(NotAPin, Type((PinId)255));
   TEST_ASSERT_EQUAL_STRING("NotAPin", TypeName((PinId)255));
 }
 
-void test_function_InvalidIO(void) {
+void test_function_InvalidIO(void)
+{
   TEST_ASSERT_FALSE(ReadDigital(PinPA0));
   TEST_ASSERT_EQUAL_FLOAT(NAN, ReadAnalog(PinPA15));
   TEST_ASSERT_EQUAL_FLOAT(NAN, ReadAnalog(PinPB1));
   TEST_ASSERT_EQUAL_INT32(0l, ReadAnalogRaw(PinPA15));
 }
 
-void process() {
+void process()
+{
   UNITY_BEGIN();
   Init();
   RUN_TEST(test_function_RetrievePinATEMP);
@@ -49,23 +54,26 @@ void process() {
 }
 #ifdef ARDUINO
 #include <Arduino.h>
-void setup() {
-#ifdef LED1_EXISTS
-  pinMode(LED1_PIN, LED1_TYPE);
+void setup()
+{
+#ifdef LED_BUILTIN
+  pinMode(LED_BUILTIN, OUTPUT);
 #endif // LED1_EXISTS
   delay(2000);
   process();
 }
-void loop() {
-#ifdef LED1_EXISTS
-  digitalWrite(LED1_PIN, HIGH);
+void loop()
+{
+#ifdef LED_BUILTIN
+  digitalWrite(LED_BUILTIN, HIGH);
   delay(100);
-  digitalWrite(LED1_PIN, LOW);
+  digitalWrite(LED_BUILTIN, LOW);
   delay(500);
 #endif // LED1_EXISTS
 }
 #else
-int main(int argc, char **argv) {
+int main(int argc, char **argv)
+{
   process();
   return 0;
 }

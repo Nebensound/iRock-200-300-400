@@ -70,13 +70,22 @@
 // Alternate pins number
 #define PA2_ALT1 (PA2 | ALT1)
 #define PA3_ALT1 (PA3 | ALT1)
+#define PA6_ALT1 (PA6 | ALT1)
+#define PA7_ALT1 (PA7 | ALT1)
+#define PA14_ALT1 (PA14 | ALT1)
+#define PB4_ALT1 (PB4 | ALT1)
+#define PB5_ALT1 (PB5 | ALT1)
+#define PC6_ALT1 (PC6 | ALT1)
+#define PC7_ALT1 (PC7 | ALT1)
+#define PC10_ALT1 (PC10 | ALT1)
+#define PC11_ALT1 (PC11 | ALT1)
 
 #define NUM_DIGITAL_PINS 51
 #define NUM_ANALOG_INPUTS 16
 
 // On-board LED pin number
 #ifndef LED_BUILTIN
-#define LED_BUILTIN LED1
+#define LED_BUILTIN PB4
 #endif
 
 // On-board user button
@@ -84,13 +93,44 @@
 #define USER_BTN PNUM_NOT_DEFINED
 #endif
 
+// SPI definitions
+#ifndef PIN_SPI_SS
+#define PIN_SPI_SS PA4
+#endif
+#ifndef PIN_SPI_SS1
+#define PIN_SPI_SS1 PA15
+#endif
+#ifndef PIN_SPI_SS2
+#define PIN_SPI_SS2 PNUM_NOT_DEFINED
+#endif
+#ifndef PIN_SPI_SS3
+#define PIN_SPI_SS3 PNUM_NOT_DEFINED
+#endif
+#ifndef PIN_SPI_MOSI
+#define PIN_SPI_MOSI PA7
+#endif
+#ifndef PIN_SPI_MISO
+#define PIN_SPI_MISO PA6
+#endif
+#ifndef PIN_SPI_SCK
+#define PIN_SPI_SCK PA5
+#endif
+
+// I2C definitions
+#ifndef PIN_WIRE_SDA
+#define PIN_WIRE_SDA PB9
+#endif
+#ifndef PIN_WIRE_SCL
+#define PIN_WIRE_SCL PB8
+#endif
+
 // Timer Definitions
-// Use TIM6 when possible as servo and tone don't need GPIO output pin
+// Use TIM6/TIM7 when possible as servo and tone don't need GPIO output pin
 #ifndef TIMER_TONE
 #define TIMER_TONE TIM6
 #endif
 #ifndef TIMER_SERVO
-#define TIMER_SERVO TIM2
+#define TIMER_SERVO TIM7
 #endif
 
 // UART Definitions

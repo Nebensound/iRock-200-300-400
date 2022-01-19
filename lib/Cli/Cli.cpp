@@ -104,6 +104,7 @@ void readCallback(cmd *cmdPtr)
         case AnalogRefOutput:
         case MappingVariant:
         case CpuTemp:
+        case I2CTemp:
           Serial.print(Signals::GetAnalogValue(i), 3);
           Serial.println(Signals::Unit(i));
           break;
@@ -141,6 +142,7 @@ void readCallback(cmd *cmdPtr)
         case AnalogRefOutput:
         case MappingVariant:
         case CpuTemp:
+        case I2CTemp:
           doc["data"] = Signals::GetAnalogValue(i);
           doc["unit"] = Signals::Unit(i);
           break;
@@ -150,6 +152,78 @@ void readCallback(cmd *cmdPtr)
         case Switch:
         case Button:
           doc["data"] = Signals::GetDigitalValue(i);
+          break;
+
+        default:
+          break;
+        }
+        serializeJson(doc, Serial);
+        Serial.println();
+      }
+    }
+  }
+  for (Pins::PinId i = Pins::FirstPin; i < Pins::LastPin; i = Pins::NextPin(i))
+  {
+    if ((String)Pins::Name(i) == cmd.getArg("p/in").getValue() || (cmd.getArg("s/ignal").getValue() == "pin" && ((String)Pins::Name(i) == cmd.getArg("p/in").getValue() || cmd.getArg("p/in").getValue() == "all")))
+    {
+      error = false;
+      if (!cmd.getArg("j/son").isSet())
+      {
+        Serial.print(Pins::Name(i));
+        Serial.print(": ");
+        switch (Pins::Type(i))
+        {
+        case AnalogInputPin:
+        case AnalogOutputPin:
+          Serial.print(Pins::ReadAnalog(i), 3);
+          Serial.println("V");
+          break;
+        case I2CTempPin:
+          Serial.print(Pins::ReadAnalog(i), 1);
+          Serial.println("C");
+          break;
+        case DigitalInputPin:
+        case DigitalInputPullUpPin:
+        case DigitalInputPullDownPin:
+        case DigitalOutputPin:
+        case DigitalOutputOpenDrainPin:
+          if (Pins::ReadDigital(i))
+          {
+            Serial.println("true");
+          }
+          if (!Pins::ReadDigital(i))
+          {
+            Serial.println("false");
+          }
+          break;
+        case NotAPin:
+          Serial.println("Error: Not a Pin!");
+
+        default:
+          break;
+        }
+      }
+      else if (cmd.getArg("j/son").isSet())
+      {
+        StaticJsonDocument<96> doc;
+        doc["name"] = Pins::Name(i);
+        switch (Pins::Type(i))
+        {
+        case AnalogInputPin:
+        case AnalogOutputPin:
+          doc["data"] = Pins::ReadAnalog(i);
+          doc["unit"] = "V";
+          break;
+        case I2CTempPin:
+          doc["data"] = Pins::ReadAnalog(i);
+          doc["unit"] = "C";
+          break;
+        case DigitalInputPin:
+        case DigitalInputPullUpPin:
+        case DigitalInputPullDownPin:
+        case DigitalOutputPin:
+        case DigitalOutputOpenDrainPin:
+          doc["data"] = Pins::ReadDigital(i);
           break;
 
         default:
@@ -316,8 +390,9 @@ void Cli::setup(unsigned int speed, bool initial_wait)
   cmdHelp.setDescription("Prints list of all Commands.");
 
   cmdRead = cli.addCommand("read", readCallback);
-  cmdRead.setDescription("Command to read from a signal.");
+  cmdRead.setDescription("Command to read from a signal or pin.");
   cmdRead.addPositionalArgument("s/ignal", "all");
+  cmdRead.addArgument("p/in", "all");
   cmdRead.addFlagArgument("j/son");
   cmdRead.addFlagArgument("h/elp");
 
@@ -339,7 +414,6 @@ void Cli::setup(unsigned int speed, bool initial_wait)
   cmdInfo.addFlagArgument("h/elp");
 
   cli.setOnError(errorCallback);
-  Serial.print("Cmd: ");
 }
 
 static String Cmd = "";

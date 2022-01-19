@@ -29,6 +29,7 @@ typedef enum
   Switch,
   Button,
   CpuTemp,
+  I2CTemp,
   MappingVariant
 } SignalTable_Type;
 

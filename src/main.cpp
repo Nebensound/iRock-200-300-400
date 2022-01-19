@@ -8,13 +8,13 @@
 #include <Scale.h>
 #include <PersistentStorage.h>
 #include <Cli.h>
-#include <FinalShutOf.h>
-#include <LoadShutOf.h>
-#include <ChargeShutOf.h>
+#include <FinalShutOff.h>
+#include <LoadShutOff.h>
+#include <ChargeShutOff.h>
 #include <Charging.h>
 
-bool mainStatus;
-bool swLoadStatus;
+bool mainStatus = true;
+bool swLoadStatus = true;
 
 void linkButtons()
 {
@@ -34,23 +34,22 @@ void linkButtons()
 void setup()
 {
   Cli::setup(115200, true);
-#define str(s) #s
-  Serial.print(F("You are running, iRock OS "));
-  Serial.print(F(str(SW_VERSION)));
-  Serial.println(F("!"));
-#undef str
   Signals::Init();
-  // Serial.print("Actual Mapping List: ");
-  // Serial.println(Mapping::ActualMap());
-  swLoadStatus = Signals::GetDigitalValue(L_sw_Button);
-  mainStatus = Signals::GetDigitalValue(Main_Button);
+  String greet;
+  greet = F("You are running, iRock OS ");
+#define str(s) #s
+  greet = greet + F(str(SW_VERSION));
+#undef str
+  greet = greet + F(" in Mapping-Mode ");
+  greet = greet + Mapping::ActualMap();
+  greet = greet + F("\nCmd: ");
+  Serial.print(greet);
   taskManager.scheduleFixedRate(100, linkButtons);
-  FinalShutOf::setup(1000);
-  LoadShutOf::setup(1000);
-  ChargeShutOf::setup(1000);
-  Charging::setup(4000);
-  Serial.println("You may use any of the following commands:");
-  Serial.println(cli.toString());
+  taskManager.yieldForMicros(5 * 1000 * 1000);
+  FinalShutOff::setup(1000);
+  LoadShutOff::setup(1000);
+  ChargeShutOff::setup(1000);
+  Charging::setup(4000, 3);
 }
 
 void loop()

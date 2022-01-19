@@ -10,7 +10,7 @@
  *
  *******************************************************************************
  */
-#if defined(ARDUINO_IROCK_V2)
+#if defined(ARDUINO_IROCK_V2_2)
 #include "pins_arduino.h"
 
 // Pin number
@@ -158,4 +158,4 @@ extern "C"
 }
 #endif
 
-#endif /* ARDUINO_IROCK_V2 */
+#endif /* ARDUINO_IROCK_V2_2 */

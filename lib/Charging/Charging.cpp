@@ -55,7 +55,7 @@ class ChargingHandler : public Executable
     }
 
     /**
-     * @brief evaluates and triggers final shut of
+     * @brief evaluates and triggers final shut off
      *
      * @return ErrorCode
      */
