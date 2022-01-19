@@ -1,5 +1,5 @@
 /**
- * @file FinalShutOf.h
+ * @file FinalShutOff.h
  * @author Joscha Wagner (joscha@nebensound.com)
  * @brief includes all methodes possible for final shut off
  *
@@ -8,7 +8,7 @@
  */
 #pragma once
 
-namespace FinalShutOf
+namespace FinalShutOff
 {
     typedef enum
     {
@@ -23,4 +23,4 @@ namespace FinalShutOf
      */
     void setup(unsigned int interval);
     extern bool triggered;
-} // namespace FinalShutOf
+} // namespace FinalShutOff

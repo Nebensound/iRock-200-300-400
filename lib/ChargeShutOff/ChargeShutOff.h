@@ -1,5 +1,5 @@
 /**
- * @file LoadShutOf.h
+ * @file ChargeShutOff.h
  * @author Joscha Wagner (joscha@nebensound.com)
  * @brief includes all methodes possible for final shut off
  *
@@ -8,7 +8,7 @@
  */
 #pragma once
 
-namespace LoadShutOf
+namespace ChargeShutOff
 {
     typedef enum
     {
@@ -17,11 +17,10 @@ namespace LoadShutOf
     } ErrorCode;
 
     /**
-     * @brief sets up the load shut off
+     * @brief sets up the charge shut off
      *
      * @param interval the interval the libary will check if the status has changed and take action in ms
      */
     void setup(unsigned int interval);
-    extern bool loadtriggered;
-    extern bool loadswtriggered;
-} // namespace LoadShutOf
+    extern bool triggered;
+} // namespace ChargeShutOff
