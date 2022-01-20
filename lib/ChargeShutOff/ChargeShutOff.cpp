@@ -13,6 +13,7 @@ struct ChargeShutOffSignal
 };
 
 bool ChargeShutOff::triggered = false;
+bool ChargeShutOff::triggered_extern = false;
 
 #define ChargeShutOffSignal(SignalID, Min, Release) {(Signals::SignalId)SignalID, Min, Release, false},
 ChargeShutOffSignal ChargeShutOffSignals[] = {ChargeShutOffSignalList};
@@ -20,27 +21,24 @@ ChargeShutOffSignal ChargeShutOffSignals[] = {ChargeShutOffSignalList};
 
 class ChargeShutOffHandler : public Executable
 {
+public:
     void exec()
     {
         bool currentStatus = ChargeShutOff::triggered;
         evaluate();
         if (!(currentStatus == ChargeShutOff::triggered))
         {
-            ChargeShutOff(ChargeShutOff::triggered);
+            chargeshutoff(ChargeShutOff::triggered);
         }
         linkSignals();
     };
 
-    void linkSignals()
-    {
-        bool status = Signals::GetDigitalValue(C_discon);
-        Signals::SetDigitalValue(C_On, !status);
-        if (status)
-            Signals::SetDigitalValue(Alarm, status);
-        Signals::SetDigitalValue(LED1, status);
-    }
-
-    void ChargeShutOff(bool triggered)
+    /**
+     * @brief does the actual shutoff
+     *
+     * @param triggered
+     */
+    void chargeshutoff(bool triggered = false)
     {
         Signals::SetDigitalValue(C_discon, triggered);
         if (triggered)
@@ -54,7 +52,11 @@ class ChargeShutOffHandler : public Executable
                     Serial.print(Signals::Name(ChargeShutOffSignals[i].id));
                     Serial.print(F(" is higher than "));
                     Serial.print(ChargeShutOffSignals[i].max);
-                    Serial.println(Signals::Unit(ChargeShutOffSignals[i].id));
+                    Serial.print(Signals::Unit(ChargeShutOffSignals[i].id));
+                    Serial.print(F(" ("));
+                    Serial.print(Signals::GetAnalogValue(ChargeShutOffSignals[i].id));
+                    Serial.print(Signals::Unit(ChargeShutOffSignals[i].id));
+                    Serial.println(F(")"));
                 }
             }
         }
@@ -62,6 +64,20 @@ class ChargeShutOffHandler : public Executable
         {
             Serial.println(F("CHARGE SHUT OFF has been released"));
         }
+    }
+
+protected:
+    /**
+     * @brief links the various signals
+     *
+     */
+    void linkSignals()
+    {
+        bool status = Signals::GetDigitalValue(C_discon);
+        Signals::SetDigitalValue(C_On, !status);
+        if (status)
+            Signals::SetDigitalValue(Alarm, status);
+        Signals::SetDigitalValue(LED1, status);
     }
 
     /**
@@ -78,10 +94,7 @@ class ChargeShutOffHandler : public Executable
             if (!Signals::Active(ChargeShutOffSignals[i].id))
             {
                 ChargeShutOffSignals[i].triggered = true;
-                error = ChargeShutOff::SignalNotDefined; /*
-                 Serial.print(F("Error: Signal "));
-                 Serial.print(Signals::Name(i.id));
-                 Serial.println(F(" is not defined -> LOAD SHUT OFF and LOAD SWITCHED SHUT OFF will be triggered")); */
+                error = ChargeShutOff::SignalNotDefined;
             }
             float current_value = Signals::GetAnalogValue(ChargeShutOffSignals[i].id);
             if (current_value >= ChargeShutOffSignals[i].max)
@@ -92,13 +105,29 @@ class ChargeShutOffHandler : public Executable
                 ChargeShutOffSignals[i].triggered = false;
             triggered = (triggered || ChargeShutOffSignals[i].triggered);
         }
-        ChargeShutOff::triggered = triggered;
+        ChargeShutOff::triggered = (triggered || ChargeShutOff::triggered_extern);
         return error;
     }
 };
 static ChargeShutOffHandler *ChargeShutOffTask = new ChargeShutOffHandler();
 
+/**
+ * @brief sets up the charge shut off
+ *
+ * @param interval the interval the libary will check if the status has changed and take action in ms
+ */
 void ChargeShutOff::setup(unsigned int interval)
 {
+    ChargeShutOffTask->chargeshutoff(true);
     taskManager.scheduleFixedRate(interval, ChargeShutOffTask, TIME_MILLIS, true);
 }
+void ChargeShutOff::trigger()
+{
+    triggered_extern = true;
+    ChargeShutOffTask->chargeshutoff(triggered_extern);
+};
+void ChargeShutOff::release()
+{
+    triggered_extern = false;
+    ChargeShutOffTask->chargeshutoff(triggered_extern);
+};

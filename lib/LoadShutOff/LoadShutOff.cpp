@@ -1,45 +1,87 @@
 #include "LoadShutOff.h"
 #include <TaskManagerIO.h>
 #include <Signals.h>
+#include <Compare.h>
+#include <Cli.h>
 
 #include "LoadShutOffSignals.h"
 
 struct LoadShutOffSignal
 {
     Signals::SignalId id;
-    float min;
-    float release;
-    float min_sw;
-    float release_sw;
-    bool loadtriggered;
-    bool loadswtriggered;
+    Compare::Limit<float> limit;
+    bool triggered;
 };
 
 bool LoadShutOff::loadtriggered = false;
 bool LoadShutOff::loadswtriggered = false;
+bool LoadShutOff::loadtriggered_extern = false;
+bool LoadShutOff::loadswtriggered_extern = false;
 
-#define LoadShutOffSignal(SignalID, Min, Release, Min_sw, Release_sw) {(Signals::SignalId)SignalID, Min, Release, Min_sw, Release_sw, false, false},
+#define LoadShutOffSignal(SignalID, Mode, Min, Min_Release, Max, Max_Release) {(Signals::SignalId)SignalID, {(Compare::LimitMode)Compare::Mode, (float)Min, (float)Min_Release, (float)Max, (float)Max_Release}, false},
 LoadShutOffSignal LoadShutOffSignals[] = {LoadShutOffSignalList};
 #undef LoadShutOffSignal
+#define LoadShutOffSwSignal(SignalID, Mode, Min, Min_Release, Max, Max_Release) {(Signals::SignalId)SignalID, {(Compare::LimitMode)Compare::Mode, (float)Min, (float)Min_Release, (float)Max, (float)Max_Release}, false},
+LoadShutOffSignal LoadShutOffSwSignals[] = {LoadShutOffSwSignalList};
+#undef LoadShutOffSwSignal
 
 class LoadShutOffHandler : public Executable
 {
+public:
     void exec()
     {
         bool currentLoadStatus = LoadShutOff::loadtriggered;
         bool currentLoadswStatus = LoadShutOff::loadswtriggered;
-        evaluate();
+        LoadShutOff::ErrorCode error;
+        for (size_t i = 0; i < 2; i++)
+        {
+            error = evaluate((bool)i);
+            if (error == LoadShutOff::SignalNotDefined)
+            {
+                String error;
+                error = (i) ? "LOAD SHUT OFF is configured incorrect" : "LOAD SWITCHED SHUT OFF is configured incorrect";
+                Cli::printError(error);
+            }
+        }
         if (!(currentLoadStatus == LoadShutOff::loadtriggered))
-        {
             loadshutof(LoadShutOff::loadtriggered);
-        }
         if (!(currentLoadswStatus == LoadShutOff::loadswtriggered))
-        {
-            loadswshutof(LoadShutOff::loadswtriggered);
-        }
+            loadshutof(LoadShutOff::loadswtriggered, true);
         linkSignals();
     };
+    void loadshutof(bool triggered, bool switched = false, LoadShutOff::ErrorCode error = LoadShutOff::Ok)
+    {
+        if (!switched)
+            Signals::SetDigitalValue(L_discon, triggered);
+        else
+            Signals::SetDigitalValue(L_sw_discon, triggered);
+        if (triggered)
+        {
+            String error;
+            error = (!switched) ? "LOAD SHUT OFF has been triggered!" : "LOAD SWITCHED SHUT OFF has been triggered!";
+            size_t i_size = (!switched) ? sizeof(LoadShutOffSignals) / sizeof(LoadShutOffSignal) : sizeof(LoadShutOffSwSignals) / sizeof(LoadShutOffSignal);
+            for (size_t i = 0; i < i_size; i++)
+            {
+                LoadShutOffSignal thisSignal;
+                thisSignal = (!switched) ? LoadShutOffSignals[i] : LoadShutOffSwSignals[i];
+                String thisError;
+                thisError = Compare::print(Signals::GetAnalogValue(thisSignal.id), thisSignal.limit, Signals::Name(thisSignal.id), Signals::Unit(thisSignal.id), true, 3);
+                if (thisError != "")
+                    error = error + "\n" + thisError;
+            }
+            Cli::printError(error);
+            return;
+        }
+        else
+        {
+            String error;
+            error = (!switched) ? "LOAD SHUT OFF has been released" : "LOAD SWITCHED SHUT OFF has been released";
+            Cli::printInfo(error);
+        }
+    }
+    inline void loadswshutof(bool triggered) { loadshutof(triggered, true); };
 
+protected:
     void linkSignals()
     {
         bool statusLoad = Signals::GetDigitalValue(L_discon);
@@ -54,90 +96,61 @@ class LoadShutOffHandler : public Executable
             Signals::SetDigitalValue(Alarm, statusLoadSw);
     }
 
-    void loadshutof(bool triggered)
-    {
-        Signals::SetDigitalValue(L_discon, triggered);
-        if (triggered)
-        {
-            Serial.println(F("Error: LOAD SHUT OFF has been triggered!"));
-            for (size_t i = 0; i < (sizeof(LoadShutOffSignals) / sizeof(LoadShutOffSignal)); i++)
-            {
-                if (LoadShutOffSignals[i].loadtriggered)
-                {
-                    Serial.print(F("   "));
-                    Serial.print(Signals::Name(LoadShutOffSignals[i].id));
-                    Serial.print(F(" is lower than "));
-                    Serial.print(LoadShutOffSignals[i].min);
-                    Serial.println(Signals::Unit(LoadShutOffSignals[i].id));
-                }
-            }
-        }
-        else
-        {
-            Serial.println(F("LOAD SHUT OFF has been released"));
-        }
-    }
-
-    void loadswshutof(bool triggered)
-    {
-        Signals::SetDigitalValue(L_sw_discon, triggered);
-        if (triggered)
-        {
-            Serial.println(F("Error: LOAD SWITCHED SHUT OFF has been triggered!"));
-            for (size_t i = 0; i < (sizeof(LoadShutOffSignals) / sizeof(LoadShutOffSignal)); i++)
-            {
-                if (LoadShutOffSignals[i].loadswtriggered)
-                {
-                    Serial.print(F("   "));
-                    Serial.print(Signals::Name(LoadShutOffSignals[i].id));
-                    Serial.print(F(" is lower than "));
-                    Serial.print(LoadShutOffSignals[i].min_sw);
-                    Serial.println(Signals::Unit(LoadShutOffSignals[i].id));
-                }
-            }
-        }
-        else
-        {
-            Serial.println(F("LOAD SWITCHED SHUT OFF has been released"));
-        }
-    };
-
     /**
      * @brief evaluates and triggers final shut off
      *
      * @return ErrorCode
      */
-    LoadShutOff::ErrorCode evaluate()
+    LoadShutOff::ErrorCode evaluate(bool switched = false)
     {
         LoadShutOff::ErrorCode error = LoadShutOff::Ok;
-        bool loadtriggered = false;
-        bool loadswtriggered = false;
-        for (size_t i = 0; i < (sizeof(LoadShutOffSignals) / sizeof(LoadShutOffSignal)); i++)
+        bool thisTriggered = false;
+        size_t i_size = (!switched) ? sizeof(LoadShutOffSignals) / sizeof(LoadShutOffSignal) : sizeof(LoadShutOffSwSignals) / sizeof(LoadShutOffSignal);
+        for (size_t i = 0; i < i_size; i++)
         {
-            if (!Signals::Active(LoadShutOffSignals[i].id))
+            LoadShutOffSignal thisSignal;
+            thisSignal = (!switched) ? LoadShutOffSignals[i] : LoadShutOffSwSignals[i];
+            if (!Signals::Active(thisSignal.id))
             {
-                LoadShutOffSignals[i].loadtriggered = true;
-                LoadShutOffSignals[i].loadswtriggered = true;
-                error = LoadShutOff::SignalNotDefined; /*
-                 Serial.print(F("Error: Signal "));
-                 Serial.print(Signals::Name(i.id));
-                 Serial.println(F(" is not defined -> LOAD SHUT OFF and LOAD SWITCHED SHUT OFF will be triggered")); */
+                thisSignal.triggered = true;
+                error = LoadShutOff::SignalNotDefined;
             }
-            if (Signals::GetAnalogValue(LoadShutOffSignals[i].id) < LoadShutOffSignals[i].min)
-                LoadShutOffSignals[i].loadtriggered = true;
-            if (Signals::GetAnalogValue(LoadShutOffSignals[i].id) > LoadShutOffSignals[i].release)
-                LoadShutOffSignals[i].loadtriggered = false;
+            Compare::compare_result compare_result = Compare::calc<float>(Signals::GetAnalogValue(thisSignal.id), thisSignal.limit);
+            switch (thisSignal.limit.mode)
+            {
+            case Compare::NoCompare:
+                thisSignal.triggered = false;
+                break;
+            case Compare::MaxCompare:
+                if (compare_result.max.trigger)
+                    thisSignal.triggered = true;
+                if (compare_result.max.release)
+                    thisSignal.triggered = false;
+                break;
+            case Compare::MinCompare:
+                if (compare_result.min.trigger)
+                    thisSignal.triggered = true;
+                if (compare_result.min.release)
+                    thisSignal.triggered = false;
+                break;
+            case Compare::AllCompare:
+                if (compare_result.min.trigger || compare_result.max.trigger)
+                    thisSignal.triggered = true;
+                if (compare_result.min.release && compare_result.max.release)
+                    thisSignal.triggered = false;
+                break;
 
-            if (Signals::GetAnalogValue(LoadShutOffSignals[i].id) < LoadShutOffSignals[i].min_sw)
-                LoadShutOffSignals[i].loadswtriggered = true;
+            default:
+                thisSignal.triggered = true;
+                break;
+            }
 
-            if (Signals::GetAnalogValue(LoadShutOffSignals[i].id) > LoadShutOffSignals[i].release_sw)
-                LoadShutOffSignals[i].loadswtriggered = false;
-            loadtriggered = (loadtriggered || LoadShutOffSignals[i].loadtriggered);
-            loadswtriggered = (loadswtriggered || LoadShutOffSignals[i].loadswtriggered);
+            thisTriggered = (thisTriggered || thisSignal.triggered);
         }
-        LoadShutOff::loadtriggered = loadtriggered;
-        LoadShutOff::loadswtriggered = loadswtriggered;
+        if (!switched)
+            LoadShutOff::loadtriggered = (thisTriggered || LoadShutOff::loadtriggered_extern);
+        else
+            LoadShutOff::loadswtriggered = (thisTriggered || LoadShutOff::loadswtriggered_extern);
         return error;
     }
 };
@@ -145,5 +158,28 @@ static LoadShutOffHandler *LoadShutOffTask = new LoadShutOffHandler();
 
 void LoadShutOff::setup(unsigned int interval)
 {
+    LoadShutOffTask->loadshutof(false, false);
+    LoadShutOffTask->loadshutof(false, true);
     taskManager.scheduleFixedRate(interval, LoadShutOffTask, TIME_MILLIS, true);
 }
+
+void LoadShutOff::trigger()
+{
+    loadtriggered_extern = true;
+    LoadShutOffTask->loadshutof(true);
+};
+void LoadShutOff::release()
+{
+    loadtriggered_extern = false;
+    LoadShutOffTask->loadshutof(false);
+};
+void LoadShutOff::trigger_sw()
+{
+    loadswtriggered_extern = true;
+    LoadShutOffTask->loadswshutof(true);
+};
+void LoadShutOff::release_sw()
+{
+    loadswtriggered_extern = false;
+    LoadShutOffTask->loadswshutof(false);
+};

@@ -16,6 +16,12 @@
 bool mainStatus = true;
 bool swLoadStatus = true;
 
+void blink()
+{
+  Signals::SetDigitalValue(LED3, !Signals::GetDigitalValue(LED3));
+  taskManager.scheduleOnce(500, blink);
+}
+
 void linkButtons()
 {
   if (mainStatus != Signals::GetDigitalValue(Main_Button))
@@ -26,30 +32,34 @@ void linkButtons()
   }
   if (swLoadStatus != Signals::GetDigitalValue(L_sw_Button))
   {
-    mainStatus = Signals::GetDigitalValue(L_sw_Button);
-    Signals::SetDigitalValue(L_sw_discon, !mainStatus);
-    Signals::SetDigitalValue(L_sw_On, mainStatus);
+    swLoadStatus = Signals::GetDigitalValue(L_sw_Button);
+    Signals::SetDigitalValue(L_sw_discon, !swLoadStatus);
+    Signals::SetDigitalValue(L_sw_On, swLoadStatus);
   }
 }
 void setup()
 {
-  Cli::setup(115200, true);
+  Cli::setup(115200, true, true, true, true);
   Signals::Init();
+  blink();
   String greet;
   greet = F("You are running, iRock OS ");
 #define str(s) #s
   greet = greet + F(str(SW_VERSION));
 #undef str
+  greet = greet + F(" on your iRock ");
+#define str(s) #s
+  greet = greet + F(str(HW_VERSION));
+#undef str
   greet = greet + F(" in Mapping-Mode ");
   greet = greet + Mapping::ActualMap();
-  greet = greet + F("\nCmd: ");
-  Serial.print(greet);
+  Cli::start(greet);
   taskManager.scheduleFixedRate(100, linkButtons);
   taskManager.yieldForMicros(5 * 1000 * 1000);
   FinalShutOff::setup(1000);
   LoadShutOff::setup(1000);
-  ChargeShutOff::setup(1000);
-  Charging::setup(4000, 2, 1000);
+  // ChargeShutOff::setup(1000);
+  // Charging::setup(4000, 2, 1000);
 }
 
 void loop()
