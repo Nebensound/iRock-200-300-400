@@ -8,9 +8,9 @@
 #include <Scale.h>
 #include <PersistentStorage.h>
 #include <Cli.h>
-#include <FinalShutOf.h>
-#include <LoadShutOf.h>
-#include <ChargeShutOf.h>
+#include <FinalShutOff.h>
+#include <LoadShutOff.h>
+#include <ChargeShutOff.h>
 #include <Charging.h>
 
 bool mainStatus = true;
@@ -46,9 +46,9 @@ void setup()
   Serial.print(greet);
   taskManager.scheduleFixedRate(100, linkButtons);
   taskManager.yieldForMicros(5 * 1000 * 1000);
-  FinalShutOf::setup(1000);
-  LoadShutOf::setup(1000);
-  ChargeShutOf::setup(1000);
+  FinalShutOff::setup(1000);
+  LoadShutOff::setup(1000);
+  ChargeShutOff::setup(1000);
   Charging::setup(4000, 2, 1000);
 }
 
