@@ -46,10 +46,13 @@ public:
         Signals::SetDigitalValue(L_sw_discon, triggered);
         Signals::SetDigitalValue(C_discon, triggered);
         Signals::SetDigitalValue(Alarm, triggered);
-        Signals::SetDigitalValue(BU_C1, !triggered);
-        Signals::SetDigitalValue(BU_C2, !triggered);
-        Signals::SetDigitalValue(BU_C3, !triggered);
-        Signals::SetDigitalValue(BU_C4, !triggered);
+        if (triggered)
+        {
+            Signals::SetDigitalValue(BU_C1, false);
+            Signals::SetDigitalValue(BU_C2, false);
+            Signals::SetDigitalValue(BU_C3, false);
+            Signals::SetDigitalValue(BU_C4, false);
+        }
         if (triggered)
         {
             String error;
