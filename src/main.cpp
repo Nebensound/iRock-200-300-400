@@ -58,8 +58,8 @@ void setup()
   taskManager.yieldForMicros(5 * 1000 * 1000);
   FinalShutOff::setup(1000);
   LoadShutOff::setup(1000);
-  // ChargeShutOff::setup(1000);
-  // Charging::setup(4000, 2, 1000);
+  ChargeShutOff::setup(1000);
+  Charging::setup(4000, 2, 1000);
 }
 
 void loop()
