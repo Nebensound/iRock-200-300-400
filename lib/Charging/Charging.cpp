@@ -32,8 +32,7 @@ class ChargingHandler : public Executable
         balance(false);
         taskManager.yieldForMicros(Charging::recovertime * 1000);
         bool lastActive = Charging::active;
-        // Charging::active = Signals::GetAnalogValue(AD_Shunt) > 0.0;
-        Charging::active = true;
+        Charging::active = Signals::GetAnalogValue(AD_Shunt) > 0.0;
         if (Charging::active)
         {
             evaluate();
@@ -61,10 +60,6 @@ class ChargingHandler : public Executable
         for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
         {
             Signals::SetDigitalValue(ChargingSignals[i].bu, ChargingSignals[i].active);
-            /* Serial.print("BU");
-            Serial.print(ChargingSignals[i].bu);
-            Serial.print(" to ");
-            Serial.println(ChargingSignals[i].active); */
         }
     }
 
@@ -94,13 +89,6 @@ class ChargingHandler : public Executable
         for (size_t i = 0; i < Charging::parallelBalance; i++)
         {
             ChargingSignals[i].active = ChargingSignals[i].error > ChargingSignals[i].min;
-            /*  Serial.print(i);
-             Serial.print(" ");
-             Serial.print(ChargingSignals[i].error);
-             Serial.print(" ");
-             Serial.print(ChargingSignals[i].min);
-             Serial.print(" ");
-             Serial.println(ChargingSignals[i].active); */
         }
         return error;
     }
