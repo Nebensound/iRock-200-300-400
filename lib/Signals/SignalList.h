@@ -51,8 +51,8 @@
   Signal(AD_Charge,     AnalogInput,      "A",  1.0,    0.0,    0,    10,     200,      true,   false,  "Current the battery is getting charged with") \
   Signal(AD_Load,       AnalogInput,      "A",  1.0,    0.0,    0,    10,     200,      true,   false,  "Current the battery is getting discharged with") \
   Signal(AD_Load_sw,    AnalogInput,      "A",  1.0,    0.0,    0,    10,     200,      true,   false,  "Current running to the switched load") \
-  Signal(AD_Shunt,      AnalogDiffInput,  "A",  180.0,  0.0,    0,    3,      200,      true,   false,  "Sum of the current running in or out of the battery") \
-  Signal(AD_VGnd,       AnalogInput,      "V",  1.0,    0.0,    0,    10,     200,      true,   false,  "Electric potential of virtual ground") \
+  Signal(AD_Shunt,      AnalogDiffInput,  "A",  180.0,  -0.004, 0,    1,      1,        true,   false,  "Sum of the current running in or out of the battery") \
+  Signal(AD_VGnd,       AnalogInput,      "V",  1.0,    0.0,    0,    10,     1,        true,   false,  "Electric potential of virtual ground") \
   Signal(BU_C1,         DigitalOutput,    "",   1.0,    0.0,    0,    10,     200,      false,  false,  "Output for balancing unit 1 - True means unit is working") \
   Signal(BU_C2,         DigitalOutput,    "",   1.0,    0.0,    0,    10,     200,      false,  false,  "Output for balancing unit 2 - True means unit is working") \
   Signal(BU_C3,         DigitalOutput,    "",   1.0,    0.0,    0,    10,     200,      false,  false,  "Output for balancing unit 3 - True means unit is working") \
