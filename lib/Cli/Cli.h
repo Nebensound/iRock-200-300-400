@@ -9,20 +9,56 @@
 #pragma once
 #include <SimpleCLI.h>
 
-extern SimpleCLI cli;
-
-extern Command cmdHelp;
-extern Command cmdRead;
-extern Command cmdWrite;
-extern Command cmdConfig;
-
 namespace Cli
 {
+    extern SimpleCLI cli;
+
+    extern Command cmdHelp;
+    extern Command cmdRead;
+    extern Command cmdWrite;
+    extern Command cmdConfig;
+    extern Command cmdInfo;
+
+    extern bool printErrors;
+    extern bool printWarnings;
+    extern bool printInfos;
+
     /**
      * @brief sets up the cli
      *
      * @param speed the speed of the terminal
      * @param initial_wait if set true after the serial connets cpu will wait 2s
      */
-    void setup(unsigned int speed, bool initial_wait = false);
+    void setup(unsigned int speed, bool initial_wait = false, bool errors = true, bool warnings = false, bool infos = false);
+
+    void start(String greetings = "");
+
+    /**
+     * @brief prints to CLI
+     *
+     * @param meassage
+     */
+    void print(String meassage);
+
+    /**
+     * @brief prints error to CLI
+     *
+     * @param meassage
+     */
+    void printError(String meassage);
+
+    /**
+     * @brief prints warning to CLI
+     *
+     * @param meassage
+     */
+    void printWarning(String meassage);
+
+    /**
+     * @brief prints warning to CLI
+     *
+     * @param meassage
+     */
+    void printInfo(String meassage);
+
 } // namespace Cli

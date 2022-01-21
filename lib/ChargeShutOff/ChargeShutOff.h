@@ -16,11 +16,10 @@ namespace ChargeShutOff
         SignalNotDefined
     } ErrorCode;
 
-    /**
-     * @brief sets up the charge shut off
-     *
-     * @param interval the interval the libary will check if the status has changed and take action in ms
-     */
     void setup(unsigned int interval);
+
     extern bool triggered;
+    extern bool triggered_extern;
+    void trigger();
+    void release();
 } // namespace ChargeShutOff

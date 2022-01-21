@@ -1,36 +1,84 @@
 #include "ChargeShutOff.h"
 #include <TaskManagerIO.h>
 #include <Signals.h>
+#include <Compare.h>
+#include <Cli.h>
 
 #include "ChargeShutOffSignals.h"
 
 struct ChargeShutOffSignal
 {
     Signals::SignalId id;
-    float max;
-    float release;
+    Compare::Limit<float> limit;
     bool triggered;
 };
 
 bool ChargeShutOff::triggered = false;
+bool ChargeShutOff::triggered_extern = false;
 
-#define ChargeShutOffSignal(SignalID, Min, Release) {(Signals::SignalId)SignalID, Min, Release, false},
+#define ChargeShutOffSignal(SignalID, Mode, Min, Min_Release, Max, Max_Release) {(Signals::SignalId)SignalID, {(Compare::LimitMode)Compare::Mode, (float)Min, (float)Min_Release, (float)Max, (float)Max_Release}, false},
 ChargeShutOffSignal ChargeShutOffSignals[] = {ChargeShutOffSignalList};
 #undef ChargeShutOffSignal
 
 class ChargeShutOffHandler : public Executable
 {
+public:
     void exec()
     {
         bool currentStatus = ChargeShutOff::triggered;
-        evaluate();
+        ChargeShutOff::ErrorCode error;
+        error = evaluate();
+        if (error == ChargeShutOff::SignalNotDefined)
+        {
+            String error;
+            error = "CHARGE SHUT OFF is configured incorrect";
+            Cli::printError(error);
+        }
         if (!(currentStatus == ChargeShutOff::triggered))
         {
-            ChargeShutOff(ChargeShutOff::triggered);
+            chargeshutoff(ChargeShutOff::triggered);
         }
         linkSignals();
     };
 
+    /**
+     * @brief does the actual shutoff
+     *
+     * @param triggered
+     */
+    void chargeshutoff(bool triggered = false)
+    {
+        Signals::SetDigitalValue(C_discon, triggered);
+        if (triggered)
+        {
+            String error;
+            error = "CHARGE SHUT OFF has been triggered!";
+            size_t i_size = sizeof(ChargeShutOffSignals) / sizeof(ChargeShutOffSignal);
+            for (size_t i = 0; i < i_size; i++)
+            {
+                ChargeShutOffSignal thisSignal;
+                thisSignal = ChargeShutOffSignals[i];
+                String thisError;
+                thisError = Compare::print(Signals::GetAnalogValue(thisSignal.id), thisSignal.limit, Signals::Name(thisSignal.id), Signals::Unit(thisSignal.id), true, 3);
+                if (thisError != "")
+                    error = error + "\n" + thisError;
+            }
+            Cli::printError(error);
+            return;
+        }
+        else
+        {
+            String error;
+            error = "CHARGE SHUT OFF has been released";
+            Cli::printInfo(error);
+        }
+    }
+
+protected:
+    /**
+     * @brief links the various signals
+     *
+     */
     void linkSignals()
     {
         bool status = Signals::GetDigitalValue(C_discon);
@@ -38,30 +86,6 @@ class ChargeShutOffHandler : public Executable
         if (status)
             Signals::SetDigitalValue(Alarm, status);
         Signals::SetDigitalValue(LED1, status);
-    }
-
-    void ChargeShutOff(bool triggered)
-    {
-        Signals::SetDigitalValue(C_discon, triggered);
-        if (triggered)
-        {
-            Serial.println(F("Error: CHARGE SHUT OFF has been triggered!"));
-            for (size_t i = 0; i < (sizeof(ChargeShutOffSignals) / sizeof(ChargeShutOffSignal)); i++)
-            {
-                if (ChargeShutOffSignals[i].triggered)
-                {
-                    Serial.print(F("   "));
-                    Serial.print(Signals::Name(ChargeShutOffSignals[i].id));
-                    Serial.print(F(" is higher than "));
-                    Serial.print(ChargeShutOffSignals[i].max);
-                    Serial.println(Signals::Unit(ChargeShutOffSignals[i].id));
-                }
-            }
-        }
-        else
-        {
-            Serial.println(F("CHARGE SHUT OFF has been released"));
-        }
     }
 
     /**
@@ -73,32 +97,72 @@ class ChargeShutOffHandler : public Executable
     {
         ChargeShutOff::ErrorCode error = ChargeShutOff::Ok;
         bool triggered = false;
-        for (size_t i = 0; i < (sizeof(ChargeShutOffSignals) / sizeof(ChargeShutOffSignal)); i++)
+        size_t i_size = sizeof(ChargeShutOffSignals) / sizeof(ChargeShutOffSignal);
+        for (size_t i = 0; i < i_size; i++)
         {
-            if (!Signals::Active(ChargeShutOffSignals[i].id))
+            ChargeShutOffSignal thisSignal;
+            thisSignal = ChargeShutOffSignals[i];
+            if (!Signals::Active(thisSignal.id))
             {
-                ChargeShutOffSignals[i].triggered = true;
-                error = ChargeShutOff::SignalNotDefined; /*
-                 Serial.print(F("Error: Signal "));
-                 Serial.print(Signals::Name(i.id));
-                 Serial.println(F(" is not defined -> LOAD SHUT OFF and LOAD SWITCHED SHUT OFF will be triggered")); */
+                thisSignal.triggered = true;
+                error = ChargeShutOff::SignalNotDefined;
             }
-            float current_value = Signals::GetAnalogValue(ChargeShutOffSignals[i].id);
-            if (current_value >= ChargeShutOffSignals[i].max)
-                ChargeShutOffSignals[i].triggered = true;
-            if (current_value <= ChargeShutOffSignals[i].release && ChargeShutOffSignals[i].id != MP_Charge_U)
-                ChargeShutOffSignals[i].triggered = false;
-            if (current_value > Signals::GetAnalogValue(MP_Batt_U) && ChargeShutOffSignals[i].id == MP_Charge_U)
-                ChargeShutOffSignals[i].triggered = false;
-            triggered = (triggered || ChargeShutOffSignals[i].triggered);
+            Compare::compare_result compare_result = Compare::calc<float>(Signals::GetAnalogValue(thisSignal.id), thisSignal.limit);
+            switch (thisSignal.limit.mode)
+            {
+            case Compare::NoCompare:
+                thisSignal.triggered = false;
+                break;
+            case Compare::MaxCompare:
+                if (compare_result.max.trigger)
+                    thisSignal.triggered = true;
+                if (compare_result.max.release)
+                    thisSignal.triggered = false;
+                break;
+            case Compare::MinCompare:
+                if (compare_result.min.trigger)
+                    thisSignal.triggered = true;
+                if (compare_result.min.release)
+                    thisSignal.triggered = false;
+                break;
+            case Compare::AllCompare:
+                if (compare_result.min.trigger || compare_result.max.trigger)
+                    thisSignal.triggered = true;
+                if (compare_result.min.release && compare_result.max.release)
+                    thisSignal.triggered = false;
+                break;
+
+            default:
+                thisSignal.triggered = true;
+                break;
+            }
+
+            triggered = (triggered || thisSignal.triggered);
         }
-        ChargeShutOff::triggered = triggered;
+
+        ChargeShutOff::triggered = (triggered || ChargeShutOff::triggered_extern);
         return error;
     }
 };
 static ChargeShutOffHandler *ChargeShutOffTask = new ChargeShutOffHandler();
 
+/**
+ * @brief sets up the charge shut off
+ *
+ * @param interval the interval the libary will check if the status has changed and take action in ms
+ */
 void ChargeShutOff::setup(unsigned int interval)
 {
+    ChargeShutOffTask->chargeshutoff(false);
     taskManager.scheduleFixedRate(interval, ChargeShutOffTask, TIME_MILLIS, true);
 }
+void ChargeShutOff::trigger()
+{
+    triggered_extern = true;
+    ChargeShutOffTask->chargeshutoff(triggered_extern);
+};
+void ChargeShutOff::release()
+{
+    triggered_extern = false;
+    ChargeShutOffTask->chargeshutoff(triggered_extern);
+};

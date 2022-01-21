@@ -24,4 +24,11 @@ namespace LoadShutOff
     void setup(unsigned int interval);
     extern bool loadtriggered;
     extern bool loadswtriggered;
+    extern bool loadtriggered_extern;
+    extern bool loadswtriggered_extern;
+
+    void trigger();
+    void release();
+    void trigger_sw();
+    void release_sw();
 } // namespace LoadShutOff

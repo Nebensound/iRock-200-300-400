@@ -4,13 +4,19 @@
 #include <Signals.h>
 #include <Pins.h>
 
-SimpleCLI cli;
+SimpleCLI Cli::cli;
 
-Command cmdHelp;
-Command cmdRead;
-Command cmdWrite;
-Command cmdConfig;
-Command cmdInfo;
+Command Cli::cmdHelp;
+Command Cli::cmdRead;
+Command Cli::cmdWrite;
+Command Cli::cmdConfig;
+Command Cli::cmdInfo;
+
+bool Cli::printErrors;
+bool Cli::printWarnings;
+bool Cli::printInfos;
+
+String CommandSymbole = "##: ";
 
 static float ToFloat(String Val)
 {
@@ -72,14 +78,14 @@ void errorCallback(cmd_error *errorPtr)
   else
   {
     Serial.println(F("You may use the following commans:"));
-    Serial.println(cli.toString());
+    Serial.println(Cli::cli.toString());
   }
 }
 
 void helpCallback(cmd *cmdPtr)
 {
   Serial.println(F("You may use the following commans:"));
-  Serial.println(cli.toString());
+  Serial.println(Cli::cli.toString());
 }
 
 void readCallback(cmd *cmdPtr)
@@ -378,34 +384,39 @@ void infoCallback(cmd *cmdPtr)
   }
 }
 
-void Cli::setup(unsigned int speed, bool initial_wait)
+void Cli::setup(unsigned int speed, bool initial_wait, bool errors, bool warnings, bool infos)
 {
+
+  printErrors = errors;
+  printWarnings = warnings;
+  printInfos = infos;
+
   Serial.begin(speed);
   while (!Serial)
     ;
   if (initial_wait)
     delay(2000);
 
-  cmdHelp = cli.addCommand("help", helpCallback);
+  cmdHelp = Cli::cli.addCommand("help", helpCallback);
   cmdHelp.setDescription("Prints list of all Commands.");
 
-  cmdRead = cli.addCommand("read", readCallback);
+  cmdRead = Cli::cli.addCommand("read", readCallback);
   cmdRead.setDescription("Command to read from a signal or pin.");
   cmdRead.addPositionalArgument("s/ignal", "all");
-  cmdRead.addArgument("p/in", "all");
+  cmdRead.addPositionalArgument("p/in", "all");
   cmdRead.addFlagArgument("j/son");
   cmdRead.addFlagArgument("h/elp");
 
-  cmdWrite = cli.addCommand("write", writeCallback);
+  cmdWrite = Cli::cli.addCommand("write", writeCallback);
   cmdWrite.setDescription("Command to write to a signal.");
   cmdWrite.addPositionalArgument("s/ignal");
   cmdWrite.addPositionalArgument("v/alue");
   cmdWrite.addFlagArgument("j/son");
 
-  cmdConfig = cli.addCommand("config", configCallback);
+  cmdConfig = Cli::cli.addCommand("config", configCallback);
   cmdConfig.setDescription("Command to configure iRock.");
 
-  cmdInfo = cli.addCommand("info", infoCallback);
+  cmdInfo = Cli::cli.addCommand("info", infoCallback);
   cmdInfo.setDescription("Command to get informations on pins, signals and more.");
   cmdInfo.addPositionalArgument("command", "help");
   cmdInfo.addArgument("p/in", "none");
@@ -413,7 +424,14 @@ void Cli::setup(unsigned int speed, bool initial_wait)
   cmdInfo.addFlagArgument("j/son");
   cmdInfo.addFlagArgument("h/elp");
 
-  cli.setOnError(errorCallback);
+  Cli::cli.setOnError(errorCallback);
+}
+
+void Cli::start(String greetings)
+{
+  if (greetings != "")
+    Serial.println(greetings);
+  Serial.print(CommandSymbole);
 }
 
 static String Cmd = "";
@@ -427,9 +445,9 @@ void serialEvent()
     {
     case '\n':
       Serial.println();
-      cli.parse(Cmd);
+      Cli::cli.parse(Cmd);
       Cmd = "";
-      Serial.print("Cmd: ");
+      Serial.print(CommandSymbole);
       break;
     case '\b':
       if (Cmd.length() > 0)
@@ -447,4 +465,37 @@ void serialEvent()
       break;
     }
   }
+}
+
+void Cli::print(String meassage)
+{
+  String print = "\n" + meassage + "\n" + CommandSymbole;
+  Serial.print(print);
+};
+
+void Cli::printError(String meassage)
+{
+  if (printErrors && meassage != "")
+  {
+    String print = "ERROR: " + meassage;
+    Cli::print(print);
+  }
+};
+
+void Cli::printWarning(String meassage)
+{
+  if (printWarnings && meassage != "")
+  {
+    String print = "WARN: " + meassage;
+    Cli::print(print);
+  }
+};
+
+void Cli::printInfo(String meassage)
+{
+  if (printInfos && meassage != "")
+  {
+    String print = "INFO: " + meassage;
+    Cli::print(print);
+  };
 }

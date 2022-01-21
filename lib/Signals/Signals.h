@@ -8,14 +8,15 @@
 #pragma once
 #include <SignalTable.h>
 
-namespace Signals {
+namespace Signals
+{
   typedef SignalTable_Id SignalId;
   typedef SignalTable_Type SignalType;
   const SignalId FirstSignal = (SignalId)0;
   const SignalId LastSignal = NoSignal;
 
   void Init();
-  void ResetSignal(SignalId Id);
+  void ResetSignal(SignalId Id, bool Signal = true, bool Smoothing = true, bool Min = true, bool Max = true);
   bool GetDigitalValue(SignalId Id);
   float GetAnalogValue(SignalId Id, bool Unscaled = false);
   float GetAnalogMin(SignalId Id, bool Unscaled = false);
@@ -31,8 +32,10 @@ namespace Signals {
   const char *TypeName(SignalId Id);
   const char *Description(SignalId Id);
   bool Active(SignalId Id);
-  inline SignalId NextSignal(SignalId Signal) {
-    if (Signal < LastSignal) {
+  inline SignalId NextSignal(SignalId Signal)
+  {
+    if (Signal < LastSignal)
+    {
       return (SignalId)(((int)Signal) + 1);
     }
     return NoSignal;
