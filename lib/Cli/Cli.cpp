@@ -403,7 +403,7 @@ void Cli::setup(unsigned int speed, bool initial_wait, bool errors, bool warning
   cmdRead = Cli::cli.addCommand("read", readCallback);
   cmdRead.setDescription("Command to read from a signal or pin.");
   cmdRead.addPositionalArgument("s/ignal", "all");
-  cmdRead.addArgument("p/in", "all");
+  cmdRead.addPositionalArgument("p/in", "all");
   cmdRead.addFlagArgument("j/son");
   cmdRead.addFlagArgument("h/elp");
 
