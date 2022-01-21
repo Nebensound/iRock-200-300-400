@@ -2,6 +2,8 @@
 #include <TaskManagerIO.h>
 #include <Signals.h>
 #include <AceSorting.h>
+#include <Compare.h>
+#include <FinalShutOff.h>
 
 #include "ChargingSignals.h"
 
@@ -11,8 +13,7 @@ struct ChargingSignal
 {
     Signals::SignalId id;
     Signals::SignalId bu;
-    float min;
-    float max;
+    Compare::Limit<float> limit;
     bool active;
     float error;
 };
@@ -21,7 +22,7 @@ unsigned int Charging::parallelBalance = 1;
 bool Charging::active = false;
 unsigned int Charging::recovertime = 0;
 
-#define ChargingSignal(SignalID, SignalID_BU, Min, Max) {(Signals::SignalId)SignalID, SignalID_BU, Min, Max, false, 0.0},
+#define ChargingSignal(SignalID, BU, Mode, Min, Min_Release, Max, Max_Release) {(Signals::SignalId)SignalID, (Signals::SignalId)BU, {(Compare::LimitMode)Compare::Mode, (float)Min, (float)Min_Release, (float)Max, (float)Max_Release}, false},
 ChargingSignal ChargingSignals[] = {ChargingSignalList};
 #undef ChargingSignal
 
@@ -30,6 +31,10 @@ class ChargingHandler : public Executable
     void exec()
     {
         balance(false);
+        for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
+        {
+            Signals::ResetSignal(ChargingSignals[i].id, false, true, false, false);
+        }
         taskManager.yieldForMicros(Charging::recovertime * 1000);
         bool lastActive = Charging::active;
         Charging::active = Signals::GetAnalogValue(AD_Shunt) > 0.0;
@@ -50,7 +55,7 @@ class ChargingHandler : public Executable
      */
     void balance(bool automatic = true)
     {
-        if (automatic)
+        if (!automatic)
         {
             for (size_t i = 0; i < (sizeof(ChargingSignals) / sizeof(ChargingSignal)); i++)
             {
@@ -88,7 +93,11 @@ class ChargingHandler : public Executable
                        { return a.error > b.error; });
         for (size_t i = 0; i < Charging::parallelBalance; i++)
         {
-            ChargingSignals[i].active = ChargingSignals[i].error > ChargingSignals[i].min;
+            Compare::compare_result compare_result = Compare::calc(ChargingSignals[i].error, ChargingSignals[i].limit);
+
+            ChargingSignals[i].active = compare_result.min.release;
+            if (compare_result.max.trigger)
+                FinalShutOff::trigger();
         }
         return error;
     }

@@ -38,11 +38,7 @@ namespace Cli
      *
      * @param meassage
      */
-    inline void print(String meassage)
-    {
-        String print = "\n" + meassage + "\nCmd: ";
-        Serial.print(print);
-    };
+    void print(String meassage);
 
     /**
      * @brief prints error to CLI

@@ -43,7 +43,7 @@ void setup()
   Signals::Init();
   blink();
   String greet;
-  greet = F("You are running, iRock OS ");
+  greet = "### Welcome to iRock ###\nYou are running, iRock OS ";
 #define str(s) #s
   greet = greet + F(str(SW_VERSION));
 #undef str

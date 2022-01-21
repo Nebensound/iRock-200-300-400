@@ -467,6 +467,12 @@ void serialEvent()
   }
 }
 
+void Cli::print(String meassage)
+{
+  String print = "\n" + meassage + "\n" + CommandSymbole;
+  Serial.print(print);
+};
+
 void Cli::printError(String meassage)
 {
   if (printErrors && meassage != "")

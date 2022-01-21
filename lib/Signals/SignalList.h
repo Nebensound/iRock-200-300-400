@@ -57,10 +57,10 @@
   Signal(BU_C2,         DigitalOutput,    "",   1.0,    0.0,    0,    10,     200,      false,  false,  "Output for balancing unit 2 - True means unit is working") \
   Signal(BU_C3,         DigitalOutput,    "",   1.0,    0.0,    0,    10,     200,      false,  false,  "Output for balancing unit 3 - True means unit is working") \
   Signal(BU_C4,         DigitalOutput,    "",   1.0,    0.0,    0,    10,     200,      false,  false,  "Output for balancing unit 4 - True means unit is working") \
-  Signal(MP_C1,         AnalogInput,      "V",  1.0,    0.0,    0,    3,      200,      true,   false,  "Electric potential of the battery cell 1") \
-  Signal(MP_C2,         AnalogInput,      "V",  1.0,    0.0,    0,    3,      200,      true,   false,  "Electric potential of the battery cell 2") \
-  Signal(MP_C3,         AnalogInput,      "V",  1.0,    0.0,    0,    3,      200,      true,   false,  "Electric potential of the battery cell 3") \
-  Signal(MP_C4,         AnalogInput,      "V",  1.0,    0.0,    0,    3,      200,      true,   false,  "Electric potential of the battery cell 4") \
+  Signal(MP_C1,         AnalogInput,      "V",  1.0,    0.0,    0,    3,      10,       true,   false,  "Electric potential of the battery cell 1") \
+  Signal(MP_C3,         AnalogInput,      "V",  1.0,    0.0,    0,    3,      10,       true,   false,  "Electric potential of the battery cell 3") \
+  Signal(MP_C2,         AnalogInput,      "V",  1.0,    0.0,    0,    3,      10,       true,   false,  "Electric potential of the battery cell 2") \
+  Signal(MP_C4,         AnalogInput,      "V",  1.0,    0.0,    0,    3,      10,       true,   false,  "Electric potential of the battery cell 4") \
   Signal(MP_Batt_U,     AnalogInput,      "V",  1.0,    0.0,    0,    10,     200,      true,   false,  "Electric potential of the battery pack") \
   Signal(MP_Charge_U,   AnalogInput,      "V",  1.0,    0.0,    0,    10,     200,      true,   false,  "Electric potential of the charger") \
   Signal(MP_Load_U,     AnalogInput,      "V",  1.0,    0.0,    0,    10,     200,      true,   false,  "Electric potential at the load") \
