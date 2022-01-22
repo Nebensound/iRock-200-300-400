@@ -46,7 +46,6 @@
 #define SignalList \
   Signal(MapVar,        MappingVariant,   "",   1.0,    0.0,    0,    10,     0,        false,  false,  "Variant of the Mapping Table to use") \
   Signal(CPU_TEMP,      CpuTemp,          "C",  1.0,    0.0,    0,    10,     1000,     true,   false,  "Temperature within the CPU") \
-  Signal(VREF_3V,       AnalogRefOutput,  "V",  1.0,    0.0,    0,    10,     0,        false,  false,  "Internal reference voltage form the processor") \
   Signal(VREF_INT,      AnalogIntInput,   "V",  1.0,    0.0,    0,    10,     1000,     false,  false,  "Electric potential of the constant voltage source within the processor") \
   Signal(AD_Charge,     AnalogInput,      "A",  1.0,    0.0,    0,    10,     200,      true,   false,  "Current the battery is getting charged with") \
   Signal(AD_Load,       AnalogInput,      "A",  1.0,    0.0,    0,    10,     200,      true,   false,  "Current the battery is getting discharged with") \

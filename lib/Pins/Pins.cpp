@@ -11,18 +11,24 @@
 #include <Wire.h>
 using namespace Pins;
 
-static int32_t readVref()
+static float readVref()
 {
-#ifdef __LL_ADC_CALC_VREFANALOG_VOLTAGE
-  return (__LL_ADC_CALC_VREFANALOG_VOLTAGE(analogRead(AVREF), LL_ADC_RESOLUTION_12B));
-#else
-  return (VREFINT * 4096 / analogRead(AVREF)); // ADC sample to mV
-#endif
+  unsigned int REFINT = analogRead(AVREF);
+  float vcal = (float)VREFINT_CAL_VREF / 1000;
+  float CAL = (uint32_t)*VREFINT_CAL_ADDR;
+  unsigned int MAX = 4095;
+  float vrefint = vcal * CAL / MAX;
+  float vrefext = vrefint * MAX / REFINT;
+  return vrefext;
 }
 
-static int32_t readVoltage(uint32_t pin)
+static float readVoltage(uint32_t pin)
 {
-  return (__LL_ADC_CALC_DATA_TO_VOLTAGE(readVref(), analogRead(pin), LL_ADC_RESOLUTION_12B));
+  unsigned int REFINT = analogRead(AVREF);
+  unsigned int MEAS = analogRead(pin);
+  unsigned int MAX = 4095;
+  float vmeas = readVref() * MEAS / MAX;
+  return vmeas;
 }
 
 /**
@@ -257,8 +263,8 @@ float Pins::ReadAnalog(PinId Pin)
   {
   case AnalogInputPin:
   {
-    int RawValue = readVoltage(PinTable[Pin].PinNo);
-    return Scale::Scale(((float)RawValue) / 1000.0, PinTable[Pin].Gain, PinTable[Pin].Offset);
+    float RawValue = readVoltage(PinTable[Pin].PinNo);
+    return Scale::Scale(RawValue, PinTable[Pin].Gain, PinTable[Pin].Offset);
   }
   case I2CTempPin:
   {
