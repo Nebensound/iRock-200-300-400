@@ -108,8 +108,7 @@ jobs:
           prerelease: true
           tag_name: ${{ needs.setup.outputs.version }}
           files: |
-            *.bin
-            *.elf
+            *
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
