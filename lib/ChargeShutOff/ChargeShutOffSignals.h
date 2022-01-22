@@ -11,7 +11,7 @@
  * @brief list of all signals and there max and mins that will trigger final shut off
  *
  * @param SignalID signal id of the Signal
- * @param Mode  0 = no comparason
+ * @param Mode  0 = no comparison
  *              1 = min
  *              2 = max
  *              3 = min and max
