@@ -35,11 +35,11 @@ public:
         }
         if (!(currentStatus == FinalShutOff::triggered) && !FinalShutOff::triggered)
         {
-            finalshutof(FinalShutOff::triggered);
+            finalshutoff(FinalShutOff::triggered);
         }
     };
 
-    void finalshutof(bool triggered)
+    void finalshutoff(bool triggered)
     {
         Signals::SetDigitalValue(Main_Relay, !triggered);
         Signals::SetDigitalValue(L_discon, triggered);
@@ -52,9 +52,6 @@ public:
             Signals::SetDigitalValue(BU_C2, false);
             Signals::SetDigitalValue(BU_C3, false);
             Signals::SetDigitalValue(BU_C4, false);
-        }
-        if (triggered)
-        {
             String error;
             error = "FINAL SHUT OFF has been triggered!";
             size_t i_size = sizeof(FinalShutOffSignals) / sizeof(FinalShutOffSignal);
@@ -131,11 +128,11 @@ static FinalShutOffHandler *FinalShutOffTask = new FinalShutOffHandler();
 
 void FinalShutOff::setup(unsigned int interval)
 {
-    FinalShutOffTask->finalshutof(false);
+    FinalShutOffTask->finalshutoff(false);
     taskManager.scheduleFixedRate(interval, FinalShutOffTask, TIME_MILLIS, true);
 }
 void FinalShutOff::trigger()
 {
     triggered_extern = true;
-    FinalShutOffTask->finalshutof(true);
+    FinalShutOffTask->finalshutoff(true);
 }
