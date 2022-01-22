@@ -44,12 +44,12 @@ public:
             }
         }
         if (!(currentLoadStatus == LoadShutOff::loadtriggered))
-            loadshutof(LoadShutOff::loadtriggered);
+            loadshutoff(LoadShutOff::loadtriggered);
         if (!(currentLoadswStatus == LoadShutOff::loadswtriggered))
-            loadshutof(LoadShutOff::loadswtriggered, true);
+            loadshutoff(LoadShutOff::loadswtriggered, true);
         linkSignals();
     };
-    void loadshutof(bool triggered, bool switched = false, LoadShutOff::ErrorCode error = LoadShutOff::Ok)
+    void loadshutoff(bool triggered, bool switched = false, LoadShutOff::ErrorCode error = LoadShutOff::Ok)
     {
         if (!switched)
             Signals::SetDigitalValue(L_discon, triggered);
@@ -79,7 +79,7 @@ public:
             Cli::printInfo(error);
         }
     }
-    inline void loadswshutof(bool triggered) { loadshutof(triggered, true); };
+    inline void loadswshutof(bool triggered) { loadshutoff(triggered, true); };
 
 protected:
     void linkSignals()
@@ -158,20 +158,20 @@ static LoadShutOffHandler *LoadShutOffTask = new LoadShutOffHandler();
 
 void LoadShutOff::setup(unsigned int interval)
 {
-    LoadShutOffTask->loadshutof(false, false);
-    LoadShutOffTask->loadshutof(false, true);
+    LoadShutOffTask->loadshutoff(false, false);
+    LoadShutOffTask->loadshutoff(false, true);
     taskManager.scheduleFixedRate(interval, LoadShutOffTask, TIME_MILLIS, true);
 }
 
 void LoadShutOff::trigger()
 {
     loadtriggered_extern = true;
-    LoadShutOffTask->loadshutof(true);
+    LoadShutOffTask->loadshutoff(true);
 };
 void LoadShutOff::release()
 {
     loadtriggered_extern = false;
-    LoadShutOffTask->loadshutof(false);
+    LoadShutOffTask->loadshutoff(false);
 };
 void LoadShutOff::trigger_sw()
 {
