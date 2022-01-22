@@ -1,1 +1,1 @@
-#include "compare.h"
+#include "Compare.h"
