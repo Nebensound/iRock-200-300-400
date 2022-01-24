@@ -59,7 +59,7 @@ void setup()
   FinalShutOff::setup(1000);
   LoadShutOff::setup(1000);
   ChargeShutOff::setup(1000);
-  Charging::setup(4000, 2, 1000);
+  Charging::setup(10000, 3, 2000);
 }
 
 void loop()
