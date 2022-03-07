@@ -9,3 +9,4 @@
 #pragma once
 
 #define SW_VERSION DEVELOPERVERSION
+#include <HardwareVersion.h>

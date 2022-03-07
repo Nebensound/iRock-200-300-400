@@ -331,6 +331,20 @@ const char *Pins::Description(PinId Id)
 }
 
 /**
+ * @brief Get the PinNumber of a Pin
+ *
+ * @param Id    The Pin to get the PinNumber for
+ * @return int  The PinNumber of the Pin
+ */
+const byte Pins::Number(PinId Id)
+{
+  if ((Id >= 0) && (Id < NoPin))
+    return PinTable[Id].PinNo;
+  else
+    return 255;
+}
+
+/**
  * @brief Get the PinType of a Pin
  *
  * @param Id        The Pin to get the PinType for

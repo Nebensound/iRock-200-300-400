@@ -147,6 +147,13 @@
 #define PIN_SERIAL_TX PA9
 #endif
 
+#ifndef PIN_SERIALLP1_RX
+#define PIN_SERIALLP1_RX PB11
+#endif
+#ifndef PIN_SERIALLP1_TX
+#define PIN_SERIALLP1_TX PB10
+#endif
+
 /* Extra HAL modules */
 #if !defined(HAL_DAC_MODULE_DISABLED)
 #define HAL_DAC_MODULE_ENABLED

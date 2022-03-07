@@ -52,6 +52,7 @@
     MapPin(0, Temp_C, PinTemp_C) \
     MapPin(0, Temp_L, PinTemp_L) \
     MapPin(0, Temp_L_sw, PinTemp_L_sw) \
+    MapPin(0, ModBus_enable, PinModBusPV) \
     \
     MapPin(1, Main_On, PinGPO_1) \
     MapPin(1, L_sw_On, PinGPO_2) \

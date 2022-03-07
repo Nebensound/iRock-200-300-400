@@ -79,5 +79,9 @@
     Pin(PinGPO_3,           PC15,       DigitalOutputOpenDrainPin,  1.0,    0.0,    true,   true,   "GPO 3") \
     Pin(PinGPO_4,           PH0,        DigitalOutputOpenDrainPin,  1.0,    0.0,    true,   true,   "GPO 4") \
     Pin(PinGPO_5,           PC6,        DigitalOutputPin,           1.0,    0.0,    false,  false,  "GPO 5") \
-    Pin(PinGPO_6,           PC7,        DigitalOutputPin,           1.0,    0.0,    false,  false,  "GPO 6")
+    Pin(PinGPO_6,           PC7,        DigitalOutputPin,           1.0,    0.0,    false,  false,  "GPO 6") \
+    Pin(PinModBusPV,        PB13,       DigitalOutputPin,           1.0,    0.0,    false,  false,  "ADM2483 PV Pin") \
+    Pin(PinModBusTxD,       PB10,       DigitalOutputPin,           1.0,    0.0,    false,  false,  "ADM2483 TxD Pin") \
+    Pin(PinModBusRxD,       PB11,       DigitalInputPin,            1.0,    0.0,    false,  false,  "ADM2483 RxD Pin") \
+    Pin(PinModBusDE,        PB14,       DigitalOutputPin,           1.0,    0.0,    false,  false,  "ADM2483 DE Pin")
 // clang-format on

@@ -12,6 +12,7 @@
 #include <LoadShutOff.h>
 #include <ChargeShutOff.h>
 #include <Charging.h>
+#include <ModBus.h>
 
 bool mainStatus = true;
 bool swLoadStatus = true;
@@ -41,6 +42,7 @@ void setup()
 {
   Cli::setup(115200, true, true, true, true);
   Signals::Init();
+  ModBus::setup();
   blink();
   String greet;
   greet = "### Welcome to iRock ###\nYou are running, iRock OS ";
