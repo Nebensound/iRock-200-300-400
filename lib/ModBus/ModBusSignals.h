@@ -7,7 +7,7 @@
  *
  */
 
-#define MODBUS_DATA_VERSION 99
+#define MODBUS_DATA_VERSION 1
 
 typedef enum
 {
