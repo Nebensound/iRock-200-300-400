@@ -1,7 +1,7 @@
 # iRock Modbus
 
 This is the first documentation of iRock ModBus for the time being wrote manually.
-|Name	            |Registertype   |Type        |
+|Name	             |Registertype  |Type        |
 |--------------------|--------------|------------|
 |ModBus_Data_Version |InputRegister |uint16_t    |
 |ModBus_MP_C1        |InputRegister |float       | 
