@@ -14,7 +14,13 @@
         "tuple": "cpp",
         "type_traits": "cpp",
         "utility": "cpp",
-        "cmath": "cpp"
+        "cmath": "cpp",
+        "deque": "cpp",
+        "string": "cpp",
+        "unordered_map": "cpp",
+        "vector": "cpp",
+        "string_view": "cpp",
+        "initializer_list": "cpp"
     },
     "C_Cpp.dimInactiveRegions": true,
     "cSpell.words": [
@@ -33,6 +39,7 @@
         "Extern",
         "finalshutof",
         "GPIO",
+        "HWSERIALLP",
         "ignal",
         "iodata",
         "IOID",
@@ -56,6 +63,7 @@
         "println",
         "printtoserial",
         "s",
+        "SERIALLP",
         "Singnal",
         "stlink",
         "ststm",

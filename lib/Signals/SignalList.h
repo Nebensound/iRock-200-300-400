@@ -81,8 +81,8 @@
   Signal(Temp_L,        I2CTemp,          "C",  1.0,    0.0,      0,    100,    1000,     false,  false,  "Temperature sensor on PCB close to Load Terminals") \
   Signal(Temp_L_sw,     I2CTemp,          "C",  1.0,    0.0,      0,    100,    1000,     false,  false,  "Temperature sensor on PCB close to switched Load Terminals") \
   Signal(Temp_C,        I2CTemp,          "C",  1.0,    0.0,      0,    100,    1000,     false,  false,  "Temperature sensor on PCB close to Charging Terminals") \
-  Signal(AWG_Test,      AnalogDiffInput,  "",   1.0,    0.0,      0,    10,     200,      false,  false,  "Test Analog Diff Input") \
-  Signal(Alarm,         DigitalOutput,    "",   1.0,    0.0,      0,    10,     0,        false,  true,   "Output true is for any alarm situation")
+  Signal(Alarm,         DigitalOutput,    "",   1.0,    0.0,      0,    10,     0,        false,  true,   "Output true is for any alarm situation") \
+  Signal(ModBus_enable, DigitalOutput,    "",   1.0,    0.0,      0,    10,     0,        false,  false,  "Output to turn on ModBus driver (ADM2483)")
 
 // Signal(L_sw_Switch,  Switch,           "",   1.0,    0.0,    0,    10,     200,      false,  false,  "Button or switch that switches the switched load")
 // Signal(L_Switch,     Switch,           "",   1.0,    0.0,    0,    10,     200,      false,  false,  "Button or switch that switches the load")
