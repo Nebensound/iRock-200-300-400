@@ -473,6 +473,12 @@ void Cli::print(String meassage)
   Serial.print(print);
 };
 
+void Cli::printJson(String meassage)
+{
+  String print = "\n" + meassage + "\n" + CommandSymbole;
+  Serial.print(print);
+};
+
 void Cli::printError(String meassage)
 {
   if (printErrors && meassage != "")

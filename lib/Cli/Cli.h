@@ -48,6 +48,13 @@ namespace Cli
     void printError(String meassage);
 
     /**
+     * @brief prints jason to CLI
+     *
+     * @param meassage
+     */
+    void printJson(String meassage);
+
+    /**
      * @brief prints warning to CLI
      *
      * @param meassage
