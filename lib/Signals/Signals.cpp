@@ -8,7 +8,7 @@
 #include <math.h>
 #include <Mapping.h>
 #include <Pins.h>
-#include <Scale.h>
+#include <Scaler.h>
 #include <Signals.h>
 #include <TaskManagerIO.h>
 #include <Smoothed.h>
