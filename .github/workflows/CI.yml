@@ -15,12 +15,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Install SSH key
-        uses: shimataro/ssh-key-action@v2
-        with:
-          key: ${{ secrets.PRIVATE_SSH_KEY }}
-          known_hosts: unnecessary
-          if_key_exists: replace
       - uses: actions/checkout@v2
         with:
           fetch-depth: 0
@@ -66,12 +60,6 @@ jobs:
       matrix:
         environment: ${{ fromJSON(needs.setup.outputs.environments) }}
     steps:
-      - name: Install SSH key
-        uses: shimataro/ssh-key-action@v2
-        with:
-          key: ${{ secrets.PRIVATE_SSH_KEY }}
-          known_hosts: unnecessary
-          if_key_exists: replace
       - uses: actions/checkout@v2
       - name: Set Version
         run: sed -i s/DEVELOPERVERSION/${{ needs.setup.outputs.version }}/g include/main.h
@@ -94,7 +82,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install --upgrade platformio
       - name: Run PlatformIO
-        run: pio run -e ${{ matrix.environment }}
+        run: |
+          git config --global url."https://${{ secrets.READ_LIBS }}@github".insteadOf https://github
+          pio run -e ${{ matrix.environment }}
 
       - uses: actions/upload-artifact@v2
         with:
