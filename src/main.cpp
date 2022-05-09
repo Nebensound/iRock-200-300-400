@@ -5,7 +5,7 @@
 #include <Pins.h>
 #include <Signals.h>
 #include <Mapping.h>
-#include <Scale.h>
+#include <Scaler.h>
 #include <PersistentStorage.h>
 #include <Cli.h>
 #include <FinalShutOff.h>

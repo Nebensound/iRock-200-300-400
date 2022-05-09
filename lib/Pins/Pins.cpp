@@ -6,7 +6,7 @@
  * Copyright (c) Nebensound GmbH 2021
  */
 #include <Pins.h>
-#include <Scale.h>
+#include <Scaler.h>
 #include <stm32yyxx_ll_adc.h>
 #include <Wire.h>
 using namespace Pins;

@@ -37,6 +37,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install --upgrade platformio
       - name: Get default environments
+        env:
+          SSH_AUTH_SOCK: /tmp/ssh_agent.sock
         id: envs
         run: |
           echo "::set-output name=environments::$(pio project config --json-output | jq -cr '.[0][1][0][1]')"
@@ -80,7 +82,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install --upgrade platformio
       - name: Run PlatformIO
-        run: pio run -e ${{ matrix.environment }}
+        run: |
+          git config --global url."https://${{ secrets.READ_LIBS }}@github".insteadOf https://github
+          pio run -e ${{ matrix.environment }}
 
       - uses: actions/upload-artifact@v2
         with:
