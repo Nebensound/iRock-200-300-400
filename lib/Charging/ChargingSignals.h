@@ -18,8 +18,8 @@
 // clang-format off
 //                 ID       BU      Mode        Min     Min_Release Max     Max_Release
 #define ChargingSignalList \
-    ChargingSignal(MP_C1,   BU_C1,  AllCompare, 0.008,  0.003,      1,      1) \
-    ChargingSignal(MP_C2,   BU_C2,  AllCompare, 0.008,  0.003,      1,      1) \
-    ChargingSignal(MP_C3,   BU_C3,  AllCompare, 0.008,  0.003,      1,      1) \
-    ChargingSignal(MP_C4,   BU_C4,  AllCompare, 0.008,  0.003,      1,      1)
+    ChargingSignal(MP_C1,   BU_C1,  AllCompare, 0.006,  0.003,      1,      1) \
+    ChargingSignal(MP_C2,   BU_C2,  AllCompare, 0.006,  0.003,      1,      1) \
+    ChargingSignal(MP_C3,   BU_C3,  AllCompare, 0.006,  0.003,      1,      1) \
+    ChargingSignal(MP_C4,   BU_C4,  AllCompare, 0.006,  0.003,      1,      1)
 // clang-format on

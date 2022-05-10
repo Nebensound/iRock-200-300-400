@@ -37,7 +37,7 @@ class ChargingHandler : public Executable
         }
         taskManager.yieldForMicros(Charging::recovertime * 1000);
         bool lastActive = Charging::active;
-        Charging::active = Signals::GetAnalogValue(AD_Shunt) > 1.0;
+        Charging::active = Signals::GetAnalogValue(AD_Shunt) > 1.0 || (Signals::GetAnalogValue(MP_C1) + Signals::GetAnalogValue(MP_C2) + Signals::GetAnalogValue(MP_C3) + Signals::GetAnalogValue(MP_C4)) > 13.5;
         if (Charging::active)
         {
             evaluate();
