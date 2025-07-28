@@ -8,7 +8,7 @@
 #include <math.h>
 #include <Mapping.h>
 #include <Pins.h>
-#include <Scale.h>
+#include <Scaler.h>
 #include <Signals.h>
 #include <TaskManagerIO.h>
 #include <Smoothed.h>
@@ -59,7 +59,7 @@ public:
     SignalHandlerTable[Id] = this;
     IntTask = 0;
   }
-  virtual void Reset()
+  virtual void Reset(bool Signal = true, bool init = true, bool Smoothing = true, bool Min = true, bool Max = true)
   {
     return;
   };
@@ -173,12 +173,16 @@ public:
   {
     ReadValue();
   }
-  void Reset()
+  void Reset(bool Signal = true, bool init = true, bool Smoothing = true, bool Min = true, bool Max = true)
   {
-    Smooth.clear();
-    ReadValue();
-    MinValue = ActValue;
-    MaxValue = ActValue;
+    if (Smoothing)
+      Smooth.clear();
+    if (Signal)
+      ReadValue();
+    if (Min)
+      MinValue = ActValue;
+    if (Max)
+      MaxValue = ActValue;
   }
   float GetActAnalogValue()
   {
@@ -291,11 +295,15 @@ public:
   {
     ReadValue();
   }
-  void Reset()
+  void Reset(bool Signal = true, bool init = true, bool Smoothing = true, bool Min = true, bool Max = true)
   {
-    ActValue = SignalTable[IntSig].InitValue;
-    SetDigitalValue(ActValue);
-    ReadValue();
+    if (init)
+      ActValue = SignalTable[IntSig].InitValue;
+    if (Signal)
+    {
+      SetDigitalValue(ActValue);
+      ReadValue();
+    }
   }
   bool GetDigitalValue()
   {
@@ -365,19 +373,23 @@ public:
   {
     ReadValue();
   }
-  void Reset()
+  void Reset(bool Signal = true, bool init = true, bool Smoothing = true, bool Min = true, bool Max = true)
   {
-    for (size_t i = 0; i < MaxPinsPerSignal; i++)
+    if (Signal)
     {
-      LastValue[i] = false;
-      CurrentValue[i] = false;
+      for (size_t i = 0; i < MaxPinsPerSignal; i++)
+      {
+        LastValue[i] = false;
+        CurrentValue[i] = false;
+      }
+      for (size_t i = 0; i < Mapping::NoOfPins(IntSig); i++)
+      {
+        LastValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, i));
+        CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, i));
+      }
     }
-    for (size_t i = 0; i < Mapping::NoOfPins(IntSig); i++)
-    {
-      LastValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, i));
-      CurrentValue[i] = Pins::ReadDigital(Mapping::GetPin(IntSig, i));
-    }
-    ActValue = (bool)SignalTable[IntSig].InitValue;
+    if (init)
+      ActValue = (bool)SignalTable[IntSig].InitValue;
   }
 
   bool GetDigitalValue()
@@ -421,14 +433,16 @@ public:
       }
     }
   }
-  void Reset()
+  void Reset(bool Signal = true, bool init = true, bool Smoothing = true, bool Min = true, bool Max = true)
   {
     while (Pending)
     {
       taskManager.yieldForMicros(10);
     }
-    ActValue = (SignalTable[IntSig].InitValue == 0);
-    SetDigitalValue(SignalTable[IntSig].InitValue);
+    if (init)
+      ActValue = (SignalTable[IntSig].InitValue == 0);
+    if (Signal)
+      SetDigitalValue(SignalTable[IntSig].InitValue);
   }
   bool GetDigitalValue()
   {
@@ -558,13 +572,13 @@ void Signals::Init()
   }
 }
 
-void Signals::ResetSignal(SignalId Id)
+void Signals::ResetSignal(SignalId Id, bool Signal, bool Smoothing, bool Min, bool Max)
 {
   if (!Active(Id))
   {
     return;
   }
-  SignalHandlerTable[Id]->Reset();
+  SignalHandlerTable[Id]->Reset(Signal, Smoothing, Min, Max);
 }
 
 bool Signals::GetDigitalValue(SignalId Id)

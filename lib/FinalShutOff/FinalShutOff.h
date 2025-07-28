@@ -23,4 +23,6 @@ namespace FinalShutOff
      */
     void setup(unsigned int interval);
     extern bool triggered;
+    extern bool triggered_extern;
+    void trigger();
 } // namespace FinalShutOff

@@ -1,62 +1,81 @@
 #include "FinalShutOff.h"
 #include <TaskManagerIO.h>
 #include <Signals.h>
+#include <Compare.h>
+#include <Cli.h>
 
 #include "FinalShutOffSignals.h"
 
 struct FinalShutOffSignal
 {
     Signals::SignalId id;
-    float min;
-    float max;
+    Compare::Limit<float> limit;
     bool triggered;
 };
 
 bool FinalShutOff::triggered = false;
+bool FinalShutOff::triggered_extern = false;
 
-#define FinalShutOffSignal(SignalID, Min, Max) {(Signals::SignalId)SignalID, Min, Max, false},
+#define FinalShutOffSignal(SignalID, Mode, Min, Min_Release, Max, Max_Release) {(Signals::SignalId)SignalID, {(Compare::LimitMode)Compare::Mode, (float)Min, (float)Min_Release, (float)Max, (float)Max_Release}, false},
 FinalShutOffSignal FinalShutOffSignals[] = {FinalShutOffSignalList};
 #undef FinalShutOffSignal
-
 class FinalShutOffHandler : public Executable
 {
+public:
     void exec()
     {
         bool currentStatus = FinalShutOff::triggered;
-        evaluate();
-        if (!(currentStatus == FinalShutOff::triggered))
+        FinalShutOff::ErrorCode error;
+        error = evaluate();
+        if (error == FinalShutOff::SignalNotDefined)
         {
-            finalshutof(FinalShutOff::triggered);
+            String error;
+            error = "FINAL SHUT OFF is configured incorrect";
+            Cli::printError(error);
+        }
+        if (!(currentStatus == FinalShutOff::triggered) && !FinalShutOff::triggered)
+        {
+            finalshutoff(FinalShutOff::triggered);
         }
     };
 
-    void finalshutof(bool triggered)
+    void finalshutoff(bool triggered)
     {
+        Signals::SetDigitalValue(Main_Relay, !triggered);
+        Signals::SetDigitalValue(L_discon, triggered);
+        Signals::SetDigitalValue(L_sw_discon, triggered);
+        Signals::SetDigitalValue(C_discon, triggered);
+        Signals::SetDigitalValue(Alarm, triggered);
         if (triggered)
         {
-            Signals::SetDigitalValue(Main_Relay, false);
-            Signals::SetDigitalValue(L_discon, true);
-            Signals::SetDigitalValue(L_sw_discon, true);
-            Signals::SetDigitalValue(C_discon, true);
-            Signals::SetDigitalValue(Alarm, true);
-            Serial.println(F("Error: FINAL SHUT OFF has been triggered!"));
-            for (size_t i = 0; i < (sizeof(FinalShutOffSignals) / sizeof(FinalShutOffSignal)); i++)
+            Signals::SetDigitalValue(BU_C1, false);
+            Signals::SetDigitalValue(BU_C2, false);
+            Signals::SetDigitalValue(BU_C3, false);
+            Signals::SetDigitalValue(BU_C4, false);
+            String error;
+            error = "FINAL SHUT OFF has been triggered!";
+            size_t i_size = sizeof(FinalShutOffSignals) / sizeof(FinalShutOffSignal);
+            for (size_t i = 0; i < i_size; i++)
             {
-                if (FinalShutOffSignals[i].triggered)
-                {
-                    Serial.print(F("   "));
-                    Serial.print(Signals::Name(FinalShutOffSignals[i].id));
-                    Serial.print(F(" is lower than "));
-                    Serial.print(FinalShutOffSignals[i].min);
-                    Serial.print(Signals::Unit(FinalShutOffSignals[i].id));
-                    Serial.print(F(" or higher than "));
-                    Serial.print(FinalShutOffSignals[i].max);
-                    Serial.println(Signals::Unit(FinalShutOffSignals[i].id));
-                }
+                FinalShutOffSignal thisSignal;
+                thisSignal = FinalShutOffSignals[i];
+                String thisError;
+                thisError = Compare::print(Signals::GetAnalogValue(thisSignal.id), thisSignal.limit, Signals::Name(thisSignal.id), Signals::Unit(thisSignal.id), true, 3);
+                if (thisError != "")
+                    error = error + "\n" + thisError;
             }
+            Cli::printError(error);
+            return;
+        }
+        else
+        {
+            String error;
+            error = "FINAL SHUT OFF has been armed";
+            Cli::printInfo(error);
         }
     };
 
+protected:
     /**
      * @brief evaluates and triggers final shut off
      *
@@ -68,27 +87,38 @@ class FinalShutOffHandler : public Executable
         bool triggered = false;
         for (size_t i = 0; i < (sizeof(FinalShutOffSignals) / sizeof(FinalShutOffSignal)); i++)
         {
-            /* Serial.print(Signals::Name(FinalShutOffSignals[i].id));
-            Serial.print(": ");
-            Serial.print(Signals::GetAnalogValue(FinalShutOffSignals[i].id));
-            Serial.print("//");
-            Serial.println(Signals::GetAnalogRaw(FinalShutOffSignals[i].id)); */
-            if (!Signals::Active(FinalShutOffSignals[i].id))
+            FinalShutOffSignal thisSignal;
+            Compare::compare_result compare_result;
+            if (!Signals::Active(thisSignal.id))
             {
-                FinalShutOffSignals[i].triggered = true;
-                error = FinalShutOff::SignalNotDefined; /*
-                 Serial.print(F("Error: Signal "));
-                 Serial.print(Signals::Name(i.id));
-                 Serial.println(F(" is not defined -> FINAL SHUT OFF will be triggered")); */
+                thisSignal.triggered = true;
+                error = FinalShutOff::SignalNotDefined;
+                Compare::compare_result compare_result = Compare::calc<float>(Signals::GetAnalogValue(thisSignal.id), thisSignal.limit);
+                switch (thisSignal.limit.mode)
+                {
+                case Compare::NoCompare:
+                    thisSignal.triggered = false;
+                    break;
+                case Compare::MaxCompare:
+                    if (compare_result.max.trigger)
+                        thisSignal.triggered = true;
+                    break;
+                case Compare::MinCompare:
+                    if (compare_result.min.trigger)
+                        thisSignal.triggered = true;
+                    break;
+                case Compare::AllCompare:
+                    if (compare_result.min.trigger || compare_result.max.trigger)
+                        thisSignal.triggered = true;
+                    break;
+
+                default:
+                    thisSignal.triggered = true;
+                    break;
+                }
+
+                triggered = (triggered || thisSignal.triggered);
             }
-            float current_value = Signals::GetAnalogValue(FinalShutOffSignals[i].id);
-            if (current_value <= FinalShutOffSignals[i].min)
-                FinalShutOffSignals[i].triggered = true;
-
-            if (current_value >= FinalShutOffSignals[i].max)
-                FinalShutOffSignals[i].triggered = true;
-
-            triggered = (triggered || FinalShutOffSignals[i].triggered);
         }
         FinalShutOff::triggered = triggered;
         return error;
@@ -98,5 +128,11 @@ static FinalShutOffHandler *FinalShutOffTask = new FinalShutOffHandler();
 
 void FinalShutOff::setup(unsigned int interval)
 {
+    FinalShutOffTask->finalshutoff(false);
     taskManager.scheduleFixedRate(interval, FinalShutOffTask, TIME_MILLIS, true);
+}
+void FinalShutOff::trigger()
+{
+    triggered_extern = true;
+    FinalShutOffTask->finalshutoff(true);
 }

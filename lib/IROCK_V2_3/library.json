@@ -1,7 +1,7 @@
 {
-    "name": "Scale",
+    "name": "IROCK_V2_3",
     "version": "1.0.0",
-    "description": "Scaling an Analog Value",
+    "description": "Hardware declaration of iRock V2.3",
     "authors": [
         {
             "name": "Joscha Wagner",
@@ -9,6 +9,7 @@
             "maintainer": true
         }
     ],
-    "frameworks": "*",
-    "platforms": "*"
+    "frameworks": "arduino",
+    "dependencies": [],
+    "platforms": "ststm32"
 }
