@@ -5,7 +5,8 @@
       "-D STM32L073xx",
       "-I./lib/IROCK_V2_3",
       "-D IROCK_V2_3",
-      "-D ENABLE_HWSERIALLP1"
+      "-D ENABLE_HWSERIALLP1",
+      "-D HW_VERSION=2.3.0"
     ],
     "f_cpu": "32000000L",
     "framework_extra_flags": {
