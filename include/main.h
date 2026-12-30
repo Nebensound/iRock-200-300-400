@@ -8,5 +8,9 @@
  */
 #pragma once
 
-#define SW_VERSION DEVELOPERVERSION
+// The pipeline sets the version of a release; a build on a developer's
+// computer has none.
+#ifndef FIRMWARE_VERSION
+#define FIRMWARE_VERSION "DEVELOPERVERSION"
+#endif // FIRMWARE_VERSION
 #include <HardwareVersion.h>
