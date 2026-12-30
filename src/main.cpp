@@ -46,9 +46,7 @@ void setup()
   blink();
   String greet;
   greet = "### Welcome to iRock ###\nYou are running, iRock OS ";
-#define str(s) #s
-  greet = greet + F(str(SW_VERSION));
-#undef str
+  greet = greet + F(FIRMWARE_VERSION);
   greet = greet + F(" on your iRock ");
 #define str(s) #s
   greet = greet + F(str(HW_VERSION));
